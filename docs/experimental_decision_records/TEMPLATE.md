@@ -3,6 +3,8 @@
 Status: Draft
 Date:
 Completed predecessor / immutable result references:
+Independent results review (Astra 6.3 xhigh):
+Independent experiment proposal (Astra 6.3 xhigh):
 Accepted snapshot reference, once frozen:
 Training-recipe version / scale affected:
 

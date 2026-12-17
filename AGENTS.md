@@ -77,6 +77,23 @@ at every block scale. Separate tested components and warm starts from validated
 fresh recipes; preserve rejected changes and open questions. Final replication
 must not require rerunning the exploratory branches that discovered the recipe.
 
+# Experiment review and handoff
+
+After closing each experiment and verifying its required measurements, dispatch
+a results-evaluation agent using `gpt-6.3-astra` with `xhigh` reasoning. Give it
+the frozen plan, audits, actual resource use, prior results and matched controls.
+Have it assess effects, uncertainty, failure modes and comparability.
+
+After that review, dispatch a separate `gpt-6.3-astra` agent with `xhigh`
+reasoning to plan the next experiment. Give it the review and cumulative
+evidence. Ask it to compare high-information interventions and specify the
+recommended experiment, controls, outcomes and finite feasibility gates.
+
+The lead agent owns the Experimental Decision Record, implementation, testing,
+launch, monitoring and recovery. Keep observers and the live experiment running
+while the review and planning agents work. Use bounded read-only evidence access
+for both handoffs. Record the two reviews and the actual decision in the EDR.
+
 # Base Qwen reporting
 
 Include the pinned original Qwen causal profile in new evaluation plans and in

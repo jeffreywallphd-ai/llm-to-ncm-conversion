@@ -35,6 +35,12 @@ Use whole-root comparisons and distinguish case uncertainty from seed variation.
 Respect reused-panel and independent-confirmation limits. A hierarchy-causality
 claim requires a suitable mechanism control.
 
+After a study closes, dispatch a results evaluator on Astra 6.3 with xhigh
+reasoning. Then dispatch a separate planner on Astra 6.3 with xhigh reasoning
+using the evaluation and prior results. Link both reviews in the successor
+EDR. The lead agent verifies the evidence, finalizes the EDR, and implements,
+tests, launches, monitors and recovers the experiment.
+
 Keep the recipe delta explicit: proposed, adopted, retained, rejected or still
 uncertain. Acceptance of an experiment does not establish its recipe change as
 successful. Preserve failed configurations, negative results and immutable
