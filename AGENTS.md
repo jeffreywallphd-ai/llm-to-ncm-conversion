@@ -86,6 +86,12 @@ Carry forward closed results on identical evaluation contracts and label them
 reused. Measure the base control once for each new contract. Label unmatched
 or still-pending controls explicitly. Keep frozen studies and inputs intact.
 
+Plan publication comparisons against independently fine-tuned causal Qwen and
+a matched retrained Block8 hierarchy ablation. See
+`docs/block8_publication_comparison.md` for the data, attribution, retention
+and confirmation design. Use these arms at the relevant decision gates and
+reuse compatible closed controls.
+
 # GPU memory safety and recovery
 
 For full GPU experiments on this shared-memory DGX Spark, require an independent

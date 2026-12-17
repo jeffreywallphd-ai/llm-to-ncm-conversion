@@ -39,6 +39,9 @@ What would cause a broader strategic reassessment:
 - Matched controls and any intentionally unmatched work or initialization.
 - Pinned base Qwen causal row, its exact evaluation contract, and its measured,
   reused, or pending status. Link [the baseline register](../base_qwen_baseline.md).
+- When testing attribution, independently fine-tuned causal Qwen, matched
+  training exposure, and a retrained Block8 hierarchy ablation. State which
+  claim the comparison can support. [Publication design](../block8_publication_comparison.md).
 - Optimizer, losses, schedule, seeds, fixed endpoint and checkpoint selection rule.
 - Within-block/gold-prefix and complete-answer evaluation, including genuine EOS.
 - Language, code, retention and all four structured suites; root-level statistics.

@@ -57,6 +57,11 @@ final outcome tables. Reuse an exact closed control contract where available.
 If a panel or inference contract changes, complete the matching base evaluation
 once and carry those results forward.
 
+Use the [publication comparison design](block8_publication_comparison.md)
+when an experiment will support an architecture claim. It matches puzzle
+training and general rehearsal with a separately fine-tuned causal Qwen arm
+and includes a retrained eight-token hierarchy ablation.
+
 ## Iteration, reuse and confirmation
 
 Use repeated fixed panels for tracking across experiments. Label them as reused

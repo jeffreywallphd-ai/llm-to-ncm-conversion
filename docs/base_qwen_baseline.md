@@ -32,6 +32,10 @@ answers. Those are historical results on a distinct panel. The current
 position-loss language comparison uses an adapted common-initial reference.
 Its matching base-Qwen results are unmeasured. [Historical language and code comparison](block8_commitment_diagnostic_results_2026-12-09.md), [current language comparison](block8_position_weight_language_results_2026-12-12.md).
 
+For publication, compare the hybrid against independently fine-tuned causal
+Qwen and a retrained Block8 hierarchy ablation on matching confirmation cases.
+[Publication comparison design](block8_publication_comparison.md).
+
 ## Status reports and reuse
 
 Include the base-Qwen row in interim updates and final outcome tables, even when
