@@ -1,4 +1,6 @@
 from copy import deepcopy
+from pathlib import Path
+import shutil
 
 import pytest
 
@@ -7,11 +9,15 @@ from ncm_lab.block8.workflow import run_workflow
 from ncm_lab.runtime.io import canonical_hash, digest, implementation_hash, read, write_json
 
 
-def test_resume_accepts_original_block8_config_and_records_current_executor(block8_fixture):
+@pytest.mark.parametrize("producer", [runtime.PREDECESSOR_IMPLEMENTATION,
+                                     runtime.DIAGNOSTIC_PARENT_IMPLEMENTATION,
+                                     runtime.ABLATION_PARENT_IMPLEMENTATION,
+                                     runtime.PILOT_PARENT_IMPLEMENTATION])
+def test_resume_accepts_original_block8_config_and_records_current_executor(block8_fixture, producer):
     f = block8_fixture
     settings = deepcopy(f["settings"])
     settings.pop("identity")
-    settings["implementation_sha256"] = runtime.PREDECESSOR_IMPLEMENTATION
+    settings["implementation_sha256"] = producer
     settings["identity"] = canonical_hash(settings)
     prepared = run_workflow(
         settings, execute=True, prepare_only=True, experiment_dir=f["folder"] / "original settings",
@@ -26,21 +32,22 @@ def test_resume_accepts_original_block8_config_and_records_current_executor(bloc
     state = read(prepared["experiment"])
     receipt = read(runtime.checked(state["stages"]["generator"]["receipt"]))
     assert receipt["implementation_sha256"] == implementation_hash()
-    assert receipt["producer_implementation_sha256"] == runtime.PREDECESSOR_IMPLEMENTATION
+    assert receipt["producer_implementation_sha256"] == producer
     assert digest(runtime.checked(state["settings"])) == before
     resolved = read(runtime.checked(state["stages"]["generator"]["receipt"]).parent / "resolved_config.json")
     assert resolved["executor_sha256"] == implementation_hash()
     assert resolved["training"] == settings["training"]
 
 
-def test_compatibility_rejects_unknown_producer_and_unrelated_code_changes(block8_fixture, monkeypatch):
+@pytest.mark.parametrize("changed_name", ["workflow.py", "training.py"])
+def test_compatibility_rejects_unknown_producer_and_unrelated_code_changes(block8_fixture, monkeypatch, changed_name):
     settings = deepcopy(block8_fixture["settings"])
     settings["implementation_sha256"] = "f" * 64
     with pytest.raises(ValueError, match="implementation changed"):
         runtime.compatible_implementation(settings)
     settings["implementation_sha256"] = runtime.PREDECESSOR_IMPLEMENTATION
     original = runtime.digest
-    monkeypatch.setattr(runtime, "digest", lambda path: "f" * 64 if path.name == "workflow.py" else original(path))
+    monkeypatch.setattr(runtime, "digest", lambda path: "f" * 64 if path.name == changed_name else original(path))
     with pytest.raises(ValueError, match="implementation changed"):
         runtime.compatible_implementation(settings)
 
@@ -73,4 +80,44 @@ def test_compatibility_rejects_an_unregistered_successor(block8_fixture, monkeyp
 
     monkeypatch.setattr(runtime, "read", stale_transition)
     with pytest.raises(ValueError, match="registered resume compatibility"):
+        runtime.compatible_implementation(settings)
+
+
+@pytest.mark.parametrize("module",["transfer.py","transfer_data.py","transfer_evaluation.py",
+                                 "coverage_data.py","coverage_study.py","coverage_evaluation.py","coverage_training.py",
+                                 "coverage_seed_study.py", "commitment_data.py", "commitment_preparation.py",
+                                 "commitment_inference.py", "commitment_study.py", "commitment_evaluation.py",
+                                 "commitment_statistics.py", "commitment_numerics.py",
+                                 "coverage_scaling_data.py", "coverage_scaling_policy.py",
+                                 "coverage_scaling_admission.py", "coverage_scaling_inference.py",
+                                 "coverage_scaling_study.py", "coverage_scaling_evaluation.py",
+                                 "objective_diagnostic.py", "objective_gradients.py",
+                                 "latent_weight_data.py", "latent_weight_recovery.py",
+                                 "latent_weight_evaluation.py", "latent_weight_study.py",
+                                 "position_objective.py", "position_weight_study.py",
+                                 "structured_eval/__init__.py", "structured_eval/acceptance.py",
+                                 "structured_eval/acquisition.py", "structured_eval/cli.py",
+                                 "structured_eval/data.py", "structured_eval/defaults.py",
+                                 "structured_eval/execution.py", "structured_eval/fixtures.py",
+                                 "structured_eval/planning.py", "structured_eval/preparation.py",
+                                 "structured_eval/profiles.py", "structured_eval/runtime.py",
+                                 "structured_eval/scoring.py"])
+def test_separate_diagnostic_edits_still_require_registered_source(tmp_path,monkeypatch,module):
+    package = Path(runtime.__file__).resolve().parents[1]
+    copied = tmp_path/"src/ncm_lab"
+    shutil.copytree(package,copied,ignore=shutil.ignore_patterns("__pycache__"))
+    config = tmp_path/"configs/recovery/block8_resume_paths_v1.json"
+    config.parent.mkdir(parents=True)
+    shutil.copyfile(package.parents[1]/"configs/recovery/block8_resume_paths_v1.json",config)
+    monkeypatch.setattr(runtime,"__file__",str(copied/"block8/runtime.py"))
+
+    def copied_hash():
+        return canonical_hash([(p.relative_to(copied).as_posix(),digest(p)) for p in sorted(copied.rglob("*.py"))])
+
+    monkeypatch.setattr(runtime,"implementation_hash",copied_hash)
+    settings = dict(implementation_sha256=runtime.PREDECESSOR_IMPLEMENTATION)
+    assert runtime.compatible_implementation(settings) == copied_hash()
+    path = copied/"block8"/module
+    path.write_text(path.read_text()+"\n# Unregistered diagnostic edit.\n")
+    with pytest.raises(ValueError,match="registered resume compatibility"):
         runtime.compatible_implementation(settings)

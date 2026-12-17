@@ -1,0 +1,161 @@
+# LLM–NCM hybrid training-recipe ledger
+
+Working notes, updated 2026-12-17. This ledger turns experimental learning into a
+versioned, reproducible training recipe for each physical block size. Link each
+change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
+and immutable measured evidence. Keep validated components, provisional choices,
+rejected changes and unresolved questions distinct. A successful pilot component
+does not establish a final end-to-end recipe.
+
+The8-token recipe is still in development: within-block quality gaps remain and
+the mandatory seven-profile structured comparison is incomplete. Fresh training
+with a consolidated improved recipe has not yet been demonstrated. Larger scales
+remain unmeasured. Preserve the full native hierarchy and one original-backbone
+traversal per inference canvas, with no drafter or AR correction. Training's
+causal-anchor objective can add a separate pass; record training work separately
+from native inference work.
+
+## Per-scale state
+
+| Physical block size | Recipe state | Recommendation / required evidence before promotion |
+| --- | --- | --- |
+| 8 | Working components and warm-start reference; quality recipe provisional | Resolve/test within-block and low structured outcomes, retain language/code guards, then validate a consolidated fresh recipe. |
+| 16 | Planned | Train fresh from pinned base Qwen with a fresh8 control; validate actual geometry, targets, quality, memory and full recovery. |
+| 32 | Unmeasured | Inherit justified recipe choices only after16 results; rebuild and test width-dependent parts and compare appropriate matched controls. |
+| 64 | Unmeasured | Same evidence gate, using the preceding scale's measured recipe rather than a width relabeling. |
+| 128 | Unmeasured | Establish actual training/inference/recovery feasibility and retained quality under a declared resource policy. |
+| 256 | Unmeasured | Establish the same evidence; revise the recipe when a measured bottleneck demands it. |
+| 512 | Conditional research target | Promote only if real geometry, model quality and available resources support it; earlier infeasibility must be diagnosed and documented. |
+
+The [scaling plan](block_size_scaling_plan_2026-12-11.md) defines the transition
+sequence. Running a larger tensor alone is not successful scaling.
+
+## Block8: retained components and working reference
+
+**Backbone and hierarchy.** The measured lineage uses non-thinking Qwen/Qwen3-8B,
+model and tokenizer revision `b968826d9c46dd6066d109eabc6255188de91218`, BF16 on
+GB10, physical/commit8, four initial queries, latent width384, all36 backbone
+layers and all32 hierarchy updates. Use the complete serialized architecture,
+including its resolution schedule, rather than reconstructing it from these
+summary numbers. Tests must cover actual lengths/positions, label alignment,
+all updates, full-backbone gradients, frozen targets and genuine EOS.
+
+The original closed experiment is
+`runs/hierarchical_block8/20261111T165153Z-b29746c9/manifest.json` in the primary
+asset checkout; its resolved configuration SHA256 is
+`d5bc277a10ec90fcebf565aa98c92aa75b1929daca69c76e38d268379f3b5349`.
+The current study runs its immutable169-file `5cf3bc753446…` scientific executor
+separately from the updated operational guard. These are provenance references,
+not a claim that the entire historical sequence is the final training recipe.
+
+**Data and supervision.** Keep complete conversation/task trees together across
+splits. Use trusted references, actual tokenization, true terminal EOS and masks;
+future tokens, lengths, masks, teacher states and codec codes stay outside the
+generator's prompt-only forward API. Training may condition on gold prior blocks;
+free generation must use its own committed history. Record distinct roots, label
+positions, middle/terminal views and EOS exposure as well as optimizer steps.
+The existing long-view bank already contains middle windows; do not treat their
+absence as a newly discovered bottleneck.
+
+**Teacher, codec and targets.** Frozen teacher/codec targets and their immutable
+caches are reusable when the exact representation/data contract matches. The
+original codec completed10,000 steps and the original generator20,000. These
+historical counts establish lineage and feasibility, not an optimal fresh
+training budget. Codec reconstruction/dev loss and generator minibatch loss
+alone do not establish complete-answer quality. No measured result currently
+justifies blindly extending codec training or replaying the original20,000-step
+run as the improved final recipe.
+
+**Warm-start reference, not a cold-start prescription.** Current controlled pilots
+start from the fixed a7cb common-initial export: the completed broader-coverage
+endpoint, not bare Qwen or the original20,000-step weights. Its fingerprint is
+`a7cb142a4d3b483a95dca60599760acab0bc35557ba719a7bdea9a58610c999f`;
+export manifest SHA256 is
+`8d1ce909a22e1c2df17f52cbf02648f71f7a0e242bca6df1b452ac0da8f64172`.
+Closed successful optimizer payloads from these later pilots were retired after
+verified exports. Such exports support a fresh-optimizer warm start, not exact
+optimizer continuation.
+
+| Setting | Original full-run history | Recent matched warm pilots |
+| --- | --- | --- |
+| Generator updates | 20,000 | 1,000 fixed endpoint |
+| Batch / accumulation | 1 /16 | 1 /8 |
+| Backbone / new-parameter LR | 1e-5 /1e-4 | 2e-6 /2e-5 |
+| Warmup updates | 1,000 | 20 |
+| Native latent / causal-anchor loss weights | 0.1 /0.1 | Reference0.1 /0.1 |
+| Validation / checkpoint interval | 250 /1,000 | 250 /100 |
+
+These values describe tested configurations. They are useful matched reference
+settings while the recipe is being improved, rather than validated universal
+hyperparameters or the required duration of fresh training. Bind the full
+optimizer/scheduler/rounding configuration and actual implementation, not just
+the abbreviated table. The reference also has weight decay0.01, gradient clip1.0,
+minimum LR ratio0.1, optimizer rounding seed1729 and64MiB shards. The final fresh8 recipe needs its own fixed schedule and
+quality/resource evidence before transfer to16.
+
+## Accumulated lessons affecting the recipe
+
+| Evidence | Recipe consequence | Status / limits |
+| --- | --- | --- |
+| Tested distilled-answer and lagged on-policy pilots lower losses without establishing useful complete-generation gains; offline improves stopping on the larger panel while the tested on-policy variant worsens. | Match EOS/terminal exposure, use trusted references and judge complete outputs. Do not make these tested variants mandatory recipe stages. | Does not rule out distillation or on-policy learning generally. [Pilot](block8_two_arm_pilot_results_2026-12-01.md), [offline/on-policy](block8_opd_results_2026-12-02.md), [expanded evaluation](block8_expanded_eval_results_2026-12-03.md). |
+| Fixed-prefix hierarchy ablations have small contribution effects without curing rollout failures. | Keep the measured hierarchy; use matched retraining controls before treating a component as dispensable. | Frozen-weight interventions are not retraining evidence. Observations (`docs/block8_hierarchy_ablation_observations_2026-11-30.json`, local artifact). |
+| Smaller commit widths reduce repetition but change feedback frequency/work and leave task failures. | Keep these as diagnostics. A successful8-token recipe must actually commit8, rather than use one-token feedback to inflate its score. | Physical8/commit1 is distinct from both native8/commit8 and original AR. [Report](block8_commitment_probe_results_2026-12-03.md). |
+| Small full8 long-answer gate reaches16/16 held-in and14/16 dev at650; genuine EOS throughout. | Complete multi-block answers are learnable. Use meaningful complete-answer and functional checks rather than only block CE. | Demonstrated narrow learnability, not broad capability. [Report](block8_long8_results_2026-12-05.md). |
+| Earlier expanded-coverage study passes its registered three-seed gate, mean+6.38pp versus replay. | Favor substantive coverage/diversity and coherent long-answer exposure over assuming more replay is sufficient. | Specific controlled corpus; do not pool seeds as independent conversations. [Report](block8_seed_replication_results_2026-12-08.md). |
+| Subsequent128→512 long-data comparison adds3.91pp but misses the registered5pp practical gate. | Coverage is useful evidence, not proof that dataset size alone solves the remaining native8 gap. | One seed; separate panel/experiment from the preceding result. [Report](block8_coverage_scaling_results_2026-12-10.md). |
+| Direct and2→4→8 curriculum exports both score374/512 native8 on fresh transfer; later-slot errors persist under correct prefixes. | Do not make the tested curriculum a mandatory final-recipe stage. Investigate within-block prediction as well as history exposure. | Does not rule out every curriculum or on-policy method. [Report](block8_transfer_results_2026-12-05.md). |
+| Latent0.01 versus0.1 misses the practical gain; normalized later-slot CE also misses it, with−1.76pp long effect versus uniform. | Retain the reference objective for control; seek the next important bottleneck through an EDR rather than repeating a coefficient grid. | The reference weights are not proven optimal; position-study structured results remain pending. [Latent](block8_latent_weight_results_2026-12-11.md), [position](block8_position_weight_language_results_2026-12-12.md). |
+| Independent gold-prefix/free-output checks find no same-prefix mismatch, while native8 errors remain. | Keep oracle position and free complete-answer checks. Loss reduction or cache removal alone is insufficient. | No universal architecture ceiling follows. [Audit](block8_position_weight_oracle_audit_2026-12-12.md). |
+| Original Qwen is at whole-root floor on all four strict structured suites; format/EOS problems coexist with wrong solutions. | Separate interface admission from reasoning, include stronger matched/adapted controls where appropriate, and assess low scores at8 before16. | This row records the original-only audit; the full matched comparison remains incomplete. [Audit](block8_structured_original_control_2026-12-13.md). |
+| The adapted checkpoint solves 25/64 graph tasks with native8 and 29/64 with causal decoding. After uniform position training, native8 solves 27/64. All three profiles fail the Sudoku, maze and ConceptARC format checks and both development controls. | Track format validity, genuine EOS and solution correctness in the Block8 recipe. Uniform training raises native8 stopping on maze planning from 18/64 to 63/64 queries. Every maze output still fails its format check. | Four of seven profiles audited. The complete comparison will inform the next repair. [Control comparison](experiment_summary.md#structured-control-comparison). |
+
+## Efficient replication and operational requirements
+
+Promote a final recipe only after it combines the successful choices into a
+tested end-to-end path. Replication should run the necessary data/teacher/codec/target-cache/
+generator stages and quality gates, without replaying the research branches that
+led to them. Reuse immutable prepared data, frozen targets and prior evaluations
+only for an identical applicable contract, with reuse labeled. These are data/target caches; inference caching is a separate pinned policy.
+Width-dependent data views, target alignment and codec transfer must be validated anew.
+
+Use the repository's tested full-backbone optimizer and sharded recovery. The
+actual8B save/restore study verifies8,250,600,480 parameters and two FP32 moments
+per parameter, not merely weights-only loading. Checkpoint/restore/continuation
+and storage-retirement policies must be measured separately from quality.
+[Recovery evidence](block8_full_state_recovery_results_2026-12-10.md).
+
+Every GPU-owning process needs a validated CUDA ceiling and an independent host
+memory guardian with a bound worker lifetime. The current56GiB CUDA/40GiB cgroup
+and12GiB/8GiB reserve policy is an **inference-recovery policy**, not a demonstrated
+training budget. One [recorded objective-gradient diagnostic](block8_objective_diagnostic_results_2026-12-10.md) peaks at68.66GB
+allocated CUDA memory, already above that inference ceiling. Measure phase demand
+and set a new explicit training policy; the user permits smaller reserves after
+bounded validation if necessary. Keep finite work/storage/retry caps and four-hour
+durable-progress inactivity checks. Preserve failed runs and the protected
+original recovery. [Memory procedure](block8_memory_recovery_2026-12-15.md).
+
+Keep progress step based, with the average-step/remaining-time estimate refreshed
+every10 optimizer steps. Bound diagnostic/checkpoint overhead and retain only the
+declared successful hot states after verified replacement/export. Final training
+budgets should reflect learning curves, exposure, generalization and retention;
+they are not chosen solely by an attractive fixed step count.
+
+## Required contents of each promoted per-scale recipe
+
+- Recipe version, accepted EDR, evidence links and precise intended quality scope.
+- Pinned base/tokenizer, initialization lineage, code/runtime and actual width/
+  hierarchy/position geometry; distinguish fresh training from continuation.
+- Portable locked data/preparation manifests, grouped splits, teacher/codec and
+  target contracts, EOS rules and exposure accounting.
+- Complete loss/optimizer/scheduler/seed/batch settings, fixed training budget,
+  selection rule, monitored metrics and stop/recovery behavior.
+- Validated hardware/memory/storage/write budgets and guarded commands for each
+  GPU-owning stage; a tested one-command workflow and resume procedure.
+- Language/code/retention, within-block and all four structured-suite outcomes,
+  matched controls, confirmation/seed uncertainty and actual measured cost.
+- What can be reused, what must be rebuilt, and the minimal reproducible stages.
+
+Guarded fresh-training commands, consolidated fresh8 validation and all larger
+scale recipes remain open deliverables. Do not label these working notes a final
+successful training recipe. Metadata intake and provenance for this update are
+recorded under `runs/block8_position_weight/20261211-position-loss-r1/validation/recipe-notes-intake-20261215-r1/`.

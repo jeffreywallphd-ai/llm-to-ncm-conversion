@@ -1,0 +1,247 @@
+{
+  "schema": "ncm_structured_workflow_config_v1",
+  "asset_root": ".",
+  "settings": {
+    "schema": "native_reference_v1",
+    "manifest": "./runs/hierarchical_block8/20261111T165153Z-b29746c9/resolved_config.json",
+    "sha256": "d5bc277a10ec90fcebf565aa98c92aa75b1929daca69c76e38d268379f3b5349"
+  },
+  "data": {
+    "seed": 20261211,
+    "roots_per_split": {
+      "train": 64,
+      "dev": 16,
+      "test": 64
+    },
+    "candidate_limit": 2048,
+    "concept_roots_per_split": {
+      "train": 4,
+      "dev": 2,
+      "test": 4
+    },
+    "heldout_concept_groups": 4
+  },
+  "evaluation": {
+    "commit_tokens": 8,
+    "inference_policy": "native_and_causal_uncached_math_sdpa_v1",
+    "min_generation_tokens": 128,
+    "max_generation_tokens": 1024,
+    "answer_margin_tokens": 32,
+    "max_context_tokens": 4096,
+    "bootstrap_resamples": 1000,
+    "seed": 20261211,
+    "original_profile": "original-causal"
+  },
+  "models": [
+    {
+      "name": "original",
+      "kind": "original",
+      "modes": [
+        "causal"
+      ]
+    },
+    {
+      "name": "common_initial",
+      "kind": "adapted",
+      "role": "reference",
+      "root": "./runs/block8_coverage_scaling/20261209-coverage512-r1",
+      "job": "expanded",
+      "required_step": 1000,
+      "expected_fingerprint": "a7cb142a4d3b483a95dca60599760acab0bc35557ba719a7bdea9a58610c999f",
+      "modes": [
+        "native",
+        "causal"
+      ]
+    },
+    {
+      "name": "current_latent",
+      "kind": "adapted",
+      "role": "reference",
+      "root": "./runs/block8_latent_weight/20261210-latent001-r2",
+      "job": "replay",
+      "required_step": 1000,
+      "modes": [
+        "native",
+        "causal"
+      ]
+    },
+    {
+      "name": "low_latent",
+      "kind": "adapted",
+      "role": "reference",
+      "root": "./runs/block8_latent_weight/20261210-latent001-r2",
+      "job": "expanded",
+      "required_step": 1000,
+      "modes": [
+        "native",
+        "causal"
+      ]
+    }
+  ],
+  "budgets": {
+    "acquire": {
+      "attempts": 2,
+      "per_attempt": {
+        "read_bytes": 536870912,
+        "write_bytes": 134217728,
+        "retained_bytes": 134217728,
+        "files": 200000,
+        "downloads": 192,
+        "solver_nodes": 5000000,
+        "candidates": 12288,
+        "cases": 8192,
+        "tokenizer_positions": 16000000,
+        "model_calls": 1,
+        "source_positions": 1,
+        "answer_positions": 1,
+        "canvas_positions": 1,
+        "asset_read_bytes": 1,
+        "bootstrap_draws": 1
+      },
+      "aggregate": {
+        "read_bytes": 1073741824,
+        "write_bytes": 268435456,
+        "retained_bytes": 268435456,
+        "files": 400000,
+        "downloads": 384,
+        "solver_nodes": 10000000,
+        "candidates": 24576,
+        "cases": 16384,
+        "tokenizer_positions": 32000000,
+        "model_calls": 2,
+        "source_positions": 2,
+        "answer_positions": 2,
+        "canvas_positions": 2,
+        "asset_read_bytes": 2,
+        "bootstrap_draws": 2
+      },
+      "wall_seconds": 600,
+      "stall_seconds": 14400
+    },
+    "prepare": {
+      "attempts": 2,
+      "per_attempt": {
+        "read_bytes": 536870912,
+        "write_bytes": 134217728,
+        "retained_bytes": 134217728,
+        "files": 200000,
+        "downloads": 192,
+        "solver_nodes": 5000000,
+        "candidates": 12288,
+        "cases": 8192,
+        "tokenizer_positions": 16000000,
+        "model_calls": 1,
+        "source_positions": 1,
+        "answer_positions": 1,
+        "canvas_positions": 1,
+        "asset_read_bytes": 1,
+        "bootstrap_draws": 1
+      },
+      "aggregate": {
+        "read_bytes": 1073741824,
+        "write_bytes": 268435456,
+        "retained_bytes": 268435456,
+        "files": 400000,
+        "downloads": 384,
+        "solver_nodes": 10000000,
+        "candidates": 24576,
+        "cases": 16384,
+        "tokenizer_positions": 32000000,
+        "model_calls": 2,
+        "source_positions": 2,
+        "answer_positions": 2,
+        "canvas_positions": 2,
+        "asset_read_bytes": 2,
+        "bootstrap_draws": 2
+      },
+      "wall_seconds": 600,
+      "stall_seconds": 14400
+    },
+    "plan": {
+      "attempts": 2,
+      "per_attempt": {
+        "read_bytes": 536870912,
+        "write_bytes": 134217728,
+        "retained_bytes": 134217728,
+        "files": 200000,
+        "downloads": 192,
+        "solver_nodes": 5000000,
+        "candidates": 12288,
+        "cases": 8192,
+        "tokenizer_positions": 16000000,
+        "model_calls": 1,
+        "source_positions": 1,
+        "answer_positions": 1,
+        "canvas_positions": 1,
+        "asset_read_bytes": 1,
+        "bootstrap_draws": 1
+      },
+      "aggregate": {
+        "read_bytes": 1073741824,
+        "write_bytes": 268435456,
+        "retained_bytes": 268435456,
+        "files": 400000,
+        "downloads": 384,
+        "solver_nodes": 10000000,
+        "candidates": 24576,
+        "cases": 16384,
+        "tokenizer_positions": 32000000,
+        "model_calls": 2,
+        "source_positions": 2,
+        "answer_positions": 2,
+        "canvas_positions": 2,
+        "asset_read_bytes": 2,
+        "bootstrap_draws": 2
+      },
+      "wall_seconds": 600,
+      "stall_seconds": 14400
+    },
+    "evaluate": {
+      "attempts": 4,
+      "per_attempt": {
+        "read_bytes": 536870912,
+        "write_bytes": 4294967296,
+        "retained_bytes": 536870912,
+        "files": 200000,
+        "downloads": 192,
+        "solver_nodes": 5000000,
+        "candidates": 12288,
+        "cases": 8192,
+        "tokenizer_positions": 16000000,
+        "model_calls": 4000000,
+        "source_positions": 10000000000,
+        "answer_positions": 4000000,
+        "canvas_positions": 4000000,
+        "asset_read_bytes": 2199023255552,
+        "bootstrap_draws": 32000000
+      },
+      "aggregate": {
+        "read_bytes": 2147483648,
+        "write_bytes": 17179869184,
+        "retained_bytes": 2147483648,
+        "files": 800000,
+        "downloads": 768,
+        "solver_nodes": 20000000,
+        "candidates": 49152,
+        "cases": 32768,
+        "tokenizer_positions": 64000000,
+        "model_calls": 16000000,
+        "source_positions": 40000000000,
+        "answer_positions": 16000000,
+        "canvas_positions": 16000000,
+        "asset_read_bytes": 8796093022208,
+        "bootstrap_draws": 128000000
+      },
+      "wall_seconds": null,
+      "stall_seconds": 14400
+    }
+  },
+  "scope": "Separate reference-capability comparison; current endpoints are not project-puzzle-trained. Future matched task adaptation must bind admitted-training.json in export metadata structured_training. No hidden search/repair or broad language equivalence claim.",
+  "prior_preparation_attempts": [
+    {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_structured_eval/prepared-20261210/ledgers/prepare/attempt-01.json",
+      "sha256": "431075127e842b22f2bb82b5e52813ed05b115574c022ce29b77a187212e7c4d"
+    }
+  ]
+}

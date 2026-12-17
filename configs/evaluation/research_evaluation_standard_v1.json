@@ -1,0 +1,29 @@
+{
+  "schema": "ncm_research_evaluation_standard_v1",
+  "status": "standing_requirement_for_next_and_future_model_experiments",
+  "active_frozen_study_is_unchanged": true,
+  "excluded_current_frozen_study": {
+    "schema": "native_reference_v1",
+    "manifest": "./runs/block8_latent_weight/20261210-latent001-r2/plan.json",
+    "sha256": "9d6bfb89310b79a874054862b996f566b0c8d9b9603bc74be64b01cc1ed28142"
+  },
+  "experiment_selection": "Choose the main intervention from cumulative results; include structured measurements alongside relevant language/code/retention metrics, without requiring an exclusively puzzle-focused experiment.",
+  "required_structured_suites": ["sudoku", "graph", "maze", "conceptarc"],
+  "workflow_config": "configs/evaluation/block8_structured_next.json",
+  "workflow_document": "docs/block8_structured_evaluation_workflow.md",
+  "standard_document": "docs/research_evaluation_standard.md",
+  "prepared_data": {
+    "schema": "native_reference_v1",
+    "manifest": "./runs/block8_structured_eval/prepared-20261210-r2/manifest.json",
+    "sha256": "c2a690feec64ee2b8ea2a53227cd5f9f8f8aa7e72394615597243c8503fe7f80"
+  },
+  "next_comparison_controls": ["original_pinned_qwen_ar", "appropriate_completed_experimental_native_and_causal_checkpoints", "new_outcome_selected_candidates"],
+  "required_existing_metrics": "Language, code and retention guards appropriate to the experiment; historical synthetic panels do not establish broad LLM equivalence.",
+  "reuse_policy": "Reuse only an identical checkpoint/data/tokenizer/inference/context/horizon/scoring contract with closed provenance; label reused results and do not count them as fresh execution or untouched confirmation.",
+  "confirmation_policy": "Use reused panels for tracking; predeclare independent confirmation and matched seed replication for stronger final claims. Public ConceptARC pretraining exposure remains unknown.",
+  "missing_suite_policy": "Pending until measured or admission resolved; never silently omitted or replaced by fixtures.",
+  "real_execution_gates": ["full_repository_pytest", "repository_ruff", "actual_tiny_qwen_adapter_tensors", "actual_tokenizer_context_and_cost_admission", "closed_fixed_checkpoint_profiles", "frozen_finite_executable_protocol"],
+  "task_adaptation_is_not_implied_by_data_preparation": true,
+  "native_versus_causal_is_not_hierarchy_causality": true,
+  "no_model_execution_requested_by_this_policy_update": true
+}

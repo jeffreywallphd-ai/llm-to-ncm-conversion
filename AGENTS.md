@@ -26,3 +26,88 @@ preserved on archive/hierarchical-drafter. GPU compatibility, full-8B optimizer 
 recovery feasibility, quality, and speed require separate measured evidence. Do not
 infer novelty or semantic concepts from names, pooling, or masks. Record deviations
 in docs/decision_log.md, blockers in implementation status, and actual contributions.
+
+User-directed scaling sequence (2026-12-11): resolve the within-block8 weakness;
+if Sudoku, graph search, maze planning or ConceptARC scores are low, investigate
+and test improvements at8 before progressing to16. Then establish fresh training
+from the pinned base Qwen for16, with a fresh8 control, and continue measured
+block-size scaling through16,32,64,128,256 and512 when feasible under declared
+quality/resource budgets (user extension2026-12-15). Do not advance a width merely
+because it runs; retain within-block, language/code/retention and all four suites.
+Do not substitute warm-started8 weights or an unvalidated width relabeling for
+fresh16. Preserve the four suites and language/retention throughout. Record the
+actual transition evidence and limits in docs/block_size_scaling_plan_2026-12-11.md.
+
+# Standard measurements for subsequent experiments
+
+After the already frozen latent-weight study, every new model experiment must
+include Sudoku, graph search, maze planning and ConceptARC measurements alongside
+the relevant language, code and retention checks. Select the main intervention
+from accumulated experimental evidence; these suites do not require an
+exclusively puzzle-focused experiment or task-specific training. Follow
+`docs/research_evaluation_standard.md` and
+`configs/evaluation/research_evaluation_standard_v1.json`. Bind baseline/candidate
+checkpoints and actual decoding/resource policies. Carry forward a prior result
+only for the identical checkpoint, data and inference contract, explicitly labeled
+as reused. Repeated benchmark panels are tracking evidence, not fresh confirmation;
+reserve independent confirmation for stronger final claims. Do not modify the
+active study or silently omit an unmeasured required suite.
+
+Before selecting each next scientific experiment, close and analyze the current
+experiment and the relevant prior results, including negative evidence. Record
+the remaining uncertainty, plausible competing explanations, candidate tests and
+why the selected test gives useful information about model quality or mechanism.
+Freeze its hypothesis, main intervention, matched controls, fixed endpoints,
+metrics, outcome-dependent next actions and finite resource budgets before launch.
+Do not repeat an unchanged failed intervention or mechanically increase training
+or block size without an evidence-based reason. Diagnose formatting/admission,
+implementation and resource failures separately from model capability.
+Prioritize the largest credible advance in model capability or research
+understanding under the available budget. Compare broader high-upside directions
+with narrow tuning before selecting. If choosing a small optimization, explain
+which important uncertainty it resolves or larger improvement it unlocks.
+Reassess the broader strategy when marginal studies return little information;
+do not stay in a convenient local tuning loop. Smaller gains become reasonable
+as evidence shows the model is maturing, rather than being the default ambition.
+Call these scientific choices Experimental Decision Records (EDRs), using
+`docs/experimental_decision_records/README.md` and its template. Link each closed
+EDR to `docs/training_recipe_ledger.md`, maintaining evidence-based working notes
+and eventually a versioned, validated, efficiently reproducible training recipe
+at every block scale. Separate tested components and warm starts from validated
+fresh recipes; preserve rejected changes and open questions. Final replication
+must not require rerunning the exploratory branches that discovered the recipe.
+
+# GPU memory safety and recovery
+
+For full GPU experiments on this shared-memory DGX Spark, require an independent
+memory guardian before launch. Stop only the bound experiment service after two
+one-second samples below12GiB host MemAvailable, or immediately below8GiB. Warn
+internally below16GiB; progress reporting remains step/case based. Do not count
+swap or reclaimable cache as additional RAM. Bind the worker's lifetime to its
+guardian so loss of the guardian stops the worker. Use verified owned cgroups and
+PID handles, never broad process-name kills.
+
+Declare and enforce both a CUDA allocator ceiling and a process/cgroup limit;
+cgroup accounting alone does not cover all unified GPU memory. The initial
+recovery policy is56GiB CUDA allocator memory and40GiB CPU/cgroup memory, with
+worker swap disabled. Validate allocator support, bounded termination and the
+actual failing geometry before a full retry. Any threshold or ceiling change
+needs a prospective resource policy and measured justification.
+The user explicitly permits lowering the12GiB/8GiB reserves if measured demand
+shows they are too conservative; validate the reduced reserves with a bounded
+safety test and record a new resource policy rather than changing active policy
+records. No further permission is needed for that already authorized adjustment.
+Apply the CUDA ceiling in every GPU-owning process; the Python setter does not
+propagate to child processes. A resumed controller may skip already closed work
+only after verifying its publications; never let an unprotected child retrain.
+
+On a memory stop, retain the immutable configuration, committed cases/checkpoints,
+all charged work and a diagnostic receipt. Distinguish active tensor demand from
+reserved allocator memory and host pressure. Diagnose and test a repair before
+resuming; never blindly restart or reset retry budgets. Keep the original frozen
+scientific executor available when operational tooling changes. Bind the actual
+resource-policy overlay to the affected attempts, and do not pool performance
+measurements collected under different memory policies. Preserve finite repair,
+validation, guard-observation and storage budgets as well as the four-hour
+durable-progress inactivity checks. A memory failure does not establish a model
+quality or architectural limit.

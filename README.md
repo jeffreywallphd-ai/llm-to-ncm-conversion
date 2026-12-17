@@ -1,13 +1,19 @@
 # Embedded Qwen hierarchy
 
+[Consolidated experimental results, interpretations and next decisions](docs/experiment_summary.md)
+track the ongoing Block8 research program, with interim and completed evidence separated.
+The [Experimental Decision Records](docs/experimental_decision_records/README.md)
+link scientific choices to the [per-scale training-recipe ledger](docs/training_recipe_ledger.md).
+
 A proposed parallel-answer generator initialized from pinned Qwen3-8B weights.
 It computes a fixed answer canvas in one backbone traversal, with four learned
 queries and 32 embedded hierarchy updates. The prompt is its only model input;
 reference answers and frozen teacher/codec targets are used only for supervision.
 Inference needs the generator export and tokenizer, with no autoregressive repair.
 
-**Full-8B training feasibility, answer quality and speed remain unmeasured.** CPU
-fixtures verify software behavior. See [architecture](docs/architecture.md) and
+Specific full-8B Block8 runs have demonstrated training and recovery on DGX Spark.
+The single-canvas workflow, general answer quality and speed require separate
+measurements. CPU fixtures verify software behavior. See [architecture](docs/architecture.md) and
 [data contracts](docs/data_contracts.md) for the scientific design and limitations.
 
 ## Hierarchical eight-token block workflow
@@ -27,8 +33,9 @@ python -u scripts/run_block8.py --execute
 Execution needs verified local assets and finite per-stage work and storage budgets.
 The full workflow checks for inactivity every four hours and allows continued work
 while the durable counters advance. Use a fresh experiment because former custom
-block8 schemas and checkpoints are incompatible. Full-8B Spark fit, quality and
-speed remain unmeasured.
+block8 schemas and checkpoints are incompatible. Full-8B training and recovery
+have been observed on Spark for recorded Block8 configurations; broader hardware
+compatibility, output quality and speed require separate measured evidence.
 See the [hierarchical block guide](docs/block8.md) and
 [architecture plan](docs/hierarchical_block8_plan.md) for preparation, losses,
 cache semantics, recovery and the limits of the evidence.
@@ -52,6 +59,57 @@ python -u scripts/monitor_block8.py --experiment /ABS/EXPERIMENT/manifest.json
 See [step progress](docs/block8.md#step-progress-and-remaining-time-estimates) for
 older running experiments, pending estimates and recovery behavior. Reports are
 triggered by completed work; there are no timer-only progress messages.
+
+For an existing step-20,000 checkpoint, the separate
+[overfit and offline/on-policy pilot](docs/block8_opd.md) checks held-in block
+learnability before two matched 500-update arms, keeping all 32 hierarchy updates.
+The guide includes launch, resume, monitoring and frozen-data contracts. See the
+[completed overfit/pilot results](docs/block8_opd_results_2026-12-02.md) and the
+[preceding pilot's measured results](docs/block8_two_arm_pilot_results_2026-12-01.md)
+for the motivation and current quality limitations.
+
+The separate [expanded development evaluation](docs/block8_expanded_eval_protocol_2026-12-02.md)
+compares three fixed exports on 768 conversation groups, with recoverable case
+outputs and paired uncertainty. Its default command only plans; model scoring
+requires all three completed exports and `--execute`. It performs no training.
+See [the completed comparison and next recommendations](docs/block8_expanded_eval_results_2026-12-03.md).
+
+The follow-up [conditioning and commitment diagnostics](docs/block8_mechanism_diagnostics.md)
+audit frozen teacher targets and compare committing one versus eight predictions,
+preserving the eight-slot canvas and all hierarchy updates. They perform no training.
+See [the completed diagnostic results and next decision](docs/block8_mechanism_results_2026-12-03.md).
+The next [intermediate commitment probe](docs/block8_commitment_probe.md) adds frozen
+two/four-token feedback conditions and narrow task checks.
+See [the completed probe and tabular results](docs/block8_commitment_probe_results_2026-12-03.md).
+
+The next [complete-answer gate and block curriculum](docs/block8_curriculum.md)
+uses independently verified synthetic task answers and isolated function tests.
+A two-token overfit gate controls whether matched direct-eight and two/four/eight
+curriculum training arms launch from the original step-20,000 generator. The guide
+describes the fixed pass rule, dataset scope, checkpoint retention and monitoring.
+
+The [completed coverage study](docs/block8_coverage_results_2026-12-06.md)
+found an expanded-data benefit on its narrow paired test. The separate
+[controlled seed replication](docs/block8_seed_replication.md) tests repeatability
+with two additional pairs of1,000-update runs, fixed data/initialization/hierarchy,
+frozen-source resume and progress reports every50 updates. See the
+[cumulative results](docs/experiment_summary.md) for measured limits and decisions.
+
+Those three coverage pairs are now complete. The next
+[frozen four-mode commitment diagnostic](docs/block8_commitment_diagnostic.md)
+compares native8/native1 with adapted and original causal AR on768 conversations
+in512 logical groups. Data preparation and isolated gold checks are complete;
+the executor/recovery/statistical tests and full882-test regression pass. The first
+real GPU numerical gate failed before full-answer scoring; see the
+[preserved preflight](docs/block8_gpu_preflight_2026-12-08.md). The separate
+[numerical calibration](docs/block8_cache_numerical_calibration.md) completed:
+selected FP32 checks pass, while BF16 exceeds the strict raw tolerance without
+changing argmax. The matched FP32 successor passed897 tests/three skips and Ruff
+and all96 real cache checks. All four modes and the independently verified quality comparison are complete.
+Native8 scores220/256 fresh canonical long cases versus247/256 adapted AR.
+See the [completed diagnostic report](docs/block8_commitment_diagnostic_results_2026-12-09.md)
+and [next coverage pilot](docs/block8_coverage_scaling_pilot.md).
+No new training loss or hierarchy change is selected.
 
 ## Setup
 

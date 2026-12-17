@@ -8,7 +8,7 @@
   "authorship_assignments": [],
   "monitoring_human_request": "User supplied the additive monitoring requirements after requesting completion/commit/local main fast-forward of the native migration",
   "monitoring_ai_assistance": "Codex canonical records, native trainer diagnostics/sample hooks, independent TensorBoard projector/server, bounded CPU/event/HTTP/browser verification, tests and documentation",
-  "corrections_human_request": "User supplied C1\u00e2\u20ac\u201cC8 review requirements and explicitly authorized test, commit, local main fast-forward and push to origin main",
+  "corrections_human_request": "User supplied C1â€“C8 review requirements and explicitly authorized test, commit, local main fast-forward and push to origin main",
   "corrections_ai_assistance": "Codex independent numerical implementation, production recovery/validation/replay corrections, bounded CPU/BF16/HTTP checks and documentation; no real-model training or human experiment execution inferred",
   "recovery_lifetime_human_request": "User supplied the focused recovery ownership fix and requested tests, commit, local main fast-forward, no push, and clear README test instructions",
   "recovery_lifetime_ai_assistance": "Codex weak-reference production-path reproduction, narrow completed-report release, BF16/FP32 exact-continuation checks and documentation",
@@ -27,7 +27,7 @@
   "stage1_console_human_request": "User supplied the narrow timer-only status correction and requested implementation, tests, commit, main fast-forward and remote main push.",
   "stage1_console_ai_assistance": "Codex removed the single shared Stage 1 timer-only emitter and its bookkeeping, preserved worker output and process controls, added bounded mocked-clock/output/control/identity regressions, checked compatibility limits, and updated the existing operator guide. Scientific settings, prior logs and the SQLite preparation fix are preserved; no research downloads, real-model training or active-run interruption.",
   "stage2_human_request": "User reported an initial qualitative Stage 1 observation, requested a longer 64-position experiment, and asked for continuous unattended codec and generator training, a Codex prompt, one launcher with post-training chat, and README instructions.",
-  "stage2_ai_assistance": "Codex recipe and shared workflow integration, pinned OASST and bounded T\u00fclu cohort qualification, Stage 1 test group reservation, selected-export chat handoff, local software fixture verification and documentation. No independently measured real-data capacity, quality or hardware result is inferred.",
+  "stage2_ai_assistance": "Codex recipe and shared workflow integration, pinned OASST and bounded Tülu cohort qualification, Stage 1 test group reservation, selected-export chat handoff, local software fixture verification and documentation. No independently measured real-data capacity, quality or hardware result is inferred.",
   "stage3_human_request": "User supplied the Stage 3 single-pass research-candidate workflow and authorized implementation, bounded software tests, commit, main fast-forward and remote main push. Existing Stage 2 work must remain isolated.",
   "stage3_ai_assistance": "Codex independent recipe/launcher, approved-source candidate qualification, durable sequence distillation, exact analytic scheduling and recovery, lighter selected snapshots and retention, resource/write accounting, serial original-Qwen final reference, selected-export chat integration, fixture tests and operator documentation. No production data/model acquisition, full-8B training, convergence, hardware feasibility or speedup evidence is inferred.",
   "stage3_source_storage_human_request": "User supplied the real Stage 3 source-index byte-cap failure and requested diagnosis, fix, tests, commit, main fast-forward and remote main push.",
@@ -49,5 +49,1585 @@
   "block8_target_backup_human_request": "User requested a recoverable target-cache backup before a mandatory workstation update and reboot.",
   "block8_target_backup_ai_assistance": "Codex copied and hash-verified a live target snapshot, implemented input-bound recovery and safe pre-boot lock handling, and exercised interrupted-cache recovery on CPU fixtures.",
   "block8_resume_path_human_request": "User reported the generator resume asset-path failure and requested diagnosis, fix, tests, publication to main, and a terminal restart.",
-  "block8_resume_path_ai_assistance": "Codex resolved local model and tokenizer paths, added producer compatibility with executor provenance, verified real local configuration and tokenizer loading from another directory, and ran CPU resume and cache recovery regressions."
+  "block8_resume_path_ai_assistance": "Codex resolved local model and tokenizer paths, added producer compatibility with executor provenance, verified real local configuration and tokenizer loading from another directory, and ran CPU resume and cache recovery regressions.",
+  "block8_two_arm_pilot_human_request": "User authorized implementation, tests, data preparation, two 500-step warm-start runs, progress monitoring and issue fixes.",
+  "block8_two_arm_pilot_ai_assistance": "Codex implemented matched screened target preparation, immutable source execution, full-backbone warm starts and exact recovery, paired development generation and hierarchy diagnostics, finite resource/progress supervision, kernel writer locking and step-based monitoring. Software tests and real experiment receipts are recorded separately; semantic quality and research novelty are not inferred.",
+  "block8_two_arm_pilot_real_execution": {
+    "date": "2026-12-01",
+    "ai_assistance": "Codex launched the sealed real-data/GPU workflow, reviewed and preserved two preparation restarts, audited all 2,048 target tensors, verified twelve prior initial-model anchors, and inspected completed stage receipts, paired draws and generated outputs.",
+    "training": {
+      "control_steps": 500,
+      "distilled_steps": 500,
+      "full_backbone": true,
+      "hierarchy_updates": 32
+    },
+    "observed_outcome": "Control showed mixed small repetition changes; the distilled recipe worsened development CE, termination and repetition. No general quality, novelty or speedup claim.",
+    "independent_human_review": null
+  },
+  "block8_opd_human_request": "User requested implementation, tests, launch, monitoring and issue fixes for an overfit check and offline-versus-on-policy pilot from step20000, retaining the hierarchy.",
+  "block8_opd_ai_assistance": "Codex implemented prospective overfit criteria, matched reference/EOS anchor scheduling, full-distribution frozen-teacher targets, anchored refreshed student rollouts, process-separated GPU phases, strict recovery and finite phase accounting. Explicit policy lag and deviations from masked-diffusion literature are documented; tests and real execution are recorded separately.",
+  "block8_opd_real_execution": {
+    "date": "2026-12-02",
+    "ai_assistance": "Codex launched the sealed Spark run, preserved an interrupted attempt, verified full recovery from update10, corrected checkpoint cache pressure, audited held-in contexts and all planned draws, and monitored frozen-teacher scoring.",
+    "overfit": {
+      "completed_updates": 125,
+      "consecutive_passing_measurements": [
+        100,
+        125
+      ],
+      "held_in_tokens_correct": 185,
+      "held_in_tokens_total": 185,
+      "held_in_exact_blocks": 32,
+      "scope": "Training-set memorization only; generalization and hierarchy semantic utility unmeasured."
+    },
+    "pilot_status": "completed:offline500/onpolicy500;finalevaluations,exportsandcomparisonverified",
+    "independent_human_review": null,
+    "training": {
+      "offline_steps": 500,
+      "onpolicy_steps": 500,
+      "full_backbone": true,
+      "hierarchy_updates": 32,
+      "matched_terminal_anchors_each": 2000
+    },
+    "observed_outcome": "On the reused64-case panel long-run outputs changed30→35offline/42onpolicy andEOS25→26offline/12onpolicy; math0/15andsyntax0/8throughout. No generalqualitygainorarchitectureverdict."
+  },
+  "block8_expanded_eval_human_request": "User authorized parallel evaluation preparation during the500-step pilots, then explicitly authorized launching and monitoring the768-conversation three-export evaluation and reporting recommendations; no further training authorized.",
+  "block8_expanded_eval_ai_assistance": "Codex and two delegated agents prepared a frozen balanced development panel, audited split/provenance and input hashes, specified paired uncertainty/power and blinded-review plans, implemented a separate prompt-only evaluator with per-case recovery and finite budgets, reviewed partial startup cleanup and scoring scopes, and passed660 offline CPU tests plus Ruff. Real model scoring and interpretation are recorded separately; independent semantic/functional gold and human review remain absent.",
+  "block8_expanded_eval_real_execution": {
+    "status": "completed",
+    "models": [
+      "original20k",
+      "offline500",
+      "onpolicy500"
+    ],
+    "conversations_per_model": 768,
+    "max_new_tokens": 1024,
+    "automatic_winner": null,
+    "independent_human_review": null,
+    "date": "2026-12-02",
+    "started": "2026-12-02T20:43:53.184353+00:00",
+    "plan_identity": "4fc9d837cd056b7b0a204e874459f6289a1b730784aa6a51c05f874033f68484",
+    "source_sha256": "01975219a5db6d91fde8cead4bca4779fe065b2fc877833b02251fec6f99eae6",
+    "completed_date": "2026-12-03",
+    "generated_outputs": 2304,
+    "paired_conversations": 768,
+    "successful_worker_attempts": 4,
+    "observed_outcome": {
+      "long_runs": {
+        "original20k": 463,
+        "offline500": 406,
+        "onpolicy500": 554
+      },
+      "eos": {
+        "original20k": 188,
+        "offline500": 275,
+        "onpolicy500": 137
+      },
+      "scalar_reference_matches": [
+        0,
+        1,
+        3
+      ],
+      "scalar_denominator": 207,
+      "syntax_passes": [
+        2,
+        5,
+        3
+      ],
+      "syntax_denominator": 174,
+      "interpretation": "Offline improves operational stopping/repetition on this balanced development panel; onpolicy worsens them. No general semantic-quality winner or architecture advantage established."
+    },
+    "blinded_ai_review": {
+      "groups": 6,
+      "answers": 18,
+      "usable_completions": 0,
+      "human_review": false
+    },
+    "posthoc_proxy_review": {
+      "records": 14,
+      "groups": 12,
+      "static_plausible_code_routines": 8,
+      "generated_code_executed": false,
+      "no_new_accuracy_score": true
+    },
+    "model_cache_probe_calls": 454831,
+    "cpu_resample_reservations": 10000,
+    "worker_observed_seconds": 48507.83703127084,
+    "audit": {
+      "schema": "native_reference_v1",
+      "manifest": "./docs/block8_expanded_eval_run_audit_2026-12-03.json",
+      "sha256": "6bbbeff9c6a906248379116faa14bce917e3932e68501540a4b4c146bd977cb4"
+    },
+    "report": "docs/block8_expanded_eval_results_2026-12-03.md"
+  },
+  "block8_mechanism_human_request": "User explicitly requested implementing, testing, launching and fixing bugs for the next recommended experiment: teacher/context audit and one-versus-eight-token commitment while keeping the hierarchy.",
+  "block8_mechanism_ai_assistance": "Codex and delegated agents implemented the frozen full-vocabulary conditional-probability audit, streaming float64 KL decomposition and EOS survival, legacy-preserving commitment helper, immutable cohort/model/source bindings, recoverable tensors/cases, finite ledgers and reviewed executor transitions. Tiny software checks are distinct from real measurements.",
+  "block8_mechanism_real_execution": {
+    "status": "completed",
+    "optimizer_updates": 0,
+    "audit_groups": 32,
+    "audit_contexts": 63,
+    "commit_prompts": 64,
+    "models": [
+      "original20k",
+      "offline500",
+      "onpolicy500"
+    ],
+    "independent_human_review": null,
+    "started": "2026-12-03T16:27:44.648463+00:00",
+    "source_sha256": "d3c6df8ccdea328d0467a56664ed488a57b1750e20f5701e15b56539fe5add09",
+    "validation": "747 passed,3 skipped;Ruff clean",
+    "jobs": 12,
+    "failed_attempts": 0,
+    "commitment_responses": 384,
+    "tensors_audited": 441,
+    "charged_work": {
+      "steps": 86973,
+      "source_tokens": 15753363,
+      "answer_positions": 274082,
+      "canvas_positions": 274082
+    },
+    "worker_elapsed_seconds": 7687.066907541361,
+    "artifact_audit": {
+      "manifest": "./docs/block8_mechanism_final_audit_2026-12-03.json",
+      "sha256": "3c51f5d060bcef0914031bdaf23b4a6317717d70117fabec76dff0867f4f93c9"
+    },
+    "report": "docs/block8_mechanism_results_2026-12-03.md",
+    "findings": {
+      "runs_at_least_32_commit8": [
+        30,
+        35,
+        41
+      ],
+      "runs_at_least_32_commit1": [
+        0,
+        0,
+        0
+      ],
+      "eos_commit8": [
+        25,
+        26,
+        12
+      ],
+      "eos_commit1": [
+        37,
+        40,
+        38
+      ],
+      "syntax_passes_commit1": [
+        7,
+        7,
+        7
+      ],
+      "syntax_denominator": 8,
+      "scalar_agreement_commit1": [
+        2,
+        3,
+        2
+      ],
+      "scalar_denominator": 15,
+      "interpretation": "Earlier text feedback improves these operational outcomes with all eight slots and all 32 updates retained. Mixed quality, unverified proxies, multi-token loops and completion failures remain. No architecture advantage or recipe quality winner established."
+    },
+    "blinded_ai_review": {
+      "prompts": 6,
+      "answers": 36,
+      "ratings_frozen_before_unblinding": true,
+      "human_review": false,
+      "population_estimate": false,
+      "blinded_ratings": {
+        "manifest": "./runs/block8_mechanism/20261203-fixed500/qualitative6/blind_review.json",
+        "sha256": "ed74a88d2e85447b4391629cc7726b352723f160fc43c83351bbfc36704f44e2"
+      }
+    }
+  },
+  "block8_commitment_probe_human_request": "Implement, test and launch the next experimental recommendation; report and share core tabular results.",
+  "block8_commitment_probe_ai_assistance": "Codex generalized prefix commitment while retaining legacy one/eight behavior, composed shared model/recovery/budget implementation, and added frozen paired statistics plus narrow isolated task checks. No new agents were delegated for this task.",
+  "block8_commitment_probe_execution": {
+    "status": "completed",
+    "optimizer_updates": 0,
+    "models": [
+      "original20k",
+      "offline500"
+    ],
+    "new_widths": [
+      2,
+      4
+    ],
+    "control_widths": [
+      1,
+      8
+    ],
+    "cases": 64,
+    "new_responses": 256,
+    "source_sha256": "9e812ef8a29b56084057441386b44939d2483e8a1144021cf6fd84eb76fa55ca",
+    "started": "2026-12-03T20:34:25.046795+00:00",
+    "validation": "771 passed,3 skipped;Ruff clean",
+    "jobs": 5,
+    "failed_attempts": 0,
+    "worker_elapsed_seconds": 3110.1299365693703,
+    "charged_work": {
+      "steps": 39468,
+      "source_tokens": 7056017,
+      "answer_positions": 116840,
+      "canvas_positions": 116840
+    },
+    "isolated_code_invocations": 2,
+    "artifact_audit": {
+      "manifest": "./docs/block8_commitment_probe_final_audit_2026-12-03.json",
+      "sha256": "e1ee32f40d3e86e484e7b5f8d0eee60ed10e68a177d0ca5a37cc10648749819c"
+    },
+    "report": "docs/block8_commitment_probe_results_2026-12-03.md",
+    "findings": {
+      "original20k": {
+        "widths": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "run32": [
+          0,
+          1,
+          7,
+          30
+        ],
+        "periodic_span32": [
+          1,
+          6,
+          20,
+          39
+        ],
+        "eos": [
+          37,
+          38,
+          31,
+          25
+        ],
+        "syntax": [
+          7,
+          2,
+          0,
+          0
+        ]
+      },
+      "offline500": {
+        "widths": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "run32": [
+          0,
+          1,
+          11,
+          35
+        ],
+        "periodic_span32": [
+          1,
+          6,
+          23,
+          38
+        ],
+        "eos": [
+          40,
+          36,
+          29,
+          26
+        ],
+        "syntax": [
+          7,
+          2,
+          0,
+          0
+        ]
+      }
+    },
+    "interpretation": "Two-token commitment is the strongest new operational condition; syntax and useful completion remain substantially below one-token behavior. Four-token output remains degraded. No architecture advantage or recipe quality winner established."
+  },
+  "complete_answer_curriculum_human_request": "User authorized implementing, testing and launching the recommended complete-answer overfit gate and conditional comparison from the original step-20,000 checkpoint.",
+  "complete_answer_curriculum_ai_assistance": "Codex implemented deterministic algorithmic gold tasks, disjoint grouped data, frozen causal teacher/pointwise codec targets, full hierarchy committed-prefix training, paired token/EOS schedules, complete-answer isolated functional evaluation, conditional launch, dual finite budget accounting, sharded exact recovery and bounded retention. Software validation and actual launch state are recorded separately; no measured model success inferred.",
+  "complete_answer_curriculum_scope": "Synthetic shared-family parameter and wording generalization; sixteen held-in gate tasks, 512 train, 128 dev; one training seed per arm. No broad language-quality or architecture-superiority claim.",
+  "complete_answer_curriculum_validation": {
+    "software_passed": 780,
+    "skipped": 3,
+    "ruff": "passed",
+    "new_workflow_tests": 9,
+    "actual_targets": 640,
+    "initial_complete_correct": "5/16",
+    "initial_code_pass": "0/4",
+    "first_full_recovery_step": 10,
+    "full_recovery_shards_verified": 1388,
+    "full_recovery_bytes_verified": 82508452341,
+    "actual_GPU_restart_tested": false,
+    "scope": "Initial synthetic held-in outcomes and launch/recovery observations only; no gate pass or quality improvement established."
+  },
+  "curriculum_bookkeeping_recovery_human_request": "User authorized fixing the bookkeeping race, testing the fix, resuming the full step-50 checkpoint, and monitoring the experiment with further bug correction as needed.",
+  "curriculum_bookkeeping_recovery_ai_assistance": "Codex identified check/use stat race in atomic ledger renames; implemented one-stat live accounting, reviewed sealed executor revisions with scientific source/policy guards, deterministic and concurrent filesystem tests, and exact frozen-worker checkpoint replay across the operational correction. Preserved failed outcomes/configuration and all finite budgets. Real recovery and later outcomes are tracked separately.",
+  "ongoing_block8_research_human_request": "User authorized autonomous outcome-driven follow-up experiment design, implementation, tests, launch, monitoring and bug correction, and requested a consolidated results/interpretation file.",
+  "ongoing_block8_research_ai_assistance": "Codex consolidated available measured Block8 studies, separated software validation and interim outcomes from final evidence, recorded conditional next decisions and standing execution constraints. Current trials remain unchanged.",
+  "complete_answer_curriculum_final_outcome": {
+    "report": "docs/block8_curriculum_results_2026-12-04.md",
+    "original_direct_curriculum_width8": [
+      34,
+      96,
+      91
+    ],
+    "dev_cases": 128,
+    "original_direct_curriculum_width1": [
+      57,
+      115,
+      114
+    ],
+    "adapted_functional_code_pass_each": 32,
+    "matched_positions": 8842,
+    "matched_EOS_anchors": 1652,
+    "native_training_views": [
+      2000,
+      3402
+    ],
+    "interpretation": "Narrow complete-answer learning demonstrated; no demonstrated curriculum advantage, practical equivalence, broad quality or speed claim. One trained seed per recipe."
+  },
+  "transfer_diagnostic_ai_assistance": "Codex implemented the frozen-export/AR-control diagnostic, independently verified640 authored answers and192functions/1536isolated tests, added read-only actual-rollout observers, cached oracle/teacher causal checks, finite case recovery and paired analyses. First full regression legacy-inventory failures were preserved and corrected with an explicit inventory-only registration; final802passed/3skipped and Ruff passed. Real evaluation launched from sealed source; outcomes remain pending.",
+  "transfer_diagnostic_human_authorization": "Standing outcome-driven experimental authorization from the user; keep hierarchy and act on measured cumulative outcomes without waiting for a new prompt.",
+  "transfer_diagnostic_launch": {
+    "schema": "block8_transfer_launch_v1",
+    "launched_utc": "2026-12-05T01:08:16.658061+00:00",
+    "command": [
+      "./.venv/bin/python",
+      "-u",
+      "-m",
+      "ncm_lab.block8.transfer",
+      "--output",
+      "./runs/block8_transfer/20261204-prefix-transfer",
+      "--execute"
+    ],
+    "plan": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_transfer/20261204-prefix-transfer/plan.json",
+      "sha256": "d085a833fb5fcd26d1561dbe5cd32f14a1fa8c61aeb3482306c385017c2c037f"
+    },
+    "executor": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_transfer/20261204-prefix-transfer/executors/0c03d3ac2065be7b55231bf0986c13c60862584de7f16236ccde32a0b213b408/manifest.json",
+      "sha256": "41d059913ca092d7dd6a22264de3ca34d3d3f4669251eb0421437c01ed331afe"
+    },
+    "validation": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_transfer/20261204-prefix-transfer/validation/validation.json",
+      "sha256": "6b2602c9ff5ea7e7f4739aa5e2cf771836106c84b573ea0a01601eb2fade3d30"
+    },
+    "cuda_free_bytes": 99654295552,
+    "cuda_total_bytes": 128524025856,
+    "stdout_policy": "Controller relay discarded; metered bounded durable per-worker logs and receipts retained by supervisor",
+    "optimizer_updates": 0
+  },
+  "transfer_diagnostic_final_outcome": {
+    "report": "docs/block8_transfer_results_2026-12-05.md",
+    "audit": "docs/block8_transfer_final_audit_2026-12-05.json",
+    "completed_cases": 2560,
+    "generated_answers": 3840,
+    "new512_direct_curriculum_width8": [
+      374,
+      374
+    ],
+    "long128_direct_curriculum_width8": [
+      8,
+      6
+    ],
+    "long128_direct_curriculum_width1": [
+      105,
+      109
+    ],
+    "original_AR_long_correct": 125,
+    "interpretation": "New-instance gains retain a commitment gap; longer eight-token transfer remains weak. Correct-prefix later-slot and post-error history effects coexist; no measured cache/observer defect. No architecture-floor, broad-quality or speed claim."
+  },
+  "long8_gate_ai_assistance": "Codex implemented/tested the unchanged-hierarchy long-answer gate and corrected an operational storage-admission mismatch before update0, preserving that failure. Corrected811-test suite/Ruff passed. Real GPU training completed650 updates with two prespecified held-in qualifying checks. All650 draws/exposures and448 raw cases were audited;329 exported shards/tokenizer independently rehashed. Codex produced the final report/figure and selected a controlled data-coverage follow-up; that follow-up subsequently passed821 tests/Ruff and launched; see coverage_pilot_implementation for its ongoing outcomes.",
+  "long8_gate_human_authorization": "User standing outcome-driven experimental authorization; continue implement/test/launch/monitor/fix cycles from measured cumulative results, with brief fifty-step reports.",
+  "long8_gate_launch": {
+    "schema": "block8_long8_launch_v1",
+    "launched_utc": "2026-12-05T06:15:34.062191+00:00",
+    "command": [
+      "./.venv/bin/python",
+      "-u",
+      "-m",
+      "ncm_lab.block8.long8",
+      "--output",
+      "./runs/block8_long_gate/20261205-full8-long-r2",
+      "--execute"
+    ],
+    "plan": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_long_gate/20261205-full8-long-r2/plan.json",
+      "sha256": "a311983eebc8804bd878647c1f03075d62f502048beb2a5ee61012c221e735f9"
+    },
+    "executor": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_long_gate/20261205-full8-long-r2/executors/84ceefc5aef5d302e11615ccf8b64ac0d4d9b2552ed344fb387c218c38c950c4/manifest.json",
+      "sha256": "d26ac3d93916470903dac67b55a3b62c311a0d5f7c09b8d1a7fa7b9d647d05ca"
+    },
+    "validation": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_long_gate/20261205-full8-long-r2/validation/validation.json",
+      "sha256": "31b3e5d7350294678162d9ed8451494e36de82e3e57111f5da05ed044d25d5e3"
+    },
+    "cuda_free_bytes": 48555978752,
+    "cuda_total_bytes": 128524025856,
+    "disk_free_bytes": 333313110016,
+    "torch_version": "2.13.0+cu130",
+    "cuda_build": "13.0",
+    "stdout_policy": "Controller relay discarded; metered bounded durable worker logs and receipts retained",
+    "maximum_optimizer_steps": 800,
+    "commit_tokens": 8,
+    "corrected_startup_audit": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_long_gate/20261205-full8-long-r2/validation/startup-recovery-audit.json",
+      "sha256": "0f7f86387a77b44823c712e80614164ff67ba75e38b311ead5fb137cf879c443"
+    }
+  },
+  "long8_gate_step50_observation": {
+    "report": "docs/block8_long8_step50_observation_2026-12-05.json",
+    "step": 50,
+    "train_complete": 2,
+    "dev_complete": 2,
+    "train_dev_cases": 16,
+    "train_dev_code_complete": 2,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 10,
+    "interpretation": "At50 complete-correct train/dev1 to2 of16 and code0 to2 of8, but genuine EOS declined15/16 to8/16 train and16/16 to7/16 dev. Gate not passed. Continue prespecified horizon without treating weak quality as a software bug."
+  },
+  "long8_gate_step100_observation": {
+    "report": "docs/block8_long8_step100_observation_2026-12-05.json",
+    "step": 100,
+    "train_complete": 5,
+    "dev_complete": 1,
+    "train_dev_cases": 16,
+    "train_code_complete": 3,
+    "dev_code_complete": 0,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 100,
+    "scope": "Early held-in fitting improves; separate dev success not improved. No learnability pass or generalization claim."
+  },
+  "long8_gate_step150_observation": {
+    "report": "docs/block8_long8_step150_observation_2026-12-05.json",
+    "step": 150,
+    "train_complete": 0,
+    "dev_complete": 3,
+    "train_dev_cases": 16,
+    "train_code_complete": 0,
+    "dev_code_complete": 0,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 100,
+    "scope": "Unstable complete-answer quality despite low sampled reference-prefix CE; numerical code errors are actual failures, not scorer bugs. Continue frozen stopping rule."
+  },
+  "long8_gate_step200_observation": {
+    "report": "docs/block8_long8_step200_observation_2026-12-05.json",
+    "exposure": "docs/block8_long8_step200_exposure_2026-12-05.json",
+    "step": 200,
+    "train_complete": 5,
+    "dev_complete": 4,
+    "train_dev_cases": 16,
+    "train_code_complete": 3,
+    "dev_code_complete": 2,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 200,
+    "scope": "Quality remains unstable. Last50 label-weighted CE.1506 versus final minibatch.000503; eight of851 train positions still unseen. No learnability pass or broad-quality claim."
+  },
+  "long8_gate_step250_observation": {
+    "report": "docs/block8_long8_step250_observation_2026-12-05.json",
+    "step": 250,
+    "train_complete": 10,
+    "dev_complete": 8,
+    "train_dev_cases": 16,
+    "train_code_complete": 4,
+    "dev_code_complete": 4,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 200,
+    "scope": "Copy32/fields8/branch/list2/2 both splits; JSON2/2 train0/2 dev; sort/chain/clamp0/2 both. Improvement remains uneven; no gate pass or broad-quality claim."
+  },
+  "long8_gate_step300_observation": {
+    "report": "docs/block8_long8_step300_observation_2026-12-05.json",
+    "error_audit": "docs/block8_long8_step300_errors_2026-12-05.json",
+    "step": 300,
+    "train_complete": 11,
+    "dev_complete": 8,
+    "train_dev_cases": 16,
+    "train_code_complete": 8,
+    "dev_code_complete": 6,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 300,
+    "scope": "Held-in code component passes, complete-answer threshold does not. All five held-in non-code failures first differ in slots6-8. Snapshot finding only; unchanged gate/horizon."
+  },
+  "long8_gate_step350_observation": {
+    "report": "docs/block8_long8_step350_observation_2026-12-05.json",
+    "step": 350,
+    "train_complete": 9,
+    "dev_complete": 10,
+    "train_dev_cases": 16,
+    "train_code_complete": 7,
+    "dev_code_complete": 6,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 300,
+    "last50_label_weighted_text_ce": 0.021399810839223227,
+    "scope": "Every function admitted but functional failures remain; sort/copy0/2 both splits. No full learnability pass or broad-quality claim."
+  },
+  "long8_gate_step400_observation": {
+    "report": "docs/block8_long8_step400_observation_2026-12-05.json",
+    "step": 400,
+    "train_complete": 12,
+    "dev_complete": 11,
+    "train_dev_cases": 16,
+    "train_code_complete": 6,
+    "dev_code_complete": 6,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 400,
+    "scope": "Sort/clamp0/2 both splits, code stability not established. Full gate remains unmet at halfway; unchanged frozen horizon."
+  },
+  "long8_gate_step450_observation": {
+    "report": "docs/block8_long8_step450_observation_2026-12-05.json",
+    "step": 450,
+    "train_complete": 12,
+    "dev_complete": 11,
+    "train_dev_cases": 16,
+    "train_code_complete": 6,
+    "dev_code_complete": 6,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 400,
+    "scope": "Per-family complete counts unchanged since400; EOS16/16 both. Preserve original gate/horizon; no convergence or generalization claim."
+  },
+  "long8_gate_step500_observation": {
+    "report": "docs/block8_long8_step500_observation_2026-12-05.json",
+    "error_audit": "docs/block8_long8_step500_clamp_errors_2026-12-05.json",
+    "exposure_audit": "docs/block8_long8_step500_clamp_exposure_2026-12-05.json",
+    "step": 500,
+    "train_complete": 14,
+    "dev_complete": 12,
+    "train_dev_cases": 16,
+    "train_code_complete": 6,
+    "dev_code_complete": 6,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 500,
+    "scope": "All held-in non-code cases pass. Clamp syntax failures remain in both splits, dev sorting remains0/2. Keep original gate/horizon; block-level diagnosis later if needed."
+  },
+  "long8_gate_step550_observation": {
+    "report": "docs/block8_long8_step550_observation_2026-12-05.json",
+    "step": 550,
+    "train_complete": 15,
+    "dev_complete": 12,
+    "train_dev_cases": 16,
+    "train_code_complete": 7,
+    "dev_code_complete": 6,
+    "train_dev_code_cases": 8,
+    "gate_passed": false,
+    "recovery_step": 500,
+    "scope": "15/16 held-in answers is insufficient because the all8-code requirement fails. Preserve original criterion and horizon; no broad-quality claim."
+  },
+  "long8_gate_step600_observation": {
+    "report": "docs/block8_long8_step600_observation_2026-12-05.json",
+    "recovery_state": "docs/block8_long8_step600_recovery_state_2026-12-05.json",
+    "step": 600,
+    "train_complete": 16,
+    "dev_complete": 14,
+    "train_dev_cases": 16,
+    "train_code_complete": 8,
+    "dev_code_complete": 8,
+    "train_dev_code_cases": 8,
+    "check_qualifies": true,
+    "consecutive": 1,
+    "gate_passed": false,
+    "recovery_step": 600,
+    "scope": "First qualifying check is not a completed gate; two consecutive checks required. Dev sorting0/2 remains; no broad-quality or speed claim."
+  },
+  "long8_gate_final_outcome": {
+    "report": "docs/block8_long8_results_2026-12-05.md",
+    "audit": "docs/block8_long8_final_audit_2026-12-05.json",
+    "completed_steps": 650,
+    "qualifying_steps": [
+      600,
+      650
+    ],
+    "gate_passed": true,
+    "train_complete": 16,
+    "dev_complete": 14,
+    "cases_per_split": 16,
+    "train_dev_complete_code": 8,
+    "code_cases_per_split": 8,
+    "export": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_long_gate/20261205-full8-long-r2/attempts/gate/20261205T061718Z-64c77d96/exports/step-000000650/manifest.json",
+      "sha256": "210222adcf155a44883102144190a594f95929329b635a2b061ffd330751b125"
+    },
+    "all329_weight_and_tokenizer_hashes_verified": true,
+    "failed_startup_preserved": true,
+    "optimizer_retired_as_prespecified": true,
+    "scope": "Narrow full8 long-answer learnability; dev sorting0/2. One training seed, shared-family templates. No broad-quality/semantic-latent/novelty/speed claim."
+  },
+  "coverage_pilot_selected_protocol": "docs/block8_coverage_pilot.md",
+  "coverage_pilot_implementation": {
+    "protocol": "docs/block8_coverage_pilot.md",
+    "data_audit": "docs/block8_coverage_data_audit_2026-12-05.json",
+    "source_audit": "docs/block8_coverage_source_audit_2026-12-05.json",
+    "plan": "runs/block8_coverage/20261205-long-data-r2/plan.json",
+    "source_sha256": "371f4f7512cc18cf8d43a79a07fc8dbb0808af57a0a3b0a70614657f71d2c1e0",
+    "status": "Completed all10 real jobs with no failed model attempts. Locked confirmation expanded224/256 vs replay210/256, +5.47pp CI[3.12,8.20], retention guard passes; originalQwen AR254/256. Registered conclusion promising for seed replication; no automatic winner. All cases/source/exports/receipts/aggregate caps audited. Next2seedpairs selected, not implemented/launched yet.",
+    "contribution": "Controlled paired parameter-coverage sampling, immutable endpoints and confirmation guard, frozen targets, exact full-state recovery, null-loss fixed exports, case-paired analysis, finite work/storage/writes and source isolation",
+    "scope": "One trained seed per arm, shared-family parameter cohorts. Case intervals exclude seed variance. Original AR is a distinct capability control. No broad instruction quality, novelty, semantic-latent, isolated causal mechanism or quality-matched speed claim.",
+    "validation": "docs/block8_coverage_validation_2026-12-05.json",
+    "launch_observations": "docs/block8_coverage_launch_observations_2026-12-05.json",
+    "target_audit": "docs/block8_coverage_target_audit_2026-12-05.json",
+    "baseline_report": "docs/block8_coverage_baseline_2026-12-05.md",
+    "baseline_audit": "docs/block8_coverage_baseline_audit_2026-12-05.json",
+    "first_full_recovery": "docs/block8_coverage_replay_step10_2026-12-05.json",
+    "milestone50": "docs/block8_coverage_replay_step50_2026-12-05.json",
+    "milestone100": "docs/block8_coverage_replay_step100_2026-12-05.json",
+    "milestone150": "docs/block8_coverage_replay_step150_2026-12-05.json",
+    "milestone200": "docs/block8_coverage_replay_step200_2026-12-05.json",
+    "milestone250": "docs/block8_coverage_replay_step250_2026-12-05.json",
+    "interim_report": "docs/block8_coverage_replay250_results_2026-12-05.md",
+    "evaluation250": "docs/block8_coverage_replay_eval250_2026-12-05.json",
+    "milestone300": "docs/block8_coverage_replay_step300_2026-12-05.json",
+    "milestone350": "docs/block8_coverage_replay_step350_2026-12-05.json",
+    "milestone400": "docs/block8_coverage_replay_step400_2026-12-05.json",
+    "milestone450": "docs/block8_coverage_replay_step450_2026-12-05.json",
+    "milestone500": "docs/block8_coverage_replay_step500_2026-12-05.json",
+    "evaluation500": "docs/block8_coverage_replay_eval500_2026-12-05.json",
+    "half_run_report": "docs/block8_coverage_replay500_results_2026-12-05.md",
+    "replay_final_report": "docs/block8_coverage_replay1000_results_2026-12-05.md",
+    "replay_final_closure": "docs/block8_coverage_replay_final_audit_2026-12-06.json",
+    "replay_export_integrity": "docs/block8_coverage_replay_export1000_2026-12-05.json",
+    "replay_final_fullstate": "docs/block8_coverage_replay_recovery1000_2026-12-05.json",
+    "replay_evaluation1000": "docs/block8_coverage_replay_eval1000_2026-12-05.json",
+    "replay_evaluation750": "docs/block8_coverage_replay_eval750_2026-12-05.json",
+    "replay_milestones_after500": [
+      "docs/block8_coverage_replay_step550_2026-12-05.json",
+      "docs/block8_coverage_replay_step600_2026-12-05.json",
+      "docs/block8_coverage_replay_step650_2026-12-05.json",
+      "docs/block8_coverage_replay_step700_2026-12-05.json",
+      "docs/block8_coverage_replay_step750_2026-12-05.json",
+      "docs/block8_coverage_replay_step800_2026-12-05.json",
+      "docs/block8_coverage_replay_step850_2026-12-05.json",
+      "docs/block8_coverage_replay_step900_2026-12-05.json",
+      "docs/block8_coverage_replay_step950_2026-12-05.json",
+      "docs/block8_coverage_replay_step1000_2026-12-05.json"
+    ],
+    "analysis_helpers": "runs/block8_coverage/20261205-long-data-r2/reports/analysis-sources-v4.json",
+    "expanded_first_full_recovery": "docs/block8_coverage_expanded_step10_2026-12-05.json",
+    "expanded_milestone50": "docs/block8_coverage_expanded_step50_2026-12-05.json",
+    "expanded_milestone100": "docs/block8_coverage_expanded_step100_2026-12-05.json",
+    "expanded_milestone150": "docs/block8_coverage_expanded_step150_2026-12-05.json",
+    "expanded_milestone200": "docs/block8_coverage_expanded_step200_2026-12-05.json",
+    "expanded_milestone250": "docs/block8_coverage_expanded_step250_2026-12-05.json",
+    "expanded_evaluation250": "docs/block8_coverage_expanded_eval250_2026-12-05.json",
+    "first_matched_development_report": "docs/block8_coverage_expanded250_results_2026-12-06.md",
+    "first_paired_development_comparison": "docs/block8_coverage_paired_dev250_2026-12-06.json",
+    "expanded_milestone300": "docs/block8_coverage_expanded_step300_2026-12-05.json",
+    "expanded_milestone350": "docs/block8_coverage_expanded_step350_2026-12-05.json",
+    "expanded_milestone400": "docs/block8_coverage_expanded_step400_2026-12-05.json",
+    "expanded_milestone450": "docs/block8_coverage_expanded_step450_2026-12-05.json",
+    "expanded_milestone500": "docs/block8_coverage_expanded_step500_2026-12-05.json",
+    "expanded_evaluation500": "docs/block8_coverage_expanded_eval500_2026-12-05.json",
+    "matched_development500": "docs/block8_coverage_paired_dev500_2026-12-06.json",
+    "expanded_content500": "docs/block8_coverage_expanded500_errors_2026-12-05.json",
+    "expanded_recovery500": "docs/block8_coverage_expanded_recovery500_2026-12-06.json",
+    "expanded_report500": "docs/block8_coverage_expanded500_results_2026-12-06.md",
+    "paired_figure500": "runs/block8_coverage/20261205-long-data-r2/reports/paired500-figure/figure-metadata.json",
+    "analysis_sources_v5": "runs/block8_coverage/20261205-long-data-r2/reports/analysis-sources-v5.json",
+    "expanded_milestone550": "docs/block8_coverage_expanded_step550_2026-12-05.json",
+    "expanded_milestone600": "docs/block8_coverage_expanded_step600_2026-12-05.json",
+    "expanded_milestone650": "docs/block8_coverage_expanded_step650_2026-12-05.json",
+    "expanded_milestone700": "docs/block8_coverage_expanded_step700_2026-12-05.json",
+    "expanded_evaluation750": "docs/block8_coverage_expanded_eval750_2026-12-05.json",
+    "matched_development750": "docs/block8_coverage_paired_dev750_2026-12-06.json",
+    "expanded_content750": "docs/block8_coverage_expanded750_errors_2026-12-05.json",
+    "expanded_changes750": "docs/block8_coverage_expanded750_changes_2026-12-06.json",
+    "expanded_report750": "docs/block8_coverage_expanded750_results_2026-12-06.md",
+    "paired_figure750": "runs/block8_coverage/20261205-long-data-r2/reports/paired750-figure/figure-metadata.json",
+    "analysis_sources_v6": "runs/block8_coverage/20261205-long-data-r2/reports/analysis-sources-v6.json",
+    "expanded_milestone750": "docs/block8_coverage_expanded_step750_2026-12-05.json",
+    "expanded_milestone800": "docs/block8_coverage_expanded_step800_2026-12-05.json",
+    "expanded_milestone850": "docs/block8_coverage_expanded_step850_2026-12-05.json",
+    "expanded_milestone900": "docs/block8_coverage_expanded_step900_2026-12-05.json",
+    "expanded_milestone950": "docs/block8_coverage_expanded_step950_2026-12-05.json",
+    "expanded_milestone1000": "docs/block8_coverage_expanded_step1000_2026-12-05.json",
+    "expanded_evaluation1000": "docs/block8_coverage_expanded_eval1000_2026-12-05.json",
+    "matched_development1000": "docs/block8_coverage_paired_dev1000_2026-12-06.json",
+    "expanded_content1000": "docs/block8_coverage_expanded1000_errors_2026-12-05.json",
+    "expanded_changes1000": "docs/block8_coverage_expanded1000_changes_2026-12-06.json",
+    "expanded_export_integrity": "docs/block8_coverage_expanded_export1000_2026-12-06.json",
+    "expanded_final_closure": "docs/block8_coverage_expanded_final_audit_2026-12-06.json",
+    "expanded_final_fullstate": "docs/block8_coverage_expanded_recovery1000_2026-12-06.json",
+    "expanded_final_report": "docs/block8_coverage_expanded1000_results_2026-12-06.md",
+    "endpoint_policy_comparison": "docs/block8_coverage_endpoint_policies_2026-12-06.json",
+    "actual_position_coverage": "docs/block8_coverage_actual_positions_2026-12-06.json",
+    "paired_figure1000": "runs/block8_coverage/20261205-long-data-r2/reports/paired1000-figure/figure-metadata.json",
+    "analysis_sources_v7": "runs/block8_coverage/20261205-long-data-r2/reports/analysis-sources-v7.json",
+    "completed_study": "docs/block8_coverage_study_final_audit_2026-12-06.json",
+    "confirmation_replay_audit": "docs/block8_coverage_confirmation_replay_audit_2026-12-06.json",
+    "confirmation_expanded_audit": "docs/block8_coverage_confirmation_expanded_audit_2026-12-06.json",
+    "confirmation_teacher_ar_audit": "docs/block8_coverage_confirmation_teacher_ar_audit_2026-12-06.json",
+    "completed_study_report": "docs/block8_coverage_results_2026-12-06.md",
+    "next_seed_replication_protocol": "runs/block8_coverage/20261205-long-data-r2/reports/next-seed-protocol-at-selection.md",
+    "analysis_sources_v8": "runs/block8_coverage/20261205-long-data-r2/reports/analysis-sources-v8.json"
+  },
+  "coverage_seed_replication_selected": {
+    "protocol": "docs/block8_seed_replication.md",
+    "status": "completed/audited:four new1000-update arms,20 jobs, zero failed model attempts; controller/monitor exit0. Frozen paired effects5.46875/7.8125/5.859375pp, mean6.38020833pp, range5.46875–7.8125, all retention guards true, registered gate true. No pooled independent cases, seed CI, winner or broad quality/speed/novelty claim. Next768-conversation/512-group/four-mode diagnostic selected; implementation/test/launch pending.",
+    "seeds": [
+      [
+        20261207,
+        1730
+      ],
+      [
+        20261208,
+        1731
+      ]
+    ],
+    "model_work_started": true,
+    "source_sha256": "88232899a97cbf385fd3fdcf0ec1a25afff1d7e8ee8f5bbf26a3eb3f6e231d43",
+    "plan": "runs/block8_seed_replication/20261206-fixed-bank-r1/plan.json",
+    "data_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/data-audit.json",
+    "subprocess_source_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/subprocess-source-audit.json",
+    "contribution": "Separate finite paired-seed controller/validated child schema; exact paired update-bank permutation; data/order/private-rounding seed separation; frozen-source resume; bounded step monitor; independent full-state interrupted replay tests. Shared training/hierarchy/optimizer mathematics unchanged.",
+    "scope": "Conditional on fixed initial weights, corpus and draw bank; previously observed replication test. No pooled conversation independence, reliable seed CI from three pairs, broad-quality or speed claim.",
+    "validation": "docs/block8_seed_replication_validation_2026-12-06.json",
+    "launch_observations": "docs/block8_seed_replication_launch_2026-12-06.json",
+    "monitor_every_optimizer_steps": 50,
+    "target_identity": "./runs/block8_seed_replication/20261206-fixed-bank-r1/validation/real-target-identity-20261207.json",
+    "starting_evaluation_identity": "./runs/block8_seed_replication/20261206-fixed-bank-r1/validation/starting-evaluation-identity-20261207.json",
+    "first_recovery_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/seed-20261207-replay-step-0010.json",
+    "first50_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/seed-20261207-replay-step-0050.json",
+    "latest_observation": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/observed-step-20261207-replay-1000.json",
+    "first_interim_report": "docs/block8_seed20261207_replay250_results_2026-12-06.md",
+    "first_interim_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/evaluation-20261207-replay-0250.json",
+    "halfway_report": "docs/block8_seed20261207_replay500_results_2026-12-06.md",
+    "halfway_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/evaluation-20261207-replay-0500.json",
+    "halfway_changes": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/changes-20261207-replay-0250-0500.json",
+    "latest_interim_report": "docs/block8_seed20261207_replay750_results_2026-12-06.md",
+    "latest_interim_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/evaluation-20261207-replay-0750.json",
+    "first_replay_final_evaluation": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/evaluation-20261207-replay-1000.json",
+    "first_replay_final_content": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/content-20261207-replay-1000.json",
+    "first_replay_final_policies": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/endpoint-policies-20261207-replay.json",
+    "first_replay_final_fullstate": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/final-recovery-20261207-replay.json",
+    "first_replay_final_export": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/final-export-20261207-replay.json",
+    "first_replay_final_closure": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/completed-20261207-replay.json",
+    "first_replay_final_report": "docs/block8_seed20261207_replay1000_results_2026-12-07.md",
+    "first_replay_report_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261207-replay-1000.json",
+    "first_expanded_full_recovery_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/seed-20261207-expanded-step-0010.json",
+    "first_expanded50_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/seed-20261207-expanded-step-0050.json",
+    "first_expanded_interim_report": "docs/block8_seed20261207_expanded250_results_2026-12-07.md",
+    "first_expanded_interim_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261207-expanded-0250.json",
+    "first_paired_development_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/paired-development-20261207-0250.json",
+    "expanded_halfway_report": "docs/block8_seed20261207_expanded500_results_2026-12-07.md",
+    "expanded_halfway_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261207-expanded-0500.json",
+    "expanded_halfway_paired_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/paired-development-20261207-0500.json",
+    "expanded750_report": "docs/block8_seed20261207_expanded750_results_2026-12-07.md",
+    "expanded750_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261207-expanded-0750.json",
+    "expanded750_paired_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/paired-development-20261207-0750.json",
+    "first_completed_pair_report": "docs/block8_seed20261207_results_2026-12-07.md",
+    "first_completed_pair_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/completed-pair-20261207.json",
+    "first_completed_pair_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261207-completed-pair.json",
+    "first_pair_primary_effect": {
+      "n": 256,
+      "difference": 0.078125,
+      "new_correct": 20,
+      "lost_correct": 0,
+      "interval": [
+        0.05078125,
+        0.109375
+      ],
+      "interval_level": 0.95,
+      "nominal_exact_mcnemar_p": 1.9073486328125e-06,
+      "method": "Family-stratified paired conversation bootstrap; zero-discordance conservative binomial bound",
+      "training_seed_variance_measured": false
+    },
+    "overall_three_pair_gate_pending": false,
+    "second_seed_target_identity": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/real-target-identity-20261208.json",
+    "second_seed_starting_identity": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/starting-evaluation-identity-20261208.json",
+    "second_seed_replay10_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/seed-20261208-replay-step-0010.json",
+    "second_seed_replay50_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/seed-20261208-replay-step-0050.json",
+    "second_seed_replay250_report": "docs/block8_seed20261208_replay250_results_2026-12-07.md",
+    "second_seed_replay250_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261208-replay-0250.json",
+    "second_seed_replay250_invariants": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/second-replay250-invariants.json",
+    "second_seed_replay500_report": "docs/block8_seed20261208_replay500_results_2026-12-07.md",
+    "second_seed_replay500_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261208-replay-0500.json",
+    "second_seed_replay750_report": "docs/block8_seed20261208_replay750_results_2026-12-07.md",
+    "second_seed_replay750_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261208-replay-0750.json",
+    "second_seed_replay_final_report": "docs/block8_seed20261208_replay1000_results_2026-12-08.md",
+    "second_seed_replay_final_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261208-replay-1000.json",
+    "second_seed_replay_final_closure": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/completed-20261208-replay.json",
+    "second_seed_expanded250_report": "docs/block8_seed20261208_expanded250_results_2026-12-08.md",
+    "second_seed_expanded250_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261208-expanded-0250.json",
+    "second_seed_expanded250_paired_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/paired-development-20261208-0250.json",
+    "second_seed_expanded250_actual_prefix": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-prefix-verification-20261208-paired-0250.json",
+    "enclosing_program_aggregation_software_validation": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/program-aggregation-unit-validation.json",
+    "enclosing_program_actual_closure_pending": false,
+    "second_seed_expanded500_report": "docs/block8_seed20261208_expanded500_results_2026-12-08.md",
+    "second_seed_expanded500_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261208-expanded-0500.json",
+    "second_seed_expanded500_paired_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/paired-development-20261208-0500.json",
+    "second_seed_expanded500_changes": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/changes-20261208-expanded-0250-0500.json",
+    "second_seed_expanded500_actual_prefix": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-prefix-verification-20261208-paired-0500.json",
+    "second_seed_expanded500_failed_draft_validation": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/expanded500_report_validation_v1_failure.json",
+    "second_seed_expanded750_report": "docs/block8_seed20261208_expanded750_results_2026-12-08.md",
+    "second_seed_expanded750_sources": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-sources-20261208-expanded-0750.json",
+    "second_seed_expanded750_paired_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/paired-development-20261208-0750.json",
+    "second_seed_expanded750_changes": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/changes-20261208-expanded-0500-0750.json",
+    "second_seed_expanded750_actual_prefix": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/report-prefix-verification-20261208-paired-0750.json",
+    "enclosing_program_actual_closure": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/completed-program.json",
+    "second_completed_pair_audit": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/completed-pair-20261208.json",
+    "second_completed_pair_report": "docs/block8_seed20261208_results_2026-12-08.md",
+    "completed_program_report": "docs/block8_seed_replication_results_2026-12-08.md",
+    "completed_program_report_data": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/program-report-data.json",
+    "completed_program_figure_review": "runs/block8_seed_replication/20261206-fixed-bank-r1/validation/program-figures-visual-inspection.json",
+    "registered_gate": true,
+    "mean_effect": 0.06380208333333333,
+    "minimum_effect": 0.0546875,
+    "maximum_effect": 0.078125,
+    "completed_new_optimizer_updates": 4000,
+    "completed_new_training_arms": 4,
+    "completed_child_jobs": 20,
+    "all_native_exports_verified": true,
+    "all_successful_optimizer_payloads_retired": true,
+    "new_real8B_restore_performed": false
+  },
+  "block8_commitment_diagnostic_selected": {
+    "status": "Completed all3072 outcomes; actual model exit0; all four mode audits and all3172-artifact/16-contrast aggregate verification pass",
+    "protocol": "docs/block8_commitment_diagnostic.md",
+    "model_work_started": true,
+    "conversations": 768,
+    "modes": [
+      "native8",
+      "native_physical8_commit1",
+      "adapted_causal_AR",
+      "original_Qwen_AR"
+    ],
+    "source_checkpoint": "runs/block8_coverage/20261205-long-data-r2/attempts/expanded/20261206T010551Z-4940b6f7/exports/step-000001000/manifest.json",
+    "checkpoint_sha256": "533ecf4cd3481a097319794cd6e73779fa569c9004cdfcbc524ddf834e8c26f8",
+    "selection": "fixed reference expanded endpoint, no score-based seed/checkpoint selection",
+    "hierarchy_preserved": true,
+    "training": false,
+    "new_loss_or_architecture_selected": false,
+    "work_per_attempt": 600000,
+    "aggregate_work": 1200000,
+    "source_positions_per_attempt": 340000000,
+    "aggregate_source_positions": 680000000,
+    "model_attempts_maximum": 2,
+    "logical_problem_groups": 512,
+    "fresh_long_problem_groups": 256,
+    "paired_fresh_long_prompt_variants": 2,
+    "generation_results": 3072,
+    "bootstrap_work": 80000,
+    "backbone_calls_per_attempt": 500000,
+    "aggregate_backbone_calls": 1000000,
+    "data_seed": 20261209,
+    "planning_refinement": "Paired wording on the same256 fresh long problems before data/model execution; no results selected or edited.",
+    "preparation_result": "runs/block8_commitment_diagnostic/20261208-four-mode-r1/preparation/results-preparation.json",
+    "prepared_data_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-r1/validation/prepared-data-audit-v2.json",
+    "prepared_gold_functions": 224,
+    "prepared_isolated_gold_tests": 1792,
+    "prepared_inventory_manifests": 9,
+    "prepared_exclusion_keys": 1952,
+    "preparation_source": "0087ffa20d1aa50697ba756e03609af2fd68e33f83a1abc5c5bc624d6412ae68",
+    "full_regression_log": "runs/block8_commitment_diagnostic/20261208-four-mode-r1/validation/full-pytest-ecebcdaa.log",
+    "implementation_modules": [
+      "src/ncm_lab/block8/commitment_data.py",
+      "src/ncm_lab/block8/commitment_preparation.py",
+      "src/ncm_lab/block8/commitment_inference.py",
+      "src/ncm_lab/block8/commitment_study.py",
+      "src/ncm_lab/block8/commitment_evaluation.py",
+      "src/ncm_lab/block8/commitment_statistics.py"
+    ],
+    "model_executor_and_statistics_pending": false,
+    "executor_source": "ecebcdaa6358850e8a9a529cb654ffb8bf6d69584b5c671ac6ec474e3220c6da",
+    "sealed_plan": "runs/block8_commitment_diagnostic/20261208-four-mode-r2/plan.json",
+    "sealed_plan_validation": "runs/block8_commitment_diagnostic/20261208-four-mode-r1/validation/sealed-plan-ecebcdaa.json",
+    "focused_executor_tests_passed": 11,
+    "full_tests_collected": 885,
+    "actual_model_execution_pending": false,
+    "full_tests_passed": 882,
+    "full_tests_skipped": 3,
+    "full_tests_warnings": 3,
+    "full_generation_results_completed": 0,
+    "real_model_attempts_used": 1,
+    "real_backbone_calls": 3,
+    "predecessor_cpu_plan": "runs/block8_commitment_diagnostic/20261208-four-mode-r1/plan.json",
+    "gpu_preflight_failure": "runs/block8_commitment_diagnostic/20261208-four-mode-r2/validation/gpu-preflight-failure.json",
+    "preflight_report": "docs/block8_gpu_preflight_2026-12-08.md",
+    "first_gpu_parity_max_absolute_error": 0.3125,
+    "first_gpu_parity_outside_fraction": 0.025635793805122375,
+    "first_gpu_parity_argmax_disagreements": 0,
+    "numerical_calibration_selection": "runs/block8_cache_numerics/20261208-prefix-calibration-r1/selection.json",
+    "numerical_calibration_execution_pending": false,
+    "numerical_calibration_result": "runs/block8_cache_numerics/20261208-prefix-calibration-r1/results-numerics.json",
+    "numerical_calibration_audit": "runs/block8_cache_numerics/20261208-prefix-calibration-r1/completed-audit.json",
+    "numerical_calibration_comparisons": 24,
+    "numerical_calibration_backbone_calls": 71,
+    "numerical_calibration_fp32_cache_passes": 6,
+    "matched_fp32_policy_implementation": "src/ncm_lab/block8/commitment_numerics.py",
+    "matched_fp32_successor_launched": true,
+    "matched_fp32_successor_plan": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/plan.json",
+    "matched_fp32_successor_source": "7dece283fc3cb014bd7d7a25965b8ec1c3f581b36062258c91a156456df6884d",
+    "matched_fp32_budget_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/gpu-visible-plan-and-budget-carry.json",
+    "matched_fp32_source_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/scoped-source-transition.json",
+    "matched_fp32_recovery_tests_passed": 2,
+    "matched_fp32_other_focused_tests_passed": 42,
+    "matched_fp32_full_regression": {
+      "passed": 897,
+      "skipped": 3,
+      "warnings": 3,
+      "elapsed_seconds": 4194.03
+    },
+    "matched_fp32_full_validation": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/full-software-validation-7dece283.json",
+    "matched_fp32_attempt": "20261208T171307Z-cadd7f13",
+    "matched_fp32_adapted_source_fingerprint": "ef098441579bfdcd27f3db156f1722e52e659a3d07edc24acdd6c34474e89d9d",
+    "matched_fp32_adapted_execution_fingerprint": "ae52efc8e47ceedb2be77fe57761d2a9bbf5d89c03b2f0d0d035b8bf8c1bf308",
+    "matched_fp32_native_parity_passes": 32,
+    "matched_fp32_model_parameter_bytes": 33002401920,
+    "matched_fp32_all96_parity_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/all96-fp32-parity-audit.json",
+    "matched_fp32_parity_passes": {
+      "native": 32,
+      "adapted_ar": 32,
+      "original_ar": 32
+    },
+    "matched_fp32_actual_preflight_backbone_calls": 272,
+    "matched_fp32_first_committed_case_verified": true,
+    "matched_fp32_quality_comparison_complete": true,
+    "matched_fp32_original_ar_complete": true,
+    "matched_fp32_original_ar_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/completed-original-ar-audit.json",
+    "matched_fp32_original_ar_scores": {
+      "held_in_long": {
+        "cases": 128,
+        "complete_correct": 127,
+        "eos": 128
+      },
+      "fresh_long_canonical": {
+        "cases": 256,
+        "complete_correct": 253,
+        "eos": 256
+      },
+      "fresh_long_new_template": {
+        "cases": 256,
+        "complete_correct": 239,
+        "eos": 256
+      },
+      "fresh_short": {
+        "cases": 128,
+        "complete_correct": 99,
+        "eos": 128
+      }
+    },
+    "matched_fp32_native8_complete": true,
+    "matched_fp32_native8_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/completed-native8-audit.json",
+    "matched_fp32_native8_scores": {
+      "held_in_long": {
+        "cases": 128,
+        "complete_correct": 128,
+        "eos": 128
+      },
+      "fresh_long_canonical": {
+        "cases": 256,
+        "complete_correct": 220,
+        "eos": 256
+      },
+      "fresh_long_new_template": {
+        "cases": 256,
+        "complete_correct": 217,
+        "eos": 256
+      },
+      "fresh_short": {
+        "cases": 128,
+        "complete_correct": 99,
+        "eos": 128
+      }
+    },
+    "matched_fp32_native1_complete": true,
+    "matched_fp32_native1_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/completed-native1-audit.json",
+    "matched_fp32_native1_scores": {
+      "held_in_long": {
+        "cases": 128,
+        "complete_correct": 128,
+        "eos": 128
+      },
+      "fresh_long_canonical": {
+        "cases": 256,
+        "complete_correct": 247,
+        "eos": 256
+      },
+      "fresh_long_new_template": {
+        "cases": 256,
+        "complete_correct": 245,
+        "eos": 256
+      },
+      "fresh_short": {
+        "cases": 128,
+        "complete_correct": 112,
+        "eos": 128
+      }
+    },
+    "matched_fp32_adapted_ar_complete": true,
+    "matched_fp32_adapted_ar_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/completed-adapted-ar-audit.json",
+    "matched_fp32_completed_study_audit": "runs/block8_commitment_diagnostic/20261208-four-mode-fp32-r3/validation/completed-study-audit.json",
+    "matched_fp32_final_report": "docs/block8_commitment_diagnostic_results_2026-12-09.md",
+    "matched_fp32_actual_model_session_terminal_exit_code": 0,
+    "matched_fp32_primary": {
+      "native8_correct": 220,
+      "adapted_ar_correct": 247,
+      "groups": 256,
+      "difference": -0.10546875,
+      "interval95": [
+        -0.12890625,
+        -0.08203125
+      ]
+    },
+    "matched_fp32_isolated_code_checks": 1406,
+    "matched_fp32_actual_backbone_calls": 160662,
+    "matched_fp32_aggregate_audit_correction": "Preserved first failure: isolated scoring steps omitted; second verifier passes within original2-attempt/1GiB CPU audit cap; no model rerun"
+  },
+  "block8_coverage_scaling_pilot_selected": {
+    "status": "Both training/native confirmation arms audited; replay causal384 cases audited:254/256 long,128/128 code,30/32 sorting,105/128 short,allEOS. Broader causal running; registered statistics/aggregate closure pending.",
+    "protocol": "docs/block8_coverage_scaling_pilot.md",
+    "steps_per_arm": 1000,
+    "long_problems_replay": 128,
+    "long_problems_coverage": 512,
+    "new_long_problems": 384,
+    "physical_canvas": 8,
+    "commit_tokens": 8,
+    "hierarchy_updates": 32,
+    "loss_weights_unchanged": true,
+    "model_work_started": true,
+    "rationale": "Complete held-in fit, repeated coverage gains, and correct-prefix later-slot errors on fresh problems; retain teacher/codec and isolate unique coverage.",
+    "implementation_state": "runs/block8_coverage_scaling/20261209-coverage512-r1/implementation-state.json",
+    "data_source_scope": "runs/block8_coverage_scaling/20261209-coverage512-r1/data-source-scope.json",
+    "data_modules": [
+      "src/ncm_lab/block8/coverage_scaling_data.py",
+      "src/ncm_lab/block8/coverage_scaling_policy.py"
+    ],
+    "new_data_tests": 16,
+    "focused_tests_passed": 58,
+    "source": "ce8373ec934783ed1141602da63164085207a3ab333d915150be27b5d1810831",
+    "workflow_modules": [
+      "src/ncm_lab/block8/coverage_scaling_policy.py",
+      "src/ncm_lab/block8/coverage_scaling_data.py",
+      "src/ncm_lab/block8/coverage_scaling_admission.py",
+      "src/ncm_lab/block8/coverage_scaling_inference.py",
+      "src/ncm_lab/block8/coverage_scaling_study.py",
+      "src/ncm_lab/block8/coverage_scaling_evaluation.py"
+    ],
+    "cli": "scripts/run_block8_coverage_scaling.py",
+    "latest_unit_tests": 30,
+    "full_regression": "934passed3skipped3existing fork warnings;actual85948 terminal exit0",
+    "inference_policy": "native_and_causal_uncached_math_sdpa_v1",
+    "prospective_free_disk_floor": 30000000000,
+    "prompt_and_answer_lengths_matched": true,
+    "receipt_ownership_required": true,
+    "metadata_footprint_check": "runs/block8_coverage_scaling/20261209-coverage512-r1/validation/prospective-checkpoint-footprint.json",
+    "workflow_session": 25538,
+    "plan": "runs/block8_coverage_scaling/20261209-coverage512-r1/plan.json",
+    "full_software_proof": "runs/block8_coverage_scaling/20261209-coverage512-r1/validation/full-software-validation-ce8373.json",
+    "preparation_proof": "runs/block8_coverage_scaling/20261209-coverage512-r1/validation/preparation-and-qa-audit.json",
+    "actual_conversations": 1664,
+    "isolated_reference_tests": 5376,
+    "authored_functions": 672,
+    "current_stage": "expanded",
+    "observed_training_optimizer_steps": 10,
+    "initial_dev_correct": 221,
+    "initial_retention_correct": 94,
+    "initial_evaluation_cases": 384,
+    "actual_first_recovery_shards": 1388,
+    "actual_first_recovery_bytes": 82508452341,
+    "actual_8B_restore_executed": false,
+    "last_reported_training_step": 1000,
+    "replay_step50_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step50-audit.json",
+    "first50_supervised_positions": 2514,
+    "first50_terminal_anchors": 165,
+    "replay_step100_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step100-audit.json",
+    "first100_supervised_positions": 5000,
+    "first100_terminal_anchors": 332,
+    "published_recovery_step": 900,
+    "recovery100_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery100-metadata-audit.json",
+    "replay_step150_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step150-audit.json",
+    "first150_supervised_positions": 7523,
+    "first150_terminal_anchors": 506,
+    "replay_step200_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step200-audit.json",
+    "first200_supervised_positions": 10047,
+    "first200_terminal_anchors": 673,
+    "recovery200_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery200-metadata-audit.json",
+    "replay_step250_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step250-audit.json",
+    "replay250_development_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/replay-step-000250/completed-audit.json",
+    "replay250_quality": {
+      "dev": 221,
+      "retention": 94,
+      "sorting": 0,
+      "all_eos": 384
+    },
+    "replay250_patterns": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay250-patterns.json",
+    "replay_step300_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step300-audit.json",
+    "first300_supervised_positions": 14956,
+    "first300_terminal_anchors": 1016,
+    "recovery300_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery300-metadata-audit.json",
+    "replay_step350_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step350-audit.json",
+    "first350_supervised_positions": 17410,
+    "first350_terminal_anchors": 1201,
+    "replay_step400_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step400-audit.json",
+    "first400_supervised_positions": 19870,
+    "first400_terminal_anchors": 1381,
+    "recovery400_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery400-metadata-audit.json",
+    "replay_step450_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step450-audit.json",
+    "first450_supervised_positions": 22290,
+    "first450_terminal_anchors": 1563,
+    "replay_step500_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step500-audit.json",
+    "replay500_development_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/replay-step-000500/completed-audit.json",
+    "replay500_quality": {
+      "dev": 219,
+      "retention": 96,
+      "sorting": 0,
+      "all_eos": 384
+    },
+    "replay500_patterns": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay500-patterns.json",
+    "recovery500_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery500-metadata-audit.json",
+    "replay_step550_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step550-audit.json",
+    "first550_supervised_positions": 27299,
+    "first550_terminal_anchors": 1900,
+    "replay_step600_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step600-audit.json",
+    "first600_supervised_positions": 29783,
+    "first600_terminal_anchors": 2070,
+    "recovery600_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery600-metadata-audit.json",
+    "replay_step650_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step650-audit.json",
+    "first650_supervised_positions": 32251,
+    "first650_terminal_anchors": 2240,
+    "replay_step700_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step700-audit.json",
+    "first700_supervised_positions": 34777,
+    "first700_terminal_anchors": 2400,
+    "recovery700_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery700-metadata-audit.json",
+    "replay_step750_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step750-audit.json",
+    "replay750_development_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/replay-step-000750/completed-audit.json",
+    "replay750_quality": {
+      "dev": 222,
+      "retention": 95,
+      "sorting": 2,
+      "all_eos": 384
+    },
+    "replay750_patterns": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay750-patterns.json",
+    "replay_step800_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step800-audit.json",
+    "first800_supervised_positions": 39777,
+    "first800_terminal_anchors": 2742,
+    "recovery800_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery800-metadata-audit.json",
+    "replay_step850_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step850-audit.json",
+    "first850_supervised_positions": 42254,
+    "first850_terminal_anchors": 2912,
+    "replay_step900_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step900-audit.json",
+    "first900_supervised_positions": 44711,
+    "first900_terminal_anchors": 3082,
+    "recovery900_metadata_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-recovery900-metadata-audit.json",
+    "replay_step950_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step950-audit.json",
+    "first950_supervised_positions": 47238,
+    "first950_terminal_anchors": 3249,
+    "last_reported_training_arm": "replay",
+    "replay_step1000_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay-step1000-audit.json",
+    "replay_optimizer_complete": true,
+    "replay_stage_closed": true,
+    "first1000_supervised_positions": 49747,
+    "first1000_terminal_anchors": 3420,
+    "replay1000_development_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/replay-step-001000/completed-audit.json",
+    "replay1000_quality": {
+      "dev": 222,
+      "retention": 95,
+      "sorting": 2,
+      "all_eos": 768,
+      "diagnostic_commit1": {
+        "dev": 246,
+        "retention": 102,
+        "sorting": 22
+      }
+    },
+    "replay1000_patterns": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/replay1000-patterns.json",
+    "replay_final_export": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/attempts/replay/20261209T043319Z-866c4518/exports/step-000001000/manifest.json",
+      "sha256": "fff16f7f4f6a1e0730862a249c52a8208d862865d507b66a5cbdba92003bad7c"
+    },
+    "replay_export_byte_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/export-byte-audits/replay/completed-audit.json",
+    "replay_closure_audit": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/arm-closure-audits/replay/completed-audit.json",
+    "replay_successful_optimizer_payloads_retired": true,
+    "expanded_attempt": "20261209T145408Z-9f50b5fa",
+    "observed_training_arm": "expanded",
+    "expanded_admission": "./runs/block8_coverage_scaling/20261209-coverage512-r1/attempts/expanded/20261209T145408Z-9f50b5fa/training-admission.json",
+    "expanded_recovery10_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery10-metadata-audit.json",
+      "sha256": "cd3e4cdb87f0d7d15cf96b390924e1d7c9afb7ebe2df651f37a17edb85a395db"
+    },
+    "expanded_first_recovery_scope": "Published manifest digest,1388 shard sizes and full8.25B moment/step metadata audited; no payload rehash or actual8B optimizer restore.",
+    "expanded_step50_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step50-audit.json",
+      "sha256": "1dcbbbf48e9b3919e034c4ca3290eb110ce3ea38db2b2f5c5728e0c685c1f88c"
+    },
+    "expanded_step100_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step100-audit.json",
+      "sha256": "49f47d475db27e914d446dfa67cf630d35aff02130dbfdffad82169ddf201c44"
+    },
+    "expanded_recovery100_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery100-metadata-audit.json",
+      "sha256": "832225633fbdf46cfafd367be09de1d8e93091e2c007dd9a4ab89de1021f2927"
+    },
+    "intermediate_recovery_auditor": "validation/audit_recovery_metadata_v2.py",
+    "expanded_step150_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step150-audit.json",
+      "sha256": "63a4d1630c817e9530a605fe3e790f0aa84b638251fe338379cbc27f40ca48de"
+    },
+    "expanded_step200_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step200-audit.json",
+      "sha256": "fa10888e40a2e020c7529cd75a0b9d4f6ad60498070b157e1c049f5b1451cf1f"
+    },
+    "expanded_recovery200_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery200-metadata-audit.json",
+      "sha256": "156c9e42cb6a907ed522b5261377afa6d777b0c740f710ede37a4ba5ac909a34"
+    },
+    "expanded_step250_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step250-audit.json",
+      "sha256": "4759a9d86f2afe9b4374660a4a5b2f744dbbb25f149e7f2d6fd65dde95b2ef32"
+    },
+    "expanded250_development_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/expanded-step-000250/completed-audit.json",
+      "sha256": "5dfaa00ae1b8d301d7a79a40398b8800e18eae304a038a6fb1f1ccf2549737b3"
+    },
+    "expanded250_patterns_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded250-patterns.json",
+      "sha256": "eb024ddc63e7bdac57e6270a1e026609313f984849da8f3b146a1d2d4efad3cd"
+    },
+    "expanded250_quality": {
+      "arm": "expanded",
+      "step": 250,
+      "long_complete": 220,
+      "long_cases": 256,
+      "code_complete": 123,
+      "code_cases": 128,
+      "sorting_complete": 1,
+      "sorting_cases": 32,
+      "short_complete": 93,
+      "short_cases": 128,
+      "genuine_eos": 384,
+      "evaluation_cases": 384,
+      "scope": "interim reused development and short retention; sealed confirmation pending"
+    },
+    "expanded_step300_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step300-audit.json",
+      "sha256": "4775259fdf8cf645d293a5fbe485e59d74780720cc47b708e12aaec6f6a12afe"
+    },
+    "expanded_recovery300_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery300-metadata-audit.json",
+      "sha256": "7f5ff7e1f51f000fd19406e54d16dca3386b78178cd37839a604f778bf10f115"
+    },
+    "expanded_step350_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step350-audit.json",
+      "sha256": "235479cb4cf85e84ab3e7baeaf0ed9dafc800133881566fe58394964a15a848a"
+    },
+    "expanded_step400_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step400-audit.json",
+      "sha256": "6928a77e1ba01adea2889b91a6865ed899a018cacecc06cc1179b26036bb2f2e"
+    },
+    "expanded_recovery400_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery400-metadata-audit.json",
+      "sha256": "95c5580b32659920b5d308b479a668a76394b63df06a4244804d25f121e3615f"
+    },
+    "expanded_step450_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step450-audit.json",
+      "sha256": "1acb02707c634b924a418dd303ba5f1c03c2d68d4b09a4b6ffb9903812632485"
+    },
+    "expanded_step500_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step500-audit.json",
+      "sha256": "ff755744bbfcd447aacfa4615347414f1307812848fcfb3ca0fd2c837a3d7983"
+    },
+    "expanded500_development_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/expanded-step-000500/completed-audit.json",
+      "sha256": "adc02c21201cc3392ee77480484feda0cbd4f20a0260a596506f331b0cb3aaf6"
+    },
+    "expanded500_patterns_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded500-patterns.json",
+      "sha256": "672ba3c37fbff73ee99005935fd536806f7e83cef1c8e9e83e4e3ab16bed4719"
+    },
+    "expanded_recovery500_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery500-metadata-audit.json",
+      "sha256": "b7c48f41cdbe7b7269ee8b167852be3679a598d4baad15c933660c9ac937067a"
+    },
+    "expanded500_quality": {
+      "arm": "expanded",
+      "step": 500,
+      "long_complete": 224,
+      "long_cases": 256,
+      "code_complete": 126,
+      "code_functional": 127,
+      "code_cases": 128,
+      "sorting_complete": 2,
+      "sorting_cases": 32,
+      "short_complete": 94,
+      "short_cases": 128,
+      "genuine_eos": 384,
+      "evaluation_cases": 384,
+      "scope": "interim reused development and short retention; sealed confirmation pending"
+    },
+    "expanded_step550_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step550-audit.json",
+      "sha256": "c1f38313bd04910972803aeaa596173b10a06ebc592f3afd992a7f182c2aa6a0"
+    },
+    "expanded_step600_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step600-audit.json",
+      "sha256": "1035d0154041c7aad6199e33d445453def3cf4d30c76988f32517138e30b40ad"
+    },
+    "expanded_recovery600_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery600-metadata-audit.json",
+      "sha256": "d30faaba53dce4b1c03296c31d728bc6df8b74263b3855b6c0ae5cddc341ec43"
+    },
+    "expanded_step650_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step650-audit.json",
+      "sha256": "575ddee1fc5fdaca65b74bd9645b43a4f7233b1300dfbe5712c136734621fab4"
+    },
+    "expanded_step700_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step700-audit.json",
+      "sha256": "e892c57eb77a0b50993dede48269e1dd88b2eb31587fbbb26dc2d6fbf73a530d"
+    },
+    "expanded_recovery700_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery700-metadata-audit.json",
+      "sha256": "a0aa380bd5e926c43f2e7e5242d285122e7d9e856ab0ac67c7c177edae983dac"
+    },
+    "expanded_step750_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step750-audit.json",
+      "sha256": "1a32cb2fb5d2f160f51dabb743746354406ab8ba52b6b959fa3782cd947b9709"
+    },
+    "expanded750_development_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/expanded-step-000750/completed-audit.json",
+      "sha256": "452a631cd46b231f29563bb9c1006fbc594dafb07cf3a327db0c65ac7cee439b"
+    },
+    "expanded750_patterns_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded750-patterns.json",
+      "sha256": "211c5a4c5d85589ea7c043343497f14c26e97880e58061626e5504531591d465"
+    },
+    "expanded750_quality": {
+      "arm": "expanded",
+      "step": 750,
+      "long_complete": 227,
+      "long_cases": 256,
+      "code_complete": 126,
+      "code_functional": 127,
+      "code_cases": 128,
+      "sorting_complete": 5,
+      "sorting_cases": 32,
+      "short_complete": 95,
+      "short_cases": 128,
+      "genuine_eos": 384,
+      "evaluation_cases": 384,
+      "scope": "interim reused development and short retention; sealed confirmation pending"
+    },
+    "expanded_step800_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step800-audit.json",
+      "sha256": "c1e90d222ac8dfbcb08b7d167ead0aeb3854304b467096d49d9592996a940a58"
+    },
+    "expanded_recovery800_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery800-metadata-audit.json",
+      "sha256": "c6a7233e4a17e44c804487654264a5e24ea2856a339bdb5cc419afd01b313a05"
+    },
+    "live_observation_tail_fix": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/live-observation-tail-fix.json",
+      "sha256": "aef34bc30b3e69d62f1fb338322325244d77fdb24218daf597495e46aa0a2bdb"
+    },
+    "expanded_step850_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step850-audit.json",
+      "sha256": "36fb0c486169badd9ffcc89c1c2a0022b2ffce4affefa32597e4f0d5248d340b"
+    },
+    "expanded_step900_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step900-audit.json",
+      "sha256": "4272c46f840676e2a5a01763b6ebd650fa00170dfdd9cafefb4085ebd9df5dd1"
+    },
+    "expanded_recovery900_metadata_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-recovery900-metadata-audit.json",
+      "sha256": "91202cca71832613ba805e7b907cbc47294384e885a91ddcb073ef577a8bc0aa"
+    },
+    "expanded_actual_first_pass900_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-first-pass-step900.json",
+      "sha256": "cf9aa3547eaa663672ce8a6b4c1a506ff1648dd3a0d1886e0307df1bea7850f3"
+    },
+    "expanded_step950_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step950-audit.json",
+      "sha256": "eaecb3dfdaf87c03ca1b24044bf7cefd9a7b268ec7f3d74e3df0e6c6f0823374"
+    },
+    "expanded_step1000_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded-step1000-audit.json",
+      "sha256": "bd99a7d3d63e4d21368b26e895a3ec14f0900bf163bb7537cef083dd2bc15236"
+    },
+    "expanded1000_development_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/development-audits/expanded-step-001000/completed-audit.json",
+      "sha256": "7a8cb696dcebbb506718358fb7201f5bba44bc85003737a101095ac1bfa793ca"
+    },
+    "expanded1000_patterns_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/expanded1000-patterns.json",
+      "sha256": "acd52887139a31c8e79b7033949935103cd60c51bcd82a831f9b734cf61a2e54"
+    },
+    "expanded_final_export": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/attempts/expanded/20261209T145408Z-9f50b5fa/exports/step-000001000/manifest.json",
+      "sha256": "8d1ce909a22e1c2df17f52cbf02648f71f7a0e242bca6df1b452ac0da8f64172"
+    },
+    "expanded_final_export_byte_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/export-byte-audits/expanded/completed-audit.json",
+      "sha256": "2b8c650513f81ef00aef9bc2746941f4a9db4f326b0be0c9437a80fca823f4db"
+    },
+    "expanded_closure_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/arm-closure-audits/expanded/completed-audit.json",
+      "sha256": "3769016f2ddf02da9179a718e75902b6fee4c1cc2daafae00f30403c06b8e5c9"
+    },
+    "expanded_final_optimizer_resumable": false,
+    "expanded1000_quality": {
+      "arm": "expanded",
+      "step": 1000,
+      "long_complete": 231,
+      "long_cases": 256,
+      "code_complete": 127,
+      "code_functional": 128,
+      "code_cases": 128,
+      "sorting_complete": 8,
+      "sorting_cases": 32,
+      "short_complete": 94,
+      "short_cases": 128,
+      "genuine_eos": 768,
+      "evaluation_cases": 768,
+      "diagnostic_commit1": {
+        "long_complete": 254,
+        "code_complete": 128,
+        "sorting_complete": 30,
+        "short_complete": 107
+      },
+      "scope": "fixed endpoint development/retention at widths1+8; fresh confirmation and causal controls pending"
+    },
+    "final_stage_auditor": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/audit_final_evaluation_stage.py",
+      "sha256": "6de21c5eda1065feb34f958620315e287260ec8336d0d4a96ada307d52f36ada"
+    },
+    "confirm_replay_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/final-evaluation-audits/confirm_replay/completed-audit.json",
+      "sha256": "20de0b120047d61ac4ea58f4335afa843f69507b8c765ec07275df5098be4248"
+    },
+    "confirm_expanded_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/final-evaluation-audits/confirm_expanded/completed-audit.json",
+      "sha256": "81188d9c70d137f0a397317c2e420b3c6bd39806f81ba4f154b9cd9ddc67da9d"
+    },
+    "fresh_native_confirmation": {
+      "replay": {
+        "long_complete": 222,
+        "code_complete": 125,
+        "sorting_complete": 1,
+        "eos": 256
+      },
+      "expanded": {
+        "long_complete": 232,
+        "code_complete": 123,
+        "sorting_complete": 13,
+        "eos": 256
+      },
+      "long_cases": 256,
+      "code_cases": 128,
+      "sorting_cases": 32,
+      "scope": "fresh native8 paired raw counts; official comparison/causal controls pending"
+    },
+    "causal_replay_proof": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/final-evaluation-audits/causal_replay/completed-audit.json",
+      "sha256": "2370887aa86a5c9f1115f959b0331dd1dbad44923abe5c52f76d692c195b053c"
+    },
+    "causal_replay_quality": {
+      "arm": "replay",
+      "mode": "same_backbone_causal",
+      "confirmation_long_complete": 254,
+      "confirmation_code_complete": 128,
+      "confirmation_sorting_complete": 30,
+      "short_complete": 105,
+      "genuine_eos": 384,
+      "cases": 384,
+      "scope": "fixed replay parameters, fresh confirmation and reused short retention; different inference path/work"
+    },
+    "completed_study_auditor": {
+      "schema": "native_reference_v1",
+      "manifest": "./runs/block8_coverage_scaling/20261209-coverage512-r1/validation/audit_completed_scaling_study.py",
+      "sha256": "340757449e059146a001c4207ac96098f99ac92eebd8d788aaf00a95d90a481e"
+    },
+    "completed_study_auditor_status": "prepared/AST-valid; not yet executed"
+  },
+  "coverage_scaling_completion_ai_assistance": "Codex monitored the actual two1,000-update8B arms through native/causal confirmation and controller exit0; independently checked cases, targets, exports, receipts, ledgers and registered statistics; preserved the failed CPU inventory assumption and corrected it within unchanged audit caps; documented measured results, code/sorting errors and limitations. No independent human review, broad-quality/speed or actual8B optimizer-restore result inferred.",
+  "objective_diagnostic_human_request": "Standing user authorization to choose, implement, test, launch and monitor successive experiments from measured outcomes while preserving the hierarchy.",
+  "objective_diagnostic_ai_assistance": "Codex implemented and fully validated the separate fixed-weight workflow (945 tests/3 optional skips plus Ruff), preserved and corrected prelaunch launcher/source registration/runtime-context failures, carried previous planning/validation consumption, and ran actual8B controller2203 through18 batches. Independent closure verifies unchanged full parameters, zero optimizer updates, raw gradient/position summaries and exact work; peak CUDA68.66GB. Selected a controlled lower-latent-weight quality pilot from measured hierarchy interference, while documenting sampling/optimizer/quality limitations. No independent human review, semantic/novelty, speed or actual8B optimizer-restore claim.",
+  "latent_weight_pilot_ai_assistance": "Codex implemented and fully validated sourceb61b2650 (966 tests/3 optional skips plus Ruff), preserved earlier failures and consumption, corrected the exhausted finite code_add population using explicitly labeled holdouts and fresh-only analysis, and completed real768-case/320-function/2560-test isolated preparation with independent closure. Preserved and losslessly compacted an unstarted oversized JSON plan while keeping resolved bytes/scientific values/source unchanged. Actual controller13606 performed one full8.25B update and saved82.508GB of full optimizer/model/RNG state with equal resident hashes before/after writing. Restore then failed before loading because it incorrectly reserved two new disk states; checkpoint/failure remain intact. Implemented restore-only admission and strict operational source-revision AST guards, pending tests/full validation/registration. No quality-arm update, actual8B fresh-process restore success, independent human review, broad-quality or speed claim.",
+  "latent_weight_operational_resume_ai_assistance": "Codex completed64 focused and978 full software checks (3 optional skips), final Ruff and strict two-file operational AST validation; registered immutable fa4758ae while independently verifying unchanged plan/resolved/save-manifest/failed receipt; resumed actual controller66620. Corrected restore-only admission passes with107.007GB declared memory and30GB disk floor. Actual resident restoration/continued update and all quality-arm results remain pending; no new scientific setting or failed outcome changed.",
+  "latent_weight_cache_diagnosis_ai_assistance": "Codex observed a live late full-state wait, preserved a bounded CUDA-allocation probe failure, and tested targeted POSIX_FADV_DONTNEED advice on1388 owned checkpoint files without payload writes. Clean cache falls33.22GB to1.74GB, freeing31.6GB; an identical bounded four-MiB GPU transfer/RNG/cache probe then passes. Separate CPU/CUDA probes verify the exact saved small RNG state bytes. Original attempts, source/configurations, checkpoint bytes and retry counters remain unchanged; actual full8B recovery/cause of its wait/quality remain unproven. Debugger attachment is blocked by OS permissions; no system setting changed.",
+  "latent_weight_observability_ai_assistance": "Codex added narrowly hash-guarded restore milestones and a reversible SIGUSR1 traceback context to the two operational modules, preserving scientific AST equality to both b61/fa. Six focused software checks pass, including RNG invariance, signal restoration on exception and negative helper/call edits. Full offline CPU regression29815 runs with prior consumption carried into unchanged enclosing caps. Existing actual fa worker is unchanged, candidate not registered, quality not started, full8B restore still unproven.",
+  "latent_weight_oracle_analysis_ai_assistance": "Codex prepared a bounded independent metadata analyzer and validated the complete tiny fixture plus seven inconsistent-field/fixture-scope rejections. It checks owned endpoint/oracle records, all-block label/slot/EOS alignment and matched native8 first divergences without executing models/candidate code. Identified the frozen partial-tail lm_head projection geometry difference and documented why exact all-gold-block/free-token discrepancies require execution checks before exposure claims. No frozen evaluator/source/outcome changed, no real-pilot analysis or quality claim.",
+  "latent_weight_actual_full_state_gate_ai_assistance": "Codex monitored the same original second restore attempt through exact8.25B model/full FP32 moments/private/global RNG/schedule equality and a finite full continued update; performed the independent bounded metadata/source/ownership/descriptor/retirement closure first pass; preserved the earlier admission failure and diagnostic outcomes, and documented tested scope and uncontrolled quiet interval. Successful gate payload was verified and retired by its sealed worker; original common a7cb quality initialization is unchanged. No extra attempt, model restart, root change, actual CUDA peak, uninterrupted trajectory, quality or speed claim. The standing controller proceeds to initial development evaluation.",
+  "latent_weight_baseline_reproducibility_ai_assistance": "Codex independently bound the same parameter export/corpus/BF16 uncached native8 policies and owned closed initial/prior publications, checking all384 reused token sequences and stored scores exactly. Dev231/256 and retention94/128 reproduce without new model calls or code execution;21.22MB metadata and29446 token positions checked. This is execution reproduction, not a fresh quality gain. Original fa controller starts the current0.1 arm automatically; fixed endpoints/fresh holdouts remain unchanged.",
+  "latent_weight_observability_validation_interruption_ai_assistance": "Codex preserved the optional df candidate full CPU validation time-cap termination (actual session29815 terminal2, child−15,547 passing progress markers/3 skip markers) and all enclosing consumption. No full pass/source deployment claimed. Deferred a prospectively budgeted rerun until GPU idle; actual fa training remains unchanged and relies on its completed978-test prelaunch validation.",
+  "latent_weight_current250_interim_ai_assistance": "Codex monitored unchanged full8B current0.1 training through250 and a committed step200 full recovery; independently verified paired development/retention manifests and all768 stored cases in a bounded metadata-only sidecar (14.05MB/29452 positions), with a complete synthetic-panel fixture plus ten inconsistent-field rejections and focused Ruff. Recorded long231-to225/256 sorting8-to2/32 regression, unchanged strict code127/128, short94-to95/128 and genuine EOS384/384. Preserved the fixed1000 endpoints and unstarted low0.01 comparison; no fresh/causal/seed result, model source change, generated-code execution or mechanism/quality-improvement claim.",
+  "structured_evaluation_research_ai_assistance": "At explicit user request, Codex delegated primary-source research to one agent, reviewed its Markdown report and independently checked original NCM Sudoku and Coconut graph-search papers. Ranked Sudoku/ProsQA, mazes or coloring, ConceptARC and later planning; documented preservation panels, complete-solution metrics, group/leakage safeguards, actual token geometry, matched AR and hierarchy-attribution controls, compute budgets, licensing uncertainties and power limitations. Research only: no new dataset, model/solver run, active-study change or demonstrated hierarchy advantage.",
+  "latent_weight_current500_interim_ai_assistance": "Codex monitored the unchanged current0.1 arm through500 and independently recounted all768 initial/current reused evaluation cases (14.05MB/29438 token positions). Recorded long231-to224/256, sort8-to4/32, strict code127-to124/128 with two syntax errors/one failed test, unchanged short94/128 and EOS384/384. Preserved an observer assertion caused by checking for checkpoint500 before the frozen evaluate-then-save order; no model restart, failed native outcome edit or retry reset. Low0.01/fresh/causal results remain unmeasured, fixed1000 endpoints unchanged.",
+  "structured_evaluation_implementation_ai_assistance": "At explicit user request, Codex delegated and reviewed an isolated four-suite workflow: owned Sudoku/graph/maze generators and exact static validators, pinned real ConceptARC with MIT notice, root-separated training/development/test, actual tokenizer admission, original/adapted native/causal profiles, finite journals, case recovery and completed-report recount, source-bound adoption gates and commands. Agent25 focused tests/focused Ruff pass; real preparation914 records/592 roots and336 training records preserves a failed source-assumption attempt and all validation consumption. Parent independently verifies21 owned files/167 scientific hashes, logs, closed owner/carry,914 reference scores, root splits and160 official cache hashes/targets in7.48MB/363 files. Full pytest/Ruff/tiny-tensor and actual-token/8B integration gates remain pending; no current experiment change, new model run, puzzle-training claim, broad-language equivalence or hierarchy-causality inference.",
+  "standing_evaluation_standard_human_request": "User requires Sudoku, graph search, maze planning and ConceptARC as additional metrics in the next and future experiments while retaining outcome-driven selection of the main intervention and relevant language/retention checks.",
+  "standing_evaluation_standard_ai_assistance": "Codex records the persistent requirement in AGENTS.md, a standing protocol document and machine-readable evaluation standard binding the prepared corpus and exact unchanged-current-study reference. Clarifies original/adapted/new-candidate controls, identical-contract result reuse, tracking versus independent confirmation, no forced puzzle-only or evaluation-only detour, and no implicit task-adaptation/semantic-superiority claim. Current model/run/frozen inputs and all agent-owned delivered implementation files remain unchanged; both referenced manifests were hash-verified.",
+  "latent_weight_current750_interim_ai_assistance": "Codex monitored unchanged full8B current0.1 training through750 and independently recounted768 initial/current reused cases (14.05MB/29431 positions), preserving long229 vs231 initial/224 at500, sort7 vs8/4, strict code126 vs127/124, short96 vs94/94 and all384 EOS. Identified recovery of all three500 code failures plus a different new syntax failure, documented case tradeoffs and tempered the earlier control-drift interpretation without selecting an interim checkpoint or changing the frozen experiment. Independently verified step700 pointer/manifest and1388 shard paths/lengths, not tensor payload rereads or new recovery. Low/fresh/causal results remain pending.",
+  "latent_weight_completed_study_ai_assistance": "Codex verifies all18 closed ownership records and1000-step histories, validates all-block oracle metadata, reports the registered negative coefficient comparison and retention guards, produces static figures in an isolated plotting environment, and records a position-loss hypothesis without semantic/isolated-hierarchy claims.",
+  "structured_adoption_validation_race_ai_assistance": "Codex preserves the first full-test attempt interrupted by a temporary-file rename, corrects storage accounting with explicit immutable driver revision binding, passes three regression tests/focused Ruff, and resumes the existing finite policy on its remaining full-suite attempt. Actual tokenizer/context admission seals all four suites and seven closed profiles; no structured inference or new training has launched.",
+  "user_directed_width_scaling_ai_assistance": "Codex persists the user-authorized sequence: repair8, investigate/test low structured scores at8, then fresh16 from pinned base Qwen with fresh8 control and measured subsequent width scaling. Records actual geometry/recovery/resource requirements and avoids claiming16 implementation or semantic superiority.",
+  "position_objective_candidate_ai_assistance": "Codex implements isolated EOS-preserving normalized slot CE and optional shared training hooks, with20 passing actual software tests/focused Ruff covering value/gradient geometry, all32 updates, frozen targets and prompt-only API. Default objective values/all parameter gradients match exactly. Candidate workflow integration/recovery/full QA/real8B results remain pending. Original live adoption source is unchanged; a standalone proposal-read accounting defect is explicitly preserved and excluded as an execution gate.",
+  "position_weight_workflow_ai_assistance": "Codex implements/promotes14 scoped files for a separate matched native8 position-loss workflow with owned preparation, full-backbone training, objective-bound fresh-process checkpoints, native/causal/oracle comparisons and mandatory four-suite follow-up. Preserves byte-identical historical training.py, explicitly registers15 separate modules/exact successor and adds rejection tests.70 compatibility/parity tests and34 integration tests pass; exact-source tiny adapter/Ruff gates pass, full1054 tests remain running. Actual source-matching language tokenization/reference QA closes768 cases/2560 isolated tests with zero model updates. Retains all validation failures and fixes the child-interpreter isolation test; verifies whole-workflow controller locking with actual processes.",
+  "block8_memory_guard_20261215_ai_assistance": "Codex diagnoses a verified host OOM kill, preserves all three interrupted attempts and505 case files, implements a separate stdlib host-memory guardian with owned-cgroup PID-handle termination and worker lifetime binding, and registers the operational source update.129 focused software tests, Ruff and actual sleeping-service isolation/dependency checks pass. Bounded GB10 synthetic allocator controls produce identical Math SDPA outputs; a separate actual8B two-case diagnostic reproduces cached tokens and completes the previously interrupted840-token case at21.125GB peak reserved CUDA memory and98.511GB minimum host availability. Launches guarded recovery using the unchanged169-file scientific executor, explicit56GiB CUDA/40GiB cgroup ceilings, no worker swap, a12GiB host reserve and original finite work/retry/inactivity budgets. Does not claim new task quality, architecture causality, full current-package QA or independent human review.",
+  "scaling512_user_directed_planning_20261215": "User explicitly extends measured width scaling through512 when feasible and requests considered next-experiment selection from completed and prior studies. Codex records decision checkpoints, required within-block/language/code/retention/four-suite measurements, fresh16 plus fresh8 control, evidence/resource gates and permission for validated smaller memory reserves. No new model, width or study is launched from this planning update; active frozen inputs stay unchanged. User additionally directs the greatest credible leap in learning/capability, consideration of broad high-upside alternatives, explicit justification for narrow tests and strategic reassessment when marginal tuning stops teaching useful things. These selection criteria are recorded without altering active results or claiming larger-width feasibility.",
+  "edr_training_recipe_ledger_20261215": "User names scientific choices Experimental Decision Records and requests per-scale training notes that become an efficiently reproducible final recipe. Codex creates an EDR index/template and evidence-linked8–512 recipe ledger, distinguishes tested warm settings/historical stages from unvalidated fresh/larger recipes, records coverage, curriculum/objective/oracle lessons, recovery, caching and phase-specific memory requirements, and adds navigation/operating instructions. Metadata/config/link checks pass with no model construction or CUDA initialization; failed inherited-default validator and accounting addenda are preserved with all prior allocations carried. No final successful recipe or larger-width result is claimed."
 }

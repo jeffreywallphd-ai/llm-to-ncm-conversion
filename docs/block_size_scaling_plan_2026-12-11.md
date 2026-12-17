@@ -1,0 +1,144 @@
+# User-directed sequence: repair8, establish fresh training, then scale
+
+The user explicitly requests this sequence on2026-12-11. It extends the standing
+experimental program; it does not change the completed latent-weight study or
+authorize silently relabeling an8-trained checkpoint as a16-token model.
+
+Updated2026-12-15: the user extends measured scaling toward512-token blocks if
+feasible and explicitly prioritizes thoughtful outcome-based experiment selection.
+The sequence is8→16→32→64→128→256→512, with evidence gates at each transition.
+This is a research target, not evidence that any larger width is implemented or
+feasible. The active frozen study and its measurement contracts stay unchanged.
+
+1. Resolve the native eight-token within-block prediction weakness using the
+   accumulated evidence. The position-loss study tests normalized later-slot
+   native CE versus uniform CE, preserving the hierarchy, EOS weight, teacher/
+   codec targets, exposure, optimizer setup and fixed endpoints. Its closed core
+   does not support the registered practical gain; the mandatory structured
+   comparison remains incomplete. Select a successor after that closes, rather
+   than repeating the same weighting change. Test alternative
+   joint-block consistency/communication or data-diversity hypotheses if the
+   measured outcomes warrant them. Increasing update count alone is not evidence
+   that the mechanism is understood.
+2. Include Sudoku, graph search, maze planning and ConceptARC alongside language/
+   retention in the next and future experiments. **If these scores are low,
+   investigate and test improvements while the physical block remains8 before
+   proceeding to16.** Separate formatting/EOS/context admission from task
+   correctness, and compare original Qwen, same-weights causal decoding and
+   appropriately matched task-adapted controls. The current checkpoints have not
+   been project-trained on the four new task families.
+3. Once the8-token investigations establish a viable recipe, build and train a
+   **fresh16-token hierarchical model from the pinned base Qwen backbone**.
+   Inheriting the successful recipe does not mean initializing from an earlier
+   trained hierarchical export. A fresh8-token control from the same base is
+   needed to check that the recipe transfers to fresh training and to separate
+   a block-size effect from warm-start history.
+4. Continue measured block-size increases through16→32→64→128→256→512 while quality
+   and resource evidence supports advancing. Stop earlier if quality or
+   resource limits make further increases infeasible under an explicit recipe,
+   hardware and finite work/storage allowance. Diagnose implementation bugs and
+   accidental budget/admission problems before declaring a scientific limit.
+   A failed run does not prove universal architectural infeasibility.
+
+## Experimental Decision Record before every successor
+
+Use the [EDR convention and template](experimental_decision_records/README.md) and update the
+[training-recipe ledger](training_recipe_ledger.md) from each closed outcome.
+Take time to review the completed experiment and cumulative evidence before
+choosing the next intervention. Record what was learned, what remains uncertain,
+which competing explanations still fit, and which feasible test best separates
+them. Include negative results; explain why a repeat, longer run or larger block
+would add information instead of assuming it will help.
+
+Each EDR must prioritize the **largest credible leap in model
+capability or research understanding**, rather than defaulting to fine tuning a
+convenient parameter. Compare broader high-upside opportunities with incremental
+options. Relevant possibilities include data/exposure, supervision and latent
+targets, block-level learning, and hierarchy communication; select among them
+from the measured bottleneck, not from a fixed list or a preference for large
+code changes. Explain both the potential improvement and what a negative result
+would teach. A small decisive diagnostic can unlock a large opportunity.
+
+Include a compact candidate comparison: the question each test answers, its
+plausible capability gain, the information from different outcomes, its resource
+cost, and the reason for selecting or deferring it. A narrow optimization needs
+an explicit link to an important uncertainty or a larger improvement. Repeated
+null or low-information tuning results trigger a broader strategic review.
+Expected gains can shrink as the model matures; justify that maturity from the
+evidence rather than treating small improvements as the initial ambition.
+
+Before launch, write the hypothesis, main changed factor, appropriate matched
+controls, fixed endpoints, full measurement matrix, finite work/storage/retry
+budgets and the next actions under different outcomes. Keep whole-root splits
+and independent confirmation limits explicit. A small feasibility or overfit
+diagnostic may precede a quality pilot when it resolves a demonstrated uncertainty.
+Software success, task formatting and a weak control are not sufficient model
+quality evidence.
+
+At every width, retain within-block position/gold-prefix and free-generation
+measurements alongside language, code, retention, Sudoku, graph search, maze
+planning and ConceptARC. Select the main experiment from the evidence; no suite
+has to become the sole training objective. A larger physical canvas is not by
+itself a successful transition. Define viable quality and resource criteria from
+the accumulated8-token evidence before the first16-token launch.
+
+## Responding to low structured scores at8
+
+Use the frozen suite's whole-solution/path/task scores and error strata, rather
+than treating token accuracy or a valid output format as problem solving.
+
+- If copying/format/EOS controls fail, repair the data/serialization/stopping
+  contract and test it before drawing a reasoning conclusion.
+- If both native and original/adapted AR are at floor, test bounded matched
+  training on the exported training-only roots, with relevant language rehearsal.
+  Compare training fit against held-out root and difficulty/concept transfer.
+  Do not attribute lack of task training to the hierarchy alone.
+- If AR solves the tasks and native8 lags, localize first errors under gold
+  prefixes and free generation. Use that result to choose block supervision,
+  consistency or hierarchy-communication changes, one controlled factor at a time.
+- For graph/maze/Sudoku, consider broader solver-verified training data and
+  difficulty curricula. Solvers produce trusted references or diagnostic scores;
+  they do not repair primary model answers at inference.
+- For ConceptARC, audit the limited number of training task roots and context
+  exclusions. Any augmentation must preserve the task's rule, keep complete task
+  trees together and avoid held-out tasks/concepts. Do not assume arbitrary
+  color/geometry transforms preserve every ConceptARC rule.
+- Any proposed constraint losses, auxiliary reasoning supervision or new latent
+  targets need a separate finite protocol and matched controls. References,
+  masks, gold lengths and targets remain outside the prompt-only model API.
+
+These are conditional experiment choices, not claims of implemented improvements.
+Retain negative results and report if a bounded intervention cannot improve a
+suite; do not silently omit the suite or move to16 without assessing the low8
+scores. The transition should cite the actual8-token findings and their limits;
+it does not require unsupported claims of perfect performance on every task.
+
+## Fresh16 and subsequent scaling evidence
+
+Keep the one-pass native hierarchical design. Implement and test actual canvas,
+attention/position geometry, token-label alignment, EOS handling and all intended
+hierarchy updates for each width. Hold hierarchy depth/latent width constant when
+appropriate for a clean size comparison; explicitly document any change. The
+current structured runtime validates physical8/all32 and is not a validated16
+adapter.
+
+Rebuild width-dependent data views and teacher/codec target alignment from the
+base-model recipe; validate whether codec components transfer before claiming
+reuse. Freeze grouped training/development/test roots and report both supervision
+exposure and compute. Use original Qwen AR and the fresh8 control, measure free
+complete answers and all four structured suites, and measure actual throughput,
+memory/storage, optimizer feasibility and save/restore/continuation separately.
+
+Predeclare the work/retention and resource criteria for each successor before
+launch. Full launchers retain four-hour durable-progress inactivity checks and
+finite non-time caps. Do not mistake extra traversals/repair, public benchmark
+exposure, inference-only gate removal or task-specific adaptation for isolated
+evidence that hierarchical concepts are superior.
+
+Current next action remains the guarded mandatory structured comparison for the
+eight-token position-loss study, followed by an evidence-selected8-token successor.
+The within-block weakness and low structured scores must be investigated and
+tested before advancing. No16-token or larger training or base-model download has
+been launched. Full-model memory protection is described in
+`docs/block8_memory_recovery_2026-12-15.md`; reduced reserves are user-authorized if
+measured need and bounded validation justify them, with a new explicit policy.

@@ -1,0 +1,47 @@
+# Experimental Decision Records (EDRs)
+
+Use EDRs for scientific experiment choices. Their purpose is to select the
+largest credible advance in model capability or research understanding from
+completed experiments and accumulated evidence. Compare broad opportunities
+before defaulting to fine optimization. A small test is valuable when it resolves
+an important uncertainty or unlocks a larger improvement. Repeated low-information
+results require a broader reassessment; smaller gains are reasonable as evidence
+shows the model is maturing.
+
+Create `EDR-0001-short-title.md`, then increment the number. Use the
+[EDR template](TEMPLATE.md). Statuses are Draft, Accepted, Running, Completed,
+Rejected or Superseded. A draft is not a launch decision. Freeze an accepted
+snapshot with the experiment's immutable planning artifacts before execution;
+later dated outcomes in the repository record must preserve that snapshot.
+
+Every EDR should:
+
+1. Review the completed study and relevant earlier positive and negative results.
+2. Compare plausible explanations and candidate experiments, including broader
+   high-upside alternatives when considering narrow tuning.
+3. Explain what success and failure would teach, expected capability benefit,
+   resource cost and why the chosen test is the best next use of resources.
+4. Bind the hypothesis, main intervention, controls, fixed endpoints, metrics,
+   work/storage/retry budgets, memory policy and outcome-dependent next actions.
+5. Link the measured result and the resulting update to the
+   [training-recipe ledger](../training_recipe_ledger.md).
+
+Keep native within-block/gold-prefix and complete free-generation checks,
+language/code/retention, Sudoku, graph search, maze planning and ConceptARC in the
+measurement plan. Separate software/resource/format failures from capability.
+Use whole-root comparisons and distinguish case uncertainty from seed variation.
+Respect reused-panel and independent-confirmation limits. A hierarchy-causality
+claim requires a suitable mechanism control.
+
+Keep the recipe delta explicit: proposed, adopted, retained, rejected or still
+uncertain. Acceptance of an experiment does not establish its recipe change as
+successful. Preserve failed configurations, negative results and immutable
+registrations.
+
+Legacy scientific choices remain indexed in the
+[experiment summary](../experiment_summary.md) and
+[historical decision log](../decision_log.md); their original names and artifacts
+are retained. New scientific decisions use the EDR convention. No new successor
+EDR is accepted while the current mandatory structured comparison is incomplete.
+The [scaling plan](../block_size_scaling_plan_2026-12-11.md) governs the measured
+8→16→32→64→128→256→512 sequence.

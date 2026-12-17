@@ -1,5 +1,724 @@
 # Native implementation status
 
+
+New scientific choices use [Experimental Decision Records (EDRs)](experimental_decision_records/README.md).
+Evidence-linked per-scale recommendations are maintained in the
+[training-recipe ledger](training_recipe_ledger.md); final recipes will omit exploratory detours.
+
+<!-- current-study-status -->
+
+Four of seven structured profiles have passed independent audits as of
+2026-12-17. Native8 solves 25/64 graph tasks at the common initial checkpoint
+and 27/64 after uniform position training. All four profiles score zero complete
+Sudoku, maze planning, and ConceptARC tasks. The uniform position training arm
+is running its causal evaluation. [Control comparison and provenance](experiment_summary.md#structured-control-comparison).
+
+User direction updated2026-12-15: establish a viable hierarchical8-token model
+across within-block, language/code/retention and all four structured suites, then
+test fresh16 from pinned Qwen with a fresh8 control. Progress through32,64,128,256
+and512 only when measured quality and resource evidence supports it. Before each
+successor, review completed and prior experiments, compare plausible explanations
+and candidate tests, and record the selected hypothesis, controls, endpoints,
+metrics, budgets and outcome branches. See the
+[scaling and experiment-selection plan](block_size_scaling_plan_2026-12-11.md).
+
+The full-hierarchy latent0.1-versus0.01 study is completed: all18 jobs close and
+controller66620 exits0. Both arms finish1000 updates under the sealed fa4758ae
+source, with identical49747 labels/3420 EOS/8000 draw views, all32 hierarchy
+updates and16 positive latent losses. All six confirmation profiles, all-block
+oracles and the registered comparison are closed. Failures/configurations remain.
+
+| Fixed outcome | Common initial | Latent0.1 | Latent0.01 |
+| --- | ---: | ---: | ---: |
+| Fresh long native8 |457/512|461/512|457/512|
+| Fresh long same-weights causal |511/512|508/512|508/512|
+| Fresh short native8 |187/240|188/240|185/240|
+| Fresh short same-weights causal |211/240|211/240|212/240|
+
+Low-minus-current is−0.78125pp, paired95% case interval[−2.5391,+0.9766]pp.
+All registered retention guards pass, but the+5pp quality criterion fails; no
+winner or seed-replication recommendation follows. One seed per arm and synthetic
+families do not establish broad quality, mechanism or speed. Full short retention
+adds16 explicitly reused code_add roots to the fresh240. Common initial is
+adapted a7cb, not original Qwen; decoding work/architecture paths differ.
+
+Gold-prefix correctness is3388/3394/3390 of3408 positions. All-oracle-exact
+conversation counts55/56/56 match free exact-reference counts. No same-prefix
+prediction mismatch is observed. Current first errors fall in slots5–8 in seven
+of eight reference-failing conversations; partial-tail head geometry differs but
+shows no mismatch. This supports a within-block hypothesis without excluding
+later error propagation. Actual training includes2862/4000 long middle views;
+the earlier diagnostic limitation did not describe the fitting bank.
+Both successful exports and the full-state recovery gate are verified.
+[Final report and figures](block8_latent_weight_results_2026-12-11.md),
+[recovery report](block8_full_state_recovery_results_2026-12-10.md).
+
+The matched position-loss workflow is implemented in the shared
+checkout on exact source5cf3bc75 (169 files), with the complete isolated source
+byte-identical. Both arms retain latent0.1/full32 and matched1000-update exposure.
+Seventy compatibility/gradient checks and34 end-to-end/recovery/monitor tests
+pass; actual tiny-Qwen adapter adoption, candidate Ruff and root Ruff pass.
+The full suite closes1050 passed/four optional skips (5341s); repository Ruff
+and the separate actual tiny-Qwen tensor gate pass. Exact-source acceptance is
+closed. The public controller launches the new15-job workflow at17:15UTC,
+run `20261211-position-loss-r1`. QA, targets and initial assessment close; all384
+common-initial records reproduce prior tokens, physical geometry and scores
+(dev231/256, retention94/128). These are shared panels, not independent evidence.
+All15 position-loss core jobs close: both matched full8B1000-update arms,
+verified inference exports, six fresh native/causal profiles, three64-conversation
+development oracles and the registered comparison. Actual8000 views/49747
+supervised positions/3420 terminal anchors and scheduler exposure match. Both
+successful full optimizer payloads retire after verified export; no hot optimizer
+continuation is claimed.
+
+| Fresh fixed outcome | Common initial | Uniform1000 | Later-slot1000 |
+| --- | ---: | ---: | ---: |
+| Native8 long |460/512|461/512|452/512|
+| Same-backbone causal long |511/512|510/512|508/512|
+| Native8 fresh short |177/240|176/240|176/240|
+| Same-backbone causal fresh short |207/240|206/240|206/240|
+| Native8 long sorting |21/64|25/64|17/64|
+
+The primary weighted-minus-uniform effect is−1.7578pp,95% paired family-stratified
+case interval[−4.1016,+0.3955]pp,14 gains/23 losses (5000 resamples). All five
+registered retention guards pass; the+5pp practical criterion fails, no automatic
+winner or seed replication follows. Native-versus-causal long gaps remain9.57pp
+uniform and10.94pp weighted, with different inference compute/factorization.
+One seed/arm and synthetic families do not establish hierarchy causality,
+semantics, broad quality or speed. Short totals explicitly separate240 fresh and
+16 reused code_add cases. Common initial is adapted a7cb, not original Qwen.
+
+The full independent audit now passes4608 fresh native/causal records,192 oracle
+records and192 paired free development records, all input/model/geometry/EOS
+contracts, summaries and16 paired point/McNemar checks. It reads26.35MB/5056files
+with no new inference or bootstrap resampling. Gold-prefix reference accuracy is
+3385/3387/3381 of3404 positions; oracle-exact/free-reference-exact counts are
+54/56/53 of64. Observed same-prefix mismatches are0/9703 positions; partial40
+terminal views/profile show none. Reference equality is distinct from valid-code
+correctness, and later error propagation remains possible. Late-slot reweighting
+does not resolve this panel's within-block weaknesses.
+[Independent oracle/case audit](block8_position_weight_oracle_audit_2026-12-12.md).
+The mandatory seven-profile structured phase remains incomplete, with 452 admitted
+cases per profile. A December 15 host reboot interrupted profile 2 after 53 saved
+cases. A later recovery was killed by the host OOM killer at15:30 UTC; all53
+cached native files remain unchanged and all three attempts' charges are retained.
+The separately budgeted full-model memory gate now passes: one cached case has
+exact token parity, and the interrupted840-token case completes with21.125GB
+peak reserved CUDA memory and98.511GB minimum available host RAM. The original
+evaluation is resumed on attempt4, carrying every prior charge. It uses expandable
+segments, a56GiB CUDA ceiling, a40GiB cgroup ceiling, no worker swap and an
+independent12GiB host-reserve guard; there is no absolute hour cap.
+The original169-file scientific executor stays frozen; new operational guard code
+is tested separately. These transient services do not automatically resume after
+another host reboot. Original Qwen's452 records pass an independent token, provenance,
+geometry and static-score recount. Original whole-task successes are Sudoku 0/64, graph 0/64,
+maze 0/64 and ConceptARC 0/86. ARC has 13/258 correct individual queries but no
+task with all three correct. Both development copying controls fail, 0/2.
+Decoded examples expose prose/formatting and horizon failures as well as wrong
+constraints and maze alphabet loops. These provisional control-only outcomes do
+not support a hierarchy comparison. No raw score or inference policy is changed;
+all seven profiles must close before a successor or 16-token launch is selected.
+[Original-control audit and interface diagnosis](block8_structured_original_control_2026-12-13.md).
+[Memory failure, validated repair and operating procedure](block8_memory_recovery_2026-12-15.md).
+[Closed language comparison](block8_position_weight_language_results_2026-12-12.md),
+[shared endpoints](block8_position_weight_fixed_endpoints_2026-12-12.md),
+[progress/inspected figures](block8_position_weight_confirmation_progress_2026-12-12.md).
+[Researched conditional options](block8_conditional_objectives_2026-12-12.md) remain
+unselected until the required structured and diagnostic evidence closes.
+[Protocol/implementation](block8_position_weight_pilot.md).
+
+The older167-file full suite closes33 failed/979 passed/four skipped:32 failures
+expose added modules missing from exact resume registration, and one test checks
+Torch in the wrong interpreter. The new loss is separate and historical
+training.py is byte-identical. Explicit module registration/exact successor and
+stronger child-process isolation checks fix these issues without weakening
+unknown/core/diagnostic rejection. All failed/interrupted validation remains.
+
+Fresh-language preparation now closes512 long/240 short plus16 explicitly reused
+code_add holdouts, real tokenization and2560 isolated gold-code checks; no model
+updates. All four structured suites remain mandatory alongside language/
+retention. Earlier actual tokenizer admission excludes five whole ConceptARC
+roots and retains86 test tasks/all258 queries; new endpoint admission is refrozen.
+The public launcher locks the complete core-plus-structured workflow; a real
+three-process software check verifies waiting, unblocked monitoring and no lock
+clearing. Final admission observes213.82GB available against211.65GB for both
+arms, including atomic recoveries, the first retained export and unchanged30GB
+reserve. Additional lossless archival and byte-preserving zero-extent release
+retain all failed/latest checkpoints and immutable outcomes; successful software
+fixtures are archived with full byte/metadata comparison. Real per-arm memory/
+staging admission and measured execution remain authoritative.
+
+User-directed next phases: resolve within-block8, investigate/test any low
+Sudoku/graph/maze/ConceptARC outcomes at8, then establish fresh16 training from
+base Qwen with a fresh8 control and continue measured size scaling. No16 model
+has started. [Scaling sequence](block_size_scaling_plan_2026-12-11.md).
+
+<!-- /current-study-status -->
+
+## Separate structured evaluation workflow requested — 2026-12-10
+
+Agent `/root/structured_evaluation_research` delivers the separate Sudoku, graph,
+maze and pinned real ConceptARC workflow. Parent review passes21 owned-file/167
+source hashes,25 focused tests and focused-Ruff logs, closed preparation/failure
+carry,914 reference records/592 roots,336 train-only records and160 cached official
+tasks. Real root counts are240 train/72 dev/280 test; ConceptARC has all three
+queries per task and four whole held-out groups. Preparation, static validators,
+closed checkpoint profiles, actual-token admission, bounded execution, atomic
+recovery/completion recount, statistics and runnable commands are implemented.
+[Implementation](block8_structured_evaluation_implementation_2026-12-10.md),
+[workflow](block8_structured_evaluation_workflow.md).
+
+Adoption is still gated on full repository pytest/Ruff, actual tiny-Qwen adapter
+tests after GPU idle, actual tokenizer/context/coverage admission, completed fixed
+current/low endpoints and a frozen next protocol before measured8B execution.
+Current fa execution is isolated. Data/scoring are canvas-independent; the actual
+adapter supports physical8/all32 and rejects unsupported larger checkpoints.
+Existing reference models are not project-puzzle-trained, and no new model result,
+broad-language equivalence or hierarchy-causality claim follows from software tests.
+
+The user subsequently makes all four suites standard additional measurements for
+the next and future experiments. Keep selecting the main intervention from the
+accumulated/current results, with language/retention guards; no exclusively puzzle-
+focused or evaluation-only next experiment is required. AGENTS.md and
+`configs/evaluation/research_evaluation_standard_v1.json` record this persistent
+requirement. [Standard](research_evaluation_standard.md). Repeated panels are
+tracking evidence; stronger claims need independent confirmation.
+
+## Controlled seed replication — 2026-12-06
+
+Historical implementation/launch notes; completed validation and results are
+recorded in the current status above.
+
+Implemented a separate finite two-child controller and strict child-plan loader,
+preserving the original workflow's data-seed and default-policy guards. Both
+new pairs permute the same complete paired draw bank, keeping every actual
+position-visit count, while changing only training order/global RNG and the private
+stochastic-rounding seed. Training, hierarchy, optimizer mathematics, teacher,
+codec, objective and fixed endpoint selection remain unchanged. Bootstrap uses
+the original data seed. Previously observed test cases are explicitly labeled
+replication cases, with no pooled independent sample or seed confidence interval.
+
+Four focused software tests pass in952.63 seconds, including bit-exact interrupted
+model/optimizer/global/private-RNG recovery. Two observation/dispatch tests pass;
+an actual frozen-source CLI subprocess fixture completes both children and all
+four tiny training arms. The real metadata-only audit verifies all281058 counted
+position visits, unchanged46843 labels/4313 EOS/8000 native views per arm and
+original data/target/initialization identity. These are software/preparation
+checks, not new training results. Full pytest and a final Ruff check must pass
+before real launch. The initially restricted Bubblewrap-namespace fixture failure
+and its receipt are preserved separately; the pinned namespace test passes with
+the required host permission. The first full-suite invocation reached293 passes
+before a legacy pilot source guard rejected its preparation child: relative
+`PYTHONPATH=src` changed meaning after the child moved to the primary checkout.
+The child correctly recorded the older32632 source while the parent used88232899.
+The failing preparation/two-step/100-step-resume test passes in39.95 seconds with
+an absolute worktree source path; the complete suite is rerunning with that path.
+No model source was changed to address this validation-command error. The failed
+workspace/log/receipts are preserved, with lossless verified archival permitted
+for this task's finished software fixtures. All real outcomes remain in place.
+See [protocol and commands](block8_seed_replication.md).
+
+The corrected full suite subsequently passes828 tests with3 optional CUDA skips
+and3 existing fork warnings in4175.71 seconds, and final Ruff passes. Finished
+software fixture workspaces were losslessly archived and every payload hash
+verified before reclaiming temporary space, including the earlier validation
+failure. Every real scientific outcome remains in place. Fresh meta admission
+passes on Torch2.13.0+cu130/CUDA13.0, GB10:107.007GB declared full training memory
+fits the measured effective capacity. With283.007GB currently free, the fourth
+arm's conservative full-program forecast retains1.176GB beyond two-recovery/
+one-export staging, prior exports, metadata allowance and the50GB reserve.
+This is a current forecast, not a disk reservation; runtime admission is repeated
+for each job. See validation (`docs/block8_seed_replication_validation_2026-12-06.json`, local artifact).
+
+## Controlled long-parameter coverage — 2026-12-05
+
+Implemented a separate paired replay/expanded workflow from the verified650
+parameter export, fresh identical optimizer policy, original frozen targets and
+unchanged full hierarchy. The sampler pairs every short draw and all long family,
+length, block and valid-label/EOS counts. Fixed1000-update endpoints prevent dev
+selection; confirmation is blocked until both finish. Sharded recovery, bounded
+attempts/phase work/storage/writes, isolated reference QA, null selection-loss
+exports and verified successful-optimizer retirement compose shared primitives.
+Real-tokenizer preparation found128 expanded references plus256 dev/256 untouched
+confirmation groups, excluding all1312 earlier parameter groups. Each arm has
+46843 labels,4313 EOS anchors and8000 native views; every expanded position has
+at least two visits. End-to-end integration, exact interrupted model/optimizer/RNG
+replay and evaluation-token isolation have passed. CPU integration found and
+corrected AR weights constructed inside inference mode; earlier unexecuted source
+and failed software logs are preserved. A test export-reader error was corrected
+and the existing isolation-run weights compared exactly. Full pytest passed821
+tests with3 optional CUDA skips and3 warnings in3242.14 seconds; all6 coverage
+tests pass, and Ruff passes. The frozen phase launched at14:06 UTC after
+validation. Real authored-reference QA passed1296 answers and488 functions/3904
+isolated tests. All1296 frozen target tensors/40333 positions passed full
+contract/hash/shape/finiteness/detachment auditing, with original16 scales intact.
+Baseline evaluation completed: prior/common650 score14/256 versus191/256 on long
+dev, and96/128 versus44/128 on short retention. All768 raw cases were audited;
+see the [baseline report](block8_coverage_baseline_2026-12-05.md). Replay training
+started from the exact common650 fingerprint; full admission passed and the first
+step10 full-state recovery committed1388 shards with all8.25B parameters and
+their FP32 optimizer moments. Draw/exposure, finite loss/32-gate gradients and
+recovery metadata/byte lengths passed auditing. A full-8B restore and final arm
+quality are separate uncompleted measurements. Replay reached50/1000 updates;
+all sealed draws,2353 labels,216 EOS anchors and32 finite gate gradients/update
+were audited. The last/label-weighted first50 text CE is0.120699/0.247996;
+development and expanded-arm measurements are pending. Replay subsequently
+reached100, committed the full recovery at100 and resumed training. The100-update
+draw/exposure audit covers4688 labels/432 EOS anchors with all32 gate gradients
+finite; window51–100 text CE is0.056851. At150, all7035 labels/646 anchors and
+finite32-gate gradients pass auditing;101–150 text CE is0.110200 with median
+0.003723. At200, the full recovery committed and training continued; all9401
+labels/855 anchors and finite32-gate gradients passed auditing. Window151–200
+text CE is0.053189. The250-update full-answer check subsequently completed:
+long dev209/256 and code124/128, short retention91/128 and code32/32, all genuine
+EOS. All384 cases and baselines were audited. Copy/JSON declined and sorting
+remains0/32 with genuine content errors; short retention remains five below
+prior direct+500. Training resumed; expanded is queued and no winner is selected.
+Replay300 subsequently committed full recovery300; all14102 labels/1284 anchors
+and finite32-gate gradients passed auditing. Window251–300 text CE is0.021596;
+next full-answer evaluation remains500.
+Replay350 subsequently passed draw/exposure and finite-gradient auditing for
+16409 labels/1505 EOS anchors; window301–350 text CE is0.041233. Recovery300 is
+retained and expanded remains queued.
+Replay400 then committed recovery400 and resumed; all18777 labels/1714 anchors
+and finite32-gate gradients passed auditing. Window351–400 text CE is0.014746;
+next full-answer evaluation remains500.
+Replay450 passed auditing for21101 labels/1935 anchors and finite32-gate
+gradients; window401–450 text CE is0.019780, recovery400 retained.
+The500 check completed with207/256 long,87/128 short and124/128/32/32 code;
+all384 current cases and baselines were audited. Quality is slightly below250
+despite lower sampled training loss. Recovery500 committed and training resumed.
+Both fixed endpoints remain unchanged and expanded is queued. See the
+[half-run report/figure](block8_coverage_replay500_results_2026-12-05.md).
+Replay 550 passed auditing for 25,741 labels, 2,377 EOS anchors and 32 finite
+gate gradients per update. Window 501–550 text CE is 0.019116; recovery 500 is
+retained. The next full-answer check is 750; expanded remains queued.
+Replay 600 and full recovery 600 passed auditing: 28,113 labels, 2,587 EOS
+anchors, 32 finite gate gradients per update and 1,388 recovery shards. Window
+551–600 text CE is 0.013834 and latent loss 0.558312. The full-answer schedule
+and both fixed 1,000-update endpoints are unchanged.
+Replay 650 passed auditing for 30,469 labels, 2,802 EOS anchors and finite
+32-gate gradients. Window 601–650 text CE is 0.003330 and latent loss 0.559865;
+recovery 600 remains available. Next full-answer evaluation: 750.
+Replay 700 and full recovery 700 passed auditing for 32,819 labels, 3,015 EOS
+anchors and 32 finite gate gradients per update. Both fixed endpoints and the
+evaluation schedule remain unchanged; expanded is queued.
+Replay 750 completed its scheduled evaluation: 207/256 long, 125/128 long code,
+88/128 short and 32/32 short code. All current/baseline cases passed raw-output
+and aggregate auditing. Training fit improved without an overall quality gain
+over 250; both endpoints and confirmation remain fixed. Recovery 700 is retained.
+See the [750-step report and figure](block8_coverage_replay750_results_2026-12-05.md).
+Replay 800 and full recovery 800 passed auditing for 37,497 labels, 3,447 EOS
+anchors and 32 finite gate gradients per update. Next complete-answer check is
+the fixed 1,000-update endpoint; expanded is queued.
+Replay 850 passed auditing for 39,839 labels, 3,662 EOS anchors and 32 finite
+gate gradients per update. Window 801–850 text CE is 0.000999 and latent loss
+0.542154; recovery 800 remains available.
+Replay 900 and full recovery 900 passed auditing for 42,175 labels, 3,878 EOS
+anchors and 32 finite gate gradients per update. The final check includes both
+eight committed tokens and physical-eight/commit-one generation; both fixed
+1,000-update endpoints and the pending confirmation comparison are unchanged.
+Replay 950 passed auditing for 44,486 labels, 4,100 EOS anchors and 32 finite
+gate gradients per update; recovery 900 remains available. Final evaluation and
+export, expanded training and the locked comparison remain pending.
+Replay completed 1,000 optimizer updates; all sealed draws, 46,843 labels,
+4,313 EOS anchors, 8,000 native views and finite 32-gate gradients passed audit.
+Final one/eight-token evaluation is running; recovery 900 remains available.
+Final export, expanded training and locked confirmation remain pending.
+Replay is now complete: commit1/commit8 score 233/207 long and 109/90 short.
+All 768 final cases and 768 baseline cases passed auditing. The final full state
+was captured before prescribed optimizer retirement; the independent 329-shard
+export hash and streamed parameter fingerprint match the evaluated model. All
+135 frozen source hashes and closed arm work/write/storage caps passed; no
+failed replay attempt occurred. Expanded training launched December 6 at
+01:05:51 UTC from the same common650 parameters with a fresh optimizer.
+Both final endpoints precede locked confirmation. See the
+[completed control report](block8_coverage_replay1000_results_2026-12-05.md).
+Expanded recovery 10 is committed and audited: 476 labels, 43 EOS anchors,
+32 finite gate gradients per update and all 1,388 full-state shard lengths.
+Actual short/long/EOS exposure matches the replay prefix. First expanded
+complete-answer evaluation remains at 250.
+Expanded 50 passed auditing: 2,353 labels, 216 EOS anchors and finite 32-gate
+gradients. Actual paired draws/exposure match replay through update 50; recovery
+10 is retained. Window 1–50 text CE is 0.401670 and latent loss 0.703425. Expanded
+complete-answer quality remains unmeasured until 250.
+Expanded 100 and full recovery 100 passed auditing: 4,688 labels (1,770 short /
+2,918 long), 432 EOS anchors and 32 finite gate gradients per update. Window
+51–100 text CE is 0.142957 and latent loss 0.676930. Actual exposure matches
+replay; the frozen endpoints and evaluation schedule are unchanged.
+Expanded 150 passed auditing for 7,035 labels, 646 EOS anchors and finite
+32-gate gradients. Window 101–150 text CE is 0.131619 and latent loss 0.649279;
+recovery 100 remains available and complete-answer quality is still pending.
+Expanded 200 and full recovery 200 passed auditing for 9,401 labels (3,565 short /
+5,836 long), 855 EOS anchors and 32 finite gate gradients per update. Window
+151–200 text CE is 0.095524 and latent loss 0.637341. Actual exposure remains
+matched to replay; first complete-answer evaluation is at 250.
+Expanded 250 passed all draw/exposure and 32-gate-gradient checks. Its full
+384-case evaluation and 768 baselines passed hash, decoding, EOS, geometry and
+aggregate audits. Matched replay comparison gains 11 long/loses none and gains
+five short/loses two. Copy is 32/32 and JSON 31/32, while sorting stays 0/32;
+one syntax and two functional code failures persist. All genuine EOS are present.
+These are interim single-seed development results; endpoints and confirmation
+remain unchanged. [Paired 250 report](block8_coverage_expanded250_results_2026-12-06.md).
+Expanded 300 and recovery 300 passed auditing: 14,102 labels (5,344 short /
+8,758 long), 1,284 EOS anchors and finite 32-gate gradients. Window 251–300
+text CE is 0.044975 and latent loss 0.616587; exposure matches replay. Latest
+complete-answer evidence is the 250 check; next is 500.
+Expanded 350 passed auditing for 16,409 labels, 1,505 EOS anchors and finite
+32-gate gradients. Window 301–350 text CE is 0.066179 and latent loss 0.613376;
+recovery 300 is retained. Latest quality remains the 250 evaluation.
+Expanded 400 and recovery 400 passed auditing: 18,777 labels, 1,714 EOS anchors
+and finite 32-gate gradients; exposure matches replay. Window 351–400 text CE
+is 0.032855 and latent loss 0.608947. Latest quality remains 250; next is 500.
+Expanded 450 passed auditing for 21,101 labels, 1,935 EOS anchors and finite
+32-gate gradients, matching replay exposure. Window 401–450 text CE is 0.024600
+and latent loss 0.602241; full recovery 400 remains saved. Quality evidence
+remains the completed 250 evaluation until the scheduled 500 check.
+Expanded 500 passed auditing for 23,413 labels (8,819 short / 14,594 long),
+2,157 EOS anchors and finite 32-gate gradients; exposure matches replay.
+Window 451–500 text CE is 0.027293 and latent loss 0.584128. The scheduled
+384-case evaluation is pending; full recovery 400 remains saved.
+The complete expanded 500 evaluation is now audited: 221/256 long, 126/128
+long code, 93/128 short and 32/32 short code, with genuine EOS on all cases.
+Matched replay scores 207/124/87/32. The development contrast is +5.47pp long
+[3.12, 8.20] and +4.69pp short [0.00, 9.38]; these exclude seed variation and
+do not replace confirmation. Sorting remains 0/32 and expanded changes little
+from 250. The fixed endpoints, data, scorer and optimizer remain unchanged.
+See the [matched 500 report and figure](block8_coverage_expanded500_results_2026-12-06.md).
+Full recovery 500 committed at 06:00 UTC and passed manifest, parameter/moment,
+scheduler/private-RNG and all 1,388 shard-length checks; training continued.
+The original step-500 snapshot with backup 400 is preserved. This metadata
+audit does not claim payload rehashing or a real full-8B restoration.
+The expanded 750 check passed all case/hash/roster/EOS/geometry/aggregate checks:
+222/256 long, 125/128 long code, 95/128 short, 32/32 short code. Copying and
+JSON are 32/32; sorting is 1/32. Versus expanded 500, two long gains are offset
+by a chain-function digit-drop regression, while short gains two sorting cases.
+Full recovery 700 and all 750 draws/32 finite gate gradients passed auditing.
+Fixed endpoints and confirmation remain unchanged.
+[Matched 750 report/figure](block8_coverage_expanded750_results_2026-12-06.md).
+See the [interim report](block8_coverage_replay250_results_2026-12-05.md) and the
+[frozen comparison protocol](block8_coverage_pilot.md).
+
+## Full-eight-token long-answer gate completed — 2026-12-05
+
+Implemented a separate bounded training workflow from direct+500 weights with
+fresh optimizer,16 held-in and16 disjoint dev tasks, all8 physical positions and
+all32 hierarchy updates. Original teacher/codec and loss scales remain frozen;
+all16 cumulative losses stay active. Full sharded recovery preserves scheduler,
+RNG, token/EOS exposures and gate history; successful exports are fully rehashed
+before optimizer retirement. Negative learnability results retain full recovery
+and do not silently extend800 updates. All32 authored answers and16 functions/
+128 isolated tests passed validation. Initial full validation:810 passed,3 skipped,
+Ruff clean. Targets completed; generic storage admission stopped training before
+any update. The failed attempt is preserved. A corrected workflow-specific
+admission reuses shared parameter/memory inventory and checks the actual
+two-recovery/one-export staging policy, all storage caps and50GB free reserve.
+Corrected full regression passed811 tests with3 optional skips and clean Ruff;
+all9 long-gate tests passed. A source/AST audit confirmed the scientific settings,
+corpus and remaining source are unchanged. A separate immutable retry launched
+and completed all32 frozen target parents. All1705 fine-target positions are
+identical to the first run; original scales remain unchanged. Actual full
+training admission passed and the direct+500 parameter fingerprint matches.
+The gate passed at650 after qualifying checks600 and650. Train/dev complete-
+correct is16/16 and14/16 (initial1/16 each); complete-functional code is8/8 each,
+and EOS16/16 each. Dev sorting remains0/2; every other family passes2/2 each.
+The final recovery metadata records `consecutive=2`, `gate_passed=true` and14
+evaluations. All650 draws/exposures and448 raw case identities/EOS/aggregates
+were audited, with all frozen source hashes and completed receipts verified.
+Earlier complete-code successes were unstable, supporting the original consecutive
+check rule. At500, clamp error-block exposure was10/9 visits; further unchanged
+training resolved those failures. The verified329-shard parameter export is retained;
+successful optimizer payloads were retired as prespecified. Subsequent training
+uses a parameter warm start and fresh optimizer, not exact AdamW continuation.
+The export's `selection_loss=0.0` is a legacy format placeholder, not measured
+validation loss; the held-in consecutive rule determined selection. Next-study
+fixed-endpoint exports should use null or a clearly scoped actual measurement.
+See [final report](block8_long8_results_2026-12-05.md),
+closure audit (`docs/block8_long8_final_audit_2026-12-05.json`, local artifact) and
+corrected validation (`docs/block8_long8_retry_validation_2026-12-05.json`, local artifact).
+See [the protocol](block8_long_gate.md).
+
+The next selected study tests expanded long-parameter coverage against replay,
+with the same650 initialization, shared short-task rehearsal and larger fresh
+development/confirmation panels. Implementation/tests/launch are pending under
+the standing experimental goal. [Coverage protocol](block8_coverage_pilot.md).
+
+## Transfer diagnostic completed — 2026-12-05
+
+All four frozen-model jobs and the comparison finished without a failed attempt.
+Direct/curriculum achieved 374/512 each at eight-token commitment on new instances,
+versus 437/450 at width one. Longer-task outcomes were 8/6 of128 at width eight,
+versus 105/109 at width one and 125/128 for original Qwen AR. Correct-prefix
+later-slot errors and post-error prefix deterioration both occur. Cache/observer
+consistency checks passed; no such defect explains the quality gap. The audit
+verified all 2,560 cases and 3,840 outputs. See [the report](block8_transfer_results_2026-12-05.md).
+The next allocation is a full eight-token long-answer learnability gate, followed
+conditionally by broader coherent training coverage. Keep measured outcomes,
+software validation and future hypotheses distinct.
+
+## Frozen transfer/prefix follow-up — 2026-12-05
+
+Implemented a separate inference-only diagnostic for the completed original,
+direct and curriculum exports, plus an original-Qwen AR capability control.
+It uses 512 new shared-family instances and 128 longer/compositional tasks,
+correct-prefix cached proposals and a read-only observer of actual eight-token
+generation. The hierarchy and codec remain unchanged; all native slots/updates
+stay physical and future labels only score returned logits. Candidate functions
+run only in the pinned namespace. Immutable cases permit bounded retry/recovery.
+
+Nine focused software tests passed, including observer neutrality under changed
+reference IDs/length, cached prefix geometry, pointwise teacher alignment,
+complete-case recovery, protected source checks and finite retries. All 640
+authored gold answers were checked independently from their prompts; 192 authored
+functions passed 1,536 isolated tests. Real long references span 37–96 tokens.
+The final full regression passed **802 tests, three skipped**, and Ruff passed.
+Five initial legacy-inventory failures and their log are preserved; the correction
+adds only three explicit paths to the historical inventory constant. All ten
+focused compatibility/tamper checks passed. Real evaluation launched from the
+sealed source with about 99.65 GB CUDA free and is loading the original native
+export. No diagnostic quality result is established yet. See [the protocol](block8_transfer.md),
+validation (`docs/block8_transfer_validation_2026-12-05.json`, local artifact) and
+data audit (`docs/block8_transfer_data_audit_2026-12-05.json`, local artifact).
+
+## Complete-answer comparison finished — 2026-12-04
+
+Both fixed 500-update arms completed. Original/direct/curriculum complete-correct
+counts at width eight were 34/96/91 out of the same 128 synthetic dev tasks;
+width-one counts were 57/115/114. Both adapted exports passed all 32 functions
+and stopped with genuine EOS on all cases at every width. Curriculum did not
+demonstrate an advantage: its width-eight difference was -3.91 percentage points,
+98.333% interval [-8.59, 0.00], Holm p=0.375. Neither equivalence nor a confirmed
+direct advantage is established from one training seed.
+
+All 500 paired draw/label/EOS records matched; native training views differed,
+2,000 versus 3,402. Final case hashes, phase boundaries, finite recorded gradients,
+both complete parameter exports and failed-state preservation were audited.
+Reference-prefix and broader transfer diagnostics are the next evidence-driven
+decision. See [the results](block8_curriculum_results_2026-12-04.md) and
+[consolidated experimental summary](experiment_summary.md).
+
+## Curriculum bookkeeping recovery — 2026-12-04
+
+The original gate attempt stopped after update 99 when an atomic ledger rename
+removed a temporary path between a file-type probe and a size stat. Its full
+step-50 recovery, target cache, immutable configurations, source snapshot and raw
+outcomes remain preserved. Held-in complete correctness reached 16/16 at update
+75, with four passing function tasks; the second consecutive pass was not measured.
+
+The shared live-storage scanner now uses one stat per observed entry, tolerates
+vanished paths and propagates other I/O errors. Source revision registration binds
+the original plan and rejects altered scientific modules/policy. Nine focused
+race/contract tests and an exact frozen-worker checkpoint recovery test passed;
+Ruff is clean. The complete regression passed **790 tests, three skipped**. A
+reviewed source revision was registered without changing 76 protected artifacts.
+The controller resumed from the verified step-50 full recovery on December 4;
+all 49 replayed updates matched their original recorded fields exactly, and the
+full parameter fingerprint at update 75 also matched. The gate passed at update
+100 with 16/16 complete correct answers and 4/4 passing function tasks at both
+75 and 100. Its final state/export and subsequent comparison stages are being
+monitored.
+No held-out performance or completed comparison-arm result is established yet.
+See [the recovery protocol](block8_curriculum.md#operational-recovery-after-an-implementation-correction).
+
+## Complete-answer gate and conditional curriculum — 2026-12-03
+
+Implemented a separate gated training study from original step 20,000: independently
+computed synthetic task answers, frozen causal teacher/codec fine targets, prompt-only
+full-hierarchy training with two-token held-in overfitting, then conditional direct
+eight-token versus two/four/eight-token adaptation. The gate requires 15/16 complete
+correct EOS-terminated answers and all four functions passing isolated tests at two
+consecutive scheduled measurements. Failure leaves comparison arms unlaunched.
+
+The paired arms match absolute supervised positions and EOS anchors while reporting
+different native computation. Dev examples share algorithmic families and support
+only narrow instance/wording generalization. A fixed 128-token complete-answer
+evaluation measures widths one/two/four/eight, paired uncertainty and failure modes.
+Full recovery covers model/optimizer/scheduler/RNG; bounded new-experiment retention
+preserves earlier runs and failed attempt states. Four-hour inactivity, finite
+work/write/storage/log/retry caps and free-space reserve remain enforced.
+
+Complete offline validation passed **780 tests, three skipped**, with Ruff clean.
+All nine new workflow tests passed, including exact lost-update replay across a
+commit-width change, conditional launch, isolated code tests and bounded retention.
+Real launch began at 23:17 UTC from the sealed source and fixed plan, starting
+with frozen targets. All 640 task targets completed, and GPU training advanced
+past update 10. The first full recovery passed read-only verification of all
+1,388 shards (82.5 GB), including model/optimizer/scheduler/RNG metadata. The GPU
+run was not interrupted or reloaded by that audit. Initial two-token held-in
+complete correctness was 5/16, with EOS on all sixteen and no passing code cases.
+No gate pass, successful adaptation or quality improvement has yet been established. See
+[the protocol and operator commands](block8_curriculum.md).
+
+## Intermediate commitment probe — 2026-12-03
+
+Implemented and completed the separate inference-only two/four-token probe for
+original 20k and offline 500, with immutable prior one/eight-token controls on
+64 old development conversations. All eight slots and 32 hierarchy updates remain
+physical. The full regression passed **771 tests, three skipped**, with Ruff clean.
+All five real jobs completed without retries or source corrections, producing
+256 new responses. The artifact/geometry/EOS/ledger audit found no discrepancies.
+
+Two-token long-run counts were 1/64 for both exports, with 6/64 short-period
+repeats and 2/8 Python syntax passes. Four-token counts worsened to 7/11 long runs,
+20/23 periodic repeats and zero syntax passes. One-token controls retain markedly
+better code quality. The two prior one-token cipher functions passed eight isolated
+tests each; all new cipher examples were rejected before execution for invalid
+syntax/incomplete blocks. Gold math coverage is two prompts; broader independent
+labels, isolated code coverage and successful complete-answer block adaptation
+remain gaps. No further training has been launched.
+See [the measured report](block8_commitment_probe_results_2026-12-03.md) and
+[the protocol](block8_commitment_probe.md).
+
+## Frozen conditioning and commitment diagnostics — 2026-12-03
+
+The separate diagnostic workflow is implemented and its tiny integration run completes
+all twelve jobs, including tensor/item recovery and a sealed-source worker.
+Focused component checks passed (53 commitment tests and 28 probability-math tests).
+The complete offline regression suite passed: **747 passed, three skipped**,
+with Ruff clean. Real inference launched at 16:27 UTC on 2026-12-03 using sealed
+source `d3c6df8ccdea328d0467a56664ed488a57b1750e20f5701e15b56539fe5add09`.
+All twelve real jobs completed successfully, producing 384 commitment responses
+and the 63-context teacher audit, with zero optimizer updates and no failed attempts.
+Committing one token reduced long identical-token runs from 30/35/41 of 64
+to zero for all three exports; EOS and syntax improved, while arithmetic agreement,
+completion and other repetition remain limitations. All eight prediction slots and
+32 hierarchy updates remain physical. Artifact hashes, tensors, geometry, EOS and
+ledgers passed the bounded final audit. Independent task gold and isolated code
+tests remain quality-evaluation gaps; block-feedback adaptation remains untested.
+Model-free preparation matched all 64 old development parents and froze 32 audit
+groups with 63 deduplicated contexts. The native canvas stays eight positions
+with all 32 updates under both commitment widths.
+See [the measured results and next decision](block8_mechanism_results_2026-12-03.md)
+and [the protocol and commands](block8_mechanism_diagnostics.md).
+
+## Separate expanded development evaluation — 2026-12-02
+
+A separate evaluation-only runner preserves the active pilot's sealed 64-case
+contract. Its frozen development panel has 768 distinct conversations, 256 per
+domain, with 207 scalar-reference-agreement and 174 Python-syntax cases. It
+preserves all 32 native refinements, prompt-only generation, genuine EOS and
+reference-prefix slot records, atomic case recovery, kernel writer locks, finite
+model/aggregate budgets and four-hour inactivity supervision. Paired analysis
+uses shared stratified conversation resamples, two declared primary contrasts,
+exact McNemar/Holm calculations and conservative zero-discordance bounds.
+
+Root review and the complete offline CPU suite passed: **660 passed, three
+skipped**, with Ruff clean on source `01975219a5db6d91fde8cead4bca4779fe065b2fc877833b02251fec6f99eae6`.
+An independent review found a partial-startup accounting cleanup gap; the fix and
+five fault-injection regressions passed before the final full suite. If terminal
+receipt capacity cannot be admitted, the runner preserves charges/attempts and
+reports the missing receipt without bypassing exhausted caps.
+
+The user authorized real evaluation after both final 500-update exports and the
+current pilot complete. The separate three-model run completed all 2,304 outputs
+and the 10,000-resample comparison on 2026-12-03, with one successful attempt per
+worker and no audit discrepancies. Long-run rates were 60.3% original, 52.9%
+offline and 72.1% on-policy; EOS rates were 24.5%, 35.8% and 17.8%. Offline is an
+operational candidate; useful general task quality remains unresolved. Independent math
+gold, trusted functional tests and instruction rubrics remain readiness gaps for
+semantic-quality claims; reference agreement and AST syntax do not supply them.
+See [the measured results and recommendations](block8_expanded_eval_results_2026-12-03.md),
+[the protocol](block8_expanded_eval_protocol_2026-12-02.md) and
+`runs/block8_eval_preparation/20261202/protocol/root_validation.json`.
+
+## Overfit-gated hierarchy OPD pilot — 2026-12-01
+
+A separate implementation adds held-in block learnability checks, matched genuine
+EOS anchors and full-vocabulary offline versus refreshed on-policy teacher
+supervision while preserving the eight-token native hierarchy. Student rollout,
+frozen teacher/codec scoring and full-optimizer training run in separate
+processes, with an explicit maximum 25-update policy lag. The full CPU suite passed
+(644 passed, three skipped after checkpoint-memory and viewer corrections),
+along with Ruff and independent teacher/state target alignment checks. The real
+held-in gate passed at updates 100 and 125. At 125, all 185 reference tokens and
+32 complete blocks were correct, with mean CE 0.003251 and correct EOS positions
+on all sixteen terminal views. Both pilot arms still initialize from original
+step 20,000. Both arms have completed 500 optimizer updates, with 8,000 matched
+parent/role draws and 2,000 genuine terminal anchors each. All final evaluations,
+exports and comparison completed. Long-run outputs on the same 64-case panel
+increased from 30 initially to 35 offline and 42 on-policy; EOS stops were 25
+initially, 26 offline and 12 on-policy. Scalar agreement stayed 0/15 and syntax
+stayed 0/8. Held-in memorization does not establish generalization or complete-answer
+quality. See [the measured results](block8_opd_results_2026-12-02.md) and the bounded
+training-record audit in
+`docs/block8_opd_training_observations_2026-12-02.json`.
+See [the workflow contract](block8_opd.md).
+
+## Two-arm warm-start training pilot — 2026-11-30
+
+The pilot implementation prepares matched screened original/teacher answers,
+reuses the frozen codec and unchanged targets, and initializes both full-backbone
+arms from the same parent generator weights with fresh optimizers. It adds
+generation-based development reports, common relative-offset sampling, complete
+recovery, immutable executor snapshots, finite ledgers, progress-based supervision
+and step/ETA monitoring. Training uses all 32 native updates and keeps frozen
+supervision outside the prompt-only forward API.
+
+The stable pilot source passed the full CPU suite (631 passed, three skipped)
+and Ruff. Both real 500-update arms and their final 64-prompt evaluations completed
+on 2026-12-01, with no training-stage failures. All 2,048 prepared target tensors
+passed the data audit, including bit-identical original control targets. Neither
+arm improved scalar reference agreement (0/15); long identical-token-run outputs
+changed from 30/64 initially to 27/64 for control and 44/64 for distilled. The
+distilled final model also worsened reference CE and EOS completion. These are
+limited pilot observations, not demonstrated general quality or speed gains.
+
+See [the measured results](block8_two_arm_pilot_results_2026-12-01.md),
+the validation receipt (`docs/block8_two_arm_pilot_validation_2026-11-30.json`, local artifact) and
+[the pilot contract](block8_two_arm_pilot.md).
+
+## Hierarchy contribution ablation — 2026-11-30
+
+The inference-only experiment has four predeclared conditions and 48 development
+cases, including the preceding diagnostic's twelve cases. Intervention hooks
+discard selected additions after computation, preserving all 32 physical updates
+and position geometry. Focused tensor and compatibility regressions passed with
+22 cases. The first design passed the full offline CPU suite with 619 cases and
+three optional CUDA skips before launch. A redundant combined late intervention
+was identified and its partial attempt was interrupted after 16 completed cases,
+with all artifacts and executor code preserved. The corrected compact-only
+condition retains backbone additions so effects can reach the output. Its
+focused regressions passed with 22 cases, and its full offline CPU suite passed
+with **619 tests and three optional CUDA skips**. Ruff and whitespace checks
+passed. The corrected real BF16 GPU run completed all 48 examples and four
+conditions with 5,515 charged calls in 577.09 seconds. All 32 updates executed,
+parameter versions/storage remained unchanged, and all twelve intact anchor
+outputs reproduced the preceding diagnostic exactly.
+
+Suppressing late backbone additions changed mean parent reference CE by +0.000849
+(exploratory 95% interval spanning zero); late compact-only suppression changed
+it by +0.001492. Early backbone suppression had a larger +0.025763 effect. Both
+late conditions retain severe generation repetition. General semantic quality
+and what retraining could achieve remain unmeasured. Small current suppression
+effects do not establish that levels are unnecessary during learning.
+See [the design and corrected observations](block8_hierarchy_ablation.md).
+
+## Trained Block8 inference diagnostic — 2026-11-30
+
+The completed 20,000-step generator was measured on twelve stratified development
+examples in BF16 on NVIDIA GB10. Both the primary diagnostic and matched uncached
+control completed successfully, with 711 charged model calls across the shared
+finite phase. Severe repetition persisted without KV reuse. On 44 complete
+correct-prefix blocks, slot accuracy declined from 68.2% at position one to 27.3%
+at position eight. Correct-prefix terminal probes predicted EOS at its true
+position in 11/12 cases. All 32 hierarchy updates executed; later bridge RMS
+relative to hidden RMS was much smaller than early contributions.
+
+General semantic quality, causation of repetition, and the value of any proposed
+adaptation changes remain unestablished. Numerical differences between cached
+and full-context inference can change near-tied greedy predictions. Preserved raw
+measurements and the matched uncached control distinguish that issue from the
+continuing generation collapse. See [the experiment design and observations](block8_inference_experiment.md).
+
+The diagnostic has regression coverage for full tensors, all hierarchy updates,
+cache reconstruction, true-length scoring, genuine EOS at every slot, immutable
+inputs, failed-attempt preservation, aggregate retries and historical producer
+compatibility.
+The complete offline CPU suite passed with **602 tests and three optional CUDA
+skips**; Ruff and whitespace checks passed. Tests requiring local sockets ran
+outside the restricted sandbox. The real GPU inference measurements above remain
+separate from software-fixture validation.
+
 ## Block8 restart from a different terminal directory — 2026-11-18
 
 The real target cache completed with 219,014 train/dev tensors. Generator training
@@ -439,3 +1158,201 @@ complete offline suite; **two tiny CUDA tests passed** separately. Focused CPU
 fixtures passed (28), as did lint, wheel, offline plan and 36 shell syntax checks.
 The [new receipt](hierarchical_block8_validation_2026-11-09.json) applies to this
 hierarchical replacement; the older custom-baseline receipt remains historical.
+
+
+### 2026-12-08 — last expanded arm250 audited; continuation running
+
+The original controller continues seed20261208 expanded after the250 evaluation.
+Independent case/aggregate, numeric-content, paired-development and full actual
+250-prefix checks pass. Expanded/replay:221/184 long,126/107 code,0/0 sorting,
+96/88 short,384/384 EOS each;37 net long gains and eight short. The larger early
+contrast mainly reflects the weaker replay prefix, which subsequently recovered
+to208 at1,000. Actual within-pair budgets match11,690 labels/1,075 EOS/2,000 views
+and all32 finite gradients/update. Recovery200 is committed. No training code,
+source/configuration or outcome was altered. Bounded read-only prefix/snapshot
+helpers were added; enclosing-program aggregation has six passing synthetic
+bookkeeping tests and Ruff, but its actual final closure remains pending.
+[Report](block8_seed20261208_expanded250_results_2026-12-08.md). Three arms remain completed/audited, the fourth is running;
+its endpoint, frozen panels and overall gate are incomplete.
+
+
+### 2026-12-08 — last arm500 audited; fixed continuation retained
+
+Expanded/replay500:219/205 long,126/123 code,0/0 sorting,92/89 short,
+EOS384/383. Both actual500 prefixes, all expanded cases/strict aggregates,
+numeric content, paired development and250→500 case changes pass independent
+checks. Expanded loses two long/four short cases net since250; the long paired
+effect narrows37→14 primarily as replay recovers. Preserve all failures and
+the fixed1,000 endpoint. Checkpoint500 is being written at the observation;
+recovery400 remains committed. The source/model configuration is unchanged.
+A draft report assertion incorrectly assumed replayEOS384; it was rejected,
+corrected to audited383 before publication, and its draft/failure are preserved
+under validation. No research outcome or model attempt was changed.
+[Report](block8_seed20261208_expanded500_results_2026-12-08.md); three completed arms plus the running fourth still leave
+the final paired test and enclosing gate pending.
+
+
+### 2026-12-08 — last expanded750 audited; final quarter running
+
+The original controller continues the last arm after its750 evaluation.
+Expanded/replay:219/205 long,125/123 code,1/0 sorting,94/90 short and
+EOS384/383. Expanded's long plateau includes two gains/two losses since500;
+short recovers two cases without losses. All current case/aggregate/content,
+paired and same-case trajectory audits pass, as do both actual750 draw prefixes
+and32 finite gradients/update. Recovery700 is committed. The source, frozen
+configurations and1,000 endpoint remain unchanged. The earlier250 record is
+an evaluation observation, not a selected/exported250 parameter checkpoint.
+The fourth arm's final policies/export, frozen paired test and enclosing
+three-pair gate remain pending. [Report](block8_seed20261208_expanded750_results_2026-12-08.md).
+
+
+### 2026-12-08 — seed program closed; four-mode diagnosis selected
+
+Independent second-pair and enclosing-program audits pass after all20 jobs and
+four1,000-update arms complete, with zero failed model attempts. Actual paired
+effects+5.47/+7.81/+5.86pp give mean+6.38pp and pass the registered gate. All
+actual draws/exposures/32 gradients, final live recovery descriptors/lengths,
+export hashes/tokenizers/fingerprints and source/finite caps pass. Controller
+and monitor exit0; no model process remains. No new real8B restore or independent
+hash reread of every recovery payload is claimed.
+
+Full8 quality remains blocked by recurring sorting/clamp failures and the26-case
+long dev commitment gap in every expanded endpoint. The next selected study
+compares native8, native1, adapted causal AR and original AR on768 held-in/fresh
+conversations in512 logical groups. Fixed reference export, strict format/EOS, isolated code scoring,
+no future-label API leakage, parity gates and finite preparation/model budgets
+are specified in the [protocol](block8_commitment_diagnostic.md). Implementation,
+full pytest/Ruff and launch are pending. This selection does not mark the
+ongoing reliable-model objective complete. [Results](block8_seed_replication_results_2026-12-08.md).
+
+### 2026-12-08 — diagnostic preparation implemented; validation underway
+
+`commitment_data.py` implements exact held-in selection, deterministic first-eligible
+fresh parameters, paired authored wording, conservative semantic exclusion and
+strict reconstruction/token/EOS/group checks. All24 focused software data tests
+pass. `commitment_preparation.py` adds a separate two-attempt preparation phase,
+persistent finite work/storage/write/inventory-read budgets, pinned isolated
+gold-function checks and failed/interrupted publication recovery. End-to-end CPU
+integration and old-workflow resume tests are running. The diagnostic model
+executor, cache/position preflight, four-mode results and grouped statistics still
+need implementation and validation. Full pytest/Ruff and actual model launch
+remain pending; no training/inference model was started by these changes.
+
+The real preparation has now completed on its first attempt:768 conversations,
+512 groups,224 distinct gold functions/1,792 isolated tests, nine inventoried
+manifests/1,952 exclusion keys, maximum prompt130/reference96 tokens. Non-time
+caps close with2,691 work,112,800 source/70,232 answer positions,21.31MB conservative
+inventory reads and5.33MB logical writes. The exact128 held-in draw-bank IDs and
+paired fresh groups pass a separate data audit. Its first read-accounting draft
+is preserved;v2 includes the hashing-read allowance below64MiB.
+
+Actual tiny-tensor probes test physical8/all32 updates, stride1 proposal offsets,
+no future-reference effect on generation, actual first-decoder-layer traversal
+counts, cached/uncached native and causal cache parity, masks/positions, causal
+P-1+j alignment and genuine tail masks. Full pytest is running from source0087ffa2;
+Ruff passes. Model executor/statistical implementation, final source seal and
+actual Spark parity/inference launch remain outstanding. Prepared-data evidence:
+`runs/block8_commitment_diagnostic/20261208-four-mode-r1/validation/prepared-data-audit-v2.json`.
+
+### 2026-12-08 — full diagnostic executor/analysis implemented and sealed
+
+Sourceecebcdaa adds `commitment_study.py`, `commitment_evaluation.py` and
+`commitment_statistics.py`, plus the composing CLI. All96 native/adapted/original
+cache/position gates precede the3,072 study outcomes. The same adapted backbone
+provides the causal control; all native proposals retain physical8/all32. One
+model is resident at a time, actual decoder traversals are charged before work,
+and fixed case contracts preserve data/source/weight/library/mode identity across
+resume. Strict scoring, structural diagnostics, true-length slot statistics and
+16 group-paired contrasts are implemented without a new training objective.
+
+Eleven focused tests pass, including all four actual tiny-model modes, interruption
+before publication, exact reused-case hashes, retained failed call charges,
+one-model residency, frozen CLI dispatch, library/plan tampering and log caps.
+Ruff passes. The885-test full suite is running on this exact source. The earlier
+0087ffa2 partial full-suite run was intentionally stopped before source replacement;
+its log and interrupted fixture failure are retained and no full pass is claimed.
+The real sealed plan exists; real model execution/parity remains gated on the
+final full regression. Read-only GPU inventory showed only the remote-desktop
+daemon, not another training run; memory and numerical admission still require
+the actual model preflight. Evidence lives under the new study's `validation`.
+
+### 2026-12-08 — full software pass; actual GPU numerical blocker measured
+
+The final source passed882 tests, three optional CUDA skips, three existing fork
+warnings and Ruff. GB10 CUDA13.0/Torch2.13 inventory succeeded. The initial
+CPU-hidden plan's runtime-report hash differed only by GPU diagnostic lines;
+its launch was rejected before model work. Preserve it and use the GPU-visible
+`20261208-four-mode-r2` successor, carrying the original metadata attempts/charges
+and all unchanged scientific inputs/caps.
+
+That actual GPU attempt loaded16,501,200,960 parameter bytes with the expected
+fingerprint, then failed the first strict cached/full BF16 raw-logit check.
+Geometry, finite values,36 layers and32 updates passed; maxerror0.3125,
+outside2.56358%, argmax0/8. The run is terminal failed with three forwards and
+zero full-answer outputs; it is not still running. One main model attempt remains.
+No code, tolerance or outcome was changed to bypass the gate. A separate bounded
+three-prefix/four-policy numerical calibration is selected; its implementation,
+tests and launch are next. [Report](block8_gpu_preflight_2026-12-08.md).
+
+
+## Coverage scaling implementation — 2026-12-09
+
+Separate data/policy modules and exactly paired nested128/512 sampling are
+implemented.15 new data tests and63 focused data/inventory/legacy-resume checks
+pass, with Ruff. Every broader long-token position must be visited once; shared
+short draws and per-view long family/start/true-length/EOS exposures match.
+Scoped source audit verifies no model/training/inference/checkpoint changes yet.
+Full regression, study/CLI/preparation/training/evaluation/recovery integration,
+finite enclosing contracts and real admission/launch remain pending. Prior full
+recovery82.5GB and current free213.8GB require a feasible replacement/export
+staging plan; the earlier BF16 cache failure also requires an explicit tested
+quality-evaluation path. No model work is running for this next pilot.
+
+State: `runs/block8_coverage_scaling/20261209-coverage512-r1/implementation-state.json`.
+
+
+## Coverage scaling full workflow validation — 2026-12-09
+
+The separate CLI and authoring/QA/targets/initial/two-arm/locked-confirmation/
+causal-control/comparison workflow are implemented at sourcece8373ec. Shared
+training accepts explicit nested memberships and a prospective admission profile;
+old workflows retain their defaults. Prompt and answer lengths, all per-view
+label/EOS and native/causal source positions match. Uncached full-context BF16
+math-SDPA evaluation preserves physical8/all32; prior BF16 cache failures remain.
+The prospective30GB floor and max(two recoveries,recovery+export) staging are
+separate from old immutable resource policies. Closed receipts gate progression.
+
+Two preliminary58-check end-to-end runs and the final30 data/inference/admission
+units pass, including actual BF16 tensors and tensor-exact software recovery.
+Ruff and CLI help pass. The required full suite is running on frozen source,
+actual session85948; no successful terminal result is claimed. No real data
+preparation or model work has started. Continue from the implementation state;
+full validation and actual resource admission must precede launch.
+
+## Latent-weight pilot implementation — 2026-12-10
+
+The fixed-weight objective diagnostic is completed and independently audited;
+source7f35c7ad passed945 tests/3 optional skips and Ruff before its actual8B run.
+The separate successor launcher, grouped new data, exact matched draw/cache reuse,
+full optimizer save/fresh-process restore gate, successful transient retirement,
+fixed objective arms, native/causal controls, all-block development oracles and
+paired analysis are implemented. Additive legacy-resume registration and negative
+source-edit tests include all four new modules. Focused software validation is
+running; full regression and real launch remain pending. First focused failure
+was the outer sandbox blocking Bubblewrap's network namespace; host-side CPU
+validation preserves the pinned isolated harness and the failed attempt.
+
+Lossless cold archives of three superseded completed checkpoints recovered39.77GB;
+all latest500-step payload lengths and original manifest hashes pass metadata
+closure. About218.36GB is free before full validation, against211.59GB initial
+pilot forecast; admission must repeat. Restore instructions use the absolute
+interpreter in `runs/storage_maintenance/20261210/README.md`. Failed scientific
+payloads remain ineligible. No actual8B optimizer restore or new quality result
+yet exists. Standing experimental goal remains active.
+
+Focused validation subsequently passed47 checks plus four additional BF16/
+corruption/partial-retirement/receipt safety checks; Ruff passes. Full regression
+is running on unchanged sourceb702bb99 (actual session3754). Read-only real
+preflight verifies a7cb initialization,1,664 cached records and identical1,000
+update banks covering all512 long problems. Real pilot preparation/model work
+has not launched. Continue from `runs/block8_latent_weight/implementation-state.json`.

@@ -15,6 +15,31 @@ PREDECESSOR_FILES = {
     "block8/targets.py": "f9509a9fecc367c5d82950102e62b9cb191dcbad90512f4b7d6be55ec8ba8be9",
     "teacher/model.py": "5119fc2108d609bb2f7bf7976cb31cb48cb45cbd2809017265533030a13e04e9",
 }
+DIAGNOSTIC_PARENT_IMPLEMENTATION = "32632b1fabb2cfaf5d9951b46d5f6c2176bcf8c53490e7b4b805aefb251f97c7"
+DIAGNOSTIC_PARENT_RUNTIME = "009e9bdcfd36fc07b9aa5edba63506481ab452a6cb5b3afe944435269e0f2a4b"
+ABLATION_PARENT_IMPLEMENTATION = "dd336c17990c1c5febabac8be5c27eebc13c776bb18fc5a2dab3b446db14e923"
+ABLATION_PARENT_RUNTIME = "8fa948fda43a118432bbace0de894d62bcebaba52f324095ac01a871f702cb39"
+PILOT_PARENT_IMPLEMENTATION = "900a3f922503df100d51c467b81f6f8d54b17f830b9c621012334674d1e16ddc"
+PILOT_PARENT_RUNTIME = "16ad30c5564e4440a091b8edbf2203f72dc9c5de28f625be252d37877a31b168"
+PILOT_ADDITIONS = {"block8/pilot.py", "block8/pilot_data.py", "block8/pilot_eval.py", "block8/opd.py", "block8/opd_data.py", "block8/opd_training.py", "block8/panel_evaluation.py", "block8/panel_statistics.py", "block8/commitment.py", "block8/mechanism.py", "block8/mechanism_math.py", "block8/commitment_probe.py", "block8/probe_quality.py", "block8/curriculum.py", "block8/curriculum_data.py", "block8/curriculum_training.py", "block8/transfer.py", "block8/transfer_data.py", "block8/transfer_evaluation.py", "block8/long8.py", "block8/long8_training.py", "block8/coverage_data.py", "block8/coverage_study.py", "block8/coverage_evaluation.py", "block8/coverage_training.py", "block8/coverage_seed_study.py"}
+PILOT_ADDITIONS |= {"block8/commitment_data.py", "block8/commitment_preparation.py", "block8/commitment_inference.py"}
+PILOT_ADDITIONS |= {"block8/commitment_statistics.py", "block8/commitment_evaluation.py", "block8/commitment_study.py"}
+PILOT_ADDITIONS |= {"block8/commitment_numerics.py"}
+PILOT_ADDITIONS |= {"block8/coverage_scaling_data.py", "block8/coverage_scaling_policy.py"}
+PILOT_ADDITIONS |= {"block8/coverage_scaling_admission.py", "block8/coverage_scaling_inference.py",
+                    "block8/coverage_scaling_study.py", "block8/coverage_scaling_evaluation.py"}
+PILOT_ADDITIONS |= {"block8/objective_diagnostic.py", "block8/objective_gradients.py"}
+PILOT_ADDITIONS |= {"block8/latent_weight_data.py", "block8/latent_weight_recovery.py",
+                    "block8/latent_weight_evaluation.py", "block8/latent_weight_study.py"}
+PILOT_ADDITIONS |= {"block8/position_objective.py", "block8/position_weight_study.py",
+                    "block8/structured_eval/__init__.py", "block8/structured_eval/acceptance.py",
+                    "block8/structured_eval/acquisition.py", "block8/structured_eval/cli.py",
+                    "block8/structured_eval/data.py", "block8/structured_eval/defaults.py",
+                    "block8/structured_eval/execution.py", "block8/structured_eval/fixtures.py",
+                    "block8/structured_eval/planning.py", "block8/structured_eval/preparation.py",
+                    "block8/structured_eval/profiles.py", "block8/structured_eval/runtime.py",
+                    "block8/structured_eval/scoring.py"}
+PILOT_ADDITIONS |= {"runtime/memory_guard.py"}
 
 
 def checked(ref):
@@ -99,6 +124,8 @@ class Attempt:
 
 
 def charge_write(run, size):
+    if hasattr(run, "charge_logical"):
+        return run.charge_logical(size)
     # Conservative logical SQLite/page/journal charges survive failures and pruning.
     path = run.path / "logical-write-charge"
     writer = run.meter.write_meter
@@ -284,17 +311,33 @@ def compatible_implementation(settings):
     if current == settings["implementation_sha256"]:
         return current
     package = Path(__file__).resolve().parents[1]
+    producer = settings["implementation_sha256"]
+    if producer == PREDECESSOR_IMPLEMENTATION:
+        replacements = PREDECESSOR_FILES
+        omitted = {"block8/cache_recovery.py", "block8/inference_experiment.py", "block8/hierarchy_ablation.py"}
+    elif producer == DIAGNOSTIC_PARENT_IMPLEMENTATION:
+        replacements = {"block8/runtime.py": DIAGNOSTIC_PARENT_RUNTIME}
+        omitted = {"block8/inference_experiment.py", "block8/hierarchy_ablation.py"}
+    elif producer == ABLATION_PARENT_IMPLEMENTATION:
+        replacements = {"block8/runtime.py": ABLATION_PARENT_RUNTIME}
+        omitted = {"block8/hierarchy_ablation.py"}
+    elif producer == PILOT_PARENT_IMPLEMENTATION:
+        replacements = {"block8/runtime.py": PILOT_PARENT_RUNTIME}
+        omitted = set()
+    else:
+        raise ValueError("block8 implementation changed; preserve this experiment and start a fresh one")
+    omitted |= PILOT_ADDITIONS
     predecessor = canonical_hash([
-        (name, PREDECESSOR_FILES[name] if name in PREDECESSOR_FILES else digest(path))
+        (name, replacements[name] if name in replacements else digest(path))
         for path in sorted(package.rglob("*.py"))
-        if (name := path.relative_to(package).as_posix()) != "block8/cache_recovery.py"
+        if (name := path.relative_to(package).as_posix()) not in omitted
     ])
-    if predecessor != PREDECESSOR_IMPLEMENTATION or settings["implementation_sha256"] != predecessor:
+    if predecessor != producer:
         raise ValueError("block8 implementation changed; preserve this experiment and start a fresh one")
     transition = read(package.parents[1] / "configs/recovery/block8_resume_paths_v1.json")
     if transition != dict(
         schema="block8_resume_implementation_transition_v1",
-        predecessor_implementation_sha256=predecessor,
+        predecessor_implementation_sha256=PREDECESSOR_IMPLEMENTATION,
         successor_implementation_sha256=current,
     ):
         raise ValueError("block8 implementation changed beyond the registered resume compatibility update")
