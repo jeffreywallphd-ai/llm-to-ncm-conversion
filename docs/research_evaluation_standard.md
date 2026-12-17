@@ -47,6 +47,16 @@ requirement is `configs/evaluation/research_evaluation_standard_v1.json`.
   issue before the final cross-metric experimental decision. Software fixtures
   and static reference checks cannot stand in for model outcomes.
 
+## Base Qwen control in plans and reports
+
+Include original pinned Qwen3-8B causal as a control alongside experimental
+checkpoints and adapted causal controls. The [baseline register](base_qwen_baseline.md)
+gives its completed puzzle results, relevant historical language and code evidence,
+and a machine-readable record. Show the base row in interim status updates and
+final outcome tables. Reuse an exact closed control contract where available.
+If a panel or inference contract changes, complete the matching base evaluation
+once and carry those results forward.
+
 ## Iteration, reuse and confirmation
 
 Use repeated fixed panels for tracking across experiments. Label them as reused

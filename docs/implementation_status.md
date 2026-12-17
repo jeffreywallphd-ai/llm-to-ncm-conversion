@@ -1,5 +1,9 @@
 # Native implementation status
 
+**Base Qwen3-8B control:** **0/64 Sudoku, 0/64 graph search, 0/64 maze planning, and
+0/86 ConceptARC tasks** on the current 452-case structured panel. Show this row
+in interim updates. [Baseline results and reuse rules](base_qwen_baseline.md).
+
 
 New scientific choices use [Experimental Decision Records (EDRs)](experimental_decision_records/README.md).
 Evidence-linked per-scale recommendations are maintained in the

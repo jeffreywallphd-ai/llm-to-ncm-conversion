@@ -37,6 +37,8 @@ What would cause a broader strategic reassessment:
 - Physical block size, commit size, hierarchy updates and actual inference policy.
 - Grouped train/dev/test roots, data/teacher/codec pins and exposure accounting.
 - Matched controls and any intentionally unmatched work or initialization.
+- Pinned base Qwen causal row, its exact evaluation contract, and its measured,
+  reused, or pending status. Link [the baseline register](../base_qwen_baseline.md).
 - Optimizer, losses, schedule, seeds, fixed endpoint and checkpoint selection rule.
 - Within-block/gold-prefix and complete-answer evaluation, including genuine EOS.
 - Language, code, retention and all four structured suites; root-level statistics.

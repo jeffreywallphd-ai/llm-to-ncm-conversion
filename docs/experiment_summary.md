@@ -1,5 +1,9 @@
 # Experimental results and EDRs
 
+**Base Qwen3-8B control:** **0/64 Sudoku, 0/64 graph search, 0/64 maze planning, and
+0/86 ConceptARC tasks** on the current 452-case structured panel. Show this row
+in interim updates. [Baseline results and reuse rules](base_qwen_baseline.md).
+
 Living record of the hierarchical Block8 research program. Update this file after
 each completed experiment and label interim results explicitly. Detailed reports
 and their immutable manifests remain authoritative; this file does not replace or
@@ -25,7 +29,7 @@ training. [Original control](block8_structured_original_control_2026-12-13.md),
 matched causal audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/common_initial-causal.json`, local artifact),
 uniform native audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/uniform_content_ce-native.json`, local artifact).
 
-| Complete tasks | Original Qwen causal | Common-initial native8 | Common-initial causal | Uniform native8 |
+| Complete tasks | Base Qwen3-8B causal | Common-initial native8 | Common-initial causal | Uniform native8 |
 | --- | ---: | ---: | ---: | ---: |
 | Sudoku | 0/64 | 0/64 | 0/64 | 0/64 |
 | Graph search | 0/64 | 25/64 | 29/64 | 27/64 |

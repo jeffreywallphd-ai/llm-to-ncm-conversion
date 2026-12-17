@@ -3076,3 +3076,12 @@ The corrected verification invokes only the frozen pure configuration constructo
 and verifies no CUDA initialization. Its prospective scope carries all prior
 allocations to38 analyses,3,945,326,592 reserved read bytes and5460 seconds.
 No scientific source, model settings or active-study inputs change.
+
+## 2026-12-17 — Carry the pinned base Qwen comparison into every status report
+
+The current experiment already evaluated original Qwen causal on all 452
+structured cases. Publish the [baseline register](base_qwen_baseline.md) and
+its machine-readable companion so interim status readers can find the same
+verified scores as the final report. Label reused results and measure the
+base control once for each distinct evaluation contract. The active
+structured plan and its approved inputs retain their original bytes.

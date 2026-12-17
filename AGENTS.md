@@ -77,6 +77,15 @@ at every block scale. Separate tested components and warm starts from validated
 fresh recipes; preserve rejected changes and open questions. Final replication
 must not require rerunning the exploratory branches that discovered the recipe.
 
+# Base Qwen reporting
+
+Include the pinned original Qwen causal profile in new evaluation plans and in
+every interim status update and final outcome table. Start with
+`docs/base_qwen_baseline.md` and `configs/evaluation/base_qwen_control_v1.json`.
+Carry forward closed results on identical evaluation contracts and label them
+reused. Measure the base control once for each new contract. Label unmatched
+or still-pending controls explicitly. Keep frozen studies and inputs intact.
+
 # GPU memory safety and recovery
 
 For full GPU experiments on this shared-memory DGX Spark, require an independent

@@ -1,0 +1,83 @@
+{
+  "schema": "ncm_base_qwen_control_v1",
+  "required_in": [
+    "experiment_plans",
+    "interim_status_reports",
+    "final_outcome_tables"
+  ],
+  "model_id": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "thinking": false,
+  "profile": "original-causal",
+  "comparison_policy": {
+    "reuse_when": [
+      "weight_fingerprint",
+      "tokenizer",
+      "admitted_case_roster_and_prompts",
+      "decode_precision_context_and_horizon",
+      "scoring_and_eos"
+    ],
+    "match_result": "reused",
+    "missing_result": "pending",
+    "different_contract": "measure_base_once"
+  },
+  "report": "docs/base_qwen_baseline.md",
+  "structured_baseline": {
+    "status": "completed_and_independently_audited",
+    "experiment": "20261211-position-loss-r1",
+    "plan": {
+      "manifest": "runs/block8_position_weight/20261211-position-loss-r1/structured/planning/plan.json",
+      "sha256": "679e374368eae3ab8af84d9a077e69a1beec79d5ad8aa5e3080cfd11ed3ea6e7"
+    },
+    "audit": {
+      "manifest": "runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/original-causal.json",
+      "sha256": "41df32d721a85af2d19ff5471489e01856a4482e05aab2b1c1acee0820359a74"
+    },
+    "weights_sha256": "840fe2be754ff9be65e8cffd37a59c973b9e54e1074d48793352abb2d01a01c1",
+    "dataset_sha256": "03264afd00df5186349ea40ca0a456c5354218e977268c18ea686968fe914807",
+    "tokenization_sha256": "ac3e9a21287d9f9be8091ae33a67fd9aef2c35252389b1162073bae88ea8f3ba",
+    "inference_policy": "native_and_causal_uncached_math_sdpa_v1",
+    "dtype": "bfloat16",
+    "max_context_tokens": 4096,
+    "genuine_eos_ids": [
+      151645,
+      151643
+    ],
+    "cases": 452,
+    "suites": {
+      "sudoku": {
+        "complete_roots": 0,
+        "roots": 64,
+        "queries": 64,
+        "eos_queries": 11
+      },
+      "graph": {
+        "complete_roots": 0,
+        "roots": 64,
+        "queries": 64,
+        "eos_queries": 0
+      },
+      "maze": {
+        "complete_roots": 0,
+        "roots": 64,
+        "queries": 64,
+        "eos_queries": 0
+      },
+      "conceptarc": {
+        "complete_roots": 0,
+        "roots": 86,
+        "queries": 258,
+        "eos_queries": 258
+      }
+    },
+    "development_format_checks": {
+      "cases": 2,
+      "complete": 0
+    }
+  },
+  "language_and_code": {
+    "historical_report": "docs/block8_commitment_diagnostic_results_2026-12-09.md",
+    "current_position_loss_panel_status": "unmeasured_for_original_qwen"
+  }
+}

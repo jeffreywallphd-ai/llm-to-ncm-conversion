@@ -28,7 +28,9 @@ Every EDR should:
 
 Keep native within-block/gold-prefix and complete free-generation checks,
 language/code/retention, Sudoku, graph search, maze planning and ConceptARC in the
-measurement plan. Separate software/resource/format failures from capability.
+measurement plan. Include the [base Qwen causal row](../base_qwen_baseline.md)
+in interim and final reporting and identify any reused evidence.
+Separate software, resource and format failures from capability.
 Use whole-root comparisons and distinguish case uncertainty from seed variation.
 Respect reused-panel and independent-confirmation limits. A hierarchy-causality
 claim requires a suitable mechanism control.

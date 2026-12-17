@@ -2,6 +2,8 @@
 
 [Consolidated experimental results, interpretations and next decisions](docs/experiment_summary.md)
 track the ongoing Block8 research program, with interim and completed evidence separated.
+See the [base Qwen3-8B baseline](docs/base_qwen_baseline.md) for the control scores
+and the contract used to carry them into subsequent reports.
 The [Experimental Decision Records](docs/experimental_decision_records/README.md)
 link scientific choices to the [per-scale training-recipe ledger](docs/training_recipe_ledger.md).
 
