@@ -1,6 +1,6 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-17. This ledger turns experimental learning into a
+Working notes, updated 2026-12-18. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
@@ -107,7 +107,7 @@ quality/resource evidence before transfer to16.
 | Latent0.01 versus0.1 misses the practical gain; normalized later-slot CE also misses it, with−1.76pp long effect versus uniform. | Retain the reference objective for control; seek the next important bottleneck through an EDR rather than repeating a coefficient grid. | The reference weights are not proven optimal; position-study structured results remain pending. [Latent](block8_latent_weight_results_2026-12-11.md), [position](block8_position_weight_language_results_2026-12-12.md). |
 | Independent gold-prefix/free-output checks find no same-prefix mismatch, while native8 errors remain. | Keep oracle position and free complete-answer checks. Loss reduction or cache removal alone is insufficient. | No universal architecture ceiling follows. [Audit](block8_position_weight_oracle_audit_2026-12-12.md). |
 | Original Qwen is at whole-root floor on all four strict structured suites; format/EOS problems coexist with wrong solutions. | Separate interface admission from reasoning, include stronger matched/adapted controls where appropriate, and assess low scores at8 before16. | This row records the original-only audit; the full matched comparison remains incomplete. [Audit](block8_structured_original_control_2026-12-13.md). |
-| The adapted checkpoint solves 25/64 graph tasks with native8 and 29/64 with causal decoding. After uniform position training, native8 solves 27/64. All three profiles fail the Sudoku, maze and ConceptARC format checks and both development controls. | Track format validity, genuine EOS and solution correctness in the Block8 recipe. Uniform training raises native8 stopping on maze planning from 18/64 to 63/64 queries. Every maze output still fails its format check. | Four of seven profiles audited. The complete comparison will inform the next repair. [Control comparison](experiment_summary.md#structured-control-comparison). |
+| The common-initial checkpoint solves 25/64 graph tasks with native8 and 29/64 with causal decoding. Uniform training reaches 27/64 and 30/64. Every adapted profile fails the Sudoku, maze and ConceptARC format checks and both development controls. | Retain separate format, EOS and solution metrics. Uniform causal reaches EOS in all 258 ConceptARC queries while all fail the output format check. | Five of seven profiles audited. The remaining matched results will inform the next repair. [Control comparison](experiment_summary.md#structured-control-comparison). |
 
 ## Efficient replication and operational requirements
 

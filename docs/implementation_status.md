@@ -11,11 +11,12 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-Four of seven structured profiles have passed independent audits as of
-2026-12-17. Native8 solves 25/64 graph tasks at the common initial checkpoint
-and 27/64 after uniform position training. All four profiles score zero complete
-Sudoku, maze planning, and ConceptARC tasks. The uniform position training arm
-is running its causal evaluation. [Control comparison and provenance](experiment_summary.md#structured-control-comparison).
+Five of seven structured profiles have passed independent audits as of
+2026-12-18. Uniform position training scores 27/64 graph tasks with native8 and
+30/64 with causal decoding, compared with 25/64 and 29/64 at common initial.
+Base Qwen scores 0/64 graph tasks. All five profiles score zero complete Sudoku,
+maze planning, and ConceptARC tasks. The later-slot native evaluation is running.
+[Control comparison and provenance](experiment_summary.md#structured-control-comparison).
 
 User direction updated2026-12-15: establish a viable hierarchical8-token model
 across within-block, language/code/retention and all four structured suites, then
