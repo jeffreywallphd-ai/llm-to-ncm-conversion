@@ -11,11 +11,12 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-Five of seven structured profiles have passed independent audits as of
-2026-12-18. Uniform position training scores 27/64 graph tasks with native8 and
-30/64 with causal decoding, compared with 25/64 and 29/64 at common initial.
-Base Qwen scores 0/64 graph tasks. All five profiles score zero complete Sudoku,
-maze planning, and ConceptARC tasks. The later-slot native evaluation is running.
+Six of seven structured profiles have passed independent audits as of
+2026-12-18. Uniform training scores 27/64 graph tasks with native8 and 30/64
+with causal decoding. Later-slot native8 scores 25/64, tying common-initial
+native8. Base Qwen completes 0/64 graph tasks. All six profiles score zero
+complete Sudoku, maze and ConceptARC tasks. The last profile is evaluating
+later-slot causal decoding.
 [Control comparison and provenance](experiment_summary.md#structured-control-comparison).
 
 User direction updated2026-12-15: establish a viable hierarchical8-token model

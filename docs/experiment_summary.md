@@ -21,42 +21,48 @@ Evidence-linked per-scale recommendations are maintained in the
 
 ## Structured control comparison
 
-On 2026-12-18, five of seven profiles had passed independent audits of all 452
+On 2026-12-18, six of seven profiles had passed independent audits of all 452
 cases per profile. The common-initial pair shares the adapted checkpoint.
-The uniform pair shares the checkpoint after uniform position training. All
-five profiles use the same case roster. The later-slot native profile is
+The uniform pair shares the checkpoint after uniform position training. The
+same case roster applies to all six profiles. The later-slot causal profile is
 running. [Original control](block8_structured_original_control_2026-12-13.md),
 [common native audit](block8_structured_common_initial_2026-12-15.md),
 matched causal audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/common_initial-causal.json`, local artifact),
 uniform native audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/uniform_content_ce-native.json`, local artifact),
-uniform causal audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/uniform_content_ce-causal.json`, local artifact).
+uniform causal audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/uniform_content_ce-causal.json`, local artifact),
+later-slot native audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/normalized_later_slot_ce-native.json`, local artifact).
 
-| Complete tasks | Base Qwen3-8B causal | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Sudoku | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
-| Graph search | 0/64 | 25/64 | 29/64 | 27/64 | 30/64 |
-| Maze planning | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
-| ConceptARC | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 |
-| Development format controls | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 |
+| Complete tasks | Base Qwen3-8B causal | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal | Later-slot native8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sudoku | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
+| Graph search | 0/64 | 25/64 | 29/64 | 27/64 | 30/64 | 25/64 |
+| Maze planning | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
+| ConceptARC | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 |
+| Development format controls | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 |
 
 The common-initial modes both solved 21 graph tasks. Four succeeded only with
 native8 and eight only with causal decoding. After uniform training, the two
 modes both solved 22 graph tasks. Five succeeded only with native8 and eight
-only with causal decoding. Uniform training adds three graph successes and
-loses one in native8, and adds three and loses two in causal mode, relative to
-the corresponding common-initial profiles.
+only with causal decoding. Relative to common initial, uniform training adds
+three graph successes and loses one in native8, and adds three and loses two
+in causal mode.
 
-| Genuine EOS by query | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal |
-| --- | ---: | ---: | ---: | ---: |
-| Sudoku | 23/64 | 54/64 | 40/64 | 58/64 |
-| Maze planning | 18/64 | 36/64 | 63/64 | 48/64 |
-| ConceptARC | 120/258 | 258/258 | 205/258 | 258/258 |
+Later-slot native8 solves 23 of the same graph tasks as uniform native8.
+It solves two additional tasks and loses four uniform successes. Its net
+result ties the common-initial native8 count, with three gains and three
+losses. The graph scorer finds 10 format failures after later-slot training
+and four after uniform training. All 64 graph answers end with genuine EOS
+in both native profiles.
 
-All four adapted profiles fail every format check on Sudoku, maze and ConceptARC.
-Uniform causal reaches genuine EOS on all ConceptARC queries and 48/64 maze
-queries. The format failures persist. The results support tracking format,
-stopping, and solution correctness separately. Both later-slot results
-remain pending.
+| Genuine EOS by query | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal | Later-slot native8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sudoku | 23/64 | 54/64 | 40/64 | 58/64 | 43/64 |
+| Maze planning | 18/64 | 36/64 | 63/64 | 48/64 | 46/64 |
+| ConceptARC | 120/258 | 258/258 | 205/258 | 258/258 | 219/258 |
+
+All five adapted profiles fail every format check on Sudoku, maze and ConceptARC.
+The stopping counts support tracking format, EOS, and solution quality separately.
+The final later-slot causal result remains pending.
 
 ## Program status
 
