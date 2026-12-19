@@ -15,6 +15,7 @@ def test_actual_qwen_export_original_native_and_causal_adapter_tensors(block8_fi
     from ncm_lab.block8.curriculum_training import model_fingerprint
     from ncm_lab.block8.structured_eval.profiles import RealBackend
     from ncm_lab.block8.structured_eval.runtime import canonical, checked, reference, write
+    from ncm_lab.block8.structured_eval.serialization_execution import gold_prefix
     from ncm_lab.block8.training import load_export
     from ncm_lab.block8.workflow import run_workflow
     from ncm_lab.runtime.io import read
@@ -72,6 +73,17 @@ def test_actual_qwen_export_original_native_and_causal_adapter_tensors(block8_fi
             assert generated["actual_first_layer_query_positions"] > 0
             assert work.used["model_calls"] == (2 if mode == "native" else 16)
             assert all(p.grad is None and not p.requires_grad for p in backend.model.parameters())
+            if mode == "native":
+                prefixes = []
+                trace = backend.model.register_forward_pre_hook(lambda _model, args: prefixes.append(args[0].tolist()[0]))
+                try:
+                    measured = gold_prefix(backend, dict(prompt_ids=[1, 4], answer_ids=[8]*8+[2]), 16, 64)
+                finally:
+                    trace.remove()
+                assert prefixes == [[1, 4], [1, 4]+[8]*8]
+                assert measured["work"]["backbone_calls"] == 2
+                assert measured["work"]["hierarchy_updates"] == 64
+                assert [view["valid_positions"] for view in measured["views"]] == [8, 1]
         finally:
             hook.remove()
             backend.close()

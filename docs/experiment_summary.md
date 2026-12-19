@@ -69,7 +69,17 @@ policy and partitions them from later guarded work. The last causal profile
 used 66,535 backbone calls across 452 cases, with 50,613 of those calls on
 ConceptARC. The audit carries forward the separate closed language, code,
 retention and gold-prefix findings. The independent results review supports
-continued Block8 work. A separate planner is evaluating the next experiment.
+continued Block8 work.
+
+## Block8 answer serialization assay
+
+The guarded assay launched on 2026-12-19 after full validation with 1,075
+passing tests, four skips, Ruff, and the tiny-Qwen tensor check. It compares
+legacy and compact answer formats on the same development roots, with
+disjoint copy and solve controls. The frozen roster contains 720 free
+rollouts and 240 native correct-prefix passes. It includes uniform native8,
+matched causal, and base Qwen causal. New-panel scores are pending.
+[Experimental Decision Record](experimental_decision_records/EDR-0001-block8-answer-serialization.md).
 
 ## Program status
 

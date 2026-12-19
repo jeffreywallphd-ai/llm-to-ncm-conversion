@@ -40,6 +40,10 @@ PILOT_ADDITIONS |= {"block8/position_objective.py", "block8/position_weight_stud
                     "block8/structured_eval/profiles.py", "block8/structured_eval/runtime.py",
                     "block8/structured_eval/scoring.py"}
 PILOT_ADDITIONS |= {"runtime/memory_guard.py"}
+PILOT_ADDITIONS |= {"block8/structured_eval/serialization_data.py",
+                    "block8/structured_eval/serialization_execution.py",
+                    "block8/structured_eval/serialization_plan.py",
+                    "block8/structured_eval/serialization_results.py"}
 
 
 def checked(ref):

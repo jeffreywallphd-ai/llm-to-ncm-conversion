@@ -17,7 +17,10 @@ native8 and 30/64 with causal decoding. Later-slot training scores 25/64 and
 30/64. Base Qwen completes 0/64 graph tasks. All seven profiles score zero
 complete Sudoku, maze and ConceptARC tasks. The guarded evaluation service
 exited successfully. The independent results review supports continued Block8
-work. A separate planner is evaluating the next experiment.
+work. The guarded answer serialization assay is running after its full test
+suite and actual tensor gate passed. The assay retains width eight and the
+same weights while comparing output representations.
+[Experimental Decision Record](experimental_decision_records/EDR-0001-block8-answer-serialization.md).
 [Control comparison and provenance](experiment_summary.md#structured-control-comparison).
 
 User direction updated2026-12-15: establish a viable hierarchical8-token model

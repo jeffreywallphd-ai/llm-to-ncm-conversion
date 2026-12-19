@@ -29,7 +29,13 @@ def validate_body(body, row, profile, plan, cap, fixture, expected_fingerprint=N
     expected = expected_fingerprint or profile.get("fingerprint")
     if expected is not None and body["weights_sha256"] != expected:
         raise ValueError("case weights differ from required fixed endpoint")
-    generated = body["generation"]
+    genuine = validate_generation(body["generation"], profile, plan, cap, fixture)
+    if score(row, body["text"], genuine) != body["score"]:
+        raise ValueError("stored structured score does not recount")
+    return body
+
+
+def validate_generation(generated, profile, plan, cap, fixture):
     tokens, eos = generated["token_ids"], plan["tokenizer"]["eos_ids"]
     if (not isinstance(tokens, list) or not tokens or len(tokens) > cap
             or any(type(t) is not int or t < 0 for t in tokens)):
@@ -63,9 +69,7 @@ def validate_body(body, row, profile, plan, cap, fixture, expected_fingerprint=N
             raise ValueError("finite nonnegative measured work required")
         if key != "elapsed_seconds" and type(generated[key]) is not int:
             raise ValueError("integral measured work counters required")
-    if score(row, body["text"], genuine) != body["score"]:
-        raise ValueError("stored structured score does not recount")
-    return body
+    return genuine
 
 
 def cached(path, contract, row, profile, plan, cap, fixture, budget):

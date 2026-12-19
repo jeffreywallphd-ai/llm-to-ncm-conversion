@@ -101,7 +101,9 @@ def test_compatibility_rejects_an_unregistered_successor(block8_fixture, monkeyp
                                  "structured_eval/execution.py", "structured_eval/fixtures.py",
                                  "structured_eval/planning.py", "structured_eval/preparation.py",
                                  "structured_eval/profiles.py", "structured_eval/runtime.py",
-                                 "structured_eval/scoring.py"])
+                                 "structured_eval/scoring.py", "structured_eval/serialization_data.py",
+                                 "structured_eval/serialization_execution.py", "structured_eval/serialization_plan.py",
+                                 "structured_eval/serialization_results.py"])
 def test_separate_diagnostic_edits_still_require_registered_source(tmp_path,monkeypatch,module):
     package = Path(runtime.__file__).resolve().parents[1]
     copied = tmp_path/"src/ncm_lab"
