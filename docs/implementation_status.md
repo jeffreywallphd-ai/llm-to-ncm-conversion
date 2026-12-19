@@ -11,12 +11,13 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-Six of seven structured profiles have passed independent audits as of
-2026-12-18. Uniform training scores 27/64 graph tasks with native8 and 30/64
-with causal decoding. Later-slot native8 scores 25/64, tying common-initial
-native8. Base Qwen completes 0/64 graph tasks. All six profiles score zero
-complete Sudoku, maze and ConceptARC tasks. The last profile is evaluating
-later-slot causal decoding.
+All seven structured profiles completed on 2026-12-19 and all 3,164 cases
+passed independent audit. Uniform training scores 27/64 graph tasks with
+native8 and 30/64 with causal decoding. Later-slot training scores 25/64 and
+30/64. Base Qwen completes 0/64 graph tasks. All seven profiles score zero
+complete Sudoku, maze and ConceptARC tasks. The guarded evaluation service
+exited successfully. The independent results review supports continued Block8
+work. A separate planner is evaluating the next experiment.
 [Control comparison and provenance](experiment_summary.md#structured-control-comparison).
 
 User direction updated2026-12-15: establish a viable hierarchical8-token model
@@ -104,14 +105,14 @@ terminal views/profile show none. Reference equality is distinct from valid-code
 correctness, and later error propagation remains possible. Late-slot reweighting
 does not resolve this panel's within-block weaknesses.
 [Independent oracle/case audit](block8_position_weight_oracle_audit_2026-12-12.md).
-The mandatory seven-profile structured phase remains incomplete, with 452 admitted
-cases per profile. A December 15 host reboot interrupted profile 2 after 53 saved
+The seven-profile structured phase closed with 452 audited cases per profile.
+A December 15 host reboot interrupted profile 2 after 53 saved
 cases. A later recovery was killed by the host OOM killer at15:30 UTC; all53
 cached native files remain unchanged and all three attempts' charges are retained.
 The separately budgeted full-model memory gate now passes: one cached case has
 exact token parity, and the interrupted840-token case completes with21.125GB
 peak reserved CUDA memory and98.511GB minimum available host RAM. The original
-evaluation is resumed on attempt4, carrying every prior charge. It uses expandable
+evaluation completed on attempt4, carrying every prior charge. That attempt used expandable
 segments, a56GiB CUDA ceiling, a40GiB cgroup ceiling, no worker swap and an
 independent12GiB host-reserve guard; there is no absolute hour cap.
 The original169-file scientific executor stays frozen; new operational guard code
@@ -121,16 +122,15 @@ geometry and static-score recount. Original whole-task successes are Sudoku 0/64
 maze 0/64 and ConceptARC 0/86. ARC has 13/258 correct individual queries but no
 task with all three correct. Both development copying controls fail, 0/2.
 Decoded examples expose prose/formatting and horizon failures as well as wrong
-constraints and maze alphabet loops. These provisional control-only outcomes do
-not support a hierarchy comparison. No raw score or inference policy is changed;
-all seven profiles must close before a successor or 16-token launch is selected.
+constraints and maze alphabet loops. The completed matched outcomes appear in
+the [structured control comparison](experiment_summary.md#structured-control-comparison).
 [Original-control audit and interface diagnosis](block8_structured_original_control_2026-12-13.md).
 [Memory failure, validated repair and operating procedure](block8_memory_recovery_2026-12-15.md).
 [Closed language comparison](block8_position_weight_language_results_2026-12-12.md),
 [shared endpoints](block8_position_weight_fixed_endpoints_2026-12-12.md),
 [progress/inspected figures](block8_position_weight_confirmation_progress_2026-12-12.md).
-[Researched conditional options](block8_conditional_objectives_2026-12-12.md) remain
-unselected until the required structured and diagnostic evidence closes.
+[Researched conditional options](block8_conditional_objectives_2026-12-12.md)
+inform the independent review and successor decision.
 [Protocol/implementation](block8_position_weight_pilot.md).
 
 The older167-file full suite closes33 failed/979 passed/four skipped:32 failures

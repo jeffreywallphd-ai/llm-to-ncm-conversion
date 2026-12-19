@@ -21,48 +21,55 @@ Evidence-linked per-scale recommendations are maintained in the
 
 ## Structured control comparison
 
-On 2026-12-18, six of seven profiles had passed independent audits of all 452
-cases per profile. The common-initial pair shares the adapted checkpoint.
-The uniform pair shares the checkpoint after uniform position training. The
-same case roster applies to all six profiles. The later-slot causal profile is
-running. [Original control](block8_structured_original_control_2026-12-13.md),
+The comparison closed on 2026-12-19. Independent profile audits decoded and scored
+all 3,164 cases. The whole-study audit rehashed those cases, verified the shared
+452-case roster and recomputed nine registered paired contrasts for each suite.
+Each native8/causal pair uses the same adapted checkpoint.
+[Original control](block8_structured_original_control_2026-12-13.md),
 [common native audit](block8_structured_common_initial_2026-12-15.md),
-matched causal audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/common_initial-causal.json`, local artifact),
-uniform native audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/uniform_content_ce-native.json`, local artifact),
-uniform causal audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/uniform_content_ce-causal.json`, local artifact),
-later-slot native audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-audit-r2/receipts/normalized_later_slot_ce-native.json`, local artifact).
+final comparison audit (`runs/block8_position_weight/20261211-position-loss-r1/validation/structured-final-audit-r1/final.json`, local artifact).
 
-| Complete tasks | Base Qwen3-8B causal | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal | Later-slot native8 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Sudoku | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
-| Graph search | 0/64 | 25/64 | 29/64 | 27/64 | 30/64 | 25/64 |
-| Maze planning | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
-| ConceptARC | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 |
-| Development format controls | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 |
+| Complete tasks | Base Qwen3-8B causal | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal | Later-slot native8 | Later-slot causal |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sudoku | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
+| Graph search | 0/64 | 25/64 | 29/64 | 27/64 | 30/64 | 25/64 | 30/64 |
+| Maze planning | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 | 0/64 |
+| ConceptARC | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 | 0/86 |
+| Development format controls | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 |
 
-The common-initial modes both solved 21 graph tasks. Four succeeded only with
-native8 and eight only with causal decoding. After uniform training, the two
-modes both solved 22 graph tasks. Five succeeded only with native8 and eight
-only with causal decoding. Relative to common initial, uniform training adds
-three graph successes and loses one in native8, and adds three and loses two
-in causal mode.
+| Graph search, native8 relative to causal | Native8-only successes | Causal-only successes | Difference | Nominal paired 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Common-initial | 4 | 8 | −6.25 pp | [−15.63, +3.13] pp |
+| Uniform | 5 | 8 | −4.69 pp | [−14.06, +4.69] pp |
+| Later-slot | 5 | 10 | −7.81 pp | [−18.75, +3.13] pp |
 
-Later-slot native8 solves 23 of the same graph tasks as uniform native8.
-It solves two additional tasks and loses four uniform successes. Its net
-result ties the common-initial native8 count, with three gains and three
-losses. The graph scorer finds 10 format failures after later-slot training
-and four after uniform training. All 64 graph answers end with genuine EOS
-in both native profiles.
+Later-slot native8 gains two graph successes and loses four against uniform.
+Each lost success becomes a format error. Native graph format failures
+increase from four to ten. The causal comparison has two gains and two losses.
+All 64 later-slot causal responses finish with genuine EOS and pass the graph
+format check. Thirty-four select the wrong target. A uniform guess between the
+two valid labels with valid stopping would average 32/64 on this panel.
 
-| Genuine EOS by query | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal | Later-slot native8 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Sudoku | 23/64 | 54/64 | 40/64 | 58/64 | 43/64 |
-| Maze planning | 18/64 | 36/64 | 63/64 | 48/64 | 46/64 |
-| ConceptARC | 120/258 | 258/258 | 205/258 | 258/258 | 219/258 |
+| Genuine EOS by query | Base Qwen3-8B causal | Common-initial native8 | Common-initial causal | Uniform native8 | Uniform causal | Later-slot native8 | Later-slot causal |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sudoku | 11/64 | 23/64 | 54/64 | 40/64 | 58/64 | 43/64 | 56/64 |
+| Graph search | 0/64 | 64/64 | 64/64 | 64/64 | 64/64 | 64/64 | 64/64 |
+| Maze planning | 0/64 | 18/64 | 36/64 | 63/64 | 48/64 | 46/64 | 36/64 |
+| ConceptARC | 258/258 | 120/258 | 258/258 | 205/258 | 258/258 | 219/258 | 257/258 |
 
-All five adapted profiles fail every format check on Sudoku, maze and ConceptARC.
-The stopping counts support tracking format, EOS, and solution quality separately.
-The final later-slot causal result remains pending.
+Every query in Sudoku, maze and ConceptARC fails the format check for all six
+adapted profiles. Base Qwen solves 13 individual ConceptARC queries and zero
+whole tasks. The shared floor and failed development controls limit the reasoning
+comparison. The graph gains against base Qwen compare the combined effects of
+checkpoint adaptation and decoding. The intervals reflect paired roots on a
+tracking panel, with one training seed per arm and no multiplicity adjustment.
+
+The final audit preserves 505 cases generated under the original resource
+policy and partitions them from later guarded work. The last causal profile
+used 66,535 backbone calls across 452 cases, with 50,613 of those calls on
+ConceptARC. The audit carries forward the separate closed language, code,
+retention and gold-prefix findings. The independent results review supports
+continued Block8 work. A separate planner is evaluating the next experiment.
 
 ## Program status
 
@@ -151,14 +158,14 @@ terminal views/profile show none. Reference equality is distinct from valid-code
 correctness, and later error propagation remains possible. Late-slot reweighting
 does not resolve this panel's within-block weaknesses.
 [Independent oracle/case audit](block8_position_weight_oracle_audit_2026-12-12.md).
-The mandatory seven-profile structured phase remains incomplete, with 452 admitted
+The seven-profile structured phase closed on December 19 with 452 audited
 cases per profile. A December 15 host reboot interrupted profile 2 after 53 saved
 cases. A later recovery was killed by the host OOM killer at15:30 UTC; all53
 cached native files remain unchanged and all three attempts' charges are retained.
 The separately budgeted full-model memory gate now passes: one cached case has
 exact token parity, and the interrupted840-token case completes with21.125GB
 peak reserved CUDA memory and98.511GB minimum available host RAM. The original
-evaluation is resumed on attempt4, carrying every prior charge. It uses expandable
+evaluation completed on attempt4, carrying every prior charge. That attempt used expandable
 segments, a56GiB CUDA ceiling, a40GiB cgroup ceiling, no worker swap and an
 independent12GiB host-reserve guard; there is no absolute hour cap.
 The original169-file scientific executor stays frozen; new operational guard code
@@ -168,16 +175,15 @@ geometry and static-score recount. Original whole-task successes are Sudoku 0/64
 maze 0/64 and ConceptARC 0/86. ARC has 13/258 correct individual queries but no
 task with all three correct. Both development copying controls fail, 0/2.
 Decoded examples expose prose/formatting and horizon failures as well as wrong
-constraints and maze alphabet loops. These provisional control-only outcomes do
-not support a hierarchy comparison. No raw score or inference policy is changed;
-all seven profiles must close before a successor or 16-token launch is selected.
+constraints and maze alphabet loops. The completed matched outcomes appear in
+the [structured control comparison](#structured-control-comparison).
 [Original-control audit and interface diagnosis](block8_structured_original_control_2026-12-13.md).
 [Memory failure, validated repair and operating procedure](block8_memory_recovery_2026-12-15.md).
 [Closed language comparison](block8_position_weight_language_results_2026-12-12.md),
 [shared endpoints](block8_position_weight_fixed_endpoints_2026-12-12.md),
 [progress/inspected figures](block8_position_weight_confirmation_progress_2026-12-12.md).
-[Researched conditional options](block8_conditional_objectives_2026-12-12.md) remain
-unselected until the required structured and diagnostic evidence closes.
+[Researched conditional options](block8_conditional_objectives_2026-12-12.md)
+inform the independent review and successor decision.
 [Protocol/implementation](block8_position_weight_pilot.md).
 
 The older167-file full suite closes33 failed/979 passed/four skipped:32 failures
