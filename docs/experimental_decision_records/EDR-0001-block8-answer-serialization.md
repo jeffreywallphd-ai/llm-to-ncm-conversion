@@ -1,6 +1,6 @@
 # EDR-0001 — Block8 answer serialization
 
-- **Status** Accepted for implementation and bounded evaluation after validation
+- **Status** Completed and audited
 - **Date** 2026-12-19 UTC
 - **Scale** 8 tokens
 - **Predecessor** [Closed position-loss and structured comparison](../experiment_summary.md#structured-control-comparison)
@@ -96,3 +96,14 @@ diagnostic runs. A width transition requires measured gains at Block8 and
 the fresh Qwen8/16 controls. Publication attribution requires matched
 independently fine-tuned causal Qwen and a retrained hierarchy ablation.
 [Recipe ledger](../training_recipe_ledger.md), [publication design](../block8_publication_comparison.md).
+
+## Outcome on 2026-12-19
+
+All 960 passes closed and passed recount. Native8 macro admission gained
+3.13 pp and missed the 25 pp gate. It solved 3/8 graph tasks in legacy and
+4/8 in compact, with three gains and two losses. Both causal uniform and
+base Qwen completed 31/32 sorting answers, compared with 12/32 for native8.
+Base Qwen admitted four legacy ConceptARC roots and six compact maze roots.
+It solved zero roots in either suite. Keep the existing representation as a
+control and leave compact formatting unadopted. The exact accepted snapshot
+remains bound to the frozen run. [Measured comparison](../experiment_summary.md#block8-answer-serialization-assay).

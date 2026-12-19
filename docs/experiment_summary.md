@@ -73,13 +73,60 @@ continued Block8 work.
 
 ## Block8 answer serialization assay
 
-The guarded assay launched on 2026-12-19 after full validation with 1,075
-passing tests, four skips, Ruff, and the tiny-Qwen tensor check. It compares
-legacy and compact answer formats on the same development roots, with
-disjoint copy and solve controls. The frozen roster contains 720 free
-rollouts and 240 native correct-prefix passes. It includes uniform native8,
-matched causal, and base Qwen causal. New-panel scores are pending.
-[Experimental Decision Record](experimental_decision_records/EDR-0001-block8-answer-serialization.md).
+The guarded assay completed on 2026-12-19. The audit rehashed all 960 saved
+passes and recounted the outcomes and paired contrasts. Both formats used
+the same development roots, with disjoint easy controls and solve tasks. The
+roster had 720 free rollouts and 240 native correct-prefix passes. No weights
+changed. [Experimental Decision Record](experimental_decision_records/EDR-0001-block8-answer-serialization.md).
+
+| Complete ordinary tasks, legacy → compact | Base Qwen3-8B causal | Uniform native8 | Uniform causal |
+| --- | ---: | ---: | ---: |
+| Sudoku | 0/8 → 0/8 | 0/8 → 0/8 | 0/8 → 0/8 |
+| Graph search | 2/8 → 0/8 | 3/8 → 4/8 | 4/8 → 4/8 |
+| Maze planning | 0/8 → 0/8 | 0/8 → 0/8 | 0/8 → 0/8 |
+| ConceptARC | 0/4 → 0/4 | 0/4 → 0/4 | 0/4 → 0/4 |
+
+| Ordinary roots passing syntax and genuine EOS, legacy → compact | Base Qwen3-8B causal | Uniform native8 | Uniform causal |
+| --- | ---: | ---: | ---: |
+| Sudoku | 0/8 → 3/8 | 0/8 → 0/8 | 0/8 → 0/8 |
+| Graph search | 3/8 → 0/8 | 7/8 → 8/8 | 8/8 → 8/8 |
+| Maze planning | 0/8 → 6/8 | 0/8 → 0/8 | 0/8 → 0/8 |
+| ConceptARC | 4/4 → 0/4 | 0/4 → 0/4 | 0/4 → 0/4 |
+| Macro admission change | −6.25 pp | +3.13 pp | 0.00 pp |
+
+The native8 change missed the registered +25 pp admission gate. Its one new
+graph admission coincides with three gains and two losses in graph correctness.
+All three profiles answered every easy graph control correctly in both formats.
+The uniform profiles never exactly completed the Sudoku or ARC easy controls.
+Uniform causal admitted 7/8 legacy maze controls and exactly completed 4/8.
+It admitted zero compact maze controls. Both adapted modes reached genuine EOS
+on all ordinary maze queries and failed their syntax checks.
+Base causal completed all four legacy ARC easy controls and admitted all four
+ordinary roots in that format. It solved zero of those ordinary roots. Its
+legacy ARC copy prompts displayed the grid in the requested representation.
+The paired counts come from a small development panel. Some difficulty strata
+contain one root, limiting the interpretation of the nominal bootstrap intervals.
+
+| Shared language and code panel | Base Qwen3-8B causal | Uniform native8 | Uniform causal |
+| --- | ---: | ---: | ---: |
+| Complete long answers | 63/64 | 43/64 | 63/64 |
+| Complete sorting answers | 31/32 | 12/32 | 31/32 |
+| Complete short answers | 28/32 | 26/32 | 28/32 |
+| Functional code passes | 32/32 | 32/32 | 32/32 |
+
+Native8 correctly predicts 3,665/3,722 language positions under gold prefixes,
+with exact reference tokens on 67/96 queries. It has no exact Sudoku, maze, or
+ConceptARC gold-prefix queries in either format. Compact and legacy references
+have different token lengths. The whole-root results support separating
+admission, task correctness, and within-block prediction in the next study.
+
+The first attempt saved 352 passes and stopped on an isolated evaluator startup
+failure. The resumed worker used the tested service profile with the same
+private code sandbox and preserved all 352 cases. The first resumed code answer
+passed all eight isolated tests. The final audit digest is
+`a5e7fe00e1c83f2c1cd5825109b0df6df3af5f70d427ef882c2fdc538e5a99ba`.
+The independent review favors testing matched interface supervision at
+Block8 first. A separate planner is evaluating the feasible training designs.
 
 ## Program status
 

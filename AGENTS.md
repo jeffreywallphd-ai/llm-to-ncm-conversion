@@ -143,3 +143,10 @@ measurements collected under different memory policies. Preserve finite repair,
 validation, guard-observation and storage budgets as well as the four-hour
 durable-progress inactivity checks. A memory failure does not establish a model
 quality or architectural limit.
+
+Before a guarded experiment runs isolated code scoring, exercise a trusted
+functional fixture in the actual worker service profile. Verify its private
+network, filesystem and process namespaces with a bounded probe. A sandbox
+startup failure is an infrastructure failure. Preserve scored cases and
+charged work, validate the repaired worker profile, and resume the same
+evaluation contract within its registered allowances.

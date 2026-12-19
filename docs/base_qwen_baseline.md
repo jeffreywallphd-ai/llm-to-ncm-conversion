@@ -1,8 +1,27 @@
 # Base Qwen evaluation baseline
 
-**Status update for the current experiment:** Base Qwen3-8B completed all 452
-structured cases. It solved **0/64 Sudoku, 0/64 graph search, 0/64 maze planning,
-and 0/86 ConceptARC tasks** under the registered direct-answer protocol.
+**Latest matched panel** Base Qwen3-8B completed 240 passes in the answer
+serialization assay on 2026-12-19. On the ordinary development tasks its full
+scores were as follows. [Assay and matched uniform-checkpoint results](experiment_summary.md#block8-answer-serialization-assay).
+
+| Suite | Legacy solved | Compact solved | Legacy admitted | Compact admitted |
+| --- | ---: | ---: | ---: | ---: |
+| Sudoku | 0/8 | 0/8 | 0/8 | 3/8 |
+| Graph search | 2/8 | 0/8 | 3/8 | 0/8 |
+| Maze planning | 0/8 | 0/8 | 0/8 | 6/8 |
+| ConceptARC | 0/4 | 0/4 | 4/4 | 0/4 |
+
+Admission requires the requested syntax and genuine EOS. The model exactly
+copied 4/4 legacy ConceptARC controls. On the assay's shared language panel it
+completed 63/64 long and 28/32 short answers, including 31/32 sorting answers
+and 32/32 functional code passes. This assay used development roots and its
+own frozen prompt and scoring contract.
+
+## Prior direct-answer structured panel
+
+Base Qwen3-8B completed all 452 structured cases. It solved **0/64 Sudoku,
+0/64 graph search, 0/64 maze planning, and 0/86 ConceptARC tasks** under the
+registered direct-answer protocol.
 ConceptARC had 13 correct individual queries out of 258. Both development
 format checks failed. The other profiles' progress is reported separately.
 [Current comparison](experiment_summary.md#structured-control-comparison).
@@ -30,7 +49,8 @@ On the earlier four-mode diagnostic, base Qwen scored 253/256 on fresh canonical
 long answers, 239/256 on their new-wording counterparts and 99/128 on fresh short
 answers. Those are historical results on a distinct panel. The current
 position-loss language comparison uses an adapted common-initial reference.
-Its matching base-Qwen results are unmeasured. [Historical language and code comparison](block8_commitment_diagnostic_results_2026-12-09.md), [current language comparison](block8_position_weight_language_results_2026-12-12.md).
+The answer serialization assay measured the base model on a 96-root subset
+of that language panel. [Historical language and code comparison](block8_commitment_diagnostic_results_2026-12-09.md), [position-loss language comparison](block8_position_weight_language_results_2026-12-12.md).
 
 For publication, compare the hybrid against independently fine-tuned causal
 Qwen and a retrained Block8 hierarchy ablation on matching confirmation cases.
@@ -46,5 +66,5 @@ measure base Qwen once on the new contract. When a matching result is pending,
 use that label and show any relevant historical result with its own panel name.
 
 The [machine-readable baseline](../configs/evaluation/base_qwen_control_v1.json)
-gives status readers the result directly. Its plan, result and contract hashes
-identify the audited local evidence.
+registers the earlier direct-answer panel. Use the assay results above for
+the newer matched development contract. [Assay report](experiment_summary.md#block8-answer-serialization-assay).
