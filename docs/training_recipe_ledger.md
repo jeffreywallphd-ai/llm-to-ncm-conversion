@@ -1,15 +1,15 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-18. This ledger turns experimental learning into a
+Working notes, updated 2026-12-19. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
 rejected changes and unresolved questions distinct. A successful pilot component
 does not establish a final end-to-end recipe.
 
-The8-token recipe is still in development: within-block quality gaps remain and
-the mandatory seven-profile structured comparison is incomplete. Fresh training
-with a consolidated improved recipe has not yet been demonstrated. Larger scales
+The eight-token recipe is still in development. The seven-profile comparison is
+complete and shows persistent within-block and structured-task gaps. Fresh training
+with a consolidated improved recipe has yet to be demonstrated. Larger scales
 remain unmeasured. Preserve the full native hierarchy and one original-backbone
 traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
@@ -44,7 +44,7 @@ The original closed experiment is
 `runs/hierarchical_block8/20261111T165153Z-b29746c9/manifest.json` in the primary
 asset checkout; its resolved configuration SHA256 is
 `d5bc277a10ec90fcebf565aa98c92aa75b1929daca69c76e38d268379f3b5349`.
-The current study runs its immutable169-file `5cf3bc753446…` scientific executor
+The position-loss study ran its immutable169-file `5cf3bc753446…` scientific executor
 separately from the updated operational guard. These are provenance references,
 not a claim that the entire historical sequence is the final training recipe.
 
@@ -109,6 +109,8 @@ quality/resource evidence before transfer to16.
 | Original Qwen completes 0/64 Sudoku, graph and maze tasks, and 0/86 ConceptARC tasks. Format and stopping failures coexist with wrong solutions. | Measure interface admission and reasoning separately, and carry forward the base result when its contract matches. | The original causal profile has 13/258 correct ConceptARC queries and zero complete tasks. [Audit](block8_structured_original_control_2026-12-13.md). |
 | Uniform training completes 27/64 graph tasks with native8 and 30/64 with causal decoding. Later-slot training completes 25/64 and 30/64. Every adapted profile fails all Sudoku, maze and ConceptARC format checks and both development controls. | Keep uniform training as a matched reference. Track valid format, genuine EOS and complete solutions separately. Continue testing structured quality and within-block8 before moving to 16. | All seven profiles audited on the same tracking roster. The base comparison includes checkpoint adaptation and the two decoding modes differ in compute and factorization. [Control comparison](experiment_summary.md#structured-control-comparison). |
 | The frozen serialization assay improved native8 macro admission by 3.13 pp against a 25 pp gate. Original causal admitted all four legacy ConceptARC roots without a complete solve. Native8 still completed 12/32 sorting cases against 31/32 in each causal profile. | Keep the established representation as a reference. Measure easy-control exactness, strict admission and solver correctness separately before choosing supervised repairs. | Compact formatting remains an experimental variant. The 56 puzzle roots and 96 language roots provide development tracking evidence. [Assay](experiment_summary.md#block8-answer-serialization-assay). |
+| Frozen BF16 teacher codes showed a shape-dependent difference on a shortened maze prefix. Equal-length future-token perturbations left all earlier states and codes identical in the four checked rows. | Verify absolute target positions and causal invariance at the cached tensor length. Record shortened-prefix drift and reuse hash-verified code only under the same data and frozen-model contract. | The corrected preparation completed all 1,255 rows. Fitted quality remains unmeasured. [Copy-supervision EDR](experimental_decision_records/EDR-0002-block8-copy-supervision.md). |
+| The selective causal gate restored its complete step-one state exactly. Step two differed across a fresh process and the uninterrupted run. | Verify checkpoint fidelity and numerical continuation as distinct properties. Preserve component-level evidence when comparing a GPU update across processes. | The gate verified 72 active projection tensors at a 22.82 GiB CUDA allocation peak. The joint arm and the two fixed fitting endpoints remain unmeasured. [Feasibility results](experiment_summary.md#block8-copy-supervision-feasibility). |
 
 ## Efficient replication and operational requirements
 

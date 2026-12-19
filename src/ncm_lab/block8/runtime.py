@@ -44,6 +44,8 @@ PILOT_ADDITIONS |= {"block8/structured_eval/serialization_data.py",
                     "block8/structured_eval/serialization_execution.py",
                     "block8/structured_eval/serialization_plan.py",
                     "block8/structured_eval/serialization_results.py"}
+PILOT_ADDITIONS |= {"block8/interface_data.py", "block8/interface_evaluation.py", "block8/interface_plan.py",
+                    "block8/interface_study.py", "block8/interface_supervision.py", "block8/interface_training.py"}
 
 
 def checked(ref):

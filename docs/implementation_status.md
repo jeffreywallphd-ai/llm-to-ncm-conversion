@@ -1,8 +1,10 @@
 # Native implementation status
 
-**Base Qwen3-8B control:** **0/64 Sudoku, 0/64 graph search, 0/64 maze planning, and
-0/86 ConceptARC tasks** on the current 452-case structured panel. Show this row
-in interim updates. [Baseline results and reuse rules](base_qwen_baseline.md).
+**Base Qwen3-8B control on the matched legacy development panel**
+**0/8 Sudoku, 2/8 graph search, 0/8 maze planning, and 0/4 ConceptARC tasks**.
+It completed 63/64 long answers and 28/32 short answers, including 31/32 sorting
+and 32/32 functional code passes. The copy-supervision study reuses the same
+checkpoint, prompts and evaluation contract. [Baseline results and reuse rules](base_qwen_baseline.md).
 
 
 New scientific choices use [Experimental Decision Records (EDRs)](experimental_decision_records/README.md).
@@ -23,6 +25,14 @@ repair preserved 352 scored passes and allowed the worker to complete.
 [Experimental Decision Record](experimental_decision_records/EDR-0001-block8-answer-serialization.md).
 [Control comparison and provenance](experiment_summary.md#structured-control-comparison).
 [New assay results](experiment_summary.md#block8-answer-serialization-assay).
+
+The copy-supervision workflow prepared 1,255 frozen target rows, including
+200 verified rows carried from its first attempt. The causal gate restored
+the full step-one state exactly. Its next GPU update differed from the
+uninterrupted update, which stopped the second guarded attempt before either
+fitting arm began. The completed source passed 1,083 software tests, Ruff and
+three separate tensor checks. The follow-on check isolates the CUDA update
+behavior. [Copy-supervision EDR](experimental_decision_records/EDR-0002-block8-copy-supervision.md).
 
 User direction updated2026-12-15: establish a viable hierarchical8-token model
 across within-block, language/code/retention and all four structured suites, then

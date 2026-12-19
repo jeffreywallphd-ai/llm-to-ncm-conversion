@@ -33,7 +33,45 @@ def corpus(plan):
     return read(runtime.checked(plan["corpus"]))
 
 
-def targets(run, plan):
+@torch.inference_mode()
+def audit_target_alignment(run, teacher, codec, prompt, answer, fitted):
+    """Check absolute positions and suffix invariance at the cache's tensor geometry."""
+    start = len(prompt) - 1
+    device = teacher.get_input_embeddings().weight.device
+    tokens = torch.tensor([prompt + answer[:-1]], device=device)
+
+    def hidden(ids, positions):
+        run.charge(source=ids.shape[1], answer=positions, steps=1)
+        return teacher.model(input_ids=ids, use_cache=False).last_hidden_state[0]
+
+    original = hidden(tokens, len(answer))
+    codes = codec.fine_codes(original[start:].float())
+    if not torch.equal(codes.cpu(), fitted):
+        raise ValueError("cached teacher codes differ at the registered absolute positions")
+    checks = []
+    for index in sorted({0, len(answer) // 2, len(answer) - 1}):
+        position = start + index
+        has_suffix = position + 1 < tokens.shape[1]
+        if has_suffix:
+            perturbed = tokens.clone()
+            perturbed[:, position + 1:] = (perturbed[:, position + 1:] + 1) % teacher.config.vocab_size
+            other = hidden(perturbed, len(answer))
+            other_codes = codec.fine_codes(other[start:].float())
+            if (not torch.equal(original[:position + 1], other[:position + 1])
+                    or not torch.equal(codes[:index + 1], other_codes[:index + 1])):
+                raise ValueError("same-length future tokens changed a causal teacher target")
+            prefix = hidden(tokens[:, :position + 1], index + 1)[-1:]
+        else:
+            prefix = original[position:position + 1]
+        short_code = codec.fine_codes(prefix.float())[0]
+        if not bool(torch.isfinite(short_code).all()):
+            raise ValueError("nonfinite shortened-prefix teacher code")
+        checks.append(dict(index=index, position=position, future_suffix_perturbed=has_suffix,
+                           short_prefix_max_abs_error=float((short_code - codes[index]).abs().max())))
+    return dict(policy="same_geometry_causal_alignment_v1", cache_exact=True, sample_positions=checks)
+
+
+def targets(run, plan, *, alignment_ids=(), carried_targets=None):
     settings = read(runtime.checked(plan["inputs"]["settings"]))
     original = runtime.checked(plan["original_dataset"])
     data = SimpleNamespace(sha256=plan["original_dataset"]["sha256"])
@@ -43,8 +81,18 @@ def targets(run, plan):
     if any(p.requires_grad or p.grad is not None for m in (teacher, codec) for p in m.parameters()):
         raise ValueError("frozen teacher/codec required")
     refs, rows = {}, corpus(plan)["records"]
-    for row in rows:
-        path = run.root / "targets" / (row["id"] + ".json")
+    carried_targets = {} if carried_targets is None else carried_targets
+    registered_ids = {row["id"] for row in rows}
+    audit_ids = set(alignment_ids)
+    if len(audit_ids) > 4 or not audit_ids <= registered_ids:
+        raise ValueError("bounded target alignment audit requires owned training IDs")
+    if len(carried_targets) > len(rows) or carried_targets.keys() - registered_ids:
+        raise ValueError("carried codes must belong to the exact target roster")
+    alignment = {}
+    for row in sorted(rows, key=lambda record: record["id"] not in audit_ids):
+        row_id = row["id"]
+        path = (runtime.checked(carried_targets[row_id]) if row_id in carried_targets
+                else run.root / "targets" / (row_id + ".json"))
         contract = canonical_hash([plan["corpus"], row, plan["codec"], plan["teacher"]])
         if path.exists():
             saved = read(path)
@@ -63,12 +111,21 @@ def targets(run, plan):
             run.save(path, dict(contract=contract, tensor=tensor, positions=len(row["answer_ids"]),
                 alignment="original causal state P-1+j; pointwise encoder; valid for exact gold prefixes at every offset",
                 teacher_frozen=True, codec_frozen=True, original_dataset=reference(original)))
-        refs[row["id"]] = reference(path)
+        refs[row_id] = reference(path)
+        if row_id in audit_ids:
+            fitted = torch.load(runtime.checked(read(path)["tensor"]), map_location="cpu", weights_only=True)["fine"]
+            alignment[row_id] = audit_target_alignment(
+                run, teacher, codec, row["prompt_ids"], row["answer_ids"], fitted
+            )
         run.event("target_parent", completed=len(refs), total=len(rows))
     if parameter_stamp(teacher) != teacher_stamp or parameter_stamp(codec) != codec_stamp:
         raise ValueError("teacher/codec target construction changed parameters")
-    return dict(targets=refs, scales=receipt["scales"], teacher_frozen=True, codec_frozen=True,
-                artifacts=list(refs.values()), pointwise_gold_prefix_reuse=True)
+    result = dict(targets=refs, scales=receipt["scales"], teacher_frozen=True, codec_frozen=True,
+                  artifacts=list(refs.values()), pointwise_gold_prefix_reuse=True)
+    if audit_ids:
+        result["independent_prefix_alignment"] = alignment
+        result["carried_targets"] = len(carried_targets)
+    return result
 
 
 def model_fingerprint(model, check=lambda: None):

@@ -2,6 +2,17 @@
 
 <!-- Latest implementation progress is also recorded in implementation_status.md. -->
 
+## 2026-12-19 — Block8 copy-supervision target verification
+
+The guarded preparation exposed a sequence-shape sensitivity in the BF16
+prefix check. The corrected audit compares the cache at the registered tensor
+geometry and records shortened-prefix differences separately. The failed
+attempt and verified targets remain part of the run record. The scientific
+comparison and fixed endpoints carry forward under the original budgets.
+[Experimental Decision Record](experimental_decision_records/EDR-0002-block8-copy-supervision.md).
+
+## Original native design
+
 The user explicitly replaced the unchanged-target drafter goal with a native
 embedded Qwen hierarchy. Preserve the old work at a verified archive branch before
 removing active drafter/study code. Do not reconstruct an academic study on main.

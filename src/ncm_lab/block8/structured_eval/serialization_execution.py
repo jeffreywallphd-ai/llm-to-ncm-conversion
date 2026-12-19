@@ -180,7 +180,7 @@ def execute(plan_ref, output, acceptance_ref, resource_policy):
     return result
 
 
-def validate_resource_policy(ref, plan_ref):
+def validate_resource_policy(ref, plan_ref, *, schema="ncm_block8_serialization_resource_v1"):
     from ncm_lab.runtime.memory_guard import Thresholds, UserService
     from dataclasses import asdict
     import subprocess
@@ -199,7 +199,7 @@ def validate_resource_policy(ref, plan_ref):
     guard_folder = Path(ref["manifest"]).parent / "guard"
     ready = read(guard_folder / "ready.json")
     guardian = read(guard_folder / "latest.json") if (guard_folder / "latest.json").exists() else ready
-    if (policy["schema"] != "ncm_block8_serialization_resource_v1" or policy["plan"] != plan_ref
+    if (policy["schema"] != schema or policy["plan"] != plan_ref
             or policy["cuda_ceiling_bytes"] != 56*GIB or policy["cpu_cgroup_bytes"] != 40*GIB
             or policy["worker_swap_bytes"] != 0 or policy["thresholds"] != asdict(Thresholds())
             or not worker.running(state) or not guard.running(guard_state) or guard.name not in bindings

@@ -1,0 +1,267 @@
+"""Matched copy fitting, guarded update gate and sharded continuation."""
+
+from collections import Counter
+from dataclasses import asdict
+import json
+import random
+import shutil
+from types import SimpleNamespace
+
+import torch
+
+from ncm_lab.block8 import panel_evaluation as runtime
+from ncm_lab.block8.config import Training
+from ncm_lab.block8.curriculum_data import parts
+from ncm_lab.block8.curriculum_training import model_fingerprint, prune_recoveries
+from ncm_lab.block8.interface_supervision import causal_copy_loss, select_parameters
+from ncm_lab.block8.latent_weight_recovery import fingerprint_tree
+from ncm_lab.block8.long8_training import verify_export
+from ncm_lab.block8.opd_training import checkpoint_memory, physical_updates
+from ncm_lab.block8.pilot import warm_model
+from ncm_lab.block8.training import EXPORT, _save_candidate, example_loss
+from ncm_lab.monitoring.step_progress import StepEstimate, format_step
+from ncm_lab.runtime.io import canonical_hash, implementation_hash, read, reference
+from ncm_lab.runtime.memory_guard import available_memory
+from ncm_lab.stage3.schedule import Schedule
+from ncm_lab.training.checkpoints import CheckpointReader, recovery_payload, restore_rng, rng_state, save_checkpoint
+from ncm_lab.training.optimizer import TiledAdamW
+
+
+def admission(run, plan, arm):
+    inventory = plan["inventory"]
+    active = inventory["joint_parameters" if arm == "joint_copy" else "causal_parameters"]
+    memory = inventory["weights_bytes"] + 10*active
+    recovery = inventory["weights_bytes"] + 8*active
+    staging = 2*recovery + 128*1024**2
+    free_host = available_memory()
+    free_disk = shutil.disk_usage(run.root).free
+    details = dict(arm=arm, active_parameters=active, static_required_bytes=memory,
+                   raw_recovery_bytes=recovery, staging_bytes=staging, host_available=free_host,
+                   disk_available=free_disk, free_disk_reserve=plan["reserve_free_bytes"])
+    run.save(run.path/"training-admission.json", details)
+    if free_host < memory+12*1024**3 or free_disk < staging+plan["reserve_free_bytes"]:
+        raise ValueError("static selected-state and atomic recovery resource admission failed")
+    run.storage(staging)
+
+
+def setup(run, plan, arm):
+    admission(run, plan, arm)
+    run.reserve("asset_read_bytes", 64*1024**3)
+    settings = read(runtime.checked(plan["inputs"]["settings"]))
+    options = Training(**plan["optimization"])
+    torch.manual_seed(plan["seed"])
+    random.seed(plan["seed"])
+    sampler = random.Random(plan["seed"])
+    model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings)
+    if model_fingerprint(model, run.meter.check) != plan["expected_initial_fingerprint"]:
+        raise ValueError("initial model bytes differ from the matched uniform export")
+    active = select_parameters(model, arm)
+    expected = plan["inventory"]["joint_names" if arm == "joint_copy" else "causal_names"]
+    if sorted(active) != expected:
+        raise ValueError("actual optimizer parameter names differ from the sealed subset")
+    optimizer = TiledAdamW(active.items(), lr=options.learning_rate, new_lr=options.new_learning_rate,
+        weight_decay=options.weight_decay, tile_elements=options.optimizer_tile_elements, seed=options.optimizer_seed)
+    schedule = Schedule(options.steps, options.warmup_steps, options.minimum_lr_ratio)
+    peaks = [group["lr"] for group in optimizer.groups]
+    state = dict(step=0, supervised_positions=0, terminal_anchors=0, views=dict(copy=0, short=0, long=0),
+                 scheduler=schedule.state(peaks, 0))
+    corpus = read(runtime.checked(plan["corpus"]))
+    return SimpleNamespace(settings=settings, options=options, model=model, tokenizer=tokenizer,
+                           optimizer=optimizer, sampler=sampler, schedule=schedule, peaks=peaks,
+                           state=state, records={row["id"]: row for row in corpus["records"]},
+                           corpus=corpus, arm=arm)
+
+
+def freeze_digest(context, check):
+    frozen = {name: param for name, param in context.model.named_parameters() if not param.requires_grad}
+    return canonical_hash(fingerprint_tree(frozen, check))
+
+
+def update(run, context, batch, targets, *, gate=False):
+    model, optimizer, options = context.model, context.optimizer, context.options
+    run.reserve("gate_updates" if gate else context.arm+"_updates", 1)
+    state = context.state
+    step = state["step"]+1
+    positions = sum(draw["length"] for draw in batch)
+    if len(batch) != 8 or not positions:
+        raise ValueError("complete matched eight-view update required")
+    optimizer.zero_grad()
+    model.train()
+    metrics = Counter()
+    for draw in batch:
+        row = context.records[draw["id"]]
+        if row["split"] not in ("train", "shared", "long_train"):
+            raise ValueError("fitting requires a sealed training root")
+        [(start, prefix, answer)] = parts(row, draw, 8)
+        run.charge(source=len(prefix)+len(answer)-1, answer=len(answer), steps=1)
+        if context.arm == "joint_copy":
+            target = read(runtime.checked(targets["targets"][row["id"]]))
+            fine = torch.load(runtime.checked(target["tensor"]), map_location="cpu", weights_only=True)["fine"]
+            if fine.requires_grad or fine.shape != (len(row["answer_ids"]), model.architecture.latent_width):
+                raise ValueError("detached teacher/codec target does not align with the row")
+            padded = torch.zeros((1, 8, fine.shape[-1]), device=context.settings["device"],
+                                 dtype=next(model.parameters()).dtype)
+            padded[0, :len(answer)] = fine[start:start+len(answer)].to(padded)
+            run.charge(source=len(prefix)+8, answer=len(answer), canvas=8, steps=1)
+            with physical_updates(model):
+                loss, components, counts = example_loss(model, prefix, answer, padded, targets["scales"], options)
+            if len(counts) != 16:
+                raise ValueError("all sixteen cumulative latent losses must be active")
+        else:
+            loss = causal_copy_loss(model, prefix, answer, options.head_chunk)
+            components = dict(ar_ce=loss)
+        if not bool(loss.isfinite()):
+            raise ValueError("finite selected copy objective required")
+        run.charge(steps=1)
+        weight = len(answer)/positions
+        (loss*weight).backward()
+        metrics["objective"] += float(loss.detach())*weight
+        for key, value in components.items():
+            metrics[key] += float(value.detach())*weight
+        state["views"][draw["pool"]] += 1
+        state["terminal_anchors"] += int(answer[-1] in run.plan["eos_ids"])
+    if any(param.grad is None for param in optimizer.parameters.values()) or any(
+        param.grad is not None for param in model.parameters() if not param.requires_grad
+    ):
+        raise ValueError("selected gradient participation differs from the matched protocol")
+    report = optimizer.check_gradients()
+    report.clip_(options.gradient_clip)
+    context.schedule.apply(optimizer, context.peaks, step)
+    optimizer.step(report)
+    if optimizer.state.keys() != optimizer.parameters.keys():
+        raise ValueError("active subset optimizer moments are incomplete")
+    optimizer.zero_grad()
+    state.update(step=step, scheduler=context.schedule.state(context.peaks, step))
+    state["supervised_positions"] += positions
+    return dict(step=step, text_ce=metrics.get("text_ce"), losses=dict(metrics), gradient_norm=report.norm,
+                scheduler=state["scheduler"], supervised_positions=state["supervised_positions"],
+                terminal_anchors=state["terminal_anchors"])
+
+
+def recovery_metadata(run, context, target_ref, *, gate=False):
+    return dict(schema="block8_copy_selective_recovery_v1", plan=run.plan_ref, arm=context.arm, gate=gate,
+        training=run.plan["optimization"], source=run.plan["checkpoint"], corpus=run.plan["corpus"],
+        draws=run.plan["draws"], targets=target_ref, active_names=list(context.optimizer.parameters))
+
+
+def save_recovery(run, context, metadata):
+    run.event("checkpoint_writing", step=context.state["step"], allocator=checkpoint_memory(context.model))
+    run.reserve("asset_read_bytes", 2*(run.plan["inventory"]["raw_recovery_bytes"]+1024**3))
+    identity = canonical_hash(metadata)
+    value = recovery_payload(context.model, context.optimizer, identity, metadata, context.state, context.sampler)
+    saved = save_checkpoint(run.path/"checkpoints", value, meter=run.meter, shard_bytes=context.options.shard_bytes)
+    ref = reference(saved["manifest"])
+    CheckpointReader(runtime.checked(ref), identity=identity, check=run.meter.check)
+    run.event("recovery_checkpoint", step=context.state["step"], checkpoint=ref)
+    return ref
+
+
+def restore(run, context, metadata, ref):
+    run.reserve("asset_read_bytes", 2*(run.plan["inventory"]["raw_recovery_bytes"]+1024**3))
+    reader = CheckpointReader(runtime.checked(ref), identity=canonical_hash(metadata), check=run.meter.check)
+    if reader.materialize(reader.field("metadata")) != metadata:
+        raise ValueError("selective recovery scientific identity differs")
+    reader.load_model(context.model)
+    state = reader.materialize(reader.field("training"))
+    if state["scheduler"] != context.schedule.state(context.peaks, state["step"]):
+        raise ValueError("registered selective schedule changed at recovery")
+    context.schedule.apply(context.optimizer, context.peaks, state["step"])
+    reader.load_optimizer(context.optimizer)
+    if context.optimizer.state.keys() != context.optimizer.parameters.keys():
+        raise ValueError("restored optimizer state is incomplete for the selected subset")
+    restore_rng(reader.materialize(reader.field("rng")), context.sampler)
+    context.state = state
+
+
+def resident_hashes(run, context):
+    check = run.meter.check
+    return dict(model=model_fingerprint(context.model, check),
+                optimizer=canonical_hash(fingerprint_tree(context.optimizer.state_dict(), check)),
+                rng=canonical_hash(fingerprint_tree(rng_state(context.sampler), check)),
+                training=canonical_hash(context.state))
+
+
+def gate_batch(context, draws):
+    distinct = {(draw["id"], draw["start"]): draw for batch in draws for draw in batch}
+    return sorted(distinct.values(), key=lambda draw: (
+        -(len(context.records[draw["id"]]["prompt_ids"])+draw["start"]+draw["length"]),
+        draw["id"], draw["start"]))[:8]
+
+
+def recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
+    metadata = recovery_metadata(run, context, target_ref, gate=True)
+    batch = gate_batch(context, draws)
+    frozen = freeze_digest(context, run.meter.check)
+    if predecessor is None:
+        update(run, context, batch, targets, gate=True)
+        before = resident_hashes(run, context)
+        checkpoint = save_recovery(run, context, metadata)
+    else:
+        checkpoint = predecessor["checkpoint"]
+        restore(run, context, metadata, checkpoint)
+        before = resident_hashes(run, context)
+        if predecessor["before"] != before:
+            raise ValueError("restored selected recovery differs from the live step-one state")
+    update(run, context, batch, targets, gate=True)
+    after = resident_hashes(run, context)
+    if freeze_digest(context, run.meter.check) != frozen:
+        raise ValueError("frozen parameters changed during the gate")
+    if predecessor is not None and predecessor["after"] != after:
+        raise ValueError("fresh-process continuation differs from uninterrupted step two")
+    return dict(checkpoint=checkpoint, before=before, after=after, optimizer_parameters=len(context.optimizer.state),
+                gate_geometry=max(len(context.records[d["id"]]["prompt_ids"])+d["start"]+8 for d in batch),
+                peak_allocated=torch.cuda.max_memory_allocated(), peak_reserved=torch.cuda.max_memory_reserved(),
+                host_available=available_memory(), exact_continuation=predecessor is not None,
+                artifacts=[checkpoint])
+
+
+def fit(run, context, draws, targets, target_ref):
+    plan, arm = run.plan, context.arm
+    sidecar = run.root/f"recovery-{arm}.json"
+    metadata = recovery_metadata(run, context, target_ref)
+    recovery = None
+    frozen = freeze_digest(context, run.meter.check)
+    if arm == "joint_copy":
+        run.reserve("asset_read_bytes", 32*1024**3)
+    if sidecar.exists():
+        saved = read(sidecar)
+        recovery = saved["checkpoint"]
+        restore(run, context, metadata, recovery)
+        if saved["step"] != context.state["step"] or freeze_digest(context, run.meter.check) != frozen:
+            raise ValueError("selective recovery cursor or frozen weights differ")
+    estimator = StepEstimate(context.options.steps, context.state["step"])
+    for batch in draws[context.state["step"]:]:
+        metric = update(run, context, batch, targets)
+        step = metric["step"]
+        metric["commit_tokens"] = 8
+        metric["progress"] = estimator.advance(step)
+        run.charge_logical(32768)
+        with (run.path/"metrics.jsonl").open("a") as stream:
+            stream.write(json.dumps(metric, allow_nan=False)+"\n")
+        print(format_step(arm, metric, context.options.steps), flush=True)
+        run.event("optimizer_step", step=step, target=context.options.steps, commit_tokens=8)
+        if step == 10 or step % context.options.checkpoint_interval == 0 or step == context.options.steps:
+            recovery = save_recovery(run, context, metadata)
+            run.save(sidecar, dict(checkpoint=recovery, step=step), replace=True)
+            prune_recoveries(run, arm, current=recovery)
+    measured = plan["draw_audit"]
+    if (context.state["step"] != context.options.steps or context.state["views"] != measured["views"]
+            or context.state["supervised_positions"] != sum(measured["supervised_positions"].values())
+            or context.state["terminal_anchors"] != sum(measured["eos_by_slot"].values())
+            or freeze_digest(context, run.meter.check) != frozen):
+        raise ValueError("completed fitted model differs from the registered paired exposure or frozen subset")
+    if recovery is None:
+        raise ValueError("the fixed endpoint requires a verified recovery")
+    configured = dict(context.settings, training=asdict(context.options), identity=plan["identity"],
+                      implementation_sha256=implementation_hash())
+    data = SimpleNamespace(sha256=plan["corpus"]["sha256"],
+                           manifest=dict(template_sha256=context.corpus["template_sha256"]))
+    run.reserve("asset_read_bytes", 2*(plan["inventory"]["weights_bytes"]+1024**3))
+    exported = _save_candidate(context.model, configured, data, run, EXPORT, context.state["step"], None,
+        dict(interface_plan=run.plan_ref, initial=plan["checkpoint"], training_arm=arm,
+             codec=plan["codec"], selection_rule="Fixed completed-update endpoint"))
+    verification = verify_export(run, exported)
+    return dict(export=exported, export_verification=verification,
+                weights_sha256=model_fingerprint(context.model, run.meter.check),
+                completed_steps=context.state["step"], selection="fixed endpoint",
+                exposures=context.state, recovery=recovery, artifacts=[exported])

@@ -1,8 +1,9 @@
 # Experimental results and EDRs
 
-**Base Qwen3-8B control:** **0/64 Sudoku, 0/64 graph search, 0/64 maze planning, and
-0/86 ConceptARC tasks** on the current 452-case structured panel. Show this row
-in interim updates. [Baseline results and reuse rules](base_qwen_baseline.md).
+**Base Qwen3-8B on the matched legacy development panel**
+**0/8 Sudoku, 2/8 graph search, 0/8 maze planning, and 0/4 ConceptARC tasks**.
+The larger direct-answer panel uses a separate evaluation contract.
+[Baseline results and reuse rules](base_qwen_baseline.md).
 
 Living record of the hierarchical Block8 research program. Update this file after
 each completed experiment and label interim results explicitly. Detailed reports
@@ -10,14 +11,34 @@ and their immutable manifests remain authoritative; this file does not replace o
 rewrite them. Different cohorts, generation horizons and metrics must not be pooled.
 Software fixtures establish software behavior, not model quality.
 
-References marked as local artifacts identify evidence stored with the experiment.
-The repository carries the analysis and links to source and evaluation contracts.
 
 New scientific choices use [Experimental Decision Records (EDRs)](experimental_decision_records/README.md).
 Evidence-linked per-scale recommendations are maintained in the
 [training-recipe ledger](training_recipe_ledger.md); final recipes will omit exploratory detours.
 
 <!-- current-study-status -->
+
+## Block8 copy-supervision feasibility
+
+Both guarded attempts closed on 2026-12-19. The first saved 200 target
+rows before encountering sequence-shape drift in the prefix check. The
+corrected attempt reused those rows, prepared all 1,255 targets and passed
+the fixed-length causal alignment audit on four registered rows.
+[Experimental Decision Record](experimental_decision_records/EDR-0002-block8-copy-supervision.md).
+
+| Measurement | Evidence |
+| --- | --- |
+| Causal memory and gradients | 72 active Q/V tensors and a 22.82 GiB CUDA allocation peak |
+| Causal checkpoint restoration | Exact step-one parameters, optimizer, RNG and training state |
+| Causal continuation | Fresh-process step two differed from the uninterrupted state |
+| Joint native8 feasibility | Pending |
+| Completed fitting steps | 0/1,000 causal and 0/1,000 joint native8 |
+
+The one-step recovery result isolates a continuation check. It supplies
+no fitted model outcomes for language, code, retention or any puzzle suite.
+The planned legacy comparison reuses the matched base Qwen row above.
+The new held-in copy prompts have no matching base result yet. Independent
+review verified the state and continuation outcomes.
 
 ## Structured control comparison
 
