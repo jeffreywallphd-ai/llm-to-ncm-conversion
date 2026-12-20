@@ -26,16 +26,13 @@ repair preserved 352 scored passes and allowed the worker to complete.
 [Control comparison and provenance](experiment_summary.md#structured-control-comparison).
 [New assay results](experiment_summary.md#block8-answer-serialization-assay).
 
-The copy-supervision workflow prepared 1,255 frozen target rows, including
-200 verified rows carried from its first attempt. The causal gate restored
-the full step-one state exactly. Its next GPU update differed from the
-uninterrupted update, which stopped the second guarded attempt before either
-fitting arm began. That source passed 1,083 software tests, Ruff and three
-separate tensor checks. The independent deterministic follow-up verified
-exact restoration and two continued updates in both arms. The planned
-fitting continuation reuses the complete verified targets, applies the
-measured CUDA policy and rotates checkpoints by their owning stage.
-[Copy-supervision EDR](experimental_decision_records/EDR-0002-block8-copy-supervision.md).
+The deterministic copy-supervision continuation reused all 1,255 frozen
+targets and completed both 1,000-step arms. The run verified both fixed-endpoint
+exports and all 1,176 new evaluation passes. Joint native8 improved easy copying
+to 23/28. All ordinary solve outcomes stayed identical to each matching
+uniform reference. The new held-in base Qwen profile is available for matched
+reuse. Both fitting and evaluation completed under the memory guardian.
+[Copy-supervision results](experiment_summary.md#block8-matched-copy-supervision-results).
 
 User direction updated2026-12-15: establish a viable hierarchical8-token model
 across within-block, language/code/retention and all four structured suites, then

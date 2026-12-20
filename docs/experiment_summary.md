@@ -18,6 +18,65 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 matched copy-supervision results
+
+The study completed on 2026-12-20. Both arms started at uniform1000 and
+completed 1,000 updates with 5,000 copy views, 1,500 short rehearsal views,
+1,500 long rehearsal views, 54,069 supervised positions and 2,289 EOS anchors
+each. The audit recounted all 1,176 new passes. The original Qwen control reused
+168 exact legacy and language cases and completed 24 new held-in copy passes.
+[Experimental Decision Record](experimental_decision_records/EDR-0002-block8-copy-supervision.md).
+
+| Checkpoint and decoding | Held-out easy copies exact /28 | Held-in copies exact /16 | Sudoku admitted / solved | Graph admitted / solved | Maze admitted / solved | ConceptARC admitted / solved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen causal | 14 | 9 | 0 / 0 | 3 / 2 | 0 / 0 | 4 / 0 |
+| Uniform native8 | 8 | — | 0 / 0 | 7 / 3 | 0 / 0 | 0 / 0 |
+| Uniform causal | 12 | — | 0 / 0 | 8 / 4 | 0 / 0 | 0 / 0 |
+| Causal-trained native8 | 8 | 4 | 0 / 0 | 7 / 3 | 0 / 0 | 0 / 0 |
+| Causal-trained causal | 28 | 16 | 5 / 0 | 8 / 4 | 3 / 0 | 2 / 0 |
+| Joint-trained native8 | 23 | 13 | 0 / 0 | 8 / 3 | 0 / 0 | 0 / 0 |
+| Joint-trained causal | 24 | 13 | 7 / 0 | 8 / 4 | 5 / 0 | 0 / 0 |
+
+Sudoku, graph and maze have eight ordinary roots each. ConceptARC has four,
+with three queries per root. Admission requires syntax and
+genuine EOS. Only causal-trained causal decoding passed the registered
+easy-copy gate. Joint-trained native8 copied 4/8 Sudoku, 8/8 graph, 8/8 maze
+and 3/4 ConceptARC controls. Its macro ordinary admission rose 3.13 pp,
+driven by one graph admission. Both trained checkpoints rose 37.5 pp in
+macro ordinary admission under causal decoding against the matched uniform
+causal control. All profiles missed the per-suite ordinary admission gate.
+The paired ordinary solve counts registered zero gains and zero losses against
+each matching uniform control.
+
+| Checkpoint and decoding | Long /64 | Short /32 | Sorting /32 | Functional code /32 | Native late-slot oracle |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen causal | 63 | 28 | 31 | 32 | — |
+| Uniform native8 | 43 | 26 | 12 | 32 | 1,748/1,793 |
+| Uniform causal | 63 | 28 | 31 | 32 | — |
+| Causal-trained native8 | 43 | 26 | 12 | 32 | 1,752/1,793 |
+| Causal-trained causal | 64 | 28 | 32 | 32 | — |
+| Joint-trained native8 | 45 | 26 | 14 | 31 | 1,753/1,793 |
+| Joint-trained causal | 63 | 28 | 31 | 32 | — |
+
+All four fitted decoding profiles passed retention against their matching
+uniform controls. All 96 language items in each profile reached genuine EOS.
+Joint-trained native8 still trailed original causal Qwen by 18 long answers
+and 17 sorting answers. Its free ordinary Sudoku and maze outputs all reached
+EOS, and all eight queries in each suite failed the format check. With correct
+prior blocks, its reference tokens matched 51/64 in the first Sudoku blocks,
+5/64 in maze, and 49/90 in ConceptARC. Reference-bounded oracle assembly still
+admitted zero roots in those three suites. The joint checkpoint in causal mode
+admitted seven Sudoku and five maze roots, where clue and path constraint
+violations remained.
+
+The held-out gains establish copy and format changes on this development
+panel. They leave the ordinary solving and native block-commitment hypotheses
+open. The two arms use different losses and trainable sets. Paired root
+uncertainty is descriptive on repeated development roots, and seed variance
+remains unmeasured. An architecture-only comparison requires matched
+fine-tuning and retraining controls. The registered report digest is
+`d930a2a9784830917e988a6673f5989e3cfdad4d81c59a3d3e9168ab02197dfe`.
+
 ## Block8 copy-supervision feasibility
 
 Both guarded attempts closed on 2026-12-19. The first saved 200 target
@@ -34,11 +93,9 @@ the fixed-length causal alignment audit on four registered rows.
 | Joint native8 feasibility | Pending |
 | Completed fitting steps | 0/1,000 causal and 0/1,000 joint native8 |
 
-The one-step recovery result isolates a continuation check. It supplies
-no fitted model outcomes for language, code, retention or any puzzle suite.
-The planned legacy comparison reuses the matched base Qwen row above.
-The new held-in copy prompts have no matching base result yet. Independent
-review verified the state and continuation outcomes.
+These were the original feasibility-attempt outcomes. Independent review
+verified the state and continuation checks before the separately guarded
+proof and fixed fitting run.
 
 ### Deterministic checkpoint proof
 
@@ -48,7 +105,7 @@ step one exactly and matched their uninterrupted trajectories through steps
 two and three, including the mixed third batch. The proof measured 72 active
 tensors in the causal arm and 251 in the joint arm, with all 32 hierarchy
 updates active. Peak CUDA allocation was 24.92 GiB. The two 1,000-step fitted
-endpoints and their comparisons remain pending. [Experimental Decision Record](experimental_decision_records/EDR-0002-block8-copy-supervision.md#operational-continuation-proof--2026-12-20-utc).
+endpoints subsequently completed. [Experimental Decision Record](experimental_decision_records/EDR-0002-block8-copy-supervision.md#operational-continuation-proof--2026-12-20-utc).
 
 ## Structured control comparison
 

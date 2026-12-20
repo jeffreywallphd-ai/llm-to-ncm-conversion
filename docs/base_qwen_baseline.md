@@ -1,6 +1,22 @@
 # Base Qwen evaluation baseline
 
-**Latest matched panel** Base Qwen3-8B completed 240 passes in the answer
+## Latest copy-supervision comparison
+
+The copy-supervision study reused 168 matching legacy puzzle and language
+passes from pinned base Qwen3-8B. It ran the 24 new held-in prompts once
+under the same causal decoding contract. The held-in panel contains four
+whole roots for each suite. [Matched study results](experiment_summary.md#block8-matched-copy-supervision-results).
+
+| Suite | Exact held-in copy roots |
+| --- | ---: |
+| Sudoku | 0/4 |
+| Graph search | 4/4 |
+| Maze planning | 1/4 |
+| ConceptARC | 4/4 |
+
+## Answer serialization assay
+
+Base Qwen3-8B completed 240 passes in the answer
 serialization assay on 2026-12-19. On the ordinary development tasks its full
 scores were as follows. [Assay and matched uniform-checkpoint results](experiment_summary.md#block8-answer-serialization-assay).
 

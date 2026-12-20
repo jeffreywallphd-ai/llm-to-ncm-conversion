@@ -135,10 +135,12 @@ finite non-time caps. Do not mistake extra traversals/repair, public benchmark
 exposure, inference-only gate removal or task-specific adaptation for isolated
 evidence that hierarchical concepts are superior.
 
-Current next action remains the guarded mandatory structured comparison for the
-eight-token position-loss study, followed by an evidence-selected8-token successor.
-The within-block weakness and low structured scores must be investigated and
-tested before advancing. No16-token or larger training or base-model download has
-been launched. Full-model memory protection is described in
-`docs/block8_memory_recovery_2026-12-15.md`; reduced reserves are user-authorized if
-measured need and bounded validation justify them, with a new explicit policy.
+The structured comparison, serialization assay and matched copy study have
+completed at Block8. Joint native8 copied 23/28 easy controls and missed the
+ordinary admission gate. Neither fitted checkpoint changed ordinary solve
+outcomes relative to its matched uniform decoder. Correct prior blocks
+still left early target errors and zero ordinary admission on Sudoku, maze
+and ConceptARC. The evidence supports another Block8 experiment. Fresh16 and
+its fresh8 control remain conditional on measured improvement and guarded
+feasibility. [Copy-supervision comparison](experiment_summary.md#block8-matched-copy-supervision-results)
+[Memory and recovery procedure](block8_memory_recovery_2026-12-15.md).

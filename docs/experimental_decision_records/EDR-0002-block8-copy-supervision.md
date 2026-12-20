@@ -1,6 +1,6 @@
 # EDR-0002 — Matched Block8 copy supervision
 
-- **Status** Feasibility attempts closed at the causal checkpoint check
+- **Status** Completed at the fixed fitting and evaluation endpoints
 - **Date** 2026-12-19 UTC
 - **Scale** 8 tokens
 - **Predecessor** [Audited answer-serialization assay](../experiment_summary.md#block8-answer-serialization-assay)
@@ -183,3 +183,16 @@ one pinned-Qwen measurement on the 24 new held-in copy prompts and reuses
 the exactly matched legacy and language results. The two temporary proof
 payloads were retired after their hashes and completed recovery receipts
 were verified. The closed attempts and their artifacts remain recorded.
+
+## Fixed endpoint outcome — 2026-12-20 UTC
+
+Both arms completed 1,000 updates. The comparison has 1,176 audited new
+passes, including all four puzzle suites, language and code, free decoding,
+reference-prefix oracles and the matched pinned Qwen control. Causal-trained
+causal decoding passed the easy-copy gate. Joint-trained native8 improved
+copying to 23/28 and passed retention. Its ordinary admissions gained one
+graph root, and both checkpoints retained their matched ordinary solve
+outcomes in both decoding modes. Both training arms missed the ordinary
+admission gate. The independent Astra 6.3 xhigh review verified those
+outcomes and the location of early ordinary failures.
+[Full comparison](../experiment_summary.md#block8-matched-copy-supervision-results).
