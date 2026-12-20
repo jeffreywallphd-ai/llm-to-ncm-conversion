@@ -40,6 +40,16 @@ The planned legacy comparison reuses the matched base Qwen row above.
 The new held-in copy prompts have no matching base result yet. Independent
 review verified the state and continuation outcomes.
 
+### Deterministic checkpoint proof
+
+The guarded follow-up on 2026-12-20 isolated default CUDA update variability
+and tested deterministic automatic attention. Both full-size arms restored
+step one exactly and matched their uninterrupted trajectories through steps
+two and three, including the mixed third batch. The proof measured 72 active
+tensors in the causal arm and 251 in the joint arm, with all 32 hierarchy
+updates active. Peak CUDA allocation was 24.92 GiB. The two 1,000-step fitted
+endpoints and their comparisons remain pending. [Experimental Decision Record](experimental_decision_records/EDR-0002-block8-copy-supervision.md#operational-continuation-proof--2026-12-20-utc).
+
 ## Structured control comparison
 
 The comparison closed on 2026-12-19. Independent profile audits decoded and scored

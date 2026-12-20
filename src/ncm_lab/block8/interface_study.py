@@ -1,9 +1,11 @@
 """Owned, restartable Block8 copy-supervision study."""
 
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import shutil
 from types import SimpleNamespace
 import traceback
 
@@ -11,7 +13,7 @@ from ncm_lab.block8 import panel_evaluation as panels
 from ncm_lab.block8.commitment_study import Run
 from ncm_lab.block8.coverage_scaling_study import metadata_admission
 from ncm_lab.block8.coverage_seed_study import verified_executor
-from ncm_lab.block8.interface_plan import SCHEMA, SUITES, prepare
+from ncm_lab.block8.interface_plan import SCHEMA, SUITES, fitting_numerics, prepare
 from ncm_lab.block8.interface_supervision import ARMS
 from ncm_lab.block8.structured_eval.acceptance import validate
 from ncm_lab.block8.structured_eval.runtime import checked, reference, source_identity
@@ -21,8 +23,79 @@ from ncm_lab.runtime.io import canonical_hash, implementation_hash, read
 
 MODULE = "ncm_lab.block8.interface_study"
 JOBS = ("targets", "gate_causal_copy", "restore_causal_copy", "gate_joint_copy", "restore_joint_copy",
-        "train_causal_copy", "train_joint_copy", "eval_causal_copy", "eval_joint_copy", "compare")
+        "train_causal_copy", "train_joint_copy", "eval_causal_copy", "eval_joint_copy", "eval_original_fit", "compare")
 RESOURCE_SCHEMA = "ncm_block8_copy_training_resource_v1"
+PROOF_RUNTIME_PATHS = {"block8/interface_evaluation.py", "block8/interface_plan.py", "block8/interface_study.py"}
+
+
+class CopyRun(Run):
+    def storage(self, additional):
+        if shutil.disk_usage(self.root).free < self.plan["reserve_free_bytes"] + additional:
+            raise BudgetStop("copy study free-space reserve would be exceeded")
+        super().storage(additional)
+
+
+def verified_recovery_proof(plan):
+    ref = plan["recovery_proof"]
+    proof = checked(ref)
+    frozen = checked(proof["plan"])
+    old = checked(frozen["parent"])
+    inputs = ("checkpoint", "corpus", "draws", "optimization", "inventory", "teacher", "codec",
+              "eos_ids", "evaluation_roster", "baseline", "baseline_plan", "tokenizer",
+              "sandbox", "inference_policy", "original_dataset", "seed", "asset_root", "inputs",
+              "expected_initial_fingerprint", "draw_audit", "max_context_tokens", "language_context_tokens")
+    if (proof["status"] != "completed" or proof["targets"] != frozen["verified_targets"]
+            or proof["fitting_numerics"] != plan.get("fitting_numerics")
+            or any(plan[key] != old[key] for key in inputs)):
+        raise ValueError("recovery proof must bind the identical copy study and CUDA policy")
+    accepted = dict(checked(frozen["validated_source"])["source"])
+    training_path = "block8/interface_training.py"
+    old_executor = verified_executor(Path(frozen["parent"]["manifest"]).parent, old["initial_executor"])
+    old_training = (Path(old_executor["source_root"])/"ncm_lab"/training_path).read_bytes()
+    old_prune = b"            prune_recoveries(run, arm, current=recovery)\n"
+    new_prune = b"            prune_recoveries(run, run.name, current=recovery)\n"
+    if sha256(old_training).hexdigest() != accepted[training_path] or old_training.count(old_prune) != 1:
+        raise ValueError("the proof's original fitting source differs")
+    accepted[training_path] = sha256(old_training.replace(old_prune, new_prune)).hexdigest()
+    actual = source_identity()
+    if any(actual.get(path) != accepted.get(path) for path in (actual.keys() | accepted.keys()) - PROOF_RUNTIME_PATHS):
+        raise ValueError("source beyond the copy controller changed since exact continuation was measured")
+    for arm, expected_tensors in (("causal_copy", 72), ("joint_copy", 251)):
+        evidence = proof["arms"][arm]
+        warm, fresh = checked(evidence["warm"]), checked(evidence["fresh"])
+        for stage in ("warm", "fresh"):
+            owner = checked(evidence[f"{stage}_owner"])
+            if owner["status"] != "completed" or owner["result"] != evidence[stage] or owner["plan"] != proof["plan"]:
+                raise ValueError("CUDA continuation proof has no matching completed owner")
+        if (not fresh["exact_continuation"] or fresh["active_tensors"] != expected_tensors
+                or warm["flags"] != proof["fitting_numerics"] or fresh["flags"] != warm["flags"]
+                or warm["before"] != fresh["before"]
+                or warm["continuation"] != fresh["continuation"]
+                or [step["step"] for step in fresh["continuation"]] != [2, 3]):
+            raise ValueError("both arms require owned exact warm and fresh GPU continuation")
+    return proof
+
+
+def configure_fitting(plan):
+    import torch
+
+    workspace = plan["fitting_numerics"]["cuda_workspace"]
+    if (plan["fitting_numerics"] != fitting_numerics()
+            or torch.cuda.is_initialized()
+            or os.environ.get("CUBLAS_WORKSPACE_CONFIG", workspace) != workspace):
+        raise ValueError("the sealed CUDA workspace and fitting runtime are required")
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = workspace
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+
+def jobs_for(plan):
+    if "recovery_proof" in plan:
+        return tuple(name for name in JOBS if not name.startswith(("gate_", "restore_")))
+    if "fitting_numerics" not in plan:
+        return tuple(name for name in JOBS if name != "eval_original_fit")
+    return JOBS
 
 
 def load_plan(output):
@@ -43,6 +116,8 @@ def load_plan(output):
                 or carried["corpus"] != plan["corpus"] or carried["teacher"] != plan["teacher"]
                 or carried["codec"] != plan["codec"]):
             raise ValueError("carried target cache must match the frozen inputs and failed attempt")
+    if "recovery_proof" in plan:
+        verified_recovery_proof(plan)
     return path, plan, SimpleNamespace(max_stall_seconds=14400)
 
 
@@ -79,11 +154,36 @@ def trusted_code_probe(run, plan):
         raise ValueError("trusted isolated code probe failed in the actual worker service")
 
 
+def reuse_proven_targets(run, plan):
+    proof = verified_recovery_proof(plan)
+    previous = checked(proof["plan"])["parent"]
+    source_dir = Path(previous["manifest"]).parent
+    if reference(source_dir/"results-targets.json") != proof["targets"]:
+        raise ValueError("the proven target publication changed")
+    labels = published(source_dir, "targets", checked(previous))
+    rows = checked(plan["corpus"])["records"]
+    if labels is None or len(rows) != 1255 or set(labels["targets"]) != {row["id"] for row in rows}:
+        raise ValueError("the complete proven frozen targets are required")
+    run.reserve("asset_read_bytes", 2*1024**3)
+    for row in rows:
+        value = checked(labels["targets"][row["id"]])
+        contract = canonical_hash([plan["corpus"], row, plan["codec"], plan["teacher"]])
+        tensor = value["tensor"]
+        if (value["contract"] != contract or value["positions"] != len(row["answer_ids"])
+                or not value["teacher_frozen"] or not value["codec_frozen"]
+                or Path(tensor["manifest"]).stat().st_size > 1024**2):
+            raise ValueError("a reused target differs from the proven row contract")
+        panels.checked(tensor)
+    return dict(labels, reused_exact_target_contract=proof["targets"])
+
+
 def work(run, plan, job):
     if job == "targets":
         from ncm_lab.block8.curriculum_training import targets
 
         trusted_code_probe(run, plan)
+        if "recovery_proof" in plan:
+            return reuse_proven_targets(run, plan)
         run.reserve("asset_read_bytes", 128*1024**3)
         rows = checked(plan["corpus"])["records"]
         ids = [max((row for row in rows if row["family"] == suite), key=lambda row: len(row["answer_ids"]))["id"]
@@ -93,7 +193,8 @@ def work(run, plan, job):
     if job == "compare":
         from ncm_lab.block8.interface_evaluation import compare
 
-        report = compare(run, plan, [published(run.root, f"eval_{arm}", plan) for arm in ARMS])
+        report = compare(run, plan, [published(run.root, f"eval_{arm}", plan) for arm in ARMS],
+                         published(run.root, "eval_original_fit", plan))
         report_path = run.root/"report.json"
         if report_path.exists():
             if read(report_path) != report:
@@ -101,6 +202,10 @@ def work(run, plan, job):
         else:
             run.save(report_path, report)
         return dict(report=reference(report_path), artifacts=[reference(report_path)])
+    if job == "eval_original_fit":
+        from ncm_lab.block8.interface_evaluation import evaluate_heldin_qwen
+
+        return evaluate_heldin_qwen(run, plan)
     action, arm = job.split("_", 1)
     if action == "eval":
         from ncm_lab.block8.interface_evaluation import evaluate
@@ -117,7 +222,7 @@ def work(run, plan, job):
                    for row in alignment)):
         raise ValueError("verified frozen teacher and codec target publication required")
     draws = checked(plan["draws"])
-    if action == "train":
+    if action == "train" and "recovery_proof" not in plan:
         for other in ARMS:
             gate = published(run.root, f"restore_{other}", plan)
             if not gate["exact_continuation"]:
@@ -133,10 +238,11 @@ def work(run, plan, job):
 def worker(output, job):
     from ncm_lab.block8.structured_eval.serialization_execution import validate_resource_policy
 
-    if job not in JOBS:
-        raise ValueError("registered interface study job required")
     with panels.kernel_lock(Path(output)/"worker.lock"):
         path, plan, _ = load_plan(output)
+        jobs = jobs_for(plan)
+        if job not in jobs:
+            raise ValueError("registered interface study job required")
         root = path.parent
         if implementation_hash() != checked(plan["initial_executor"])["sha256"]:
             raise ValueError("copy study worker must use its sealed executor")
@@ -144,14 +250,16 @@ def worker(output, job):
         validate(checked(acceptance), source_identity())
         if published(root, job, plan):
             return 0
-        if any(published(root, prior, plan) is None for prior in JOBS[:JOBS.index(job)]):
+        if any(published(root, prior, plan) is None for prior in jobs[:jobs.index(job)]):
             raise ValueError("earlier exact copy study stages must have completed")
         if len(list((root/"attempts"/job).glob("*"))) >= plan.get("remaining_worker_attempts", 2):
             raise BudgetStop("finite diagnosed copy study retry already spent")
-        run = Run(root, job, plan)
+        run = CopyRun(root, job, plan)
         status, value = "failed", None
         try:
             run.start()
+            if "fitting_numerics" in plan and job.startswith(("gate_", "restore_", "train_")):
+                configure_fitting(plan)
             resources = reference(os.environ["NCM_COPY_RESOURCE_POLICY"])
             run.save(run.path/"resource-policy.json", resources)
             if job != "compare":
@@ -195,7 +303,8 @@ def main(argv=None):
         parser.error("execution requires exact-source acceptance and the bound guard policy")
     os.environ["NCM_COPY_ACCEPTANCE"] = str(args.acceptance.resolve())
     os.environ["NCM_COPY_RESOURCE_POLICY"] = str(args.resource_policy.resolve())
-    result = panels.supervise(args.output, loader=load_plan, jobs=JOBS, worker_module=MODULE)
+    _, plan, _ = load_plan(args.output)
+    result = panels.supervise(args.output, loader=load_plan, jobs=jobs_for(plan), worker_module=MODULE)
     print(json.dumps(result))
     return 0 if result["status"] == "completed" else 2
 

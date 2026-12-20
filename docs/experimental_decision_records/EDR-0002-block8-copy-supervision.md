@@ -155,3 +155,31 @@ independent Astra 6.3 xhigh review confirmed the distinction between exact
 state restoration and exact continuation. The study consumed both guarded
 attempts and neither 1,000-step arm started. The matched training hypothesis
 remains open. [Experiment summary](../experiment_summary.md#block8-copy-supervision-feasibility).
+
+## Operational continuation proof — 2026-12-20 UTC
+
+Two fresh CUDA processes replayed the same restored state with default
+settings. Their ordered losses matched and their gradients, model parameters
+and optimizer states differed. Enabling deterministic algorithms and the
+registered CUDA workspace while keeping automatic attention selection produced
+bitwise-identical replays. The comparison establishes repeatability for the
+tested policy and inputs. [PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.16/notes/randomness.html).
+
+The separately budgeted warm and fresh proof passed for both arms. The live
+state matched before and after save and after restore. Steps two and three
+matched on ordered losses, gradients before and after clipping, parameters,
+buffers, optimizer moments and RNG. Causal fitting activated 72 projection
+tensors. Joint fitting activated 251 tensors and ran all 32 physical hierarchy
+updates per native view. The proof used 10 updates and 200 charged calls,
+peaking at 24.92 GiB of allocated CUDA memory. The latest observed worker
+cgroup peak was 36.00 GiB under its 40 GiB ceiling.
+
+The fitting continuation applies that CUDA policy to both arms and preserves
+the existing decoding policy for evaluation. The two arms start separately
+from uniform1000, reuse all 1,255 verified targets and retain the same training
+schedule and held-out gates. Checkpoint rotation uses the owning training
+stage so each arm keeps its latest successful recovery. The evaluation adds
+one pinned-Qwen measurement on the 24 new held-in copy prompts and reuses
+the exactly matched legacy and language results. The two temporary proof
+payloads were retired after their hashes and completed recovery receipts
+were verified. The closed attempts and their artifacts remain recorded.

@@ -56,6 +56,20 @@ def evaluate(run, plan, trained):
                 artifacts=refs)
 
 
+def evaluate_heldin_qwen(run, plan):
+    parent = checked(plan["baseline_plan"])
+    profile, = [row for row in parent["profiles"] if row["kind"] == "original"]
+    roster = checked(plan["evaluation_roster"])
+    cases = [case for case in roster["cases"] if case["role"] == "fit"]
+    if (profile["mode"] != "causal" or len(cases) != 24 or len({case["root_id"] for case in cases}) != 16
+            or any(set(case["variants"]) != {"legacy"} for case in cases)):
+        raise ValueError("exact held-in copy roster and original causal profile required")
+    configured = dict(plan, fixture=False, profiles=[profile], upper_bound=dict(cases=len(cases)))
+    values, refs = run_profiles(run.plan_ref, configured, dict(roster, cases=cases),
+                                run.root/"evaluations"/"original_fit", EvaluationMeter(run))
+    return dict(cases=refs, arms=[profile["id"]], raw_passes=len(values), artifacts=refs)
+
+
 def language(cases):
     rows = [case for case in cases if case["suite"] == "language" and case["kind"] == "free"]
     long = [case for case in rows if case["role"] == "confirm"]
@@ -119,7 +133,7 @@ def contrast(observed, actual, reference, initial, roots, budget, seed):
                 retention_gate=min(rates.values()) >= -.050000001 and (late_change is None or late_change >= -.010000001))
 
 
-def compare(run, plan, outputs):
+def compare(run, plan, outputs, base_fit=None):
     budget = EvaluationMeter(run)
     prior = checked(plan["baseline"], budget)
     if prior["plan"] != plan["baseline_plan"]:
@@ -147,6 +161,15 @@ def compare(run, plan, outputs):
         for ref in output["cases"]:
             case = checked(ref, budget)["body"]
             groups.setdefault(case["profile"], []).append(case)
+    if base_fit is not None:
+        name, = base_fit["arms"]
+        fits = [checked(ref, budget)["body"] for ref in base_fit["cases"]]
+        frozen_fit = {case["id"] for case in plan_cases if case["role"] == "fit"}
+        if (name not in controls or len(fits) != 24 or {case["record_id"] for case in fits} != frozen_fit
+                or any((case["profile"], case["role"], case["kind"], case["encoding"])
+                       != (name, "fit", "free", "legacy") for case in fits)):
+            raise ValueError("original Qwen held-in outcomes do not match the frozen prompts")
+        groups[name].extend(fits)
     for name, rows in groups.items():
         result[name], outcomes = scores(rows)
         if name not in controls:
@@ -156,4 +179,5 @@ def compare(run, plan, outputs):
                                                         roots, budget, plan["seed"])
     return dict(profiles=result, controls_reused=list(controls), optimizer_endpoint=plan["optimization"]["steps"],
                 scope="Fixed legacy development tracking contract with separate held-in copies",
-                base_qwen_reuse=plan["baseline"])
+                base_qwen_reuse=plan["baseline"],
+                base_qwen_heldin_passes=base_fit["raw_passes"] if base_fit is not None else 0)

@@ -30,9 +30,12 @@ The copy-supervision workflow prepared 1,255 frozen target rows, including
 200 verified rows carried from its first attempt. The causal gate restored
 the full step-one state exactly. Its next GPU update differed from the
 uninterrupted update, which stopped the second guarded attempt before either
-fitting arm began. The completed source passed 1,083 software tests, Ruff and
-three separate tensor checks. The follow-on check isolates the CUDA update
-behavior. [Copy-supervision EDR](experimental_decision_records/EDR-0002-block8-copy-supervision.md).
+fitting arm began. That source passed 1,083 software tests, Ruff and three
+separate tensor checks. The independent deterministic follow-up verified
+exact restoration and two continued updates in both arms. The planned
+fitting continuation reuses the complete verified targets, applies the
+measured CUDA policy and rotates checkpoints by their owning stage.
+[Copy-supervision EDR](experimental_decision_records/EDR-0002-block8-copy-supervision.md).
 
 User direction updated2026-12-15: establish a viable hierarchical8-token model
 across within-block, language/code/retention and all four structured suites, then

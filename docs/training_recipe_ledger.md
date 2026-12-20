@@ -1,6 +1,6 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-19. This ledger turns experimental learning into a
+Working notes, updated 2026-12-20. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
@@ -111,6 +111,7 @@ quality/resource evidence before transfer to16.
 | The frozen serialization assay improved native8 macro admission by 3.13 pp against a 25 pp gate. Original causal admitted all four legacy ConceptARC roots without a complete solve. Native8 still completed 12/32 sorting cases against 31/32 in each causal profile. | Keep the established representation as a reference. Measure easy-control exactness, strict admission and solver correctness separately before choosing supervised repairs. | Compact formatting remains an experimental variant. The 56 puzzle roots and 96 language roots provide development tracking evidence. [Assay](experiment_summary.md#block8-answer-serialization-assay). |
 | Frozen BF16 teacher codes showed a shape-dependent difference on a shortened maze prefix. Equal-length future-token perturbations left all earlier states and codes identical in the four checked rows. | Verify absolute target positions and causal invariance at the cached tensor length. Record shortened-prefix drift and reuse hash-verified code only under the same data and frozen-model contract. | The corrected preparation completed all 1,255 rows. Fitted quality remains unmeasured. [Copy-supervision EDR](experimental_decision_records/EDR-0002-block8-copy-supervision.md). |
 | The selective causal gate restored its complete step-one state exactly. Step two differed across a fresh process and the uninterrupted run. | Verify checkpoint fidelity and numerical continuation as distinct properties. Preserve component-level evidence when comparing a GPU update across processes. | The gate verified 72 active projection tensors at a 22.82 GiB CUDA allocation peak. The joint arm and the two fixed fitting endpoints remain unmeasured. [Feasibility results](experiment_summary.md#block8-copy-supervision-feasibility). |
+| Both selective arms reproduced two full-size updates after exact restoration under deterministic CUDA execution. | Apply the measured deterministic configuration to fitting. Compare ordered losses, pre/post-clip gradients, moments, buffers and random state through recovery. Rotate obsolete sharded recovery payloads by the owning stage. | Measured at the registered longest and mixed batches with 72 and 251 active tensors. Sustained fitting performance and quality remain open. [Checkpoint proof](experiment_summary.md#deterministic-checkpoint-proof). |
 
 ## Efficient replication and operational requirements
 

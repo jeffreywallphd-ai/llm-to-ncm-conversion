@@ -22,6 +22,13 @@ TRAINING = Training(steps=UPDATES, accumulation=8, learning_rate=2e-6, new_learn
                     warmup_steps=20, validation_interval=250, checkpoint_interval=250)
 
 
+def fitting_numerics():
+    import torch
+
+    return dict(torch=str(torch.__version__), deterministic=True, cudnn_deterministic=True,
+                cudnn_benchmark=False, cuda_workspace=":4096:8", attention="registered_auto")
+
+
 def parameter_inventory(export, budget):
     record = checked(export, budget)
     weights = checked(record["weights"], budget)
@@ -159,6 +166,7 @@ def prepare(assay, decision, output):
                     corpus=corpus, draws=assigned, draw_audit=measured, evaluation_roster=cases,
                     baseline=closure["report"], baseline_plan=closure["plan"], inventory=inventory,
                     optimization=asdict(TRAINING), initial_executor=source, asset_root=prior["asset_root"],
+                    fitting_numerics=fitting_numerics(),
                     tokenizer=assay_plan["tokenizer"], eos_ids=tokenizer.eos_ids, sandbox=assay_plan["sandbox"],
                     reserve_free_bytes=RETENTION_RESERVE, inference_policy=assay_plan["inference_policy"],
                     max_context_tokens=4096, language_context_tokens=1536,

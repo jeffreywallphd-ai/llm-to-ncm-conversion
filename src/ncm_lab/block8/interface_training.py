@@ -243,7 +243,7 @@ def fit(run, context, draws, targets, target_ref):
         if step == 10 or step % context.options.checkpoint_interval == 0 or step == context.options.steps:
             recovery = save_recovery(run, context, metadata)
             run.save(sidecar, dict(checkpoint=recovery, step=step), replace=True)
-            prune_recoveries(run, arm, current=recovery)
+            prune_recoveries(run, run.name, current=recovery)
     measured = plan["draw_audit"]
     if (context.state["step"] != context.options.steps or context.state["views"] != measured["views"]
             or context.state["supervised_positions"] != sum(measured["supervised_positions"].values())
