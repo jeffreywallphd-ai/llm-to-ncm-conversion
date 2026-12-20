@@ -27,12 +27,12 @@ from ncm_lab.training.checkpoints import CheckpointReader, recovery_payload, res
 from ncm_lab.training.optimizer import TiledAdamW
 
 
-def admission(run, plan, arm):
+def admission(run, plan, arm, *, staging_copies=2):
     inventory = plan["inventory"]
     active = inventory["joint_parameters" if arm == "joint_copy" else "causal_parameters"]
     memory = inventory["weights_bytes"] + 10*active
     recovery = inventory["weights_bytes"] + 8*active
-    staging = 2*recovery + 128*1024**2
+    staging = staging_copies*recovery + 128*1024**2
     free_host = available_memory()
     free_disk = shutil.disk_usage(run.root).free
     details = dict(arm=arm, active_parameters=active, static_required_bytes=memory,
@@ -44,8 +44,8 @@ def admission(run, plan, arm):
     run.storage(staging)
 
 
-def setup(run, plan, arm):
-    admission(run, plan, arm)
+def setup(run, plan, arm, *, staging_copies=2):
+    admission(run, plan, arm, staging_copies=staging_copies)
     run.reserve("asset_read_bytes", 64*1024**3)
     settings = read(runtime.checked(plan["inputs"]["settings"]))
     options = Training(**plan["optimization"])
@@ -77,7 +77,7 @@ def freeze_digest(context, check):
     return canonical_hash(fingerprint_tree(frozen, check))
 
 
-def update(run, context, batch, targets, *, gate=False):
+def update(run, context, batch, targets, *, gate=False, trace=None):
     model, optimizer, options = context.model, context.optimizer, context.options
     run.reserve("gate_updates" if gate else context.arm+"_updates", 1)
     state = context.state
@@ -103,10 +103,12 @@ def update(run, context, batch, targets, *, gate=False):
                                  dtype=next(model.parameters()).dtype)
             padded[0, :len(answer)] = fine[start:start+len(answer)].to(padded)
             run.charge(source=len(prefix)+8, answer=len(answer), canvas=8, steps=1)
-            with physical_updates(model):
+            with physical_updates(model) as hierarchy:
                 loss, components, counts = example_loss(model, prefix, answer, padded, targets["scales"], options)
             if len(counts) != 16:
                 raise ValueError("all sixteen cumulative latent losses must be active")
+            if trace is not None:
+                trace["hierarchy_updates"].append(len(hierarchy))
         else:
             loss = causal_copy_loss(model, prefix, answer, options.head_chunk)
             components = dict(ar_ce=loss)
@@ -118,6 +120,9 @@ def update(run, context, batch, targets, *, gate=False):
         metrics["objective"] += float(loss.detach())*weight
         for key, value in components.items():
             metrics[key] += float(value.detach())*weight
+        if trace is not None:
+            trace["view_losses"].append(dict(loss=float(loss.detach()),
+                                             **{key: float(value.detach()) for key, value in components.items()}))
         state["views"][draw["pool"]] += 1
         state["terminal_anchors"] += int(answer[-1] in run.plan["eos_ids"])
     if any(param.grad is None for param in optimizer.parameters.values()) or any(
@@ -125,7 +130,11 @@ def update(run, context, batch, targets, *, gate=False):
     ):
         raise ValueError("selected gradient participation differs from the matched protocol")
     report = optimizer.check_gradients()
+    if trace is not None:
+        trace["gradients_before_clipping"] = gradient_fingerprint(run, optimizer)
     report.clip_(options.gradient_clip)
+    if trace is not None:
+        trace["gradients_after_clipping"] = gradient_fingerprint(run, optimizer)
     context.schedule.apply(optimizer, context.peaks, step)
     optimizer.step(report)
     if optimizer.state.keys() != optimizer.parameters.keys():
@@ -136,6 +145,10 @@ def update(run, context, batch, targets, *, gate=False):
     return dict(step=step, text_ce=metrics.get("text_ce"), losses=dict(metrics), gradient_norm=report.norm,
                 scheduler=state["scheduler"], supervised_positions=state["supervised_positions"],
                 terminal_anchors=state["terminal_anchors"])
+
+
+def gradient_fingerprint(run, optimizer):
+    return canonical_hash(fingerprint_tree({k: p.grad for k, p in optimizer.parameters.items()}, run.meter.check))
 
 
 def recovery_metadata(run, context, target_ref, *, gate=False):
@@ -181,10 +194,10 @@ def resident_hashes(run, context):
                 training=canonical_hash(context.state))
 
 
-def gate_batch(context, draws):
+def gate_batch(context, draws, *, native_geometry=False):
     distinct = {(draw["id"], draw["start"]): draw for batch in draws for draw in batch}
     return sorted(distinct.values(), key=lambda draw: (
-        -(len(context.records[draw["id"]]["prompt_ids"])+draw["start"]+draw["length"]),
+        -(len(context.records[draw["id"]]["prompt_ids"])+draw["start"]+(8 if native_geometry else draw["length"])),
         draw["id"], draw["start"]))[:8]
 
 
@@ -210,6 +223,61 @@ def recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
         raise ValueError("fresh-process continuation differs from uninterrupted step two")
     return dict(checkpoint=checkpoint, before=before, after=after, optimizer_parameters=len(context.optimizer.state),
                 gate_geometry=max(len(context.records[d["id"]]["prompt_ids"])+d["start"]+8 for d in batch),
+                peak_allocated=torch.cuda.max_memory_allocated(), peak_reserved=torch.cuda.max_memory_reserved(),
+                host_available=available_memory(), exact_continuation=predecessor is not None,
+                artifacts=[checkpoint])
+
+
+def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
+    longest = gate_batch(context, draws, native_geometry=True)
+    batches = (longest, longest, draws[2])
+    metadata = dict(recovery_metadata(run, context, target_ref, gate=True),
+                    numerical_policy=run.plan["fitting_numerics"], batches=canonical_hash(batches))
+    frozen = freeze_digest(context, run.meter.check)
+    if context.arm == "joint_copy":
+        run.reserve("asset_read_bytes", 32*1024**3)
+
+    def resident():
+        state = resident_hashes(run, context)
+        state["buffers"] = canonical_hash(fingerprint_tree(dict(context.model.named_buffers()), run.meter.check))
+        return state
+
+    def continued(batch):
+        trace = dict(batch=canonical_hash(batch), hierarchy_updates=[], view_losses=[])
+        trace["metric"] = update(run, context, batch, targets, gate=True, trace=trace)
+        expected = [32]*len(batch) if context.arm == "joint_copy" else []
+        if trace["hierarchy_updates"] != expected or len(trace["view_losses"]) != len(batch):
+            raise ValueError("recovery probe skipped a view or hierarchy update")
+        return trace
+
+    if predecessor is None:
+        first = continued(batches[0])
+        before = resident()
+        checkpoint = save_recovery(run, context, metadata)
+        after_save = resident()
+        run.save(run.path/"step-one.json", dict(before=before, after_save=after_save, trace=first))
+        if before != after_save:
+            raise ValueError("checkpoint writing changed live fitting state")
+    else:
+        checkpoint = predecessor["checkpoint"]
+        restore(run, context, metadata, checkpoint)
+        before = resident()
+        run.save(run.path/"step-one.json", dict(restored=before, expected=predecessor["before"]))
+        if before != predecessor["before"]:
+            raise ValueError("fresh-process step-one state differs from live state")
+    evidence = []
+    for step, batch in enumerate(batches[1:], 2):
+        trace = continued(batch)
+        entry = dict(step=step, trace=trace, after=resident())
+        run.save(run.path/f"step-{step}.json", entry)
+        if predecessor is not None and entry != predecessor["continuation"][step-2]:
+            raise ValueError(f"fresh continuation differs from the owned warm step {step}")
+        evidence.append(entry)
+    if freeze_digest(context, run.meter.check) != frozen:
+        raise ValueError("frozen parameters changed during the continuation gate")
+    return dict(checkpoint=checkpoint, before=before, continuation=evidence,
+                optimizer_parameters=len(context.optimizer.state),
+                gate_geometry=max(len(context.records[d["id"]]["prompt_ids"])+d["start"]+8 for d in longest),
                 peak_allocated=torch.cuda.max_memory_allocated(), peak_reserved=torch.cuda.max_memory_reserved(),
                 host_available=available_memory(), exact_continuation=predecessor is not None,
                 artifacts=[checkpoint])

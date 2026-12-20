@@ -90,7 +90,7 @@ def scores(cases):
     result, decisions = {}, {}
     for suite in SUITES:
         result[suite], decisions[suite] = {}, {}
-        for role in ("copy", "solve", "fit"):
+        for role in ("copy", "solve", "fit", "fit_solve"):
             selected = [case for case in cases if (case["suite"], case["role"], case["kind"]) == (suite, role, "free")]
             if selected:
                 result[suite][role], decisions[suite][role] = structured_summary(selected)
@@ -127,7 +127,7 @@ def contrast(observed, actual, reference, initial, roots, budget, seed):
     if (late is None) != (prior_late is None):
         raise ValueError("native correct-prefix comparisons require matched decoding modes")
     late_change = None if late is None else late[0]/late[1]-prior_late[0]/prior_late[1]
-    return dict(paired_roots=intervals, admission_macro_change=gain, copy_gate=copy_gate,
+    return dict(paired_roots=intervals, admission_macro_change=gain, copy_gate=copy_gate, admission_floor=solve_gate,
                 admission_gate=solve_gate and gain >= .25, retention_changes=rates,
                 late_native_language_change=late_change,
                 retention_gate=min(rates.values()) >= -.050000001 and (late_change is None or late_change >= -.010000001))

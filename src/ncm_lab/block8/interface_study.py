@@ -15,6 +15,9 @@ from ncm_lab.block8.coverage_scaling_study import metadata_admission
 from ncm_lab.block8.coverage_seed_study import verified_executor
 from ncm_lab.block8.interface_plan import SCHEMA, SUITES, fitting_numerics, prepare
 from ncm_lab.block8.interface_supervision import ARMS
+from ncm_lab.block8.ordinary_evaluation import EVALUATIONS
+from ncm_lab.block8.ordinary_plan import SCHEMA as ORDINARY_SCHEMA
+from ncm_lab.block8.ordinary_plan import limits as ordinary_limits
 from ncm_lab.block8.structured_eval.acceptance import validate
 from ncm_lab.block8.structured_eval.runtime import checked, reference, source_identity
 from ncm_lab.runtime.budget import BudgetStop
@@ -24,6 +27,9 @@ from ncm_lab.runtime.io import canonical_hash, implementation_hash, read
 MODULE = "ncm_lab.block8.interface_study"
 JOBS = ("targets", "gate_causal_copy", "restore_causal_copy", "gate_joint_copy", "restore_joint_copy",
         "train_causal_copy", "train_joint_copy", "eval_causal_copy", "eval_joint_copy", "eval_original_fit", "compare")
+ORDINARY_JOBS = ("targets", "gate_causal_copy", "restore_causal_copy", "retire_gate_causal_copy",
+                 "gate_joint_copy", "restore_joint_copy", "retire_gate_joint_copy", "train_causal_copy",
+                 "retire_train_causal_copy", "train_joint_copy", "retire_train_joint_copy", *EVALUATIONS, "compare")
 RESOURCE_SCHEMA = "ncm_block8_copy_training_resource_v1"
 PROOF_RUNTIME_PATHS = {"block8/interface_evaluation.py", "block8/interface_plan.py", "block8/interface_study.py"}
 
@@ -91,6 +97,8 @@ def configure_fitting(plan):
 
 
 def jobs_for(plan):
+    if plan.get("schema") == ORDINARY_SCHEMA:
+        return ORDINARY_JOBS
     if "recovery_proof" in plan:
         return tuple(name for name in JOBS if not name.startswith(("gate_", "restore_")))
     if "fitting_numerics" not in plan:
@@ -103,10 +111,13 @@ def load_plan(output):
     metadata_admission(output)
     path = output/"plan.json"
     plan = panels.small_json(path)
-    if (plan["schema"] != SCHEMA or plan["origin"] != "real_model"
+    if (plan["schema"] not in (SCHEMA, ORDINARY_SCHEMA) or plan["origin"] != "real_model"
             or plan.get("remaining_worker_attempts", 2) not in (1, 2)
             or canonical_hash({k: v for k, v in plan.items() if k != "identity"}) != plan["identity"]):
         raise ValueError("immutable admitted copy-training plan required")
+    if plan["schema"] == ORDINARY_SCHEMA and (plan["limits"] != ordinary_limits()
+            or "recovery_proof" in plan or "carried_target_cache" in plan):
+        raise ValueError("ordinary supervision requires its own exact-source budgets and recovery proof")
     verified_executor(output, plan["initial_executor"])
     for key in ("corpus", "draws", "evaluation_roster", "decision", "checkpoint", "baseline"):
         panels.checked(plan[key])
@@ -177,7 +188,49 @@ def reuse_proven_targets(run, plan):
     return dict(labels, reused_exact_target_contract=proof["targets"])
 
 
+def ordinary_retirement(run, plan, stage):
+    from ncm_lab.block8.interface_retention import retire_checkpoint
+    from ncm_lab.block8.long8_training import verify_export
+
+    action, arm = stage.split("_", 1)
+    source = published(run.root, stage, plan)
+    if action == "gate":
+        restored = published(run.root, f"restore_{arm}", plan)
+        if (not restored["exact_continuation"] or restored["before"] != source["before"]
+                or restored["continuation"] != source["continuation"]
+                or restored["checkpoint"] != source["checkpoint"] or restored["gate_geometry"] != 2329):
+            raise ValueError("retirement requires the matching completed warm/fresh gate")
+        checkpoint = source["checkpoint"]
+        witness = reference(run.root/f"results-restore_{arm}.json")
+    else:
+        if (source["completed_steps"] != plan["optimization"]["steps"]
+                or source["artifacts"] != [source["export"]]):
+            raise ValueError("retirement requires the completed fixed endpoint")
+        run.reserve("asset_read_bytes", 17_000_000_000)
+        verification = verify_export(run, source["export"])
+        if verification != source["export_verification"]:
+            raise ValueError("final export verification changed before retirement")
+        checkpoint = source["recovery"]
+        witness = dict(export=source["export"], verification=verification)
+    run.charge_logical(65536)
+    receipt = retire_checkpoint(run.root, stage, checkpoint, witness, run.meter.check,
+                                lambda count: run.reserve("asset_read_bytes", count))
+    return dict(retirement=receipt, artifacts=[receipt])
+
+
+def report_stage(run, report):
+    report_path = run.root/"report.json"
+    if report_path.exists():
+        if read(report_path) != report:
+            raise ValueError("interface report differs from a preserved recount")
+    else:
+        run.save(report_path, report)
+    ref = reference(report_path)
+    return dict(report=ref, artifacts=[ref])
+
+
 def work(run, plan, job):
+    ordinary = plan["schema"] == ORDINARY_SCHEMA
     if job == "targets":
         from ncm_lab.block8.curriculum_training import targets
 
@@ -190,18 +243,22 @@ def work(run, plan, job):
                for suite in SUITES]
         carried = checked(plan["carried_target_cache"])["targets"] if "carried_target_cache" in plan else None
         return targets(run, plan, alignment_ids=ids, carried_targets=carried)
+    if ordinary and job.startswith("retire_"):
+        return ordinary_retirement(run, plan, job.removeprefix("retire_"))
+    if ordinary and (job == "compare" or job in EVALUATIONS):
+        from ncm_lab.block8 import ordinary_evaluation as evaluation
+
+        training = {arm: published(run.root, f"train_{arm}", plan) for arm in ARMS}
+        if job != "compare":
+            return evaluation.evaluate(run, plan, job, training)
+        measured = {name: published(run.root, name, plan) for name in EVALUATIONS}
+        return report_stage(run, evaluation.compare(run, plan, training, measured))
     if job == "compare":
         from ncm_lab.block8.interface_evaluation import compare
 
         report = compare(run, plan, [published(run.root, f"eval_{arm}", plan) for arm in ARMS],
                          published(run.root, "eval_original_fit", plan))
-        report_path = run.root/"report.json"
-        if report_path.exists():
-            if read(report_path) != report:
-                raise ValueError("copy report differs from a preserved recount")
-        else:
-            run.save(report_path, report)
-        return dict(report=reference(report_path), artifacts=[reference(report_path)])
+        return report_stage(run, report)
     if job == "eval_original_fit":
         from ncm_lab.block8.interface_evaluation import evaluate_heldin_qwen
 
@@ -222,16 +279,23 @@ def work(run, plan, job):
                    for row in alignment)):
         raise ValueError("verified frozen teacher and codec target publication required")
     draws = checked(plan["draws"])
-    if action == "train" and "recovery_proof" not in plan:
+    if action == "train" and "recovery_proof" not in plan and not ordinary:
         for other in ARMS:
             gate = published(run.root, f"restore_{other}", plan)
             if not gate["exact_continuation"]:
                 raise ValueError("both guarded full-weight recovery checks must pass")
             prune_recoveries(run, f"gate_{other}", retire=reference(run.root/f"results-restore_{other}.json"))
-    context = setup(run, plan, arm)
+    staging_copies = {"train": 2, "restore": 0, "gate": 1}[action] if ordinary else 2
+    if ordinary and action == "train" and (run.root/f"recovery-{arm}.json").exists():
+        staging_copies = 1
+    context = setup(run, plan, arm, staging_copies=staging_copies)
     if action == "train":
         return dict(fit(run, context, draws, labels, target_ref), training_arm=arm)
     earlier = None if action == "gate" else published(run.root, f"gate_{arm}", plan)
+    if ordinary:
+        from ncm_lab.block8.interface_training import ordinary_recovery_gate
+
+        return ordinary_recovery_gate(run, context, draws, labels, target_ref, earlier)
     return recovery_gate(run, context, draws, labels, target_ref, earlier)
 
 
@@ -283,27 +347,36 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--prepare-from", type=Path)
+    parser.add_argument("--ordinary", action="store_true", help="prepare matched ordinary-solution supervision")
     parser.add_argument("--decision", type=Path)
     parser.add_argument("--acceptance", type=Path)
     parser.add_argument("--resource-policy", type=Path)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--worker", choices=JOBS, help=argparse.SUPPRESS)
+    parser.add_argument("--worker", choices=sorted(set(JOBS+ORDINARY_JOBS)), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if not args.execute:
-        print(json.dumps(dict(status="planned", study=SCHEMA, model_work=False, downloads=False)))
+        print(json.dumps(dict(status="planned", study=ORDINARY_SCHEMA if args.ordinary else SCHEMA,
+                              model_work=False, downloads=False)))
         return 0
     if args.worker:
         return worker(args.output, args.worker)
     if args.prepare_from:
         if args.decision is None:
             parser.error("preparation requires an accepted decision snapshot")
-        print(json.dumps(prepare(reference(args.prepare_from), reference(args.decision), args.output)))
+        prepare_study = prepare
+        if args.ordinary:
+            from ncm_lab.block8.ordinary_plan import prepare as prepare_study
+
+        print(json.dumps(prepare_study(reference(args.prepare_from), reference(args.decision), args.output)))
         return 0
     if args.acceptance is None or args.resource_policy is None:
         parser.error("execution requires exact-source acceptance and the bound guard policy")
     os.environ["NCM_COPY_ACCEPTANCE"] = str(args.acceptance.resolve())
     os.environ["NCM_COPY_RESOURCE_POLICY"] = str(args.resource_policy.resolve())
     _, plan, _ = load_plan(args.output)
+    if (plan["schema"] == ORDINARY_SCHEMA and not (args.output/"attempts"/"targets").exists()
+            and shutil.disk_usage(args.output).free < plan["admission_free_bytes"]):
+        raise BudgetStop("ordinary supervision requires the registered initial free disk allowance")
     result = panels.supervise(args.output, loader=load_plan, jobs=jobs_for(plan), worker_module=MODULE)
     print(json.dumps(result))
     return 0 if result["status"] == "completed" else 2

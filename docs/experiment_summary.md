@@ -18,6 +18,20 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 ordinary-solution supervision
+
+The next registered comparison starts two 1,000-update arms from the same
+uniform checkpoint and keeps the matched copy study's 8,000 ordered views,
+54,069 supervised positions and 2,289 EOS anchors. Verified ordinary solutions
+replace the copy prompts for 249 training rows. Procedural answer tokens stay
+identical. The selected ConceptARC rows retain the same answer lengths.
+
+The evaluation binds all four puzzle suites, short and long language,
+functional code, and EOS to the same decoding and scoring rules. It includes
+the uniform model, both copy-trained models and pinned base Qwen3-8B. It
+requires 1,608 new and 1,848 exactly reused passes. The data admission passed.
+The fit and transfer measurements are pending. [EDR-0003](experimental_decision_records/EDR-0003-block8-ordinary-supervision.md).
+
 ## Block8 matched copy-supervision results
 
 The study completed on 2026-12-20. Both arms started at uniform1000 and
