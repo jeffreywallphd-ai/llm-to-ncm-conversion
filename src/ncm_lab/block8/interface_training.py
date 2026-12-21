@@ -13,6 +13,7 @@ from ncm_lab.block8 import panel_evaluation as runtime
 from ncm_lab.block8.config import Training
 from ncm_lab.block8.curriculum_data import parts
 from ncm_lab.block8.curriculum_training import model_fingerprint, prune_recoveries
+from ncm_lab.block8.interface_recovery import layout_fingerprint, restore_selected, select_payload
 from ncm_lab.block8.interface_supervision import causal_copy_loss, select_parameters
 from ncm_lab.block8.latent_weight_recovery import fingerprint_tree
 from ncm_lab.block8.long8_training import verify_export
@@ -23,7 +24,7 @@ from ncm_lab.monitoring.step_progress import StepEstimate, format_step
 from ncm_lab.runtime.io import canonical_hash, implementation_hash, read, reference
 from ncm_lab.runtime.memory_guard import available_memory
 from ncm_lab.stage3.schedule import Schedule
-from ncm_lab.training.checkpoints import CheckpointReader, recovery_payload, restore_rng, rng_state, save_checkpoint
+from ncm_lab.training.checkpoints import CheckpointReader, recovery_payload, restore_rng, rng_state, save_checkpoint, tensor_bytes
 from ncm_lab.training.optimizer import TiledAdamW
 
 
@@ -31,7 +32,7 @@ def admission(run, plan, arm, *, staging_copies=2):
     inventory = plan["inventory"]
     active = inventory["joint_parameters" if arm == "joint_copy" else "causal_parameters"]
     memory = inventory["weights_bytes"] + 10*active
-    recovery = inventory["weights_bytes"] + 8*active
+    recovery = plan.get("selected_recovery_bytes", inventory["weights_bytes"] + 8*active)
     staging = staging_copies*recovery + 128*1024**2
     free_host = available_memory()
     free_disk = shutil.disk_usage(run.root).free
@@ -152,16 +153,28 @@ def gradient_fingerprint(run, optimizer):
 
 
 def recovery_metadata(run, context, target_ref, *, gate=False):
-    return dict(schema="block8_copy_selective_recovery_v1", plan=run.plan_ref, arm=context.arm, gate=gate,
+    value = dict(schema="block8_copy_selective_recovery_v1", plan=run.plan_ref, arm=context.arm, gate=gate,
         training=run.plan["optimization"], source=run.plan["checkpoint"], corpus=run.plan["corpus"],
         draws=run.plan["draws"], targets=target_ref, active_names=list(context.optimizer.parameters))
+    if "selected_recovery_bytes" in run.plan:
+        value.update(schema="block8_base_bound_selected_recovery_v1", selected_state=dict(
+            base_fingerprint=run.plan["expected_initial_fingerprint"],
+            frozen_fingerprint=freeze_digest(context, run.meter.check),
+            layout=layout_fingerprint(context.model)))
+    return value
 
 
 def save_recovery(run, context, metadata):
     run.event("checkpoint_writing", step=context.state["step"], allocator=checkpoint_memory(context.model))
-    run.reserve("asset_read_bytes", 2*(run.plan["inventory"]["raw_recovery_bytes"]+1024**3))
+    selected_bytes = run.plan.get("selected_recovery_bytes")
+    recovery_bytes = selected_bytes or run.plan["inventory"]["raw_recovery_bytes"]
+    run.reserve("asset_read_bytes", 2*(recovery_bytes+1024**3))
     identity = canonical_hash(metadata)
     value = recovery_payload(context.model, context.optimizer, identity, metadata, context.state, context.sampler)
+    if selected_bytes is not None:
+        value = select_payload(value, context.model, context.optimizer, resident_hashes(run, context, buffers=True))
+        if not selected_bytes <= tensor_bytes(value) <= selected_bytes+128*1024**2:
+            raise ValueError("base-bound recovery exceeds its exact selected-state inventory")
     saved = save_checkpoint(run.path/"checkpoints", value, meter=run.meter, shard_bytes=context.options.shard_bytes)
     ref = reference(saved["manifest"])
     CheckpointReader(runtime.checked(ref), identity=identity, check=run.meter.check)
@@ -170,11 +183,20 @@ def save_recovery(run, context, metadata):
 
 
 def restore(run, context, metadata, ref):
-    run.reserve("asset_read_bytes", 2*(run.plan["inventory"]["raw_recovery_bytes"]+1024**3))
+    selected_bytes = run.plan.get("selected_recovery_bytes")
+    recovery_bytes = selected_bytes or run.plan["inventory"]["raw_recovery_bytes"]
+    run.reserve("asset_read_bytes", 2*(recovery_bytes+1024**3))
     reader = CheckpointReader(runtime.checked(ref), identity=canonical_hash(metadata), check=run.meter.check)
     if reader.materialize(reader.field("metadata")) != metadata:
         raise ValueError("selective recovery scientific identity differs")
-    reader.load_model(context.model)
+    if selected_bytes is None:
+        reader.load_model(context.model)
+    else:
+        expected = metadata["selected_state"]
+        if (expected["layout"] != layout_fingerprint(context.model)
+                or expected["frozen_fingerprint"] != freeze_digest(context, run.meter.check)):
+            raise ValueError("the selected recovery requires the exact frozen base and tensor layout")
+        restore_selected(reader, context.model, context.optimizer)
     state = reader.materialize(reader.field("training"))
     if state["scheduler"] != context.schedule.state(context.peaks, state["step"]):
         raise ValueError("registered selective schedule changed at recovery")
@@ -184,14 +206,21 @@ def restore(run, context, metadata, ref):
         raise ValueError("restored optimizer state is incomplete for the selected subset")
     restore_rng(reader.materialize(reader.field("rng")), context.sampler)
     context.state = state
+    if selected_bytes is not None and reader.materialize(reader.field("fingerprints")) != resident_hashes(
+        run, context, buffers=True
+    ):
+        raise ValueError("restored full state differs from the saved model, buffers, optimizer or RNG")
 
 
-def resident_hashes(run, context):
+def resident_hashes(run, context, *, buffers=False):
     check = run.meter.check
-    return dict(model=model_fingerprint(context.model, check),
-                optimizer=canonical_hash(fingerprint_tree(context.optimizer.state_dict(), check)),
-                rng=canonical_hash(fingerprint_tree(rng_state(context.sampler), check)),
-                training=canonical_hash(context.state))
+    state = dict(model=model_fingerprint(context.model, check),
+                 optimizer=canonical_hash(fingerprint_tree(context.optimizer.state_dict(), check)),
+                 rng=canonical_hash(fingerprint_tree(rng_state(context.sampler), check)),
+                 training=canonical_hash(context.state))
+    if buffers:
+        state["buffers"] = canonical_hash(fingerprint_tree(dict(context.model.named_buffers()), check))
+    return state
 
 
 def gate_batch(context, draws, *, native_geometry=False):
@@ -230,7 +259,8 @@ def recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
 
 def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
     longest = gate_batch(context, draws, native_geometry=True)
-    batches = (longest, longest, draws[2])
+    mixed_index = run.plan.get("concentration", {}).get("mixed_index", 2)
+    batches = (longest, longest, draws[mixed_index])
     metadata = dict(recovery_metadata(run, context, target_ref, gate=True),
                     numerical_policy=run.plan["fitting_numerics"], batches=canonical_hash(batches))
     frozen = freeze_digest(context, run.meter.check)
@@ -238,9 +268,7 @@ def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor
         run.reserve("asset_read_bytes", 32*1024**3)
 
     def resident():
-        state = resident_hashes(run, context)
-        state["buffers"] = canonical_hash(fingerprint_tree(dict(context.model.named_buffers()), run.meter.check))
-        return state
+        return resident_hashes(run, context, buffers=True)
 
     def continued(batch):
         trace = dict(batch=canonical_hash(batch), hierarchy_updates=[], view_losses=[])
@@ -325,6 +353,8 @@ def fit(run, context, draws, targets, target_ref):
     data = SimpleNamespace(sha256=plan["corpus"]["sha256"],
                            manifest=dict(template_sha256=context.corpus["template_sha256"]))
     run.reserve("asset_read_bytes", 2*(plan["inventory"]["weights_bytes"]+1024**3))
+    if "selected_recovery_bytes" in plan:
+        run.storage(plan["inventory"]["weights_bytes"]+128*1024**2)
     exported = _save_candidate(context.model, configured, data, run, EXPORT, context.state["step"], None,
         dict(interface_plan=run.plan_ref, initial=plan["checkpoint"], training_arm=arm,
              codec=plan["codec"], selection_rule="Fixed completed-update endpoint"))

@@ -48,6 +48,8 @@ PILOT_ADDITIONS |= {"block8/interface_data.py", "block8/interface_evaluation.py"
                     "block8/interface_study.py", "block8/interface_supervision.py", "block8/interface_training.py"}
 PILOT_ADDITIONS |= {"block8/interface_retention.py", "block8/ordinary_evaluation.py",
                     "block8/ordinary_plan.py", "block8/ordinary_supervision.py"}
+PILOT_ADDITIONS |= {"block8/concentration_data.py", "block8/concentration_evaluation.py",
+                    "block8/concentration_plan.py", "block8/interface_recovery.py"}
 
 
 def checked(ref):

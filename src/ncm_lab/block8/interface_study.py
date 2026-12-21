@@ -11,6 +11,8 @@ import traceback
 
 from ncm_lab.block8 import panel_evaluation as panels
 from ncm_lab.block8.commitment_study import Run
+from ncm_lab.block8.concentration_plan import SCHEMA as CONCENTRATION_SCHEMA
+from ncm_lab.block8.concentration_plan import limits as concentration_limits
 from ncm_lab.block8.coverage_scaling_study import metadata_admission
 from ncm_lab.block8.coverage_seed_study import verified_executor
 from ncm_lab.block8.interface_plan import SCHEMA, SUITES, fitting_numerics, prepare
@@ -30,6 +32,8 @@ JOBS = ("targets", "gate_causal_copy", "restore_causal_copy", "gate_joint_copy",
 ORDINARY_JOBS = ("targets", "gate_causal_copy", "restore_causal_copy", "retire_gate_causal_copy",
                  "gate_joint_copy", "restore_joint_copy", "retire_gate_joint_copy", "train_causal_copy",
                  "retire_train_causal_copy", "train_joint_copy", "retire_train_joint_copy", *EVALUATIONS, "compare")
+CONCENTRATION_JOBS = ("targets", "gate_joint_copy", "restore_joint_copy", "retire_gate_joint_copy",
+                      "train_joint_copy", "retire_train_joint_copy", "eval_concentrated", "compare")
 RESOURCE_SCHEMA = "ncm_block8_copy_training_resource_v1"
 PROOF_RUNTIME_PATHS = {"block8/interface_evaluation.py", "block8/interface_plan.py", "block8/interface_study.py"}
 
@@ -97,6 +101,8 @@ def configure_fitting(plan):
 
 
 def jobs_for(plan):
+    if plan.get("schema") == CONCENTRATION_SCHEMA:
+        return CONCENTRATION_JOBS
     if plan.get("schema") == ORDINARY_SCHEMA:
         return ORDINARY_JOBS
     if "recovery_proof" in plan:
@@ -111,13 +117,19 @@ def load_plan(output):
     metadata_admission(output)
     path = output/"plan.json"
     plan = panels.small_json(path)
-    if (plan["schema"] not in (SCHEMA, ORDINARY_SCHEMA) or plan["origin"] != "real_model"
+    if (plan["schema"] not in (SCHEMA, ORDINARY_SCHEMA, CONCENTRATION_SCHEMA) or plan["origin"] != "real_model"
             or plan.get("remaining_worker_attempts", 2) not in (1, 2)
             or canonical_hash({k: v for k, v in plan.items() if k != "identity"}) != plan["identity"]):
         raise ValueError("immutable admitted copy-training plan required")
     if plan["schema"] == ORDINARY_SCHEMA and (plan["limits"] != ordinary_limits()
             or "recovery_proof" in plan or "carried_target_cache" in plan):
         raise ValueError("ordinary supervision requires its own exact-source budgets and recovery proof")
+    if plan["schema"] == CONCENTRATION_SCHEMA and (plan["limits"] != concentration_limits()
+            or plan["selected_recovery_bytes"] != 10*plan["inventory"]["joint_parameters"]
+            or "recovery_proof" in plan or "carried_target_cache" in plan):
+        raise ValueError("concentrated fitting requires its own base-bound recovery policy")
+    if plan["schema"] != CONCENTRATION_SCHEMA and "selected_recovery_bytes" in plan:
+        raise ValueError("base-bound selected recovery requires the registered concentration plan")
     verified_executor(output, plan["initial_executor"])
     for key in ("corpus", "draws", "evaluation_roster", "decision", "checkpoint", "baseline"):
         panels.checked(plan[key])
@@ -172,6 +184,10 @@ def reuse_proven_targets(run, plan):
     if reference(source_dir/"results-targets.json") != proof["targets"]:
         raise ValueError("the proven target publication changed")
     labels = published(source_dir, "targets", checked(previous))
+    return dict(verify_reused_targets(run, plan, labels), reused_exact_target_contract=proof["targets"])
+
+
+def verify_reused_targets(run, plan, labels):
     rows = checked(plan["corpus"])["records"]
     if labels is None or len(rows) != 1255 or set(labels["targets"]) != {row["id"] for row in rows}:
         raise ValueError("the complete proven frozen targets are required")
@@ -185,7 +201,20 @@ def reuse_proven_targets(run, plan):
                 or Path(tensor["manifest"]).stat().st_size > 1024**2):
             raise ValueError("a reused target differs from the proven row contract")
         panels.checked(tensor)
-    return dict(labels, reused_exact_target_contract=proof["targets"])
+    return labels
+
+
+def reuse_concentration_targets(run, plan):
+    from ncm_lab.block8.concentration_plan import owned
+
+    lock = plan["concentration"]
+    parent_ref = lock["parent"]
+    parent = checked(parent_ref)
+    if any(plan[key] != parent[key] for key in ("corpus", "teacher", "codec")):
+        raise ValueError("concentrated fitting must use the exact ordinary target inputs")
+    target_ref = lock["publications"]["targets"]
+    labels = owned(parent_ref, parent, "targets", target_ref)
+    return dict(verify_reused_targets(run, plan, labels), reused_exact_target_contract=target_ref)
 
 
 def ordinary_retirement(run, plan, stage):
@@ -230,11 +259,14 @@ def report_stage(run, report):
 
 
 def work(run, plan, job):
-    ordinary = plan["schema"] == ORDINARY_SCHEMA
+    concentrated = plan["schema"] == CONCENTRATION_SCHEMA
+    ordinary = plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA)
     if job == "targets":
         from ncm_lab.block8.curriculum_training import targets
 
         trusted_code_probe(run, plan)
+        if concentrated:
+            return reuse_concentration_targets(run, plan)
         if "recovery_proof" in plan:
             return reuse_proven_targets(run, plan)
         run.reserve("asset_read_bytes", 128*1024**3)
@@ -245,6 +277,14 @@ def work(run, plan, job):
         return targets(run, plan, alignment_ids=ids, carried_targets=carried)
     if ordinary and job.startswith("retire_"):
         return ordinary_retirement(run, plan, job.removeprefix("retire_"))
+    if concentrated and job in ("eval_concentrated", "compare"):
+        from ncm_lab.block8 import concentration_evaluation as evaluation
+
+        fitted = published(run.root, "train_joint_copy", plan)
+        if job == "eval_concentrated":
+            return evaluation.evaluate(run, plan, fitted)
+        measured = published(run.root, "eval_concentrated", plan)
+        return report_stage(run, evaluation.compare(run, plan, fitted, measured))
     if ordinary and (job == "compare" or job in EVALUATIONS):
         from ncm_lab.block8 import ordinary_evaluation as evaluation
 
@@ -347,16 +387,18 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--prepare-from", type=Path)
-    parser.add_argument("--ordinary", action="store_true", help="prepare matched ordinary-solution supervision")
+    preparation = parser.add_mutually_exclusive_group()
+    preparation.add_argument("--ordinary", action="store_true", help="prepare matched ordinary-solution supervision")
+    preparation.add_argument("--concentration", action="store_true", help="prepare fixed-budget concentration")
     parser.add_argument("--decision", type=Path)
     parser.add_argument("--acceptance", type=Path)
     parser.add_argument("--resource-policy", type=Path)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--worker", choices=sorted(set(JOBS+ORDINARY_JOBS)), help=argparse.SUPPRESS)
+    parser.add_argument("--worker", choices=sorted(set(JOBS+ORDINARY_JOBS+CONCENTRATION_JOBS)), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if not args.execute:
-        print(json.dumps(dict(status="planned", study=ORDINARY_SCHEMA if args.ordinary else SCHEMA,
-                              model_work=False, downloads=False)))
+        study = CONCENTRATION_SCHEMA if args.concentration else ORDINARY_SCHEMA if args.ordinary else SCHEMA
+        print(json.dumps(dict(status="planned", study=study, model_work=False, downloads=False)))
         return 0
     if args.worker:
         return worker(args.output, args.worker)
@@ -364,7 +406,9 @@ def main(argv=None):
         if args.decision is None:
             parser.error("preparation requires an accepted decision snapshot")
         prepare_study = prepare
-        if args.ordinary:
+        if args.concentration:
+            from ncm_lab.block8.concentration_plan import prepare as prepare_study
+        elif args.ordinary:
             from ncm_lab.block8.ordinary_plan import prepare as prepare_study
 
         print(json.dumps(prepare_study(reference(args.prepare_from), reference(args.decision), args.output)))
@@ -374,7 +418,7 @@ def main(argv=None):
     os.environ["NCM_COPY_ACCEPTANCE"] = str(args.acceptance.resolve())
     os.environ["NCM_COPY_RESOURCE_POLICY"] = str(args.resource_policy.resolve())
     _, plan, _ = load_plan(args.output)
-    if (plan["schema"] == ORDINARY_SCHEMA and not (args.output/"attempts"/"targets").exists()
+    if (plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA) and not (args.output/"attempts"/"targets").exists()
             and shutil.disk_usage(args.output).free < plan["admission_free_bytes"]):
         raise BudgetStop("ordinary supervision requires the registered initial free disk allowance")
     result = panels.supervise(args.output, loader=load_plan, jobs=jobs_for(plan), worker_module=MODULE)

@@ -18,6 +18,17 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 concentrated-fit comparison
+
+The next study increases exposure to ten views per selected block on four
+training Sudoku roots and four training maze roots. It keeps the 1,000-update
+budget and exact label-slot and EOS counts from ordinary supervision. It
+replaces 850 matched draws and retains coverage of every previously visited
+training row and root. The remap passed data verification. The study reuses
+the frozen targets, the full ordinary-control evaluation and pinned Qwen
+results. Fit and held-out transfer are pending.
+[EDR-0004](experimental_decision_records/EDR-0004-block8-concentrated-fit.md).
+
 ## Block8 ordinary-solution supervision
 
 Both 1,000-step fits completed. The audit verified 1,608 new passes and
