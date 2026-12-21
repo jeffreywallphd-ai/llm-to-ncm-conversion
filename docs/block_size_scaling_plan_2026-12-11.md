@@ -154,3 +154,11 @@ correct prior blocks still made wrong cell assignments and illegal moves.
 The evidence keeps the next experiment at Block8. Fresh16 and its fresh8
 control remain gated on progress in solving and retention at Block8.
 [Audited ordinary-solution comparison](block8_ordinary_supervision_results_2026-12-21.md).
+
+The concentrated-fit comparison increased native Block8 Sudoku fit from
+0/4 to 4/4 by repeating 99 Sudoku and maze blocks ten times each. Both native
+and same-weight causal decoding scored 0/4 on the exposed maze roots.
+Both passed matched retention and solved zero held-out Sudoku, maze or
+ConceptARC roots. Block8 remains the experimental scale while constraint
+solving and held-out transfer are open.
+[Audited concentration comparison](block8_concentrated_fit_results_2026-12-21.md).

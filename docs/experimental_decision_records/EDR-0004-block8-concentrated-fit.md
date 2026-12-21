@@ -1,6 +1,6 @@
 # EDR-0004 — Concentrated training-root exposure at Block8
 
-- **Status** Accepted for implementation and guarded feasibility checks
+- **Status** Completed and audited
 - **Date** 2026-12-21 UTC
 - **Scale** 8 tokens
 - **Predecessor** [Audited ordinary-solution comparison](../block8_ordinary_supervision_results_2026-12-21.md)
@@ -84,3 +84,14 @@ each, 150 GiB writes, 2 TiB asset reads, 800 charged evaluation passes and two
 evaluation loads. Use 56 GiB CUDA, 36/40 GiB cgroup limits, zero swap, independent
 16/12/8 GiB thresholds, four-hour durable-progress inactivity and a trusted
 isolated code probe. Continue the study at Block8 while the solve gate is open.
+
+## Outcome
+
+The concentrated arm completed the fixed 1,000 updates and the evaluation
+audit verified 648 new and 3,456 exact reused passes. Native decoding solved
+4/4 exposed Sudoku roots and 0/4 exposed maze roots. Same-weight causal
+decoding solved 1/4 and 0/4. Both failed the joint fit gate. All development
+solves remained graph search, and both passed matched retention. The
+repeat-dose intervention showed that native Block8 can fit the four exposed
+Sudoku roots. Holdout transfer and maze validity remain open.
+[Audited results](../block8_concentrated_fit_results_2026-12-21.md).

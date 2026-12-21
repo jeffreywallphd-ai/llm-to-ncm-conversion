@@ -20,13 +20,24 @@ Evidence-linked per-scale recommendations are maintained in the
 
 ## Block8 concentrated-fit comparison
 
-The next study increases exposure to ten views per selected block on four
-training Sudoku roots and four training maze roots. It keeps the 1,000-update
-budget and exact label-slot and EOS counts from ordinary supervision. It
-replaces 850 matched draws and retains coverage of every previously visited
-training row and root. The remap passed data verification. The study reuses
-the frozen targets, the full ordinary-control evaluation and pinned Qwen
-results. Fit and held-out transfer are pending.
+The concentrated fit completed 1,000 updates and passed the audit of 648
+new and 3,456 exactly reused evaluation passes. Ten exposures per focal block
+raised native Sudoku fit on four selected training roots from **0/4 to
+4/4**. The same concentrated weights with causal decoding solved **1/4**.
+Both concentrated decoders solved **0/4** exposed maze roots.
+Development solves remained graph-only at 4/28, compared with 2/28 for pinned
+base Qwen. Both concentrated decoders passed matched retention.
+
+| Checkpoint and decoding | Training Sudoku /4 | Training maze /4 | Development solved /28 | Long language /64 |
+| --- | ---: | ---: | ---: | ---: |
+| Base Qwen causal, reused | 0 | 0 | 2 | 63 |
+| Joint ordinary native8, reused | 0 | 0 | 4 | 44 |
+| Joint concentrated native8 | 4 | 0 | 4 | 45 |
+| Joint concentrated causal | 1 | 0 | 4 | 63 |
+
+The registered joint fit and development transfer gates failed. Continue
+at Block8 to test constraint solving and transfer on disjoint roots.
+[Audited results](block8_concentrated_fit_results_2026-12-21.md).
 [EDR-0004](experimental_decision_records/EDR-0004-block8-concentrated-fit.md).
 
 ## Block8 ordinary-solution supervision
