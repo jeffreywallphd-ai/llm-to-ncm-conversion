@@ -1,6 +1,25 @@
 # Base Qwen evaluation baseline
 
-## Latest copy-supervision comparison
+## Latest ordinary-solution comparison
+
+The ordinary-solution study reused 192 exact base-Qwen3-8B passes. It added
+24 ordinary queries on roots used to train the adapted models. The pinned
+checkpoint used the same causal decoding, tokenizer, limits and scorer.
+[Audited comparison](block8_ordinary_supervision_results_2026-12-21.md).
+
+| Suite | Held-out ordinary admitted | Held-out ordinary solved | Training-root ordinary admitted | Training-root ordinary solved |
+| --- | ---: | ---: | ---: | ---: |
+| Sudoku | 0/8 | 0/8 | 0/4 | 0/4 |
+| Graph search | 3/8 | 2/8 | 1/4 | 1/4 |
+| Maze planning | 0/8 | 0/8 | 0/4 | 0/4 |
+| ConceptARC | 4/4 | 0/4 | 4/4 | 0/4 |
+
+The 96 reused language queries yielded 63/64 complete long answers, 28/32
+complete short answers, 31/32 sorting passes, 32/32 functional code passes and
+96/96 genuine EOS. Keep these exact results in future comparisons that reuse
+this contract.
+
+## Copy-supervision comparison
 
 The copy-supervision study reused 168 matching legacy puzzle and language
 passes from pinned base Qwen3-8B. It ran the 24 new held-in prompts once

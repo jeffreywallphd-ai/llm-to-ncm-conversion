@@ -20,17 +20,29 @@ Evidence-linked per-scale recommendations are maintained in the
 
 ## Block8 ordinary-solution supervision
 
-The next registered comparison starts two 1,000-update arms from the same
-uniform checkpoint and keeps the matched copy study's 8,000 ordered views,
-54,069 supervised positions and 2,289 EOS anchors. Verified ordinary solutions
-replace the copy prompts for 249 training rows. Procedural answer tokens stay
-identical. The selected ConceptARC rows retain the same answer lengths.
+Both 1,000-step fits completed. The audit verified 1,608 new passes and
+1,848 reused passes. The joint native8 endpoint admitted 25/28 ordinary
+puzzles and solved 4/28. The matched copy endpoint admitted 8/28 and solved
+3/28. Every solve was a graph-search root.
 
-The evaluation binds all four puzzle suites, short and long language,
-functional code, and EOS to the same decoding and scoring rules. It includes
-the uniform model, both copy-trained models and pinned base Qwen3-8B. It
-requires 1,608 new and 1,848 exactly reused passes. The data admission passed.
-The fit and transfer measurements are pending. [EDR-0003](experimental_decision_records/EDR-0003-block8-ordinary-supervision.md).
+| Checkpoint and decoding | Ordinary admitted /28 | Ordinary solved /28 | Training-root ordinary solved /16 | Long language /64 |
+| --- | ---: | ---: | ---: | ---: |
+| Base Qwen causal | 7 | 2 | 1 | 63 |
+| Uniform native8 | 7 | 3 | 2 | 43 |
+| Causal copy, causal | 18 | 4 | 1 | 64 |
+| Causal ordinary, causal | 28 | 4 | 4 | 63 |
+| Joint copy, native8 | 8 | 3 | 1 | 45 |
+| Joint ordinary, native8 | 25 | 4 | 4 | 44 |
+| Joint ordinary, causal | 27 | 4 | 4 | 63 |
+
+All ordinary-trained profiles solved zero Sudoku, maze or ConceptARC roots
+on both the held-out questions and the training-root prompts. With correct
+previous blocks the joint native model recovered 253/328 missing Sudoku
+digits and solved zero complete boards. Legal moves and correct grid changes
+remain the primary gaps. All four ordinary profiles passed matched retention.
+The study leaves the transition to physical16 conditional on improvement at
+Block8. [Full audit and results](block8_ordinary_supervision_results_2026-12-21.md),
+[EDR-0003](experimental_decision_records/EDR-0003-block8-ordinary-supervision.md).
 
 ## Block8 matched copy-supervision results
 

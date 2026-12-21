@@ -1,9 +1,10 @@
 # EDR-0003 — Matched Block8 ordinary-solution supervision
 
-- **Status** Accepted for implementation and guarded feasibility checks
+- **Status** Completed on 2026-12-21
 - **Date** 2026-12-20 UTC
 - **Scale** 8 tokens
 - **Predecessor** [Matched copy-supervision results](../experiment_summary.md#block8-matched-copy-supervision-results)
+- **Outcome** [Audited ordinary-solution comparison](../block8_ordinary_supervision_results_2026-12-21.md)
 
 Independent results review and next-experiment planning used separate Astra
 6.3 xhigh agents. The copy study changed easy-copy accuracy and ordinary

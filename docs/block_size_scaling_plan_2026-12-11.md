@@ -144,3 +144,13 @@ and ConceptARC. The evidence supports another Block8 experiment. Fresh16 and
 its fresh8 control remain conditional on measured improvement and guarded
 feasibility. [Copy-supervision comparison](experiment_summary.md#block8-matched-copy-supervision-results)
 [Memory and recovery procedure](block8_memory_recovery_2026-12-15.md).
+
+On 2026-12-21, the matched ordinary-solution study raised joint-native8
+admission to 25/28 and complete solutions to 4/28. All complete solutions
+were graph search. Both trained arms scored zero complete Sudoku, maze and
+ConceptARC roots even on the training-root ordinary queries. The causal
+decoder exhibited the same non-graph fit deficit. Native predictions with
+correct prior blocks still made wrong cell assignments and illegal moves.
+The evidence keeps the next experiment at Block8. Fresh16 and its fresh8
+control remain gated on progress in solving and retention at Block8.
+[Audited ordinary-solution comparison](block8_ordinary_supervision_results_2026-12-21.md).
