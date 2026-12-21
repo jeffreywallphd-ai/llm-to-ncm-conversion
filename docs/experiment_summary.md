@@ -18,6 +18,16 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 joint-legality comparison
+
+The next study tests whether rewarding legal combinations across eight slots
+helps the model produce legal first-block maze paths. The matched training
+arm rewards each slot's legal values independently. Both use the concentrated
+schedule, unchanged target caches, and all 32 hierarchy updates. Preparation
+verified the exact Sudoku and maze supports. The corrected source passed
+1,098 tests and four targeted tensor checks. The guarded run has launched.
+[EDR-0005](experimental_decision_records/EDR-0005-block8-constraint-fit.md).
+
 ## Block8 concentrated-fit comparison
 
 The concentrated fit completed 1,000 updates and passed the audit of 648

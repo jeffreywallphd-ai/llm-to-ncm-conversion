@@ -391,6 +391,7 @@ def tree_bytes(folder):
 class PanelRun:
     def __init__(self, root, name, plan):
         self.root, self.name, self.plan = Path(root), name, plan
+        self.budget_scope = name
         self.id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
         self.path = self.root / "attempts" / name / self.id
         # Construction acquires no resources: start() belongs inside the caller's cleanup boundary.
@@ -403,8 +404,8 @@ class PanelRun:
         self.path.mkdir(parents=True)
         # Append each successful acquisition before attempting the next one.
         self.meters.append(KernelMeter(phase_budget(self.plan), self.path, self.root / "ledgers" / "all"))
-        self.meters.append(KernelMeter(phase_budget(self.plan, True), self.path, self.root / "ledgers" / self.name))
-        self.writers = writers(self.root, self.name, self.plan, self.id)
+        self.meters.append(KernelMeter(phase_budget(self.plan, True), self.path, self.root / "ledgers" / self.budget_scope))
+        self.writers = writers(self.root, self.budget_scope, self.plan, self.id)
         self.storage(0)
         # A partial reservation is retained, but cannot authorize a receipt against an exhausted other cap.
         for writer in self.writers:

@@ -50,6 +50,10 @@ PILOT_ADDITIONS |= {"block8/interface_retention.py", "block8/ordinary_evaluation
                     "block8/ordinary_plan.py", "block8/ordinary_supervision.py"}
 PILOT_ADDITIONS |= {"block8/concentration_data.py", "block8/concentration_evaluation.py",
                     "block8/concentration_plan.py", "block8/interface_recovery.py"}
+PILOT_ADDITIONS |= {"block8/constraint_data.py", "block8/constraint_evaluation.py",
+                    "block8/constraint_loss.py", "block8/constraint_plan.py"}
+ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
+CONSTRAINT_BLOCK8_TRAINING = "2cb88393bb250bb0e1c3ddf645d7e43f0ba46af293a68379519e43fecee8c8b4"
 
 
 def checked(ref):
@@ -337,6 +341,9 @@ def compatible_implementation(settings):
     else:
         raise ValueError("block8 implementation changed; preserve this experiment and start a fresh one")
     omitted |= PILOT_ADDITIONS
+    if digest(package / "block8/training.py") != CONSTRAINT_BLOCK8_TRAINING:
+        raise ValueError("block8 implementation changed beyond the approved training adaptation")
+    replacements = dict(replacements, **{"block8/training.py": ORIGINAL_BLOCK8_TRAINING})
     predecessor = canonical_hash([
         (name, replacements[name] if name in replacements else digest(path))
         for path in sorted(package.rglob("*.py"))

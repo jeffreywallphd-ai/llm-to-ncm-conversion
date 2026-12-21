@@ -145,6 +145,48 @@ def test_matched_copy_paths_populate_only_registered_optimizer_states(block8_fix
         assert all(state["exp_avg"].dtype == torch.float32 for state in optimizer.state.values())
 
 
+def test_constraint_criteria_preserve_the_native_prompt_and_frozen_targets(block8_fixture):
+    from functools import partial
+
+    import torch
+
+    from ncm_lab.block8.config import Training
+    from ncm_lab.block8.constraint_loss import MODES, criterion
+    from ncm_lab.block8.interface_supervision import select_parameters
+    from ncm_lab.block8.model import load_model
+    from ncm_lab.block8.opd_training import physical_updates
+    from ncm_lab.block8.training import example_loss
+
+    model = load_model(block8_fixture["settings"]).train()
+    chosen = select_parameters(model, "joint_copy")
+    context, answer = [1, 4, 7], [8, 9, 2]
+    width = model.architecture.latent_width
+    targets = torch.zeros((1, 8, width), requires_grad=True)
+    scales = {str(level): [1.0]*width for level in range(1, 32, 2)}
+    support = dict(slots=[0, 1], tuples=[[8, 9], [9, 8]], domains=[[8, 9], [8, 9]])
+    captured = []
+    probe = model.register_forward_pre_hook(lambda _model, args: captured.append(args[0].tolist()))
+    try:
+        objectives = []
+        for mode in MODES:
+            model.zero_grad(set_to_none=True)
+            native = partial(criterion, support=support, family="maze", mode=mode)
+            with physical_updates(model) as observed:
+                loss, scores, valid = example_loss(model, context, answer, targets, scales, Training(),
+                                                    native_criterion=native)
+            loss.backward()
+            objectives.append(loss.detach())
+            assert len(observed) == 32 and len(valid) == 16
+            assert scores["maze_reference_ce"] >= scores["maze_joint_nll"] >= scores["maze_projection_nll"]
+            assert targets.grad is None
+            assert all(parameter.grad is not None and parameter.grad.isfinite().all() for parameter in chosen.values())
+            assert all(parameter.grad is None for parameter in model.parameters() if not parameter.requires_grad)
+        assert objectives[1] > objectives[0]
+        assert captured == [[context], [context]]
+    finally:
+        probe.remove()
+
+
 def test_teacher_alignment_checks_future_tokens_at_fixed_shape(block8_fixture):
     import torch
 

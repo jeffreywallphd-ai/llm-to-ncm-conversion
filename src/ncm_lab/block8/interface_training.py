@@ -2,6 +2,7 @@
 
 from collections import Counter
 from dataclasses import asdict
+from functools import partial
 import json
 import random
 import shutil
@@ -11,6 +12,8 @@ import torch
 
 from ncm_lab.block8 import panel_evaluation as runtime
 from ncm_lab.block8.config import Training
+from ncm_lab.block8.constraint_data import decode_support, view_key
+from ncm_lab.block8.constraint_loss import MODES, criterion
 from ncm_lab.block8.curriculum_data import parts
 from ncm_lab.block8.curriculum_training import model_fingerprint, prune_recoveries
 from ncm_lab.block8.interface_recovery import layout_fingerprint, restore_selected, select_payload
@@ -30,7 +33,7 @@ from ncm_lab.training.optimizer import TiledAdamW
 
 def admission(run, plan, arm, *, staging_copies=2):
     inventory = plan["inventory"]
-    active = inventory["joint_parameters" if arm == "joint_copy" else "causal_parameters"]
+    active = inventory["causal_parameters" if arm == "causal_copy" else "joint_parameters"]
     memory = inventory["weights_bytes"] + 10*active
     recovery = plan.get("selected_recovery_bytes", inventory["weights_bytes"] + 8*active)
     staging = staging_copies*recovery + 128*1024**2
@@ -56,8 +59,8 @@ def setup(run, plan, arm, *, staging_copies=2):
     model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings)
     if model_fingerprint(model, run.meter.check) != plan["expected_initial_fingerprint"]:
         raise ValueError("initial model bytes differ from the matched uniform export")
-    active = select_parameters(model, arm)
-    expected = plan["inventory"]["joint_names" if arm == "joint_copy" else "causal_names"]
+    active = select_parameters(model, "joint_copy" if arm in MODES else arm)
+    expected = plan["inventory"]["causal_names" if arm == "causal_copy" else "joint_names"]
     if sorted(active) != expected:
         raise ValueError("actual optimizer parameter names differ from the sealed subset")
     optimizer = TiledAdamW(active.items(), lr=options.learning_rate, new_lr=options.new_learning_rate,
@@ -67,10 +70,18 @@ def setup(run, plan, arm, *, staging_copies=2):
     state = dict(step=0, supervised_positions=0, terminal_anchors=0, views=dict(copy=0, short=0, long=0),
                  scheduler=schedule.state(peaks, 0))
     corpus = read(runtime.checked(plan["corpus"]))
+    constraints = {}
+    if arm in MODES:
+        table = runtime.small_json(runtime.checked(plan["constraints"]["supports"]))
+        if (options.head_chunk != 8 or table["census"] != plan["constraints"]["census"]
+                or table["corpus"] != plan["corpus"] or table["draws"] != plan["draws"]):
+            raise ValueError("constraint supports differ from the sealed joint fitting contract")
+        constraints = {key: (value["family"], decode_support(value, table["alphabets"])) for key, value
+                       in table["supports"].items()}
     return SimpleNamespace(settings=settings, options=options, model=model, tokenizer=tokenizer,
                            optimizer=optimizer, sampler=sampler, schedule=schedule, peaks=peaks,
                            state=state, records={row["id"]: row for row in corpus["records"]},
-                           corpus=corpus, arm=arm)
+                           corpus=corpus, arm=arm, constraints=constraints)
 
 
 def freeze_digest(context, check):
@@ -80,7 +91,8 @@ def freeze_digest(context, check):
 
 def update(run, context, batch, targets, *, gate=False, trace=None):
     model, optimizer, options = context.model, context.optimizer, context.options
-    run.reserve("gate_updates" if gate else context.arm+"_updates", 1)
+    meter = "gate_updates" if context.arm not in MODES else context.arm+"_gate_updates"
+    run.reserve(meter if gate else context.arm+"_updates", 1)
     state = context.state
     step = state["step"]+1
     positions = sum(draw["length"] for draw in batch)
@@ -95,7 +107,7 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
             raise ValueError("fitting requires a sealed training root")
         [(start, prefix, answer)] = parts(row, draw, 8)
         run.charge(source=len(prefix)+len(answer)-1, answer=len(answer), steps=1)
-        if context.arm == "joint_copy":
+        if context.arm != "causal_copy":
             target = read(runtime.checked(targets["targets"][row["id"]]))
             fine = torch.load(runtime.checked(target["tensor"]), map_location="cpu", weights_only=True)["fine"]
             if fine.requires_grad or fine.shape != (len(row["answer_ids"]), model.architecture.latent_width):
@@ -104,8 +116,14 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
                                  dtype=next(model.parameters()).dtype)
             padded[0, :len(answer)] = fine[start:start+len(answer)].to(padded)
             run.charge(source=len(prefix)+8, answer=len(answer), canvas=8, steps=1)
+            native_criterion = None
+            if context.arm in MODES and (rule := context.constraints.get(view_key(draw))) is not None:
+                family, support = rule
+                run.reserve(context.arm+"_constraint_tuples", len(support["tuples"]))
+                native_criterion = partial(criterion, support=support, mode=context.arm, family=family)
             with physical_updates(model) as hierarchy:
-                loss, components, counts = example_loss(model, prefix, answer, padded, targets["scales"], options)
+                loss, components, counts = example_loss(model, prefix, answer, padded, targets["scales"], options,
+                                                        native_criterion=native_criterion)
             if len(counts) != 16:
                 raise ValueError("all sixteen cumulative latent losses must be active")
             if trace is not None:
@@ -260,11 +278,13 @@ def recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
 def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
     longest = gate_batch(context, draws, native_geometry=True)
     mixed_index = run.plan.get("concentration", {}).get("mixed_index", 2)
-    batches = (longest, longest, draws[mixed_index])
+    mixed = (read(runtime.checked(run.plan["constraints"]["mixed_gate"])) if context.arm in MODES
+             else draws[mixed_index])
+    batches = (longest, longest, mixed)
     metadata = dict(recovery_metadata(run, context, target_ref, gate=True),
                     numerical_policy=run.plan["fitting_numerics"], batches=canonical_hash(batches))
     frozen = freeze_digest(context, run.meter.check)
-    if context.arm == "joint_copy":
+    if context.arm != "causal_copy":
         run.reserve("asset_read_bytes", 32*1024**3)
 
     def resident():
@@ -273,7 +293,7 @@ def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor
     def continued(batch):
         trace = dict(batch=canonical_hash(batch), hierarchy_updates=[], view_losses=[])
         trace["metric"] = update(run, context, batch, targets, gate=True, trace=trace)
-        expected = [32]*len(batch) if context.arm == "joint_copy" else []
+        expected = [32]*len(batch) if context.arm != "causal_copy" else []
         if trace["hierarchy_updates"] != expected or len(trace["view_losses"]) != len(batch):
             raise ValueError("recovery probe skipped a view or hierarchy update")
         return trace
@@ -317,7 +337,7 @@ def fit(run, context, draws, targets, target_ref):
     metadata = recovery_metadata(run, context, target_ref)
     recovery = None
     frozen = freeze_digest(context, run.meter.check)
-    if arm == "joint_copy":
+    if arm != "causal_copy":
         run.reserve("asset_read_bytes", 32*1024**3)
     if sidecar.exists():
         saved = read(sidecar)

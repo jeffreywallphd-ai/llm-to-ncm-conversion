@@ -13,6 +13,11 @@ from ncm_lab.block8 import panel_evaluation as panels
 from ncm_lab.block8.commitment_study import Run
 from ncm_lab.block8.concentration_plan import SCHEMA as CONCENTRATION_SCHEMA
 from ncm_lab.block8.concentration_plan import limits as concentration_limits
+from ncm_lab.block8.constraint_loss import MODES
+from ncm_lab.block8.constraint_plan import ARM_COUNTERS
+from ncm_lab.block8.constraint_plan import JOBS as CONSTRAINT_JOBS
+from ncm_lab.block8.constraint_plan import SCHEMA as CONSTRAINT_SCHEMA
+from ncm_lab.block8.constraint_plan import limits as constraint_limits
 from ncm_lab.block8.coverage_scaling_study import metadata_admission
 from ncm_lab.block8.coverage_seed_study import verified_executor
 from ncm_lab.block8.interface_plan import SCHEMA, SUITES, fitting_numerics, prepare
@@ -39,10 +44,26 @@ PROOF_RUNTIME_PATHS = {"block8/interface_evaluation.py", "block8/interface_plan.
 
 
 class CopyRun(Run):
+    def __init__(self, root, name, plan):
+        super().__init__(root, name, plan)
+        if plan["schema"] == CONSTRAINT_SCHEMA:
+            self.budget_scope = next((arm for arm in MODES if name.endswith("_"+arm)), name)
+
     def storage(self, additional):
         if shutil.disk_usage(self.root).free < self.plan["reserve_free_bytes"] + additional:
             raise BudgetStop("copy study free-space reserve would be exceeded")
+        if self.budget_scope != self.name:
+            fitting = sum(panels.tree_bytes(self.root/"attempts"/job) for job in CONSTRAINT_JOBS
+                          if job.endswith("_"+self.budget_scope))
+            evaluation = panels.tree_bytes(self.root/"evaluations"/self.budget_scope)
+            if fitting + evaluation + additional + 65536 > self.plan["limits"]["per_model_storage"]:
+                raise BudgetStop("finite constraint arm retained storage exhausted")
         super().storage(additional)
+
+    def reserve(self, key, count):
+        if self.budget_scope != self.name and key in ARM_COUNTERS:
+            super().reserve(self.budget_scope+"_"+key, count)
+        super().reserve(key, count)
 
 
 def verified_recovery_proof(plan):
@@ -101,6 +122,8 @@ def configure_fitting(plan):
 
 
 def jobs_for(plan):
+    if plan.get("schema") == CONSTRAINT_SCHEMA:
+        return CONSTRAINT_JOBS
     if plan.get("schema") == CONCENTRATION_SCHEMA:
         return CONCENTRATION_JOBS
     if plan.get("schema") == ORDINARY_SCHEMA:
@@ -117,19 +140,21 @@ def load_plan(output):
     metadata_admission(output)
     path = output/"plan.json"
     plan = panels.small_json(path)
-    if (plan["schema"] not in (SCHEMA, ORDINARY_SCHEMA, CONCENTRATION_SCHEMA) or plan["origin"] != "real_model"
+    selected_recovery = (CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA)
+    if (plan["schema"] not in (SCHEMA, ORDINARY_SCHEMA, *selected_recovery) or plan["origin"] != "real_model"
             or plan.get("remaining_worker_attempts", 2) not in (1, 2)
             or canonical_hash({k: v for k, v in plan.items() if k != "identity"}) != plan["identity"]):
         raise ValueError("immutable admitted copy-training plan required")
     if plan["schema"] == ORDINARY_SCHEMA and (plan["limits"] != ordinary_limits()
             or "recovery_proof" in plan or "carried_target_cache" in plan):
         raise ValueError("ordinary supervision requires its own exact-source budgets and recovery proof")
-    if plan["schema"] == CONCENTRATION_SCHEMA and (plan["limits"] != concentration_limits()
+    if plan["schema"] in selected_recovery and (plan["limits"] != (
+            concentration_limits() if plan["schema"] == CONCENTRATION_SCHEMA else constraint_limits())
             or plan["selected_recovery_bytes"] != 10*plan["inventory"]["joint_parameters"]
             or "recovery_proof" in plan or "carried_target_cache" in plan):
-        raise ValueError("concentrated fitting requires its own base-bound recovery policy")
-    if plan["schema"] != CONCENTRATION_SCHEMA and "selected_recovery_bytes" in plan:
-        raise ValueError("base-bound selected recovery requires the registered concentration plan")
+        raise ValueError("this fitting study requires its own base-bound recovery policy")
+    if plan["schema"] not in selected_recovery and "selected_recovery_bytes" in plan:
+        raise ValueError("base-bound selected recovery requires a registered fitting contract")
     verified_executor(output, plan["initial_executor"])
     for key in ("corpus", "draws", "evaluation_roster", "decision", "checkpoint", "baseline"):
         panels.checked(plan[key])
@@ -260,12 +285,13 @@ def report_stage(run, report):
 
 def work(run, plan, job):
     concentrated = plan["schema"] == CONCENTRATION_SCHEMA
-    ordinary = plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA)
+    constrained = plan["schema"] == CONSTRAINT_SCHEMA
+    ordinary = plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA)
     if job == "targets":
         from ncm_lab.block8.curriculum_training import targets
 
         trusted_code_probe(run, plan)
-        if concentrated:
+        if concentrated or constrained:
             return reuse_concentration_targets(run, plan)
         if "recovery_proof" in plan:
             return reuse_proven_targets(run, plan)
@@ -277,6 +303,12 @@ def work(run, plan, job):
         return targets(run, plan, alignment_ids=ids, carried_targets=carried)
     if ordinary and job.startswith("retire_"):
         return ordinary_retirement(run, plan, job.removeprefix("retire_"))
+    if constrained and job == "compare":
+        from ncm_lab.block8.constraint_evaluation import compare
+
+        fits = {arm: published(run.root, "train_"+arm, plan) for arm in MODES}
+        measurements = {arm: published(run.root, "eval_"+arm, plan) for arm in MODES}
+        return report_stage(run, compare(run, plan, fits, measurements))
     if concentrated and job in ("eval_concentrated", "compare"):
         from ncm_lab.block8 import concentration_evaluation as evaluation
 
@@ -285,7 +317,7 @@ def work(run, plan, job):
             return evaluation.evaluate(run, plan, fitted)
         measured = published(run.root, "eval_concentrated", plan)
         return report_stage(run, evaluation.compare(run, plan, fitted, measured))
-    if ordinary and (job == "compare" or job in EVALUATIONS):
+    if ordinary and not constrained and (job == "compare" or job in EVALUATIONS):
         from ncm_lab.block8 import ordinary_evaluation as evaluation
 
         training = {arm: published(run.root, f"train_{arm}", plan) for arm in ARMS}
@@ -390,14 +422,20 @@ def main(argv=None):
     preparation = parser.add_mutually_exclusive_group()
     preparation.add_argument("--ordinary", action="store_true", help="prepare matched ordinary-solution supervision")
     preparation.add_argument("--concentration", action="store_true", help="prepare fixed-budget concentration")
+    preparation.add_argument("--constraints", action="store_true", help="prepare projection versus joint legality")
+    parser.add_argument("--carry-preparation", type=Path, help="preserved failed constraint-preparation receipt")
     parser.add_argument("--decision", type=Path)
     parser.add_argument("--acceptance", type=Path)
     parser.add_argument("--resource-policy", type=Path)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--worker", choices=sorted(set(JOBS+ORDINARY_JOBS+CONCENTRATION_JOBS)), help=argparse.SUPPRESS)
+    parser.add_argument("--worker", choices=sorted(set(JOBS+ORDINARY_JOBS+CONCENTRATION_JOBS+CONSTRAINT_JOBS)),
+                        help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.carry_preparation is not None and (not args.constraints or args.prepare_from is None):
+        parser.error("preparation carry requires constraint preparation")
     if not args.execute:
-        study = CONCENTRATION_SCHEMA if args.concentration else ORDINARY_SCHEMA if args.ordinary else SCHEMA
+        study = CONSTRAINT_SCHEMA if args.constraints else (
+            CONCENTRATION_SCHEMA if args.concentration else ORDINARY_SCHEMA if args.ordinary else SCHEMA)
         print(json.dumps(dict(status="planned", study=study, model_work=False, downloads=False)))
         return 0
     if args.worker:
@@ -406,19 +444,23 @@ def main(argv=None):
         if args.decision is None:
             parser.error("preparation requires an accepted decision snapshot")
         prepare_study = prepare
-        if args.concentration:
+        if args.constraints:
+            from ncm_lab.block8.constraint_plan import prepare as prepare_study
+        elif args.concentration:
             from ncm_lab.block8.concentration_plan import prepare as prepare_study
         elif args.ordinary:
             from ncm_lab.block8.ordinary_plan import prepare as prepare_study
 
-        print(json.dumps(prepare_study(reference(args.prepare_from), reference(args.decision), args.output)))
+        carry = {"carry": reference(args.carry_preparation)} if args.carry_preparation is not None else {}
+        print(json.dumps(prepare_study(reference(args.prepare_from), reference(args.decision), args.output, **carry)))
         return 0
     if args.acceptance is None or args.resource_policy is None:
         parser.error("execution requires exact-source acceptance and the bound guard policy")
     os.environ["NCM_COPY_ACCEPTANCE"] = str(args.acceptance.resolve())
     os.environ["NCM_COPY_RESOURCE_POLICY"] = str(args.resource_policy.resolve())
     _, plan, _ = load_plan(args.output)
-    if (plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA) and not (args.output/"attempts"/"targets").exists()
+    if (plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA)
+            and not (args.output/"attempts"/"targets").exists()
             and shutil.disk_usage(args.output).free < plan["admission_free_bytes"]):
         raise BudgetStop("ordinary supervision requires the registered initial free disk allowance")
     result = panels.supervise(args.output, loader=load_plan, jobs=jobs_for(plan), worker_module=MODULE)

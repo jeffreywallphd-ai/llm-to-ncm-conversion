@@ -43,7 +43,7 @@ def padded_view(data, store, key, start, device, dtype):
     return context, answer, values, labels, labels.ne(-100)
 
 
-def example_loss(model, context, answer, fine_targets, scales, policy):
+def example_loss(model, context, answer, fine_targets, scales, policy, *, native_criterion=None):
     """Reference block, masks and frozen codes never enter the native prompt-only API."""
     device = next(model.parameters()).device
     ids = torch.tensor([context], device=device, dtype=torch.long)
@@ -51,7 +51,12 @@ def example_loss(model, context, answer, fine_targets, scales, policy):
     labels[0, : len(answer)] = torch.tensor(answer, device=device)
     valid = labels.ne(-100)
     output = model(ids, torch.ones_like(ids, dtype=torch.bool), return_aux=True)
-    text = chunked_ce(model.backbone.lm_head, output.answer_states, labels, valid, policy.head_chunk)
+    native = model.backbone.lm_head, output.answer_states, labels, valid
+    if native_criterion is None:
+        text = chunked_ce(*native, policy.head_chunk)
+        diagnostics = {}
+    else:
+        text, extra, diagnostics = native_criterion(*native)
     fine_targets = fine_targets.detach().to(dtype=next(model.parameters()).dtype)
     latent, levels, counts = auxiliary_loss(
         output.cumulative_codes, fine_targets, valid, model.architecture.resolutions, scales
@@ -70,9 +75,12 @@ def example_loss(model, context, answer, fine_targets, scales, policy):
         ar = chunked_ce(
             model.backbone.lm_head, states, truth, torch.ones_like(truth, dtype=torch.bool), policy.head_chunk
         )
+    objective = text + policy.auxiliary_weight * latent + policy.ar_weight * ar
+    if native_criterion is not None:
+        objective = objective + extra
     return (
-        text + policy.auxiliary_weight * latent + policy.ar_weight * ar,
-        dict(text_ce=text, latent_loss=latent, ar_ce=ar),
+        objective,
+        dict(text_ce=text, latent_loss=latent, ar_ce=ar, **diagnostics),
         counts,
     )
 
