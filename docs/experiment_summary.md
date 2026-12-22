@@ -20,12 +20,31 @@ Evidence-linked per-scale recommendations are maintained in the
 
 ## Block8 joint-legality comparison
 
-The next study tests whether rewarding legal combinations across eight slots
-helps the model produce legal first-block maze paths. The matched training
-arm rewards each slot's legal values independently. Both use the concentrated
-schedule, unchanged target caches, and all 32 hierarchy updates. Preparation
-verified the exact Sudoku and maze supports. The corrected source passed
-1,098 tests and four targeted tensor checks. The guarded run has launched.
+Both fixed 1,000-update fits completed. The audit verified 1,296 new passes
+and 4,104 exact reuses. The native joint objective gained three first-eight
+maze moves on one development root over concentration and finished one
+move behind the slot-wise objective. Both native retention checks failed
+on sorting. Every adapted row in this table solved four graph roots and
+zero Sudoku, maze or ConceptARC development roots.
+
+| Checkpoint and decoding | Dev Sudoku /8 | Graph /8 | Maze /8 | ConceptARC /4 | Legal maze prefix /64 | Sorting /32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen causal, reused | 0 | 2 | 0 | 0 | 0 | 31 |
+| Concentrated native8, reused | 0 | 4 | 0 | 0 | 18 | 14 |
+| Slot-wise native8 | 0 | 4 | 0 | 0 | 22 | 11 |
+| Joint-legality native8 | 0 | 4 | 0 | 0 | 21 | 11 |
+| Joint-legality causal | 0 | 4 | 0 | 0 | 24 | 31 |
+
+The native joint arm solved 4/4 exposed Sudoku roots and zero exposed
+maze roots. It recovered 252/328 development Sudoku digits with correct
+previous blocks and 134/328 freely. Joint training yielded two legal
+correct-prefix maze blocks out of 25, versus three each for slot-wise and
+concentration. All three native checkpoints opened east on all eight
+development mazes, including three south-only starts. Both new arms
+lost the same three sorting roots through slot-eight errors under correct
+history. The full maze progress and solve gates failed. Continue the
+Block8 investigation before physical16.
+[Audited results](block8_constraint_fit_results_2026-12-22.md).
 [EDR-0005](experimental_decision_records/EDR-0005-block8-constraint-fit.md).
 
 ## Block8 concentrated-fit comparison

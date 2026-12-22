@@ -162,3 +162,12 @@ Both passed matched retention and solved zero held-out Sudoku, maze or
 ConceptARC roots. Block8 remains the experimental scale while constraint
 solving and held-out transfer are open.
 [Audited concentration comparison](block8_concentrated_fit_results_2026-12-21.md).
+
+On 2026-12-22, two matched Block8 fits tested legal tokens per slot and
+legal tuples across a block. The joint objective scored 21/64 on legal
+first-eight maze moves against 22/64 slot-wise and 18/64 concentrated.
+Neither fit solved an exposed or held-out maze. Both native profiles
+regressed on sorting. The next investigation remains at physical8 and
+commit8. Fresh8 and fresh16 remain conditional on executable native
+transitions and retained complete-answer quality.
+[Audited joint-legality comparison](block8_constraint_fit_results_2026-12-22.md).

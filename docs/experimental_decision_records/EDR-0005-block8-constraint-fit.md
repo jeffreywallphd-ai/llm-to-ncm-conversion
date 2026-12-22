@@ -1,6 +1,6 @@
 # EDR-0005 — Joint legality within Block8
 
-- **Status** Accepted for implementation and exact-source feasibility
+- **Status** Closed and audited on 2026-12-22
 - **Date** 2026-12-21 UTC
 - **Scale** Eight committed tokens
 - **Predecessor** [Audited concentration results](../block8_concentrated_fit_results_2026-12-21.md)
@@ -125,3 +125,15 @@ The repaired compatibility check verifies the approved training-file hash
 before reconstructing the older implementation identity. Both source
 registrations and all validation receipts are preserved. The unchanged draw
 schedule and local constraint proofs carry forward under the revised source.
+
+## Measured decision
+
+The registered primary maze progress, shared guard and complete solve gates
+failed. Joint legality scored 21/64 legal prefix moves, slot-wise scored
+22/64, and concentration scored 18/64. Joint improved one of eight roots
+over concentration. Both new native profiles scored 11/32 on sorting
+against 14/32 for concentration. Joint retained 4/4 exposed native Sudoku
+solves and passed both missing-digit floors. Development solve counts
+remained graph-only. Follow the branch that tests how the model learns
+valid transitions and accounts for interference at Block8.
+[Audited results](../block8_constraint_fit_results_2026-12-22.md).

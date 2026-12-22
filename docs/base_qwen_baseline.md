@@ -1,6 +1,6 @@
 # Base Qwen evaluation baseline
 
-## Ordinary-solution and concentrated-fit comparisons
+## Ordinary-solution, concentrated-fit and joint-legality comparisons
 
 The ordinary-solution study reused 192 exact base-Qwen3-8B passes. It added
 24 ordinary queries on roots used to train the adapted models. The pinned
@@ -8,6 +8,10 @@ checkpoint used the same causal decoding, tokenizer, limits and scorer.
 [Audited comparison](block8_ordinary_supervision_results_2026-12-21.md).
 The concentrated-fit comparison reused all 216 base Qwen passes under that
 same contract. [Concentrated-fit results](block8_concentrated_fit_results_2026-12-21.md).
+The joint-legality study reused those same 216 passes and measured zero
+new base Qwen passes. Base Qwen admitted zero development mazes and scored
+0/64 under the added legal-prefix metric.
+[Joint-legality results](block8_constraint_fit_results_2026-12-22.md).
 
 | Suite | Held-out ordinary admitted | Held-out ordinary solved | Training-root ordinary admitted | Training-root ordinary solved |
 | --- | ---: | ---: | ---: | ---: |
