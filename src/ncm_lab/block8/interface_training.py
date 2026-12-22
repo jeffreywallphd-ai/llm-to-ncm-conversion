@@ -20,6 +20,7 @@ from ncm_lab.block8.interface_recovery import layout_fingerprint, restore_select
 from ncm_lab.block8.interface_supervision import causal_copy_loss, select_parameters
 from ncm_lab.block8.latent_weight_recovery import fingerprint_tree
 from ncm_lab.block8.long8_training import verify_export
+from ncm_lab.block8.maze_orientation_data import ARMS as ORIENTATION_ARMS
 from ncm_lab.block8.opd_training import checkpoint_memory, physical_updates
 from ncm_lab.block8.pilot import warm_model
 from ncm_lab.block8.training import EXPORT, _save_candidate, example_loss
@@ -59,7 +60,7 @@ def setup(run, plan, arm, *, staging_copies=2):
     model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings)
     if model_fingerprint(model, run.meter.check) != plan["expected_initial_fingerprint"]:
         raise ValueError("initial model bytes differ from the matched uniform export")
-    active = select_parameters(model, "joint_copy" if arm in MODES else arm)
+    active = select_parameters(model, "joint_copy" if arm in (*MODES, *ORIENTATION_ARMS) else arm)
     expected = plan["inventory"]["causal_names" if arm == "causal_copy" else "joint_names"]
     if sorted(active) != expected:
         raise ValueError("actual optimizer parameter names differ from the sealed subset")
@@ -91,7 +92,7 @@ def freeze_digest(context, check):
 
 def update(run, context, batch, targets, *, gate=False, trace=None):
     model, optimizer, options = context.model, context.optimizer, context.options
-    meter = "gate_updates" if context.arm not in MODES else context.arm+"_gate_updates"
+    meter = context.arm+"_gate_updates" if context.arm in (*MODES, *ORIENTATION_ARMS) else "gate_updates"
     run.reserve(meter if gate else context.arm+"_updates", 1)
     state = context.state
     step = state["step"]+1
@@ -278,8 +279,12 @@ def recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
 def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor=None):
     longest = gate_batch(context, draws, native_geometry=True)
     mixed_index = run.plan.get("concentration", {}).get("mixed_index", 2)
-    mixed = (read(runtime.checked(run.plan["constraints"]["mixed_gate"])) if context.arm in MODES
-             else draws[mixed_index])
+    if context.arm in MODES:
+        mixed = read(runtime.checked(run.plan["constraints"]["mixed_gate"]))
+    elif context.arm in ORIENTATION_ARMS:
+        mixed = run.plan["orientation"]["training"][context.arm]["mixed_gate"]
+    else:
+        mixed = draws[mixed_index]
     batches = (longest, longest, mixed)
     metadata = dict(recovery_metadata(run, context, target_ref, gate=True),
                     numerical_policy=run.plan["fitting_numerics"], batches=canonical_hash(batches))
@@ -360,7 +365,7 @@ def fit(run, context, draws, targets, target_ref):
             recovery = save_recovery(run, context, metadata)
             run.save(sidecar, dict(checkpoint=recovery, step=step), replace=True)
             prune_recoveries(run, run.name, current=recovery)
-    measured = plan["draw_audit"]
+    measured = plan["orientation"]["training"][arm]["audit"] if arm in ORIENTATION_ARMS else plan["draw_audit"]
     if (context.state["step"] != context.options.steps or context.state["views"] != measured["views"]
             or context.state["supervised_positions"] != sum(measured["supervised_positions"].values())
             or context.state["terminal_anchors"] != sum(measured["eos_by_slot"].values())

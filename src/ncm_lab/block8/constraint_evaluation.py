@@ -152,23 +152,30 @@ def paired_p8(left, right, roots, seed, budget):
                 mean_interval=[resampled[24], resampled[974]], draws=1000)
 
 
-def compare(run, plan, fits, measurements):
-    budget = EvaluationMeter(run)
+def concentrated_controls(plan, roster, budget):
+    """Return all legacy controls through the audited concentrated checkpoint."""
     lock = plan["constraints"]
     parent_ref, parent = lock["parent"], checked(lock["parent"], budget)
     if any(plan[key] != parent[key] for key in (*CONTRACT, "evaluation_roster", "baseline_plan", "baseline")):
         raise ValueError("constraint controls must retain their exact inference contracts")
-    roster = checked(plan["evaluation_roster"], budget)["cases"]
-    cases = {row["id"]: row for row in roster}
-    roots = {row["root_id"]: dict(difficulty=row["difficulty"], distribution="tracking") for row in roster}
     _, groups = controls(parent, roster, budget)
-    prior = checked(lock["report"], budget)
     publications = lock["publications"]
     control_fit = owned(parent_ref, parent, "train_joint_copy", publications["train_joint_copy"], budget)
     control_eval = owned(parent_ref, parent, "eval_concentrated", publications["eval_concentrated"], budget)
     reuse = collect(parent_ref, control_eval["cases"], concentrated_profiles(parent, control_fit, budget), roster, budget)
     for item in reuse.values():
         groups[item["profile"]].append(item)
+    return groups
+
+
+def compare(run, plan, fits, measurements):
+    budget = EvaluationMeter(run)
+    lock = plan["constraints"]
+    roster = checked(plan["evaluation_roster"], budget)["cases"]
+    cases = {row["id"]: row for row in roster}
+    roots = {row["root_id"]: dict(difficulty=row["difficulty"], distribution="tracking") for row in roster}
+    groups = concentrated_controls(plan, roster, budget)
+    prior = checked(lock["report"], budget)
     fresh = {}
     for arm in MODES:
         fresh.update(collect(run.plan_ref, measurements[arm]["cases"], profiles(plan, fits[arm], budget), roster, budget))

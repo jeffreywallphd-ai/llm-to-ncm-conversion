@@ -18,6 +18,19 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 paired maze-orientation contrast
+
+The next two fits test whether opposite openings on the same training
+mazes teach the model to use the walls. Preparation matched 8,000 views,
+every supervised token, 54,069 label positions and 2,289 genuine EOS anchors
+between arms. The crossed schedule exchanges 80 starting views.
+
+The prepared evaluation adds 24 independently verified two-wall-edit
+pairs and 12 transposed maze prompts. The 216 legacy base Qwen passes
+remain exact reuses. Its 60 new maze passes are pending. The legacy
+Sudoku, graph search, maze, ConceptARC and language/code comparisons
+retain their original policy. [EDR-0006](experimental_decision_records/EDR-0006-block8-maze-orientation.md).
+
 ## Block8 joint-legality comparison
 
 Both fixed 1,000-update fits completed. The audit verified 1,296 new passes

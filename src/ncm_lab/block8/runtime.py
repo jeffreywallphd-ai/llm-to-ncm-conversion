@@ -52,6 +52,8 @@ PILOT_ADDITIONS |= {"block8/concentration_data.py", "block8/concentration_evalua
                     "block8/concentration_plan.py", "block8/interface_recovery.py"}
 PILOT_ADDITIONS |= {"block8/constraint_data.py", "block8/constraint_evaluation.py",
                     "block8/constraint_loss.py", "block8/constraint_plan.py"}
+PILOT_ADDITIONS |= {"block8/maze_orientation_data.py", "block8/maze_orientation_evaluation.py",
+                    "block8/maze_orientation_plan.py", "block8/maze_orientation_training.py"}
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
 CONSTRAINT_BLOCK8_TRAINING = "2cb88393bb250bb0e1c3ddf645d7e43f0ba46af293a68379519e43fecee8c8b4"
 

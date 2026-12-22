@@ -22,6 +22,12 @@ from ncm_lab.block8.coverage_scaling_study import metadata_admission
 from ncm_lab.block8.coverage_seed_study import verified_executor
 from ncm_lab.block8.interface_plan import SCHEMA, SUITES, fitting_numerics, prepare
 from ncm_lab.block8.interface_supervision import ARMS
+from ncm_lab.block8.maze_orientation_data import ARMS as ORIENTATION_ARMS
+from ncm_lab.block8.maze_orientation_plan import CONTROL_EVALUATIONS as ORIENTATION_CONTROLS
+from ncm_lab.block8.maze_orientation_plan import JOBS as ORIENTATION_JOBS
+from ncm_lab.block8.maze_orientation_plan import PER_ARM as ORIENTATION_COUNTERS
+from ncm_lab.block8.maze_orientation_plan import SCHEMA as ORIENTATION_SCHEMA
+from ncm_lab.block8.maze_orientation_plan import limits as orientation_limits
 from ncm_lab.block8.ordinary_evaluation import EVALUATIONS
 from ncm_lab.block8.ordinary_plan import SCHEMA as ORDINARY_SCHEMA
 from ncm_lab.block8.ordinary_plan import limits as ordinary_limits
@@ -48,12 +54,14 @@ class CopyRun(Run):
         super().__init__(root, name, plan)
         if plan["schema"] == CONSTRAINT_SCHEMA:
             self.budget_scope = next((arm for arm in MODES if name.endswith("_"+arm)), name)
+        elif plan["schema"] == ORIENTATION_SCHEMA:
+            self.budget_scope = next((arm for arm in ORIENTATION_ARMS if name.endswith("_"+arm)), name)
 
     def storage(self, additional):
         if shutil.disk_usage(self.root).free < self.plan["reserve_free_bytes"] + additional:
             raise BudgetStop("copy study free-space reserve would be exceeded")
         if self.budget_scope != self.name:
-            fitting = sum(panels.tree_bytes(self.root/"attempts"/job) for job in CONSTRAINT_JOBS
+            fitting = sum(panels.tree_bytes(self.root/"attempts"/job) for job in jobs_for(self.plan)
                           if job.endswith("_"+self.budget_scope))
             evaluation = panels.tree_bytes(self.root/"evaluations"/self.budget_scope)
             if fitting + evaluation + additional + 65536 > self.plan["limits"]["per_model_storage"]:
@@ -61,8 +69,12 @@ class CopyRun(Run):
         super().storage(additional)
 
     def reserve(self, key, count):
-        if self.budget_scope != self.name and key in ARM_COUNTERS:
+        orientation = self.plan["schema"] == ORIENTATION_SCHEMA
+        counters = ORIENTATION_COUNTERS if orientation else ARM_COUNTERS
+        if self.budget_scope != self.name and key in counters:
             super().reserve(self.budget_scope+"_"+key, count)
+        if orientation and self.name in ORIENTATION_CONTROLS and key in ("evaluation_passes", "evaluation_model_loads"):
+            super().reserve("control_"+key, count)
         super().reserve(key, count)
 
 
@@ -122,6 +134,8 @@ def configure_fitting(plan):
 
 
 def jobs_for(plan):
+    if plan.get("schema") == ORIENTATION_SCHEMA:
+        return ORIENTATION_JOBS
     if plan.get("schema") == CONSTRAINT_SCHEMA:
         return CONSTRAINT_JOBS
     if plan.get("schema") == CONCENTRATION_SCHEMA:
@@ -140,7 +154,8 @@ def load_plan(output):
     metadata_admission(output)
     path = output/"plan.json"
     plan = panels.small_json(path)
-    selected_recovery = (CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA)
+    selected_recovery = {CONCENTRATION_SCHEMA: concentration_limits, CONSTRAINT_SCHEMA: constraint_limits,
+                         ORIENTATION_SCHEMA: orientation_limits}
     if (plan["schema"] not in (SCHEMA, ORDINARY_SCHEMA, *selected_recovery) or plan["origin"] != "real_model"
             or plan.get("remaining_worker_attempts", 2) not in (1, 2)
             or canonical_hash({k: v for k, v in plan.items() if k != "identity"}) != plan["identity"]):
@@ -148,8 +163,7 @@ def load_plan(output):
     if plan["schema"] == ORDINARY_SCHEMA and (plan["limits"] != ordinary_limits()
             or "recovery_proof" in plan or "carried_target_cache" in plan):
         raise ValueError("ordinary supervision requires its own exact-source budgets and recovery proof")
-    if plan["schema"] in selected_recovery and (plan["limits"] != (
-            concentration_limits() if plan["schema"] == CONCENTRATION_SCHEMA else constraint_limits())
+    if plan["schema"] in selected_recovery and (plan["limits"] != selected_recovery[plan["schema"]]()
             or plan["selected_recovery_bytes"] != 10*plan["inventory"]["joint_parameters"]
             or "recovery_proof" in plan or "carried_target_cache" in plan):
         raise ValueError("this fitting study requires its own base-bound recovery policy")
@@ -158,6 +172,14 @@ def load_plan(output):
     verified_executor(output, plan["initial_executor"])
     for key in ("corpus", "draws", "evaluation_roster", "decision", "checkpoint", "baseline"):
         panels.checked(plan[key])
+    if plan["schema"] == ORIENTATION_SCHEMA:
+        orientation = plan["orientation"]
+        training = orientation["training"]
+        if set(training) != set(ORIENTATION_ARMS) or plan["draws"] != training[ORIENTATION_ARMS[0]]["draws"]:
+            raise ValueError("sealed orientation fitting schedules required")
+        for ref in (orientation["assignment"], orientation["overlay"], orientation["panel"],
+                    *(item["draws"] for item in training.values())):
+            panels.checked(ref)
     if "carried_target_cache" in plan:
         carried = checked(plan["carried_target_cache"])
         if (len(carried["targets"]) > 1255 or checked(carried["failure"])["status"] != "failed"
@@ -286,11 +308,16 @@ def report_stage(run, report):
 def work(run, plan, job):
     concentrated = plan["schema"] == CONCENTRATION_SCHEMA
     constrained = plan["schema"] == CONSTRAINT_SCHEMA
-    ordinary = plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA)
+    orientation = plan["schema"] == ORIENTATION_SCHEMA
+    ordinary = plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA, ORIENTATION_SCHEMA)
     if job == "targets":
         from ncm_lab.block8.curriculum_training import targets
 
         trusted_code_probe(run, plan)
+        if orientation:
+            from ncm_lab.block8.maze_orientation_training import orientation_targets
+
+            return orientation_targets(run, plan)
         if concentrated or constrained:
             return reuse_concentration_targets(run, plan)
         if "recovery_proof" in plan:
@@ -303,6 +330,16 @@ def work(run, plan, job):
         return targets(run, plan, alignment_ids=ids, carried_targets=carried)
     if ordinary and job.startswith("retire_"):
         return ordinary_retirement(run, plan, job.removeprefix("retire_"))
+    if orientation and (job == "compare" or job.startswith("eval_")):
+        from ncm_lab.block8 import maze_orientation_evaluation as evaluation
+
+        if job != "compare":
+            arm = job.removeprefix("eval_")
+            fitted = published(run.root, "train_"+arm, plan) if arm in ORIENTATION_ARMS else None
+            return evaluation.evaluate(run, plan, job, fitted)
+        fits = {arm: published(run.root, "train_"+arm, plan) for arm in ORIENTATION_ARMS}
+        evaluations = {name: published(run.root, name, plan) for name in evaluation.PASS_COUNTS}
+        return report_stage(run, evaluation.compare(run, plan, fits, evaluations))
     if constrained and job == "compare":
         from ncm_lab.block8.constraint_evaluation import compare
 
@@ -350,7 +387,8 @@ def work(run, plan, job):
             or any(row["policy"] != "same_geometry_causal_alignment_v1" or not row["cache_exact"]
                    for row in alignment)):
         raise ValueError("verified frozen teacher and codec target publication required")
-    draws = checked(plan["draws"])
+    draws_ref = plan["orientation"]["training"][arm]["draws"] if orientation else plan["draws"]
+    draws = checked(draws_ref)
     if action == "train" and "recovery_proof" not in plan and not ordinary:
         for other in ARMS:
             gate = published(run.root, f"restore_{other}", plan)
@@ -423,19 +461,23 @@ def main(argv=None):
     preparation.add_argument("--ordinary", action="store_true", help="prepare matched ordinary-solution supervision")
     preparation.add_argument("--concentration", action="store_true", help="prepare fixed-budget concentration")
     preparation.add_argument("--constraints", action="store_true", help="prepare projection versus joint legality")
-    parser.add_argument("--carry-preparation", type=Path, help="preserved failed constraint-preparation receipt")
+    preparation.add_argument("--maze-orientation", action="store_true", help="prepare the matched maze orientation study")
+    parser.add_argument("--carry-preparation", type=Path, action="append", help="preserved failed preparation receipt")
     parser.add_argument("--decision", type=Path)
     parser.add_argument("--acceptance", type=Path)
     parser.add_argument("--resource-policy", type=Path)
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--worker", choices=sorted(set(JOBS+ORDINARY_JOBS+CONCENTRATION_JOBS+CONSTRAINT_JOBS)),
+    parser.add_argument("--worker", choices=sorted(set(
+        JOBS+ORDINARY_JOBS+CONCENTRATION_JOBS+CONSTRAINT_JOBS+ORIENTATION_JOBS)),
                         help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
-    if args.carry_preparation is not None and (not args.constraints or args.prepare_from is None):
-        parser.error("preparation carry requires constraint preparation")
+    if args.carry_preparation is not None and (not (args.constraints or args.maze_orientation) or args.prepare_from is None):
+        parser.error("preparation carry requires a registered retryable preparation")
+    if args.constraints and args.carry_preparation and len(args.carry_preparation) != 1:
+        parser.error("constraint preparation carries exactly one failed receipt")
     if not args.execute:
-        study = CONSTRAINT_SCHEMA if args.constraints else (
-            CONCENTRATION_SCHEMA if args.concentration else ORDINARY_SCHEMA if args.ordinary else SCHEMA)
+        study = (ORIENTATION_SCHEMA if args.maze_orientation else CONSTRAINT_SCHEMA if args.constraints
+                 else CONCENTRATION_SCHEMA if args.concentration else ORDINARY_SCHEMA if args.ordinary else SCHEMA)
         print(json.dumps(dict(status="planned", study=study, model_work=False, downloads=False)))
         return 0
     if args.worker:
@@ -444,14 +486,19 @@ def main(argv=None):
         if args.decision is None:
             parser.error("preparation requires an accepted decision snapshot")
         prepare_study = prepare
-        if args.constraints:
+        if args.maze_orientation:
+            from ncm_lab.block8.maze_orientation_plan import prepare as prepare_study
+        elif args.constraints:
             from ncm_lab.block8.constraint_plan import prepare as prepare_study
         elif args.concentration:
             from ncm_lab.block8.concentration_plan import prepare as prepare_study
         elif args.ordinary:
             from ncm_lab.block8.ordinary_plan import prepare as prepare_study
 
-        carry = {"carry": reference(args.carry_preparation)} if args.carry_preparation is not None else {}
+        carry = {}
+        if args.carry_preparation:
+            receipts = [reference(path) for path in args.carry_preparation]
+            carry["carry"] = receipts if args.maze_orientation else receipts[0]
         print(json.dumps(prepare_study(reference(args.prepare_from), reference(args.decision), args.output, **carry)))
         return 0
     if args.acceptance is None or args.resource_policy is None:
@@ -459,7 +506,7 @@ def main(argv=None):
     os.environ["NCM_COPY_ACCEPTANCE"] = str(args.acceptance.resolve())
     os.environ["NCM_COPY_RESOURCE_POLICY"] = str(args.resource_policy.resolve())
     _, plan, _ = load_plan(args.output)
-    if (plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA)
+    if (plan["schema"] in (ORDINARY_SCHEMA, CONCENTRATION_SCHEMA, CONSTRAINT_SCHEMA, ORIENTATION_SCHEMA)
             and not (args.output/"attempts"/"targets").exists()
             and shutil.disk_usage(args.output).free < plan["admission_free_bytes"]):
         raise BudgetStop("ordinary supervision requires the registered initial free disk allowance")
