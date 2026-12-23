@@ -20,16 +20,30 @@ Evidence-linked per-scale recommendations are maintained in the
 
 ## Block8 paired maze-orientation contrast
 
-The next two fits test whether opposite openings on the same training
-mazes teach the model to use the walls. Preparation matched 8,000 views,
-every supervised token, 54,069 label positions and 2,289 genuine EOS anchors
-between arms. The crossed schedule exchanges 80 starting views.
+Both matched 1,000-update fits and all 1,896 new evaluation passes completed.
+The independent raw audit passed, including 4,104 identical reuses.
+Crossed exposure scored 0/24 paired wall responses and balanced exposure
+scored 1/24. Both admitted all 48 edited prompts. All three primary
+response, transfer and complete-solve gates failed.
 
-The prepared evaluation adds 24 independently verified two-wall-edit
-pairs and 12 transposed maze prompts. The 216 legacy base Qwen passes
-remain exact reuses. Its 60 new maze passes are pending. The legacy
-Sudoku, graph search, maze, ConceptARC and language/code comparisons
-retain their original policy. [EDR-0006](experimental_decision_records/EDR-0006-block8-maze-orientation.md).
+| Checkpoint and decoding | Wall responses /24 | Legal maze prefix /64 | Dev Sudoku /8 | Graph /8 | Maze /8 | ConceptARC /4 | Sorting /32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen causal | 0 | 0 | 0 | 2 | 0 | 0 | 31 |
+| Concentrated native8 | 0 | 18 | 0 | 4 | 0 | 0 | 14 |
+| Balanced native8 | 1 | 22 | 0 | 4 | 0 | 0 | 13 |
+| Crossed native8 | 0 | 19 | 0 | 4 | 0 | 0 | 14 |
+
+Qwen's 216 legacy passes are reused and its 60 new maze passes are fresh.
+Concentration's legacy scores are reused and its new maze scores are fresh.
+All four new native and causal profiles passed matched language retention.
+Both new native profiles retained 4/4 exposed Sudoku solves and 0/4
+exposed maze solves. Balanced free Sudoku digits fell to 113/328 against
+the primary arm's 118-digit guard floor. Crossed scored 125/328 and passed
+that protection guard. Correct-prefix maze tuple scores remained at three
+of 25 for balanced and two of 25 for crossed. The next intervention stays
+at physical8 and commit8, after independent results review and successor
+planning. [Audited results](block8_maze_orientation_results_2026-12-23.md).
+[EDR-0006](experimental_decision_records/EDR-0006-block8-maze-orientation.md).
 
 ## Block8 joint-legality comparison
 

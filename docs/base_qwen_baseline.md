@@ -25,6 +25,17 @@ complete short answers, 31/32 sorting passes, 32/32 functional code passes and
 96/96 genuine EOS. Keep these exact results in future comparisons that reuse
 this contract.
 
+## Paired maze-orientation comparison
+
+The 2026-12-23 orientation study carried forward all 216 matching legacy
+Qwen passes and measured 60 new maze prompts with the pinned causal
+profile. The new prompts comprised 12 transposes and 24 two-wall-edit
+pairs. Qwen scored 0/24 admitted paired responses, 0/24 correctly executed
+prefix pairs and 0/24 pairs with both mazes solved. Its original and
+transposed entrance was jointly correct on 0/8 development and 0/4
+training-root pairs. Keep the fresh and reused portions labeled in future
+tables. [Audited comparison](block8_maze_orientation_results_2026-12-23.md).
+
 ## Copy-supervision comparison
 
 The copy-supervision study reused 168 matching legacy puzzle and language

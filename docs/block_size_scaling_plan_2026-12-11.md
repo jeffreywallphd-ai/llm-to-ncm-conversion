@@ -171,3 +171,15 @@ regressed on sorting. The next investigation remains at physical8 and
 commit8. Fresh8 and fresh16 remain conditional on executable native
 transitions and retained complete-answer quality.
 [Audited joint-legality comparison](block8_constraint_fit_results_2026-12-22.md).
+
+On 2026-12-23, matched balanced and crossed maze-orientation fits scored
+1/24 and 0/24 paired wall responses. Both passed matched language
+retention and retained exposed Sudoku fitting, while complete maze and
+non-graph development solving remained at zero. All registered primary
+response, transfer and solve gates failed. The measured transition
+weakness keeps the next intervention at physical8 and commit8. Select
+that intervention after independent review of the accumulated results,
+including the proposed hierarchical relational and intermediate-state
+supervision candidate. Fresh8 and pinned-base fresh16 remain conditional
+on measured quality and guarded feasibility.
+[Audited orientation comparison](block8_maze_orientation_results_2026-12-23.md).

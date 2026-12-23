@@ -1,6 +1,6 @@
 # EDR-0006 — Ground maze moves in the walls
 
-- **Status** Accepted for bounded preparation and exact-source feasibility
+- **Status** Closed after both fits and the audited fixed evaluation
 - **Date** 2026-12-22 UTC
 - **Scale** Eight physical and committed tokens
 - **Predecessor** [Audited joint-legality comparison](../block8_constraint_fit_results_2026-12-22.md)
@@ -148,3 +148,43 @@ historical resume source reconstruction. The corrected registration
 excludes these separately owned study modules when reconstructing the
 historical package and records the exact new successor digest. The
 preparation certificates carry forward through a source-only rebind.
+
+## Measured outcome
+
+Both arms completed 1,000 updates. Their fresh-process CUDA gates reproduced
+the second and third updates exactly at input length 2,329, with 251 active
+tensors and a 28.23 GB allocation peak. Full pytest passed 1,105 tests with
+seven optional skips and three fork warnings. Ruff and four actual-tensor
+checks passed. The source-only preparation rebind preserved the schedules,
+targets and cases. Failed attempts and charges remain recorded.
+
+The independent raw audit passed on 1,896 new passes and 4,104 exact
+reuses. Crossed native scored 0/24 wall-response pairs versus balanced
+1/24 and concentrated 0/24. All three registered primary gates failed.
+Crossed improved three legacy maze roots by one move overall, reaching
+19/64 against the 30/64 floor and four-improved-root requirement.
+Balanced scored 22/64. Both native checkpoints solved all four exposed
+Sudoku roots and zero exposed maze roots. Development complete solves
+remained four graph roots and zero Sudoku, maze and ConceptARC roots.
+
+Both endpoints passed matched language retention. Balanced nevertheless
+scored 113/328 free Sudoku digits against the primary crossed guard's
+118-digit floor. Crossed scored 125/328 and passed its protection guard.
+Native sorting reached 13/32 and 14/32, compared with reused base Qwen
+31/32. Qwen's 60 new maze passes were measured freshly, with 0/24 paired
+responses. Its legacy passes carry forward under their identical contract.
+
+The observed exposure change left maze transition prediction weak under
+free and correct-prefix histories. Select the next substantial Block8
+intervention from this result and the accumulated experiments through a
+separate results review and successor plan. The user-requested candidate
+set includes hierarchical relational and verified intermediate-state
+supervision, assessed with matched controls, adequate exposure, transfer
+and retention. [Full measured results](../block8_maze_orientation_results_2026-12-23.md).
+
+The separate Astra 6.3 xhigh results review has SHA-256
+`457355d431c48e7a2a7ee3c1de5c2ce4487b873c3ca5290aa19ea111b2419a80`.
+It independently verified zero individual complete solves on all 60 new
+mazes, sparse changed-conditioning exposure and the absence of north or
+west among the first eight generated moves on all 48 edited mazes.
+The successor planner is dispatched separately after this closed review.
