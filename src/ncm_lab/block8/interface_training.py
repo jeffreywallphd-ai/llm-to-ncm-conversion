@@ -53,6 +53,8 @@ def admission(run, plan, arm, *, staging_copies=2):
 
 def setup(run, plan, arm, *, staging_copies=2):
     admission(run, plan, arm, staging_copies=staging_copies)
+    metadata_cap = (16 if arm in GOAL_ARMS else 8) * 1024**2
+    corpus = read(runtime.checked(plan["corpus"], maximum=metadata_cap))
     run.reserve("asset_read_bytes", 64*1024**3)
     settings = read(runtime.checked(plan["inputs"]["settings"]))
     options = Training(**plan["optimization"])
@@ -72,7 +74,6 @@ def setup(run, plan, arm, *, staging_copies=2):
     peaks = [group["lr"] for group in optimizer.groups]
     state = dict(step=0, supervised_positions=0, terminal_anchors=0, views=dict(copy=0, short=0, long=0),
                  scheduler=schedule.state(peaks, 0))
-    corpus = read(runtime.checked(plan["corpus"]))
     constraints = {}
     if arm in MODES:
         table = runtime.small_json(runtime.checked(plan["constraints"]["supports"]))

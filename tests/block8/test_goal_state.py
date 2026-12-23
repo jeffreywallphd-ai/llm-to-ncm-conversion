@@ -65,6 +65,49 @@ def test_goal_loader_admits_bounded_large_metadata_and_rejects_tampering(tmp_pat
         interface_study.load_plan(tmp_path)
 
 
+def test_training_setup_verifies_large_goal_corpus_before_model_entry(tmp_path, monkeypatch):
+    from ncm_lab.block8 import interface_training
+
+    corpus = tmp_path / "corpus.json"
+    corpus_ref = write(corpus, dict(records=[], payload="x" * (9 * 1024**2)))
+    settings = write(tmp_path / "settings.json", {})
+    plan = dict(corpus=corpus_ref, inputs=dict(settings=settings), optimization={},
+                seed=1, checkpoint=settings, original_dataset=settings)
+    loaded = []
+    original_read = interface_training.read
+
+    def read_metadata(path):
+        value = original_read(path)
+        loaded.append(path)
+        return value
+
+    def model_entry(*_):
+        assert corpus in loaded
+        raise RuntimeError("fixture reached model entry after corpus verification")
+
+    monkeypatch.setattr(interface_training, "admission", lambda *_, **__: None)
+    monkeypatch.setattr(interface_training, "read", read_metadata)
+    monkeypatch.setattr(interface_training, "warm_model", model_entry)
+    monkeypatch.setattr(interface_training.torch, "manual_seed", lambda *_: None)
+    monkeypatch.setattr(interface_training.random, "seed", lambda *_: None)
+    run = SimpleNamespace(reserve=lambda *_: None)
+    with pytest.raises(RuntimeError, match="after corpus verification"):
+        interface_training.setup(run, plan, "exposure")
+    with pytest.raises(ValueError, match="over-budget"):
+        interface_training.setup(run, plan, "joint_copy")
+
+    oversized = tmp_path / "oversized.json"
+    with oversized.open("wb") as stream:
+        stream.truncate(16 * 1024**2 + 1)
+    with pytest.raises(ValueError, match="over-budget"):
+        interface_training.setup(run, dict(plan, corpus=dict(corpus_ref, manifest=str(oversized))), "exposure")
+    with corpus.open("r+b") as stream:
+        stream.seek(64)
+        stream.write(b"y")
+    with pytest.raises(ValueError, match="changed"):
+        interface_training.setup(run, plan, "exposure")
+
+
 def test_kruskal_goal_pairs_preserve_tree_and_equal_distance():
     budget = Budget()
     board = kruskal(9, 0, budget)

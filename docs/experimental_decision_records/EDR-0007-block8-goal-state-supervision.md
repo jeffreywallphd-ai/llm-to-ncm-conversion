@@ -1,6 +1,6 @@
 # EDR-0007 — Execute a plan for a changed goal
 
-- **Status** Running under guarded execution after software acceptance
+- **Status** Running guarded cache recovery and full-size gates
 - **Date** 2026-12-23 UTC
 - **Scale** Eight physical and committed tokens, all 32 hierarchy updates
 - **Predecessor** [Audited orientation results](../block8_maze_orientation_results_2026-12-23.md)
@@ -144,8 +144,23 @@ The aggregate validation envelope is 25,200 seconds and eight GiB of
 retained scratch, with one registered host-profile repair attempt.
 
 The accepted workflow launched on 2026-12-23 under its independent memory
-guardian and declared service limits. Frozen target preparation is active.
-The full-size CUDA continuation gates and quality measurements are pending.
+guardian and declared service limits. Frozen target preparation completed
+all 384 new rows and eight alignment witnesses. Training setup then exposed
+another eight-MiB reader at the shared corpus-loading entrypoint, before
+the first optimizer update. The repair applies the declared sixteen-MiB
+goal-data allowance there and verifies the corpus before loading model
+weights. Its regression exercises the shared training entrypoint directly.
+
+The repaired operational root adopts the 384 hash-verified cached rows
+through the existing local-cache API and will recheck all eight alignment
+witnesses. Its accounting carries prior work, reservations and metadata
+reads. Guardian observations retain their original 300,000-poll aggregate
+allowance. The focused 85 software checks, five actual tensor tests and
+Ruff pass. Full host regression passed 1,126 tests with eight skipped within
+the prospectively extended 28,800-second validation envelope and the
+eight-GiB retained-scratch cap. The guarded workflow has restarted using
+the verified prepared cache.
+Full-size CUDA continuation and quality measurements remain pending.
 
 Use one GPU worker with its independent lifetime-bound guardian, 56 GiB
 CUDA allocation ceiling, 36/40 GiB cgroup limits, zero worker swap,

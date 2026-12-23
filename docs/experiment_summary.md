@@ -28,11 +28,14 @@ existing hierarchy depths. Both preserve physical8, commit8, all 32
 updates, all 16 codec losses and the causal anchor.
 
 CPU preparation reproduced the independent planning witness. Software
-acceptance includes 1,125 full-suite passes with eight skipped, five
+acceptance includes 1,126 full-suite passes with eight skipped, five
 actual tiny-Qwen tensor tests and repository-wide Ruff. The normal-entrypoint
-metadata-loader repair passed. The independently guarded workflow has
-started frozen target preparation. Full-size CUDA continuation and model
-quality remain pending.
+metadata-loader repair passed. The independently guarded workflow completed
+all 384 new targets and eight alignment witnesses. A second metadata cap
+in shared training setup stopped startup before optimizer updates.
+Its repair passes the new training-entrypoint regression and complete
+host validation. The guarded workflow has restarted with the preserved
+cache through the existing API. Full-size continuation and quality remain pending.
 The planned matrix contains 3,096 fresh passes, including 144 new pinned
 Qwen questions, alongside the identical-contract historical context.
 The primary test requires both unseen goals' first eight moves to execute

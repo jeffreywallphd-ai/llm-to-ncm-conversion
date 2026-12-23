@@ -3190,3 +3190,28 @@ and repository-wide Ruff. Normal launch preflight passed, and the
 workflow started frozen target preparation under its independent
 guardian on 2026-12-23. Actual full-size continuation gates, the two
 fixed 1,500-update fits and all quality measurements remain pending.
+
+The guarded preparation completed the 384 new target rows and all eight
+alignment witnesses. The first full-size gate then found that shared
+training setup still read the corpus with the older eight-MiB allowance.
+It stopped before optimizer updates. The next source repair applies the
+declared sixteen-MiB goal-data allowance at that entrypoint and moves
+corpus verification ahead of model loading. A focused regression invokes
+the shared setup and covers valid large data, the legacy admission bound,
+oversized metadata and changed bytes before model entry.
+
+Preserve the failed gate, source snapshot and completed target publication.
+A linked operational plan adopts all 384 verified cached rows through the
+existing local-target cache path, with all eight alignment checks repeated.
+The original target and failed-gate work, extra counters, write reservations
+and metadata-read reservations are carried into normal budget accounting.
+The earlier guardian's 1,167 observations reduce the next initial guardian
+allowance to 198,833, retaining 300,000 aggregate observations with recovery.
+The focused 85 tests, five actual tensor tests and Ruff pass. Full host
+regression passed 1,126 tests with eight skipped and three existing fork
+warnings in 5,072.79 seconds. It used the prospective 28,800-second
+aggregate CPU validation budget and eight-GiB scratch envelope. The
+operational plan references the accepted scientific data, objectives,
+fixed endpoints and outcome gates. The guarded recovery launched using
+the verified cached targets. Full-size optimizer continuation and quality
+are pending.

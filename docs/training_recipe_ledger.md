@@ -125,8 +125,11 @@ and verified state supervision at three existing hierarchy depths. Its
 matched control retains the same data and teacher reconstruction. The
 CPU preparation reproduced the independent planning witness, and the
 focused software and actual tiny-Qwen tensor checks passed. Full regression
-validation passed 1,125 tests with eight skipped after the bounded
-metadata-loader repair. The guarded workflow has started target preparation.
+validation passed 1,126 tests with eight skipped after the bounded
+metadata-loader repair. The guarded workflow completed all new targets and
+alignment witnesses. The shared training-input allowance repair passed
+full regression after the gate stopped before optimizer updates. Guarded
+recovery reuses prepared targets through the existing cache API with alignment rechecks.
 Quality, transfer, retention and guarded GPU feasibility remain pending.
 [EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
 

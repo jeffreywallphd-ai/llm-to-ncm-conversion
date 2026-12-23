@@ -21,9 +21,15 @@ The model uses the prompt-only forward, selected parameter inventory and
 inference policy. CPU preparation reproduced the independent planning
 witness. Core software, legacy-resume, five actual tiny-Qwen tensor tests
 and repository-wide Ruff passed. Full pytest on the repaired source passed
-1,125 tests with eight skipped, including the metadata-loader regression.
-The independently guarded workflow has started frozen target preparation.
-Fresh full-size CUDA recovery and all model-quality measurements remain pending.
+1,126 tests with eight skipped, including both metadata-loader regressions.
+The independently guarded workflow completed all 384 new targets and
+eight alignment witnesses. Shared training setup then rejected the corpus
+at another eight-MiB reader before any optimizer updates. The repaired
+entrypoint verifies the declared sixteen-MiB goal corpus before model load.
+Its focused regression, actual tensor tests, Ruff and complete host
+validation pass. The guarded workflow has restarted with the preserved
+cache and will repeat the eight target-alignment witnesses.
+Fresh full-size recovery and model-quality measurements remain pending.
 The current gate requirement is eight target-alignment witnesses for the
 new rows, with the older target builder retaining its four-witness default.
 [EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
