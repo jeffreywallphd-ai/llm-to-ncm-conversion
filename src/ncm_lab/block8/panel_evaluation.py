@@ -95,11 +95,11 @@ def small_json(path, maximum=4 * 1024**2):
     return json.loads(path.read_text())
 
 
-def checked(ref):
+def checked(ref, maximum=8 * 1024**2):
     if not isinstance(ref, dict) or ref.get("schema") != "native_reference_v1":
         raise ValueError("explicit immutable manifest reference required; no pending/fallback models")
     path = Path(ref["manifest"])
-    if not path.is_absolute() or path.stat().st_size > 8 * 1024**2 or digest(path) != ref["sha256"]:
+    if not path.is_absolute() or path.stat().st_size > maximum or digest(path) != ref["sha256"]:
         raise ValueError("changed or over-budget panel dependency")
     return path
 

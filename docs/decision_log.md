@@ -3096,3 +3096,97 @@ its machine-readable companion so interim status readers can find the same
 verified scores as the final report. Label reused results and measure the
 base control once for each distinct evaluation contract. The active
 structured plan and its approved inputs retain their original bytes.
+
+## 2026-12-23 — EDR-0007 pairs goals and supervises verified states
+
+After the closed orientation review, the separate Astra 6.3 xhigh planner
+proposed a substantial exposure and representation test. Both fresh-optimizer
+warm starts share 12,000 views, 1,500 updates and the crossed bank. The state
+arm adds 0.05 times verified early relational, middle transition/propagation
+and late decision targets through fixed DCT readouts. All targets stay
+outside the prompt-only forward. Keep every existing codec loss and the
+causal anchor while measuring the added signal.
+
+The shared data generator changes from corner-start DFS mazes to additional
+interior-start Kruskal trees with paired equal-distance goals. Whole D4
+families stay grouped. This common change and increased work limit the
+historical contrast. The concurrent contrast isolates the additional state
+loss. Stronger architecture attribution still needs matched trained controls.
+
+The target builder now permits an explicit finite alignment limit up to
+eight. Its historical default is four. The new workflow requests eight
+actual witnesses covering every size, path-length and divergence cell.
+The first-canvas probe selects eight whole training pairs per cell using
+`canonical([20261223, "probe_train", root])`, frozen before model work.
+Readouts at other depths align to the actual eligible token interval.
+The 224 nontraining intact probes compare against their deployed first
+canvas. The 128 training probes have newly measured first canvases and the
+same validated native geometry.
+
+Verified immutable checkpoint sharing recovered 29.07 GB. The resulting
+85.47 GB free admits a measured 54 GB incremental envelope with a 30 GB
+reserve. The 84 GB initial requirement accounts for already retained study
+files once. Validation uses the existing runner with an eight-GiB aggregate
+scratch cap and carries prior focused-test charges. Preserve every failed
+receipt and enforce finite retry, work, write and storage limits.
+[Accepted decision](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
+
+Automatic approval review rejected an added direct namespace diagnostic
+under the host-execution instruction. Its rejection is preserved. Code
+scoring uses the established AST-admitted function runner with
+`bwrap --unshare-all`, the repository's namespace regression tests and
+the trusted functional fixture under the worker security profile.
+Direct kernel namespace identifiers from that added diagnostic are
+unmeasured.
+
+A bounded pretraining target audit found that maze size predicts every
+first-canvas distance-bin label on the new training and held-out cohorts
+and the prior wall cohort. Distance probes therefore have a 100%
+size-conditional baseline. Alternative-count class support is uneven,
+with one class on all 48 wall prompts. Sudoku's first eligible candidate
+domain changes after the simultaneous propagation round in 335/1,437
+scheduled views. Preserve these diagnostic limitations alongside later
+probe results. The frozen outcome gates and model configuration stay in
+force. The audit used zero model calls and carried the failed first
+metadata reservation into its corrected finite allowance.
+
+The first full regression passed 1,124 tests with eight skipped. The normal
+launch preflight then caught an eight-MiB input allowance rejecting the
+8,390,743-byte corpus and 10,752,209-byte state sidecar. The failure occurred
+before GPU worker launch. Preserve that plan, acceptance and failed
+preflight. The bounded repair adds an explicit sixteen-MiB goal-state
+metadata allowance and a normal-entrypoint test covering valid large input,
+oversized input and tampering. A linked operational plan reuses the frozen
+preparation and records the two changed implementation files. Its focused
+84 tests, five actual tensor tests and Ruff pass. Full pytest is running
+again. Earlier validation time and retained bytes are carried into the
+25,200-second and eight-GiB aggregate validation envelope.
+
+The repaired source's first full run used the restricted command
+environment. Existing local socket and sandbox-startup tests produced
+25 failures and four setup errors, with 1,096 passes and eight skips.
+The two representative existing namespace and loopback tests pass on the
+original host profile. Repeat the full suite there with the identical
+source, preserving the failed attempt and carrying its 3,461.01 seconds.
+The repair allows one additional formal attempt within the existing
+25,200-second validation envelope. The separate rejected optional
+namespace diagnostic remains recorded as unexecuted.
+
+Closed temporary fixture sharing reached its 80,000-link allowance.
+Preserve that failed storage receipt. A subsequent bounded verification
+recounted all 110,695 recorded original files, archived both closed full
+test fixture trees, compared the archive against their live bytes and
+then retired those recoverable temporary trees. Their 662,817,447-byte
+archive has SHA-256
+`2201d0229d0543f80803e10269707ceaa3f1f615e7aa4a83c68a9423759de85d`.
+The measured free-space gain was 4,157,849,600 bytes. The active study
+accounts for its archive through a verified same-inode link. Research
+inputs, checkpoints, outcomes and validation receipts retain their paths.
+
+The same-source host-profile full suite passed 1,125 tests with eight
+skipped and three existing fork warnings in 5,079.09 seconds. The
+same-source acceptance also binds five actual tiny-Qwen tensor tests
+and repository-wide Ruff. Normal launch preflight passed, and the
+workflow started frozen target preparation under its independent
+guardian on 2026-12-23. Actual full-size continuation gates, the two
+fixed 1,500-update fits and all quality measurements remain pending.

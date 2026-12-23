@@ -13,6 +13,22 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+The 2026-12-23 paired maze-orientation comparison completed and passed
+independent raw audit and results review. All primary response, transfer
+and solving gates failed. The next Block8 experiment adds dense paired-goal
+exposure in both arms and verified hierarchy-state supervision in one.
+The model uses the prompt-only forward, selected parameter inventory and
+inference policy. CPU preparation reproduced the independent planning
+witness. Core software, legacy-resume, five actual tiny-Qwen tensor tests
+and repository-wide Ruff passed. Full pytest on the repaired source passed
+1,125 tests with eight skipped, including the metadata-loader regression.
+The independently guarded workflow has started frozen target preparation.
+Fresh full-size CUDA recovery and all model-quality measurements remain pending.
+The current gate requirement is eight target-alignment witnesses for the
+new rows, with the older target builder retaining its four-witness default.
+[EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
+[Completed orientation results](block8_maze_orientation_results_2026-12-23.md).
+
 All seven structured profiles completed on 2026-12-19 and all 3,164 cases
 passed independent audit. Uniform training scores 27/64 graph tasks with
 native8 and 30/64 with causal decoding. Later-slot training scores 25/64 and

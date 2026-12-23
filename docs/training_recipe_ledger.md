@@ -120,6 +120,16 @@ quality/resource evidence before transfer to16.
 
 ## Efficient replication and operational requirements
 
+The current proposed Block8 component adds coherent paired-goal exposure
+and verified state supervision at three existing hierarchy depths. Its
+matched control retains the same data and teacher reconstruction. The
+CPU preparation reproduced the independent planning witness, and the
+focused software and actual tiny-Qwen tensor checks passed. Full regression
+validation passed 1,125 tests with eight skipped after the bounded
+metadata-loader repair. The guarded workflow has started target preparation.
+Quality, transfer, retention and guarded GPU feasibility remain pending.
+[EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
+
 Promote a final recipe only after it combines the successful choices into a
 tested end-to-end path. Replication should run the necessary data/teacher/codec/target-cache/
 generator stages and quality gates, without replaying the research branches that

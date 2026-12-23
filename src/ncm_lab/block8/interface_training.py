@@ -2,6 +2,7 @@
 
 from collections import Counter
 from dataclasses import asdict
+from contextlib import nullcontext
 from functools import partial
 import json
 import random
@@ -18,6 +19,7 @@ from ncm_lab.block8.curriculum_data import parts
 from ncm_lab.block8.curriculum_training import model_fingerprint, prune_recoveries
 from ncm_lab.block8.interface_recovery import layout_fingerprint, restore_selected, select_payload
 from ncm_lab.block8.interface_supervision import causal_copy_loss, select_parameters
+from ncm_lab.block8.goal_state_data import ARMS as GOAL_ARMS
 from ncm_lab.block8.latent_weight_recovery import fingerprint_tree
 from ncm_lab.block8.long8_training import verify_export
 from ncm_lab.block8.maze_orientation_data import ARMS as ORIENTATION_ARMS
@@ -60,7 +62,7 @@ def setup(run, plan, arm, *, staging_copies=2):
     model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings)
     if model_fingerprint(model, run.meter.check) != plan["expected_initial_fingerprint"]:
         raise ValueError("initial model bytes differ from the matched uniform export")
-    active = select_parameters(model, "joint_copy" if arm in (*MODES, *ORIENTATION_ARMS) else arm)
+    active = select_parameters(model, "joint_copy" if arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) else arm)
     expected = plan["inventory"]["causal_names" if arm == "causal_copy" else "joint_names"]
     if sorted(active) != expected:
         raise ValueError("actual optimizer parameter names differ from the sealed subset")
@@ -79,10 +81,15 @@ def setup(run, plan, arm, *, staging_copies=2):
             raise ValueError("constraint supports differ from the sealed joint fitting contract")
         constraints = {key: (value["family"], decode_support(value, table["alphabets"])) for key, value
                        in table["supports"].items()}
-    return SimpleNamespace(settings=settings, options=options, model=model, tokenizer=tokenizer,
-                           optimizer=optimizer, sampler=sampler, schedule=schedule, peaks=peaks,
-                           state=state, records={row["id"]: row for row in corpus["records"]},
-                           corpus=corpus, arm=arm, constraints=constraints)
+    context = SimpleNamespace(settings=settings, options=options, model=model, tokenizer=tokenizer,
+                              optimizer=optimizer, sampler=sampler, schedule=schedule, peaks=peaks,
+                              state=state, records={row["id"]: row for row in corpus["records"]},
+                              corpus=corpus, arm=arm, constraints=constraints)
+    if arm in GOAL_ARMS:
+        from ncm_lab.block8.goal_state_training import configure_relations
+
+        configure_relations(context, plan)
+    return context
 
 
 def freeze_digest(context, check):
@@ -92,8 +99,12 @@ def freeze_digest(context, check):
 
 def update(run, context, batch, targets, *, gate=False, trace=None):
     model, optimizer, options = context.model, context.optimizer, context.options
-    meter = context.arm+"_gate_updates" if context.arm in (*MODES, *ORIENTATION_ARMS) else "gate_updates"
+    meter = context.arm+"_gate_updates" if context.arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) else "gate_updates"
     run.reserve(meter if gate else context.arm+"_updates", 1)
+    if context.arm in GOAL_ARMS:
+        context.goal_diagnostics.clear()
+        if not gate:
+            run.reserve("goal_fit_updates", 1)
     state = context.state
     step = state["step"]+1
     positions = sum(draw["length"] for draw in batch)
@@ -122,7 +133,12 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
                 family, support = rule
                 run.reserve(context.arm+"_constraint_tuples", len(support["tuples"]))
                 native_criterion = partial(criterion, support=support, mode=context.arm, family=family)
-            with physical_updates(model) as hierarchy:
+            criterion_context = nullcontext(native_criterion)
+            if context.arm in GOAL_ARMS:
+                from ncm_lab.block8.goal_state_training import state_criterion
+
+                criterion_context = state_criterion(run, context, draw, answer)
+            with criterion_context as native_criterion, physical_updates(model) as hierarchy:
                 loss, components, counts = example_loss(model, prefix, answer, padded, targets["scales"], options,
                                                         native_criterion=native_criterion)
             if len(counts) != 16:
@@ -162,9 +178,12 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
     optimizer.zero_grad()
     state.update(step=step, scheduler=context.schedule.state(context.peaks, step))
     state["supervised_positions"] += positions
-    return dict(step=step, text_ce=metrics.get("text_ce"), losses=dict(metrics), gradient_norm=report.norm,
-                scheduler=state["scheduler"], supervised_positions=state["supervised_positions"],
-                terminal_anchors=state["terminal_anchors"])
+    result = dict(step=step, text_ce=metrics.get("text_ce"), losses=dict(metrics), gradient_norm=report.norm,
+                  scheduler=state["scheduler"], supervised_positions=state["supervised_positions"],
+                  terminal_anchors=state["terminal_anchors"])
+    if context.arm in GOAL_ARMS:
+        result["goal_state_diagnostics"] = context.goal_diagnostics[:]
+    return result
 
 
 def gradient_fingerprint(run, optimizer):
@@ -283,6 +302,8 @@ def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor
         mixed = read(runtime.checked(run.plan["constraints"]["mixed_gate"]))
     elif context.arm in ORIENTATION_ARMS:
         mixed = run.plan["orientation"]["training"][context.arm]["mixed_gate"]
+    elif context.arm in GOAL_ARMS:
+        mixed = run.plan["goal_state"]["mixed_gate"]
     else:
         mixed = draws[mixed_index]
     batches = (longest, longest, mixed)

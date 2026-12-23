@@ -18,6 +18,28 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 paired goals and verified hierarchy states
+
+The accepted successor compares two 1,500-update fits from uniform1000.
+Both retain the full crossed schedule and add 4,000 coherent views from
+192 paired-goal maze families, including 1,600 new starts and substantial
+north/west exposure. One arm adds fixed loss-only state readouts at three
+existing hierarchy depths. Both preserve physical8, commit8, all 32
+updates, all 16 codec losses and the causal anchor.
+
+CPU preparation reproduced the independent planning witness. Software
+acceptance includes 1,125 full-suite passes with eight skipped, five
+actual tiny-Qwen tensor tests and repository-wide Ruff. The normal-entrypoint
+metadata-loader repair passed. The independently guarded workflow has
+started frozen target preparation. Full-size CUDA continuation and model
+quality remain pending.
+The planned matrix contains 3,096 fresh passes, including 144 new pinned
+Qwen questions, alongside the identical-contract historical context.
+The primary test requires both unseen goals' first eight moves to execute
+exactly. Complete solving, legacy transfer, all four suites and language,
+math, sorting and functional-code retention remain separate gates.
+[EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
+
 ## Block8 paired maze-orientation contrast
 
 Both matched 1,000-update fits and all 1,896 new evaluation passes completed.

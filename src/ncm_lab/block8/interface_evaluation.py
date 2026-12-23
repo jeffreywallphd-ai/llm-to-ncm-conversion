@@ -104,7 +104,7 @@ def scores(cases):
     return dict(structured=result, language=language(cases), oracle=oracles, late_slot_language=late), decisions
 
 
-def contrast(observed, actual, reference, initial, roots, budget, seed):
+def contrast(observed, actual, reference, initial, roots, budget, seed, *, resamples=1000):
     intervals = {}
     for suite in SUITES:
         intervals[suite] = {}
@@ -112,7 +112,7 @@ def contrast(observed, actual, reference, initial, roots, budget, seed):
             metadata = {root: roots[root] for root in actual[suite][role]["admitted"]}
             intervals[suite][role] = {
                 metric: paired(actual[suite][role][metric], initial[suite][role][metric],
-                               metadata, 1000, seed, budget)
+                               metadata, resamples, seed, budget)
                 for metric in ("admitted", "exact", "complete")
             }
     gain = sum(intervals[suite]["solve"]["admitted"]["difference"] for suite in SUITES)/len(SUITES)

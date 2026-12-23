@@ -71,7 +71,9 @@ def audit_target_alignment(run, teacher, codec, prompt, answer, fitted):
     return dict(policy="same_geometry_causal_alignment_v1", cache_exact=True, sample_positions=checks)
 
 
-def targets(run, plan, *, alignment_ids=(), carried_targets=None):
+def targets(run, plan, *, alignment_ids=(), carried_targets=None, alignment_limit=4):
+    if type(alignment_limit) is not int or not 1 <= alignment_limit <= 8:
+        raise ValueError("target alignment requires a finite limit between one and eight")
     settings = read(runtime.checked(plan["inputs"]["settings"]))
     original = runtime.checked(plan["original_dataset"])
     data = SimpleNamespace(sha256=plan["original_dataset"]["sha256"])
@@ -84,7 +86,7 @@ def targets(run, plan, *, alignment_ids=(), carried_targets=None):
     carried_targets = {} if carried_targets is None else carried_targets
     registered_ids = {row["id"] for row in rows}
     audit_ids = set(alignment_ids)
-    if len(audit_ids) > 4 or not audit_ids <= registered_ids:
+    if len(audit_ids) > alignment_limit or not audit_ids <= registered_ids:
         raise ValueError("bounded target alignment audit requires owned training IDs")
     if len(carried_targets) > len(rows) or carried_targets.keys() - registered_ids:
         raise ValueError("carried codes must belong to the exact target roster")

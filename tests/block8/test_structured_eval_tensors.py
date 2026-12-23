@@ -9,6 +9,61 @@ pytestmark = pytest.mark.skipif(os.environ.get("NCM_STRUCTURED_TENSOR_TESTS") !=
                                reason="Run explicitly when the active8B GPU workflow is idle")
 
 
+def test_actual_qwen_verified_state_loss_preserves_forward_and_control_gradients(block8_fixture):
+    from types import SimpleNamespace
+    from collections import Counter
+    import torch
+
+    from ncm_lab.block8.config import Training
+    from ncm_lab.block8.goal_state_loss import readout_basis
+    from ncm_lab.block8.goal_state_targets import field
+    from ncm_lab.block8.goal_state_training import state_criterion
+    from ncm_lab.block8.interface_supervision import select_parameters
+    from ncm_lab.block8.model import load_model
+    from ncm_lab.block8.opd_training import physical_updates
+    from ncm_lab.block8.training import example_loss
+
+    settings = dict(block8_fixture["settings"], architecture=dict(block8_fixture["settings"]["architecture"], latent_width=384))
+    model = load_model(settings)
+    policy = Training()
+    prompt, answer = [1, 4, 7], [8, 9, 2]
+    fine = torch.zeros(1, 8, 384)
+    scales = {str(level): [1.] * 384 for level in range(1, 32, 2)}
+    draw = dict(id="fixture", record_sha256="fixture-row", start=0, length=3, pool="copy")
+    target = dict(draw=draw, answer_ids=answer, eligible=1,
+                  early=[dict(slot=0, fields=[field("alternatives", 1)])],
+                  middle=[dict(slot=0, fields=[field("candidates", [True, True] + [False] * 7)])],
+                  late=[dict(slot=1, fields=[field("digit", 1)])])
+    context = SimpleNamespace(model=model, options=policy, relation_basis=readout_basis(),
+        relation_targets={"fixture:fixture-row:0": target}, relation_coefficient=0., goal_diagnostics=[],
+        records={"fixture": dict(id="fixture", family="sudoku", group_id="fixture-root")})
+    run = SimpleNamespace(reserve=lambda key, count: None)
+    inputs = []
+    hook = model.register_forward_pre_hook(lambda module, args: inputs.append(args[0].tolist()))
+    baseline, _, counts = example_loss(model, prompt, answer, fine, scales, policy)
+    baseline.backward()
+    expected = {name: parameter.grad.clone() for name, parameter in model.named_parameters()}
+    model.zero_grad(set_to_none=True)
+    with state_criterion(run, context, draw, answer) as criterion, physical_updates(model) as observed:
+        loss, components, actual_counts = example_loss(model, prompt, answer, fine, scales, policy, native_criterion=criterion)
+    loss.backward()
+    assert len(observed) == 32 and counts == actual_counts and len(counts) == 16
+    assert torch.equal(loss, baseline) and components["state_loss"].isfinite()
+    assert all(torch.equal(parameter.grad, expected[name]) for name, parameter in model.named_parameters())
+    assert inputs == [[prompt], [prompt]]
+    hook.remove()
+    model.zero_grad(set_to_none=True)
+    selected = select_parameters(model, "joint_copy")
+    context.relation_coefficient = .05
+    with state_criterion(run, context, draw, answer) as criterion:
+        extra, _, _ = example_loss(model, prompt, answer, fine, scales, policy, native_criterion=criterion)
+    extra.backward()
+    assert Counter(name.startswith("backbone.") for name in selected) == {True: 72, False: 179}
+    assert all(parameter.grad is not None and parameter.grad.isfinite().all() for parameter in selected.values())
+    assert all(parameter.grad is None for parameter in model.parameters() if not parameter.requires_grad)
+    assert not fine.requires_grad and fine.grad is None and not context.relation_basis.requires_grad
+
+
 def test_actual_qwen_export_original_native_and_causal_adapter_tensors(block8_fixture, tmp_path):
     import torch
 
