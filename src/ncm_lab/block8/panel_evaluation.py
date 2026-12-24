@@ -355,9 +355,13 @@ def phase_budget(plan, model=False):
 
 def writers(root, name, plan, attempt):
     limits = plan["limits"]
+    scope = plan.get("write_scopes", {}).get(name, name)
+    scope_cap = plan.get("scope_write_limits", {}).get(scope, limits["per_model_writes"])
+    if type(scope_cap) is not int or not 0 < scope_cap <= limits["per_model_writes"]:
+        raise ValueError("finite enclosing per-scope write allowance required")
     return [KernelWrites(dict(ledger=str(Path(root) / "ledgers" / (key + "-writes.json")),
                 max_run_bytes=limits["per_attempt_writes"], max_phase_bytes=cap), attempt)
-            for key, cap in (("all", limits["aggregate_writes"]), (name, limits["per_model_writes"]))]
+            for key, cap in (("all", limits["aggregate_writes"]), (scope, scope_cap))]
 
 
 def logical_write(writer, size):

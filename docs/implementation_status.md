@@ -13,6 +13,21 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+The spatial-input successor passed full software validation and launched
+into guarded frozen-target construction. Its 4,214-pass synthetic comparison fixture covers the complete
+crossed matrix and 9,096 historical context bindings. Five actual tiny-Qwen
+tensor tests pass. Full regression passed 1,158 tests with eight skipped,
+and repository-wide Ruff passes. These checks establish software behavior.
+New teacher targets are being built. Full-size recovery, training and model
+evaluation remain pending.
+The accepted study has one 1,500-update fit, all four suites, language and
+retention guards, exposed fit checks and 39 controlled wall switches.
+Base Qwen has 420 exact reuses and 422 new measurements pending.
+Long-loop diagnostics pass a conservative 13.920 MB report-size check.
+The prepared data is bound to the repaired analysis source, and validation
+usage from the stopped earlier full test is carried forward.
+[EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
+
 The paired-goal state comparison completed on 2026-12-24. Both fixed
 1,500-update fits, all 3,096 fresh outcome passes and 2,048 diagnostics
 closed under the independent guardian. Raw audit verified the complete
@@ -32,8 +47,8 @@ the same 2/128 held-out goal routes. All registered scientific gates fail.
 Sorting retention falls to 12/32 against 14/32 in the protected prior
 controls. Legacy non-graph development solving remains at zero.
 State loss adds no goal-solving benefit over matched exposure.
-Independent results review is complete and a separate Astra 6.3 xhigh
-planner is selecting the next substantial Block8 mechanism test.
+The independent results review and separate Astra 6.3 xhigh successor plan
+are complete.
 [EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
 [Completed goal-state results](block8_goal_state_results_2026-12-24.md).
 

@@ -1,5 +1,13 @@
 # User-directed sequence: repair8, establish fresh training, then scale
 
+On 2026-12-24 the audited goal-state study failed its execution and
+protection gates. The accepted successor tests reversible spatial input
+at physical8 through crossed checkpoint/input controls, all four suites
+and language retention. Software validation passed and the guarded
+workflow is building frozen targets. Fresh8 and
+fresh16 remain dependent on the measured execution and recipe evidence.
+[EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
+
 The user explicitly requests this sequence on2026-12-11. It extends the standing
 experimental program; it does not change the completed latent-weight study or
 authorize silently relabeling an8-trained checkpoint as a16-token model.

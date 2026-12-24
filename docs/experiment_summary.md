@@ -18,6 +18,20 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Spatial-input crossover running
+
+The separately selected successor changes the public maze representation
+while matching the preceding Exposure fit's semantic schedule and objective.
+One new 1,500-update endpoint will be crossed with Exposure over raster and
+reversible room-exit inputs. The 4,214 fresh passes retain Sudoku, graph,
+maze, ConceptARC, language and retention, and add ordinary-fit and remote-wall
+diagnostics. Original Qwen has 420 exact reuses and 422 new contracts pending.
+The complete software comparison fixture and actual tiny-Qwen checks pass.
+Full regression passed 1,158 tests with eight skipped, and Ruff passes.
+The independently guarded workflow is building frozen targets. Model
+outcomes remain pending.
+[EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
+
 ## Block8 paired goals and verified hierarchy states
 
 Both 1,500-update fits from uniform1000 completed on 2026-12-24.

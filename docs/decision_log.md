@@ -1,5 +1,34 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-24 — EDR-0008 tests addressable spatial input
+
+Accept the separately reviewed spatial-input experiment after the closed
+goal-state study. Train one 1,500-update endpoint from uniform1000 with
+the same ordered views, answer IDs, objective and hierarchy. Replace
+494 public maze prompts with independently reversible room-exit tables.
+Verify and reuse the other 1,193 frozen target contexts. Cross the new
+endpoint and historical Exposure over both input representations.
+
+The prospective evaluation has 4,214 fresh passes and 1,680 exact core
+reuses. It includes all four suites, language, code, retention, 32 ordinary
+fit families and 39 endpoint-preserving wall counterfactuals. Base Qwen
+has 420 matching reusable measurements and 422 new contracts pending.
+New model outcomes remain pending. The full crossed comparison fixture,
+five actual tiny-Qwen tensor checks and repository-wide Ruff pass. Full
+regression passed 1,158 tests with eight skipped. The independently guarded
+workflow launched into target construction.
+
+The first preparation failed before model work because its prompt-identity
+check assumed the structured-task encoding for existing language cases.
+The corrected check preserves each original tracking or legacy encoding.
+The second immutable preparation carries the complete first-attempt usage.
+An additional long-loop check identified a report-size overflow before
+model work. Lossless compact correctness flags fit the bounded reader,
+and a source-only operational rebind preserves the prepared data. The
+stopped full regression's elapsed work and traffic carry into the restarted
+validation. The independent full-size CUDA recovery gate remains required.
+[Experimental Decision Record](experimental_decision_records/EDR-0008-block8-spatial-input.md).
+
 ## 2026-12-24 — EDR-0007 closes with separate grounding and coordination failures
 
 Both fixed 1,500-update fits completed under the independent guardian.

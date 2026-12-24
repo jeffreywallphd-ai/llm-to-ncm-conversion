@@ -57,6 +57,11 @@ PILOT_ADDITIONS |= {"block8/maze_orientation_data.py", "block8/maze_orientation_
 PILOT_ADDITIONS |= {"block8/goal_state_data.py", "block8/goal_state_targets.py", "block8/goal_state_loss.py",
                     "block8/goal_state_plan.py", "block8/goal_state_training.py", "block8/goal_state_evaluation.py",
                     "block8/goal_state_statistics.py", "block8/goal_state_probe_data.py", "block8/goal_state_diagnostics.py"}
+PILOT_ADDITIONS |= {"block8/spatial_input_serialization.py", "block8/spatial_input_data.py",
+                    "block8/spatial_input_switches.py", "block8/spatial_input_plan.py",
+                    "block8/spatial_input_training.py", "block8/spatial_input_evaluation.py",
+                    "block8/spatial_input_statistics.py", "block8/spatial_input_gates.py",
+                    "block8/spatial_input_comparison.py", "block8/spatial_input_study.py"}
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
 CONSTRAINT_BLOCK8_TRAINING = "2cb88393bb250bb0e1c3ddf645d7e43f0ba46af293a68379519e43fecee8c8b4"
 

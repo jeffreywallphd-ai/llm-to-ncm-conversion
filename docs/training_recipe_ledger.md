@@ -1,6 +1,6 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-23. This ledger turns experimental learning into a
+Working notes, updated 2026-12-24. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
@@ -16,6 +16,14 @@ causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
 ## Per-scale state
+
+The accepted spatial-input crossover is a proposed Block8 component.
+It retains the matched Exposure objective and semantic schedule, changes
+494 public maze prompts, and requires fresh targets for those contexts.
+Crossed input controls, exposed execution, remote-wall response, complete
+solving and retention determine adoption. Its larger source-token count
+requires separate work accounting. New model outcomes remain pending.
+[EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
 
 | Physical block size | Recipe state | Recommendation / required evidence before promotion |
 | --- | --- | --- |

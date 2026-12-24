@@ -33,13 +33,17 @@ def limits():
     return value
 
 
-def metadata_admission(root):
+def metadata_admission(root, *, caps=None):
     """Reserve bounded metadata verification even before the main plan exists."""
     root = Path(root)
     root.mkdir(parents=True,exist_ok=True)
     path = root/'metadata-read-reservations.json'
     caps = dict(per_invocation=2*1024**3,aggregate=256*1024**3,max_invocations=128,
-        ledger_bytes=65536)
+        ledger_bytes=65536) if caps is None else caps
+    if (set(caps) != {"per_invocation", "aggregate", "max_invocations", "ledger_bytes"}
+            or any(type(value) is not int or value <= 0 for value in caps.values())
+            or caps["per_invocation"] * caps["max_invocations"] > caps["aggregate"]):
+        raise ValueError("complete finite metadata admission bounds required")
     with runtime.kernel_lock(path.with_suffix('.lock')):
         value = read(path) if path.exists() else dict(caps=caps,attempts={},total=0)
         if (value['caps'] != caps or len(value['attempts']) >= caps['max_invocations']
