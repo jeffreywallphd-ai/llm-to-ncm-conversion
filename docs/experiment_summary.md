@@ -20,27 +20,41 @@ Evidence-linked per-scale recommendations are maintained in the
 
 ## Block8 paired goals and verified hierarchy states
 
-The accepted successor compares two 1,500-update fits from uniform1000.
-Both retain the full crossed schedule and add 4,000 coherent views from
-192 paired-goal maze families, including 1,600 new starts and substantial
-north/west exposure. One arm adds fixed loss-only state readouts at three
-existing hierarchy depths. Both preserve physical8, commit8, all 32
-updates, all 16 codec losses and the causal anchor.
+Both 1,500-update fits from uniform1000 completed on 2026-12-24.
+The raw audit verified 3,096 fresh and 6,000 reused outcome passes,
+2,048 diagnostics and exact full-size continuation in both arms.
+Both retain physical8, commit8, all 32 hierarchy updates, all 16 codec
+losses and the causal anchor. The matched state arm adds coefficient
+0.05 through three fixed loss-only readouts.
 
-CPU preparation reproduced the independent planning witness. Software
-acceptance includes 1,126 full-suite passes with eight skipped, five
-actual tiny-Qwen tensor tests and repository-wide Ruff. The normal-entrypoint
-metadata-loader repair passed. The independently guarded workflow completed
-all 384 new targets and eight alignment witnesses. A second metadata cap
-in shared training setup stopped startup before optimizer updates.
-Its repair passes the new training-entrypoint regression and complete
-host validation. The guarded workflow has restarted with the preserved
-cache through the existing API. Full-size continuation and quality remain pending.
-The planned matrix contains 3,096 fresh passes, including 144 new pinned
-Qwen questions, alongside the identical-contract historical context.
-The primary test requires both unseen goals' first eight moves to execute
-exactly. Complete solving, legacy transfer, all four suites and language,
-math, sorting and functional-code retention remain separate gates.
+| Checkpoint and decoding | Goal solves /128 | Paired first-eight J8 /64 | Legacy maze P8 /64 | Dev Sudoku /8 | Graph /8 | Maze /8 | ConceptARC /4 | Sorting /32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen causal | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 31 |
+| Crossed native8 | 0 | 0 | 19 | 0 | 4 | 0 | 0 | 14 |
+| Exposure native8 | 2 | 0 | 15 | 0 | 3 | 0 | 0 | 12 |
+| State native8 | 2 | 0 | 21 | 0 | 4 | 0 | 0 | 12 |
+
+Both native fits solve the same two short, non-detour routes and produce
+the same four exact individual first blocks. Both admit all 128 goal
+prompts. All registered execution, solving, transfer and protection
+gates fail. The added state loss supplies no new goal solve or paired
+first-eight success. Both native fits lose two sorting cases against
+the prior controls, beyond the five-point retention margin.
+
+New exposure restores north/west actions and improves toward-goal choices.
+Both fits still choose only 7/44 away openings correctly. Every unsolved
+goal route eventually enters a wall. Same-weight causal decoding preserves
+adjacent repeated moves more reliably, while spatial errors persist.
+The separate results review identifies input grounding and native
+adjacent coordination as consequential remaining uncertainties.
+Fixed readout and shortcut-sensitive probe scores supply no planning proof.
+
+Qwen's 276 matching prior passes are reused and 144 new goal passes are
+fresh. Its 128 held-out goal answers all hit the output cap without EOS
+and encounter an illegal action within three moves. Its legacy four-suite
+and language results remain visible above. Separate successor planning
+keeps the next experiment at physical8 and commit8.
+[Audited results](block8_goal_state_results_2026-12-24.md).
 [EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
 
 ## Block8 paired maze-orientation contrast

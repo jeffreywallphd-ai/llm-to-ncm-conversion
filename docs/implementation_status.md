@@ -13,27 +13,29 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-The 2026-12-23 paired maze-orientation comparison completed and passed
-independent raw audit and results review. All primary response, transfer
-and solving gates failed. The next Block8 experiment adds dense paired-goal
-exposure in both arms and verified hierarchy-state supervision in one.
-The model uses the prompt-only forward, selected parameter inventory and
-inference policy. CPU preparation reproduced the independent planning
-witness. Core software, legacy-resume, five actual tiny-Qwen tensor tests
-and repository-wide Ruff passed. Full pytest on the repaired source passed
-1,126 tests with eight skipped, including both metadata-loader regressions.
-The independently guarded workflow completed all 384 new targets and
-eight alignment witnesses. Shared training setup then rejected the corpus
-at another eight-MiB reader before any optimizer updates. The repaired
-entrypoint verifies the declared sixteen-MiB goal corpus before model load.
-Its focused regression, actual tensor tests, Ruff and complete host
-validation pass. The guarded workflow has restarted with the preserved
-cache and will repeat the eight target-alignment witnesses.
-Fresh full-size recovery and model-quality measurements remain pending.
-The current gate requirement is eight target-alignment witnesses for the
-new rows, with the older target builder retaining its four-witness default.
+The paired-goal state comparison completed on 2026-12-24. Both fixed
+1,500-update fits, all 3,096 fresh outcome passes and 2,048 diagnostics
+closed under the independent guardian. Raw audit verified the complete
+matrix and 6,000 exact historical reuses. Original Qwen has 144 fresh
+goal passes and 276 matching reuses.
+
+Both full-size gates reproduce fresh-process continuation exactly for
+251 selected tensors at actual geometry 2,329. Software validation passed
+1,126 tests with eight skipped, five actual tiny-Qwen tensor tests and
+repository-wide Ruff. Metadata-reader failures preceded optimizer
+updates. The repaired workflow reused verified prepared targets and
+rechecked all eight alignment witnesses. The historical target-builder
+default remains four witnesses.
+
+Both native endpoints score 0/64 paired first-eight executions and solve
+the same 2/128 held-out goal routes. All registered scientific gates fail.
+Sorting retention falls to 12/32 against 14/32 in the protected prior
+controls. Legacy non-graph development solving remains at zero.
+State loss adds no goal-solving benefit over matched exposure.
+Independent results review is complete and a separate Astra 6.3 xhigh
+planner is selecting the next substantial Block8 mechanism test.
 [EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
-[Completed orientation results](block8_maze_orientation_results_2026-12-23.md).
+[Completed goal-state results](block8_goal_state_results_2026-12-24.md).
 
 All seven structured profiles completed on 2026-12-19 and all 3,164 cases
 passed independent audit. Uniform training scores 27/64 graph tasks with

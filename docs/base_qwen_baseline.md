@@ -1,5 +1,23 @@
 # Base Qwen evaluation baseline
 
+## Paired-goal hierarchy-state comparison
+
+The 2026-12-24 comparison reuses 276 matching Qwen passes and adds 144
+new goal prompts, giving 420 measured prompts for the pinned causal
+profile. Of these new prompts, 128 belong to 64 held-out paired-goal
+families and 16 to eight exposed families. Qwen admits 0/128 held-out
+answers, scores 0/64 paired exact first eights and solves 0/128 routes.
+All 128 held-out strings satisfy movement syntax, hit the 96-token cap
+without EOS and encounter an illegal action within three moves.
+One of 16 exposed prompts is admitted, with zero solves.
+
+Its legacy complete-root results remain 0/8 Sudoku, 2/8 graph, 0/8 maze
+and 0/4 ConceptARC. The 63/64 long, 28/32 short, 31/32 sorting,
+32/32 functional-code and 96/96 genuine-EOS measurements are identical
+reuses. These panels use their own recorded output limits. Carry each
+part forward only when its checkpoint, prompt and inference contract
+match. [Audited comparison](block8_goal_state_results_2026-12-24.md).
+
 ## Ordinary-solution, concentrated-fit and joint-legality comparisons
 
 The ordinary-solution study reused 192 exact base-Qwen3-8B passes. It added

@@ -160,7 +160,9 @@ Ruff pass. Full host regression passed 1,126 tests with eight skipped within
 the prospectively extended 28,800-second validation envelope and the
 eight-GiB retained-scratch cap. The guarded workflow has restarted using
 the verified prepared cache.
-Full-size CUDA continuation and quality measurements remain pending.
+Both full-size CUDA continuation gates subsequently passed. Both fixed
+fits and the full outcome matrix closed on 2026-12-24. The scientific
+gates remain unmet, as recorded below.
 
 Use one GPU worker with its independent lifetime-bound guardian, 56 GiB
 CUDA allocation ceiling, 36/40 GiB cgroup limits, zero worker swap,
@@ -185,3 +187,36 @@ payloads. Keep generated-code scoring inside the verified sandbox.
 The next results evaluator and successor planner run separately after raw
 audit closure. Keep Block8 until quality and resource evidence warrants
 fresh8 and fresh16 controls from the pinned base Qwen.
+
+## Measured closure on 2026-12-24
+
+The raw audit passes on all 3,096 fresh passes, 6,000 exact reuses and
+2,048 diagnostic canvases. Both full-size gates reproduce continuation
+exactly through updates two and three for all 251 selected tensors at
+geometry 2,329. Both final exports verify all 329 weight shards and
+tokenizer bytes. The guardian closes successfully.
+
+Exposure and State both admit 128/128 held-out goal prompts, execute
+0/64 paired exact first eights and solve the same 2/128 short non-detour
+routes. Both have four exact individual first blocks. Neither solves a
+paired family, long route or detour route. State's mean paired prefix
+equals Exposure's 0.421875, with no net goal execution gain. All registered
+scientific gates fail. Exposure and State score 15/64 and 21/64 on legacy
+maze progress and 12/32 each on sorting. Free Sudoku digits miss the
+protected floor. The state coefficient is unsupported as a promoted
+recipe component at this configuration.
+
+New exposure restores missing directions and improves toward-goal choices.
+Both arms still select just 7/44 correct away openings, and all unsolved
+goal routes eventually enter a wall. Same-weight causal decoding preserves
+adjacent repeated actions more reliably. Failed paired fitting and weak
+state evidence keep spatial grounding and adjacent native coordination
+open. Distance probes retain the 100% size-based alternative explanation.
+
+Original Qwen contributes 144 fresh goal measurements and 276 exact reuses.
+Its held-out goal answers all hit the output cap without EOS and become
+illegal within three moves. Its legacy language and four-suite results
+remain explicit in the aggregate report. Independent results review is
+complete. A separate Astra 6.3 xhigh successor planner follows that review.
+The immutable pretraining decision and failed operational attempts remain
+the source of record. [Closed comparison](../block8_goal_state_results_2026-12-24.md).

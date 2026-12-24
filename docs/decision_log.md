@@ -1,5 +1,34 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-24 — EDR-0007 closes with separate grounding and coordination failures
+
+Both fixed 1,500-update fits completed under the independent guardian.
+Raw audit verified 3,096 fresh outcome passes, 6,000 exact reuses,
+2,048 diagnostics and both exact full-size continuation gates.
+Original Qwen contributed 144 fresh paired-goal prompts and 276 exact
+reuses. The independent Astra 6.3 xhigh results review is complete.
+A separate Astra 6.3 xhigh planner now selects the successor.
+
+Exposure and State both execute 0/64 joint exact first eights and solve
+the same 2/128 short non-detour routes. The added 0.05 state loss supplies
+no extra goal solve. All registered scientific gates fail, including
+protected sorting and free Sudoku floors. Both acquire all compass
+directions, then choose only 7/44 away openings correctly. Each unsolved
+goal route ultimately hits a wall. Same-weight causal decoding preserves
+adjacent repeated moves more reliably. The next EDR should resolve a
+substantial input-grounding or native-coordination uncertainty at Block8.
+
+The audit's success and the failed quality guard remain distinct findings.
+Preserve the frozen decision, failed metadata-reader attempts, copied
+target-cache proofs, carried budgets and all measured outcomes.
+After closure, a bounded byte-verification operation shared 578 identical
+immutable shards across 987 preserved export paths, recovering 29.068 GB.
+Actual free space became 76.219 GB. New runs still require prospective
+work, memory, write and retained-storage admission.
+[Closed results and evidence](block8_goal_state_results_2026-12-24.md).
+
+<!-- Latest implementation progress is also recorded in implementation_status.md. -->
+
 <!-- Latest implementation progress is also recorded in implementation_status.md. -->
 
 ## 2026-12-19 — Block8 copy-supervision target verification

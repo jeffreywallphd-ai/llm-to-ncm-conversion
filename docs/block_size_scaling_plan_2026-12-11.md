@@ -183,3 +183,14 @@ including the proposed hierarchical relational and intermediate-state
 supervision candidate. Fresh8 and pinned-base fresh16 remain conditional
 on measured quality and guarded feasibility.
 [Audited orientation comparison](block8_maze_orientation_results_2026-12-23.md).
+
+On 2026-12-24, both 1,500-update paired-goal fits completed with exact
+full-size recovery and a passed raw audit. Each native arm solved the
+same two of 128 short non-detour routes and scored 0/64 on joint exact
+first-eight execution. The added state loss produced no new goal solve.
+Both missed protected sorting and free Sudoku floors. The two fits
+improved direction coverage but still failed away moves and adjacent
+native coordination. These observations keep the next experiment at
+physical8 and commit8. Fresh8, pinned-base fresh16 and later scales
+remain conditional on demonstrated execution, generalization, retention
+and guarded feasibility. [Audited goal-state comparison](block8_goal_state_results_2026-12-24.md).

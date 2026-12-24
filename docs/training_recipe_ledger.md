@@ -117,20 +117,18 @@ quality/resource evidence before transfer to16.
 | Ten exposures per focal block produced 4/4 native fits on repeated Sudoku roots and 0/4 on repeated maze roots. The same weights with causal decoding solved 1/4 Sudoku and 0/4 maze roots. Development solves and matched retention held steady. | Use concentrated exposure as a fit diagnostic. Keep root-disjoint transfer and legality checks when testing training that teaches the underlying constraints. | One seed and four exposed roots per suite. Tenfold repetition is a diagnostic schedule. [Audited concentration results](block8_concentrated_fit_results_2026-12-21.md). |
 | Joint legal-tuple loss reached 21/64 first-eight maze moves against 22/64 for slot-wise and 18/64 for concentration. Both auxiliary fits regressed from 14/32 to 11/32 on sorting. Joint retained 4/4 exposed native Sudoku solves and gained missing-digit accuracy on the repeated development panel. | Keep the no-auxiliary schedule as a control. Treat these exact auxiliary variants as diagnostic results. Require valid transition execution, complete solving and language retention before promoting a constraint-supervision recipe. | One seed. Local legal mass conditions on reference history and includes maze reversals. [Audited joint-legality results](block8_constraint_fit_results_2026-12-22.md). |
 | Balanced and crossed maze orientations scored 1/24 and 0/24 paired wall responses after matched 1,000-update fits. Both passed language retention, retained 4/4 exposed native Sudoku solves and solved zero exposed or development mazes. Crossed reached 19/64 legal first-eight moves versus concentration 18/64. | Continue at physical8 and commit8. Treat the tested directional exposure changes as insufficient for the measured maze operations. Evaluate a substantial representation or intermediate-state hypothesis with matched exposure, whole-root transfer and language retention. | One seed. Balanced free Sudoku digits fell to 113/328 against the primary crossed guard's 118 floor. Architecture attribution still requires matched trained controls. [Audited orientation results](block8_maze_orientation_results_2026-12-23.md). |
+| Paired-goal exposure and added 0.05 state loss each solved the same 2/128 short routes and 0/64 joint first eights after 1,500 updates. State supplied no additional goal solve. Both failed protected sorting and free Sudoku floors. | Treat the tested state coefficient and exposure package as experimental evidence. Prioritize a substantial input-grounding or adjacent-coordination test before scaling. Require paired execution, complete solving and retention for recipe promotion. | One seed. Both gained direction coverage yet selected just 7/44 away openings correctly. Readout distance was predictable from size alone. Same-weight causal decoding exposes a separate adjacent-emission gap. [Audited goal-state results](block8_goal_state_results_2026-12-24.md). |
 
 ## Efficient replication and operational requirements
 
-The current proposed Block8 component adds coherent paired-goal exposure
-and verified state supervision at three existing hierarchy depths. Its
-matched control retains the same data and teacher reconstruction. The
-CPU preparation reproduced the independent planning witness, and the
-focused software and actual tiny-Qwen tensor checks passed. Full regression
-validation passed 1,126 tests with eight skipped after the bounded
-metadata-loader repair. The guarded workflow completed all new targets and
-alignment witnesses. The shared training-input allowance repair passed
-full regression after the gate stopped before optimizer updates. Guarded
-recovery reuses prepared targets through the existing cache API with alignment rechecks.
-Quality, transfer, retention and guarded GPU feasibility remain pending.
+The paired-goal state component completed both selective 1,500-update fits
+and passed raw audit on 2026-12-24. Full regression passed 1,126 tests with
+eight skipped. Both actual full-size fresh-process continuation gates
+passed, and cached-target recovery rechecked all eight alignment witnesses.
+Execution, solving, transfer and protected-quality gates remain unmet.
+The tested 0.05 state coefficient supplies no additional goal-solving gain.
+Preserve the matched Exposure endpoint and accumulated negative evidence
+when choosing the next representation or coordination intervention.
 [EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
 
 Promote a final recipe only after it combines the successful choices into a
@@ -147,12 +145,13 @@ and storage-retirement policies must be measured separately from quality.
 [Recovery evidence](block8_full_state_recovery_results_2026-12-10.md).
 
 Every GPU-owning process needs a validated CUDA ceiling and an independent host
-memory guardian with a bound worker lifetime. The current56GiB CUDA/40GiB cgroup
-and12GiB/8GiB reserve policy is an **inference-recovery policy**, not a demonstrated
-training budget. One [recorded objective-gradient diagnostic](block8_objective_diagnostic_results_2026-12-10.md) peaks at68.66GB
-allocated CUDA memory, already above that inference ceiling. Measure phase demand
-and set a new explicit training policy; the user permits smaller reserves after
-bounded validation if necessary. Keep finite work/storage/retry caps and four-hour
+memory guardian with a bound worker lifetime. The 72-Q/V plus 179-hierarchy-tensor
+fits completed under a 56 GiB CUDA ceiling, 36/40 GiB cgroup limits, zero swap
+and 16/12/8 GiB host thresholds. Full-size restore peaks were 28.23 GB allocated
+per arm. Full-parameter training needs its own measured phase-specific admission.
+The earlier [objective-gradient diagnostic](block8_objective_diagnostic_results_2026-12-10.md)
+peaked at 68.66 GB allocated. The user permits smaller reserves after bounded
+validation if necessary. Keep finite work, storage and retry caps and four-hour
 durable-progress inactivity checks. Preserve failed runs and the protected
 original recovery. [Memory procedure](block8_memory_recovery_2026-12-15.md).
 
