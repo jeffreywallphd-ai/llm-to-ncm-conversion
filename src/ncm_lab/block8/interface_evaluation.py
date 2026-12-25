@@ -38,6 +38,11 @@ class EvaluationMeter:
     def durable(self):
         self.check()
 
+    def reserve_relations(self, prompt_ids, canvases):
+        from .relation_work import reserve
+
+        reserve(self.run, prompt_ids, canvases)
+
 
 def evaluate(run, plan, trained):
     roster = checked(plan["evaluation_roster"])

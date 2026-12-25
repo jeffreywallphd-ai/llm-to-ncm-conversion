@@ -15,6 +15,24 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
+## Learned-operation recipe under test at Block8
+
+EDR-0009 tests a matched 1,500-update continuation from uniform1000 with
+the existing 32-update hierarchy. A small learned relational operation
+receives certified train-only node-round labels and supplies a soft read
+to the final refinement. The 5 new FP32 tensors use a third AdamW group
+with peak rate 0.003. The old Q/V and hierarchy peaks remain 2e-6 and 2e-5.
+Native CE, 0.1 codec aggregation, 0.1 causal anchoring and the original
+ordered 12,000 views are retained. Operation loss has coefficient 0.25.
+
+Software validation and real maximum-length mixed-precision continuation
+passed. The fixed fit and quality evaluation are running. Record the
+operation, address, text-conversion and retention results before adopting
+this addition into a fresh-training recipe. Original Qwen, matched P,
+same-weight causal decoding and the four structured suites remain in
+the comparison. Fresh 8-token and 16-token training awaits the Block8 quality gates.
+[EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+
 ## Per-scale state
 
 The completed spatial-input crossover supplies a measured local-binding

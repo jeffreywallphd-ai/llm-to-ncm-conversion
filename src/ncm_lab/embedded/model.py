@@ -18,9 +18,11 @@ class Refinement(nn.Module):
         )
         self.up = nn.Linear(width, hidden, bias=False)
 
-    def forward(self, hidden, compact, features, embedding, gate, observer=None):
+    def forward(self, hidden, compact, features, embedding, gate, observer=None, *, relation_residual=None):
         delta = self.network(self.down(hidden) + compact + self.position(features) + embedding)
         residual = gate * delta
+        if relation_residual is not None:
+            residual = residual + relation_residual.to(delta)
         bridge = self.up(residual)
         if observer is not None:
             observer(hidden, compact, residual, bridge, gate)
@@ -32,6 +34,7 @@ class NativeOutput:
     answer_states: torch.Tensor
     cumulative_codes: tuple
     trace: tuple
+    relations: tuple | None = None
 
 
 class EmbeddedGenerator(nn.Module):
@@ -60,6 +63,23 @@ class EmbeddedGenerator(nn.Module):
         nn.init.normal_(self.level_embeddings, std=0.02)
         self.phase = "full"
         self.diagnostic_observer = None
+        self.relations = None
+        self.relation_parser = None
+
+    def enable_relations(self, spec=None, tokenizer=None):
+        from ncm_lab.embedded.relation_input import RelationParser
+        from ncm_lab.embedded.relations import LearnedRelations
+
+        if (self.relations is not None or self.architecture.canvas != 8
+                or self.architecture.latent_width != 384 or len(self.architecture.resolutions) != 32
+                or self.architecture.resolutions[-1] != 8):
+            raise ValueError("the relation extension requires its exact physical8 hierarchy")
+        self.relations = LearnedRelations(spec).to(device=self.queries.device)
+        self.relation_parser = RelationParser(tokenizer)
+
+    def bind_relation_tokenizer(self, tokenizer):
+        if self.relations is not None:
+            self.relation_parser.tokenizer = tokenizer
 
     def set_phase(self, phase):
         if phase not in {"warmup", "full"}:
@@ -78,7 +98,8 @@ class EmbeddedGenerator(nn.Module):
     ):
         """Inference-only native traversal; transient hierarchy KVs never enter the text cache."""
         if (
-            self.training
+            self.relations is not None
+            or self.training
             or torch.is_grad_enabled()
             or prompt_input_ids.shape[0] != 1
             or not bool(prompt_attention_mask.all())
@@ -97,6 +118,12 @@ class EmbeddedGenerator(nn.Module):
     def _forward(self, prompt_input_ids, prompt_attention_mask, *, return_aux=False, prefix_cache=None):
         if prompt_input_ids.ndim != 2 or prompt_input_ids.shape != prompt_attention_mask.shape:
             raise ValueError("prompt IDs and mask must have equal [batch,prompt] shape")
+        graphs = None
+        if self.relations is not None:
+            if prefix_cache is not None:
+                raise ValueError("the learned-relation policy requires uncached native inference")
+            graphs = [self.relation_parser.parse(ids[mask.bool()].detach().cpu().tolist())
+                      for ids, mask in zip(prompt_input_ids, prompt_attention_mask, strict=True)]
         prompt_size = prompt_input_ids.shape[1]
         prompt = self.backbone.model.embed_tokens(prompt_input_ids) if prefix_cache is None else None
         answer = self.queries[None].expand(prompt_input_ids.shape[0], -1, -1)
@@ -104,6 +131,7 @@ class EmbeddedGenerator(nn.Module):
         lengths = prompt_attention_mask.sum(1)
         auxiliary = []
         trace = []
+        relation_auxiliary = None
         for index, layer in enumerate(self.backbone.model.layers):
             if prefix_cache is None:
                 hidden = torch.cat([prompt, answer], 1)
@@ -161,6 +189,9 @@ class EmbeddedGenerator(nn.Module):
                         lengths,
                         answer.dtype,
                     )
+                    relation_residual = None
+                    if level == 31 and graphs is not None and any(graph is not None for graph in graphs):
+                        relation_residual, relation_auxiliary = self.relations(graphs, return_aux=return_aux)
                     answer, compact = self.refinements[group](
                         answer,
                         compact,
@@ -170,10 +201,11 @@ class EmbeddedGenerator(nn.Module):
                         (lambda *args, update=level: self.diagnostic_observer(update, slots, *args))
                         if self.diagnostic_observer is not None
                         else None,
+                        relation_residual=relation_residual,
                     )
                 if return_aux:
                     auxiliary.append(compact)
-        return NativeOutput(self.backbone.model.norm(answer), tuple(auxiliary), tuple(trace))
+        return NativeOutput(self.backbone.model.norm(answer), tuple(auxiliary), tuple(trace), relation_auxiliary)
 
     def parameter_coverage(self):
         return {
@@ -197,4 +229,6 @@ def from_metadata(metadata, device):
     model.backbone.model.rotary_emb = Qwen3RotaryEmbedding(model.backbone.config).to(
         device=device, dtype=getattr(torch, metadata["dtype"])
     )
+    if metadata.get("relation_module") is not None:
+        model.enable_relations(metadata["relation_module"])
     return model

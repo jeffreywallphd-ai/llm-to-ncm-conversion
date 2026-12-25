@@ -180,6 +180,9 @@ class RealBackend:
             if self.model.architecture.to_dict() != profile["architecture"]:
                 raise ValueError("loaded physical hierarchy differs from planned profile")
         self.model.requires_grad_(False).eval()
+        module = getattr(self.model, "relations", None)
+        if module is not None and module.specification() != profile.get("relation_module"):
+            raise ValueError("the learned-relation endpoint requires its explicit versioned profile contract")
         actual = model_fingerprint(self.model, budget.check)
         if profile.get("fingerprint") and actual != profile["fingerprint"]:
             raise ValueError("loaded fixed endpoint fingerprint differs")
@@ -196,6 +199,7 @@ class RealBackend:
             raise ValueError("loaded tokenizer vocabulary differs")
 
     def generate(self, prompt_ids, cap):
+        from ncm_lab.block8.relation_work import observed as relation_observed
         from ncm_lab.block8.commitment_inference import backbone_calls
         from ncm_lab.block8.coverage_scaling_inference import causal_generate, generate_committing
         from ncm_lab.block8.mechanism import parameter_stamp
@@ -212,7 +216,8 @@ class RealBackend:
         def charge(source=0, answer=0, canvas=0, steps=0):
             lease.charge(source=source, answer=answer, canvas=canvas, steps=steps)
 
-        with torch.inference_mode(), backbone_calls(self.model) as counted:
+        with torch.inference_mode(), backbone_calls(self.model) as counted, relation_observed(
+                self, prompt_ids, cap // 8 if self.profile["mode"] == "native" else cap) as operation_work:
             if self.profile["mode"] == "native":
                 with hierarchy(self.model) as observed:
                     generated = generate_committing(self.model, prompt_ids,
@@ -236,6 +241,8 @@ class RealBackend:
                          profile_peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if not self.fixture else 0,
                          profile_peak_cuda_reserved_bytes=torch.cuda.max_memory_reserved() if not self.fixture else 0,
                          tensor_fixture=self.fixture)
+        if getattr(self.model, "relations", None) is not None:
+            generated["relation_work"] = dict(operation_work)
         return generated
 
     def decode(self, ids):

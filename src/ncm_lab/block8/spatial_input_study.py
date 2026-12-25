@@ -43,9 +43,11 @@ class Intake:
 
 
 class SpatialRun(Run):
+    scopes, jobs, per_model = MODEL_SCOPES, JOBS, PER_MODEL
+
     def __init__(self, root, name, plan):
         super().__init__(root, name, plan)
-        self.budget_scope = MODEL_SCOPES[name]
+        self.budget_scope = self.scopes[name]
 
     def start(self):
         panels.PanelRun.start(self)
@@ -53,7 +55,7 @@ class SpatialRun(Run):
         self.meter = MeterView(self)
 
     def reserve(self, key, count):
-        if key in PER_MODEL.get(self.budget_scope, {}):
+        if key in self.per_model.get(self.budget_scope, {}):
             super().reserve(self.budget_scope + "_" + key, count)
         super().reserve(key, count)
 
@@ -77,7 +79,7 @@ class SpatialRun(Run):
     def storage(self, additional):
         if shutil.disk_usage(self.root).free < self.plan["reserve_free_bytes"] + additional:
             raise BudgetStop("spatial-input free-space reserve exhausted")
-        stages = [job for job in JOBS if MODEL_SCOPES[job] == self.budget_scope]
+        stages = [job for job in self.jobs if self.scopes[job] == self.budget_scope]
         retained = sum(panels.tree_bytes(self.root / "attempts" / job) for job in stages)
         retained += sum(panels.tree_bytes(self.root / "evaluations" / job) for job in stages)
         if self.budget_scope == "candidate":

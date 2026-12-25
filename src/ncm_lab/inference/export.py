@@ -96,6 +96,8 @@ def load_export(path, device="cpu", check=None):
     )
     if canonical_hash(tokenizer.chat_template) != manifest["template_sha256"]:
         raise ValueError("exported prompt policy changed")
+    if getattr(model, "relations", None) is not None:
+        model.bind_relation_tokenizer(tokenizer)
     return model, tokenizer, manifest
 
 

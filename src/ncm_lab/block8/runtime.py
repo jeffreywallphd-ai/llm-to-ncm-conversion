@@ -62,8 +62,16 @@ PILOT_ADDITIONS |= {"block8/spatial_input_serialization.py", "block8/spatial_inp
                     "block8/spatial_input_training.py", "block8/spatial_input_evaluation.py",
                     "block8/spatial_input_statistics.py", "block8/spatial_input_gates.py",
                     "block8/spatial_input_comparison.py", "block8/spatial_input_study.py"}
+PILOT_ADDITIONS |= {"embedded/relation_input.py", "embedded/relations.py", "block8/relation_data.py",
+                    "block8/relation_loss.py", "block8/relation_work.py", "block8/relation_preparation.py",
+                    "block8/relation_plan.py", "block8/relation_training.py", "block8/relation_evaluation.py",
+                    "block8/relation_diagnostics.py", "block8/relation_comparison.py", "block8/relation_study.py"}
+RELATION_PREDECESSOR_FILES = {
+    "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",
+    "inference/export.py": "ff1565ff232ad5195b703de89415dfb9ac9c349eb3063427265229bb31747d66",
+}
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
-CONSTRAINT_BLOCK8_TRAINING = "2cb88393bb250bb0e1c3ddf645d7e43f0ba46af293a68379519e43fecee8c8b4"
+CONSTRAINT_BLOCK8_TRAINING = "3b560091ec4b02b07e1e752864ddd4b23e447ba563673c867585e0d170458c7a"
 
 
 def checked(ref):
@@ -353,7 +361,8 @@ def compatible_implementation(settings):
     omitted |= PILOT_ADDITIONS
     if digest(package / "block8/training.py") != CONSTRAINT_BLOCK8_TRAINING:
         raise ValueError("block8 implementation changed beyond the approved training adaptation")
-    replacements = dict(replacements, **{"block8/training.py": ORIGINAL_BLOCK8_TRAINING})
+    replacements = dict(replacements, **RELATION_PREDECESSOR_FILES,
+                        **{"block8/training.py": ORIGINAL_BLOCK8_TRAINING})
     predecessor = canonical_hash([
         (name, replacements[name] if name in replacements else digest(path))
         for path in sorted(package.rglob("*.py"))

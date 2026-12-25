@@ -43,7 +43,8 @@ def padded_view(data, store, key, start, device, dtype):
     return context, answer, values, labels, labels.ne(-100)
 
 
-def example_loss(model, context, answer, fine_targets, scales, policy, *, native_criterion=None):
+def example_loss(model, context, answer, fine_targets, scales, policy, *, native_criterion=None,
+                 native_aux_criterion=None):
     """Reference block, masks and frozen codes never enter the native prompt-only API."""
     device = next(model.parameters()).device
     ids = torch.tensor([context], device=device, dtype=torch.long)
@@ -78,6 +79,10 @@ def example_loss(model, context, answer, fine_targets, scales, policy, *, native
     objective = text + policy.auxiliary_weight * latent + policy.ar_weight * ar
     if native_criterion is not None:
         objective = objective + extra
+    if native_aux_criterion is not None:
+        extra, auxiliary_diagnostics = native_aux_criterion(output)
+        objective = objective + extra
+        diagnostics.update(auxiliary_diagnostics)
     return (
         objective,
         dict(text_ce=text, latent_loss=latent, ar_ce=ar, **diagnostics),
@@ -112,6 +117,10 @@ def _save_candidate(model, settings, data, run, family, step, score, extra):
         if sum(p.stat().st_size for p in (folder / "tokenizer").iterdir()) > 64000000:
             raise ValueError("tokenizer exceeds declared export allowance")
         metadata["backbone_config"] = model.backbone.config.to_dict()
+        if getattr(model, "relations", None) is not None:
+            if model.relations.suppressed:
+                raise ValueError("an inference export requires the intact relation read")
+            metadata["relation_module"] = model.relations.specification()
     else:
         files = {}
         metadata["hidden_size"] = model.spec["hidden_size"]
@@ -181,6 +190,8 @@ def load_export(path, device, *, check=None):
         raise ValueError("hierarchical prompt template changed")
     model = from_metadata(metadata, device)
     reader.load_model(model)
+    if getattr(model, "relations", None) is not None:
+        model.bind_relation_tokenizer(tokenizer)
     model.set_phase("full")
     return model.eval(), tokenizer, manifest
 

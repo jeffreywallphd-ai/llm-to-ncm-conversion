@@ -13,6 +13,37 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Learned-relation workflow running
+
+The separate EDR-0009 workflow is executing its 1,500-update Block8 fit.
+The versioned public-input parser, 64-round FP32 operation, final-refinement
+soft read, train-only operation criterion, three-group optimizer, sharded
+recovery, full evaluation roster and internal diagnostics are implemented.
+All 32 hierarchy updates, 16 code losses and one original-backbone traversal
+per native canvas are retained.
+
+Source `dcc7482854f2fc217b97e9925ab33d3a07d191e8ee1a84b797ee0e55bcb2a433`
+passed 1,170 tests with ten skipped, seven actual tiny-Qwen tensor checks
+and repository-wide Ruff. The initial sandbox invocation was interrupted
+after isolated-code fixture failures. The complete host-service run passed,
+and the interrupted invocation retains its reserved work accounting.
+Three existing fork deprecation warnings were reported.
+
+All 1,687 actual cached target tensors and eight reused alignment witnesses
+passed verification. The new real CUDA recovery gate reproduced updates
+two and three exactly at 2,329 positions, including all 256 selected tensors
+and three learning-rate groups. Peak allocated/reserved memory measured
+26.29/26.76 GiB. The running study retains the 56 GiB CUDA ceiling, 36/40 GiB
+CPU controls, zero worker swap and lifetime-bound host-memory guardian.
+An existing 176 MiB remote-desktop GPU context was observed at admission.
+
+Quality measurements are pending. The study schedules 2,974 fresh passes
+and 790 internal diagnostic canvases, including all four structured suites
+and general retention. Original Qwen carries 842 exact contracts and
+receives 64 new graph contracts. [EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+
+## Previous audited spatial-input study
+
 The spatial-input crossover completed its 1,500-update endpoint, all
 4,214 fresh passes and eleven workflow stages on 2026-12-25. The raw
 audit passed and a separate Astra 6.3 xhigh results review completed.

@@ -1,5 +1,27 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-25 — EDR-0009 admits a learned-operation test inside Block8
+
+Adopt the separate Astra 6.3 xhigh results review and successor proposal
+for one matched 1,500-update fit from uniform1000. The intervention adds
+a learned 64-round public-graph operation, train-only operation labels
+and a soft read at the final hierarchy refinement. It tests acquisition
+of a state-dependent operation and its conversion into successive native
+text positions. All 32 hierarchy updates and 16 code losses are retained.
+
+The complete software suite, seven actual tiny-Qwen checks and Ruff
+passed. Real selected-optimizer CUDA continuation matched updates two
+and three at length 2,329 with the added FP32 group. The guarded fit is
+running. Quality results remain pending. The experiment registers all
+four structured suites, general retention, matched P and unchanged Qwen,
+including 64 new Qwen graph measurements.
+
+After the raw audit, dispatch a separate Astra 6.3 xhigh results reviewer
+and then a separate Astra 6.3 xhigh successor planner. Select the next
+experiment for the greatest credible information gain across the full
+experimental record, and update the per-scale recipe from measured
+evidence. [EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+
 ## 2026-12-25 — EDR-0008 closes with local gains and state-dependent choice failures
 
 The 1,500-update spatial-input endpoint, all 4,214 fresh passes, complete

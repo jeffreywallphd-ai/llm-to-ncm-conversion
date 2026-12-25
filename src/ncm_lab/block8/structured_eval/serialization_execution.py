@@ -18,6 +18,7 @@ def gold_prefix(backend, variant, cap, context_limit):
     from ncm_lab.block8.mechanism import parameter_stamp
     from ncm_lab.block8.opd_training import physical_updates
     from ncm_lab.block8.transfer_evaluation import logits_measure
+    from ncm_lab.block8.relation_work import observed as relation_observed
 
     torch, model = backend.torch, backend.model
     prompt, answer = variant["prompt_ids"], variant["answer_ids"]
@@ -25,7 +26,8 @@ def gold_prefix(backend, variant, cap, context_limit):
         raise ValueError("gold-prefix case exceeds its frozen budget")
     stamp, views, positions = parameter_stamp(model), [], 0
     lease = InferenceLease(backend.budget, len(prompt), cap, 8)
-    with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH):
+    with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH), relation_observed(
+            backend, prompt, (len(answer) + 7) // 8) as operation_work:
         require_frozen(model)
         for start in range(0, len(answer), 8):
             prefix = torch.tensor([prompt+answer[:start]], device=next(model.parameters()).device)
@@ -41,8 +43,10 @@ def gold_prefix(backend, variant, cap, context_limit):
             positions += observed["first_layer_query_positions"]
     if parameter_stamp(model) != stamp:
         raise ValueError("correct-prefix diagnostic changed frozen weights")
-    return dict(views=views, work=dict(backbone_calls=len(views), source_positions=positions,
-                                       hierarchy_updates=32*len(views)))
+    work = dict(backbone_calls=len(views), source_positions=positions, hierarchy_updates=32*len(views))
+    if getattr(model, "relations", None) is not None:
+        work["relations"] = dict(operation_work)
+    return dict(views=views, work=work)
 
 
 def free_generation(backend, plan, profile, case, encoding, variant, budget):
@@ -74,6 +78,8 @@ def case_tasks(plan_ref, profile, roster, output, budget):
                 identity = dict(profile=profile["id"], weights_sha256=profile["fingerprint"],
                                 record_id=case["id"], root_id=case["root_id"], suite=case["suite"],
                                 role=case["role"], difficulty=case["difficulty"], encoding=encoding, kind=kind)
+                if "relation_module" in profile:
+                    identity["inference_extension"] = profile["inference_extension"]
                 cached = None
                 if path.exists():
                     value = read(path, budget)

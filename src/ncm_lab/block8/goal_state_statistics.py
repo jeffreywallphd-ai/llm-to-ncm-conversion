@@ -8,7 +8,7 @@ from .constraint_data import next_cell
 from .structured_eval.serialization_data import parse_answer
 
 
-def paired_statistics(left, right, metadata, budget, *, maximum=1):
+def paired_statistics(left, right, metadata, budget, *, maximum=1, seed=20261224):
     keys = sorted(left)
     if not keys or set(keys) != set(right) or set(keys) != set(metadata):
         raise ValueError("paired uncertainty requires identical nonempty whole-family rosters")
@@ -16,7 +16,7 @@ def paired_statistics(left, right, metadata, budget, *, maximum=1):
     strata = defaultdict(list)
     for key in keys:
         strata[metadata[key]].append(delta[key])
-    draws, seed = 5000, 20261224
+    draws = 5000
     budget.charge(bootstrap_draws=draws * len(keys))
     rng = random.Random(seed)
     samples = sorted(sum(rng.choice(group) for group in strata.values() for _ in group) / len(keys)

@@ -37,7 +37,7 @@ from ncm_lab.training.optimizer import TiledAdamW
 def admission(run, plan, arm, *, staging_copies=2):
     inventory = plan["inventory"]
     active = inventory["causal_parameters" if arm == "causal_copy" else "joint_parameters"]
-    memory = inventory["weights_bytes"] + 10*active
+    memory = inventory["weights_bytes"] + 10*active + 2*inventory.get("fp32_selected_parameters", 0)
     recovery = plan.get("selected_recovery_bytes", inventory["weights_bytes"] + 8*active)
     staging = staging_copies*recovery + 128*1024**2
     free_host = available_memory()
@@ -64,12 +64,36 @@ def setup(run, plan, arm, *, staging_copies=2):
     model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings)
     if model_fingerprint(model, run.meter.check) != plan["expected_initial_fingerprint"]:
         raise ValueError("initial model bytes differ from the matched uniform export")
+    if "learned_relations" in plan:
+        from ncm_lab.block8.relation_training import parity_inputs, parity_observe, verify_parity
+
+        rows = {row["id"]: row for row in corpus["records"]}
+        gate = run.name in ("gate_exposure", "restore_exposure")
+        before = parity_observe(run, model, parity_inputs(rows)) if gate else None
+        model.enable_relations(plan["learned_relations"]["model"], tokenizer)
+        added = {name: parameter for name, parameter in model.named_parameters() if name.startswith("relations.")}
+        actual = fingerprint_tree(added, run.meter.check)
+        if actual != plan["learned_relations"]["initialized_parameters"]:
+            raise ValueError("the actual added FP32 tensor bytes differ from their sealed private initialization")
+        initialization = dict(base_fingerprint=plan["expected_initial_fingerprint"],
+                              added_parameters=actual, model_spec=plan["learned_relations"]["model"])
+        if gate:
+            initialization["parity"] = verify_parity(before, parity_observe(run, model, parity_inputs(rows)))
+        run.save(run.path / "relation-initialization.json", initialization)
     active = select_parameters(model, "joint_copy" if arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) else arm)
     expected = plan["inventory"]["causal_names" if arm == "causal_copy" else "joint_names"]
     if sorted(active) != expected:
         raise ValueError("actual optimizer parameter names differ from the sealed subset")
     optimizer = TiledAdamW(active.items(), lr=options.learning_rate, new_lr=options.new_learning_rate,
         weight_decay=options.weight_decay, tile_elements=options.optimizer_tile_elements, seed=options.optimizer_seed)
+    if "learned_relations" in plan:
+        from ncm_lab.block8.relation_loss import LEARNING_RATE
+
+        names = [name for name in active if name.startswith("relations.")]
+        if len(names) != 5 or sum(active[name].numel() for name in names) != 4135:
+            raise ValueError("the exact five FP32 operation tensors must enter the third optimizer group")
+        optimizer.groups[1]["names"] = [name for name in optimizer.groups[1]["names"] if name not in names]
+        optimizer.groups.append(dict(name="relations", names=names, lr=LEARNING_RATE))
     schedule = Schedule(options.steps, options.warmup_steps, options.minimum_lr_ratio)
     peaks = [group["lr"] for group in optimizer.groups]
     state = dict(step=0, supervised_positions=0, terminal_anchors=0, views=dict(copy=0, short=0, long=0),
@@ -90,6 +114,10 @@ def setup(run, plan, arm, *, staging_copies=2):
         from ncm_lab.block8.goal_state_training import configure_relations
 
         configure_relations(context, plan)
+    if "learned_relations" in plan:
+        from ncm_lab.block8.relation_loss import configure
+
+        configure(context, plan)
     return context
 
 
@@ -106,6 +134,8 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
         context.goal_diagnostics.clear()
         if not gate:
             run.reserve("goal_fit_updates", 1)
+    if "learned_relations" in run.plan:
+        context.operation_support.clear()
     state = context.state
     step = state["step"]+1
     positions = sum(draw["length"] for draw in batch)
@@ -140,8 +170,16 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
 
                 criterion_context = state_criterion(run, context, draw, answer)
             with criterion_context as native_criterion, physical_updates(model) as hierarchy:
+                native_aux_criterion = None
+                if "learned_relations" in run.plan:
+                    from ncm_lab.block8.relation_loss import criterion as operation_criterion
+                    from ncm_lab.block8.relation_work import reserve as reserve_relations
+
+                    reserve_relations(run, prefix)
+                    native_aux_criterion = operation_criterion(context, row["id"])
                 loss, components, counts = example_loss(model, prefix, answer, padded, targets["scales"], options,
-                                                        native_criterion=native_criterion)
+                                                        native_criterion=native_criterion,
+                                                        native_aux_criterion=native_aux_criterion)
             if len(counts) != 16:
                 raise ValueError("all sixteen cumulative latent losses must be active")
             if trace is not None:
@@ -167,6 +205,13 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
     ):
         raise ValueError("selected gradient participation differs from the matched protocol")
     report = optimizer.check_gradients()
+    group_norms = None
+    if "learned_relations" in run.plan:
+        from ncm_lab.training.precision import check_gradients
+
+        group_norms = {group["name"]: check_gradients(
+            [optimizer.parameters[name] for name in group["names"]], options.optimizer_tile_elements
+        ).norm for group in optimizer.groups}
     if trace is not None:
         trace["gradients_before_clipping"] = gradient_fingerprint(run, optimizer)
     report.clip_(options.gradient_clip)
@@ -179,11 +224,19 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
     optimizer.zero_grad()
     state.update(step=step, scheduler=context.schedule.state(context.peaks, step))
     state["supervised_positions"] += positions
+    if "learned_relations" in run.plan:
+        accumulated = Counter(state.get("operation_work", {}))
+        accumulated.update(context.operation_support)
+        state["operation_work"] = dict(accumulated)
     result = dict(step=step, text_ce=metrics.get("text_ce"), losses=dict(metrics), gradient_norm=report.norm,
                   scheduler=state["scheduler"], supervised_positions=state["supervised_positions"],
                   terminal_anchors=state["terminal_anchors"])
     if context.arm in GOAL_ARMS:
         result["goal_state_diagnostics"] = context.goal_diagnostics[:]
+    if group_norms is not None:
+        result.update(gradient_norm_by_group=group_norms,
+                      gradient_clip_factor=min(1.0, options.gradient_clip / (report.norm + 1e-12)),
+                      operation_support=dict(context.operation_support))
     return result
 
 
@@ -307,7 +360,11 @@ def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor
         mixed = run.plan["goal_state"]["mixed_gate"]
     else:
         mixed = draws[mixed_index]
-    batches = (longest, longest, mixed)
+    if "learned_relations" in run.plan:
+        mixed = run.plan["learned_relations"]["mixed_gate"]
+        batches = (mixed, longest, mixed)
+    else:
+        batches = (longest, longest, mixed)
     metadata = dict(recovery_metadata(run, context, target_ref, gate=True),
                     numerical_policy=run.plan["fitting_numerics"], batches=canonical_hash(batches))
     frozen = freeze_digest(context, run.meter.check)
@@ -393,6 +450,13 @@ def fit(run, context, draws, targets, target_ref):
             or context.state["terminal_anchors"] != sum(measured["eos_by_slot"].values())
             or freeze_digest(context, run.meter.check) != frozen):
         raise ValueError("completed fitted model differs from the registered paired exposure or frozen subset")
+    if "learned_relations" in plan:
+        expected_work = read(runtime.checked(plan["learned_relations"]["preparation"]))["witnesses"]["scheduled"]
+        actual_work = context.state["operation_work"]
+        if any(actual_work[key] != expected_work[key] for key in (
+                "active_canvases", "rounds", "node_rounds", "arc_rounds", "slot_projections",
+                "transition_entries", "address_steps")):
+            raise ValueError("the completed operation work differs from the full matched source schedule")
     if recovery is None:
         raise ValueError("the fixed endpoint requires a verified recovery")
     configured = dict(context.settings, training=asdict(context.options), identity=plan["identity"],

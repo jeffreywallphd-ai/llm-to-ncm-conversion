@@ -18,6 +18,27 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 learned-relation experiment running
+
+EDR-0009 starts one matched 1,500-update fit from uniform1000. It adds
+a 4,135-parameter learned graph operation and soft state read inside
+the final hierarchy refinement. The matched predecessor is the audited
+spatial-input P endpoint. The training corpus, ordered views, frozen
+teacher/codec codes and existing objectives are retained.
+
+Full software validation passed 1,170 tests with ten skipped, seven
+actual tiny-Qwen tensor checks and repository-wide Ruff. Actual CUDA
+warm/fresh continuation matched updates two and three at length 2,329,
+with 256 selected tensors across three optimizer groups. Peak allocated
+CUDA memory was 26.29 GiB. The fixed fit is running under the independent
+memory guardian. Quality results are pending.
+
+The evaluation registers 2,974 fresh outcome passes and 790 instrumented
+first canvases. It carries 842 exact Qwen prompt contracts and adds 64
+fresh directed graph-switch prompts for Qwen. Sudoku, graph search,
+maze planning, ConceptARC, language, sorting, code, arithmetic and EOS
+remain in scope. [EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+
 ## Block8 spatial-input crossover completed
 
 The 1,500-update fit and all 4,214 fresh evaluation passes closed on

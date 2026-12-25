@@ -1,5 +1,15 @@
 # Base Qwen evaluation baseline
 
+## Running learned-relation comparison
+
+EDR-0009 carries all 842 Qwen prompt contracts from the audited
+spatial-input crossover under the identical checkpoint and inference
+contract. It schedules 64 fresh graph-switch prompts at depths five
+and seven. Those new results are pending. Existing Sudoku, graph,
+maze, ConceptARC, language, sorting, code and EOS measurements remain
+visible below and in the experiment summary.
+[EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+
 ## Spatial-input crossover
 
 The 2026-12-25 crossover measures 422 fresh Qwen contracts and reuses
