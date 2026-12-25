@@ -1,5 +1,40 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-25 — EDR-0008 closes with local gains and state-dependent choice failures
+
+The 1,500-update spatial-input endpoint, all 4,214 fresh passes, complete
+crossed matrix and independent raw audit closed successfully. The separate
+Astra 6.3 xhigh results review completed. A separate planner is choosing
+the successor from the accumulated evidence.
+
+Matching table input gives 128/128 legal openings, 99/128 correct first
+moves, 0/64 paired exact first eights and 3/128 complete goal routes.
+The legacy maze-prefix transfer gate passes on that view. Ordinary
+exposed fit remains 0/32 paired eights, remote switches 1/39 exact twos
+and old later-wall responses 0/12. Exposed/free Sudoku, ConceptARC
+admission and sorting protections fail. The later branch can be wrong
+after both approaches are already correct. A post hoc label-only ceiling
+finds 0/64 held-out and 0/32 ordinary pairs with all odd choices correct
+while ignoring duplicates. Native duplicate losses are also present.
+
+End the renderer-tuning sequence. Preserve the distinction between public
+local binding, conditional route choice, native consistency and complete
+execution. The next EDR should select the greatest credible information
+gain from operation learning, relational computation or task-general
+block interaction, with the required four suites and retention.
+Physical8 remains the experimental scale.
+
+Original Qwen adds 422 fresh contracts to 420 matching reuses. Its zero
+goal admissions reflect the frozen format/EOS/horizon contract and route
+errors. The current stage-owner supplement qualifies inherited historical
+freshness fields. The metadata-only counter's first retained-capacity
+failure and all consumed work are preserved in its repaired phase.
+Closed export sharing verifies 658 paths and links 289 identical shards,
+recovering 14.534 GB. The standing resource policy and prospective
+admission continue to govern every new launch.
+[Audited results](block8_spatial_input_results_2026-12-25.md).
+[Experimental Decision Record](experimental_decision_records/EDR-0008-block8-spatial-input.md).
+
 ## 2026-12-24 — EDR-0008 tests addressable spatial input
 
 Accept the separately reviewed spatial-input experiment after the closed

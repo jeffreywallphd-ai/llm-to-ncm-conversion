@@ -13,20 +13,39 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-The spatial-input successor passed full software validation and launched
-into guarded frozen-target construction. Its 4,214-pass synthetic comparison fixture covers the complete
-crossed matrix and 9,096 historical context bindings. Five actual tiny-Qwen
-tensor tests pass. Full regression passed 1,158 tests with eight skipped,
-and repository-wide Ruff passes. These checks establish software behavior.
-New teacher targets are being built. Full-size recovery, training and model
-evaluation remain pending.
-The accepted study has one 1,500-update fit, all four suites, language and
-retention guards, exposed fit checks and 39 controlled wall switches.
-Base Qwen has 420 exact reuses and 422 new measurements pending.
-Long-loop diagnostics pass a conservative 13.920 MB report-size check.
-The prepared data is bound to the repaired analysis source, and validation
-usage from the stopped earlier full test is carried forward.
+The spatial-input crossover completed its 1,500-update endpoint, all
+4,214 fresh passes and eleven workflow stages on 2026-12-25. The raw
+audit passed and a separate Astra 6.3 xhigh results review completed.
+Original Qwen now has 842 measured prompt contracts, comprising 422
+fresh and 420 exact reuses. Current freshness is bound by a stage-owner
+supplement. The local status index records the audited per-cell metrics
+and baseline rows for periodic progress queries.
+
+Full regression passed 1,158 tests with eight skipped, five actual
+tiny-Qwen tensor checks and repository-wide Ruff on source70f99521.
+Actual full-size selective-optimizer continuation through updates two
+and three passed at native length 2,329. The target stage verified
+1,193 reused tensors, built 494 changed-context tensors and checked
+eight actual alignment witnesses. All 32 hierarchy updates and all
+16 codec losses remain in the trained model. The complete export and
+both candidate evaluation loads verified the weight contract.
+
+Table inputs yield 128/128 legal openings and 99/128 correct first moves.
+The candidate scores 0/64 paired exact eights, 3/128 solves and 0/32
+ordinary-fit paired exact eights. Remote sensitivity and protected
+sorting, Sudoku and ConceptARC criteria fail. Its table-view legacy
+maze-prefix transfer gate passes. The separate successor planner is
+active. Physical8 remains the experimental scale.
+
+Model-free preparation/report-size repairs and all consumed work are
+preserved. The metadata-only freshness counter's retained-capacity
+failure is carried into its completed replacement. The completed
+guardian used the bound 56 GiB CUDA and 36/40 GiB cgroup policy with
+four-hour durable-progress checks. Verified closed-export sharing
+recovered 14.534 GB after closure. New launches require prospective
+resource admission.
 [EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
+[Completed spatial-input results](block8_spatial_input_results_2026-12-25.md).
 
 The paired-goal state comparison completed on 2026-12-24. Both fixed
 1,500-update fits, all 3,096 fresh outcome passes and 2,048 diagnostics

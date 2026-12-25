@@ -1,5 +1,31 @@
 # Base Qwen evaluation baseline
 
+## Spatial-input crossover
+
+The 2026-12-25 crossover measures 422 fresh Qwen contracts and reuses
+420 exact prior contracts, giving 842 measured prompt sequences.
+The checkpoint remains Qwen/Qwen3-8B at revision
+`b968826d9c46dd6066d109eabc6255188de91218`. The current stage-owner
+supplement binds freshness independently of inherited report aliases.
+
+On each 128-query held-out paired-goal panel, raster and table inputs
+yield zero admissions, zero paired exact first eights and zero solves.
+All answers hit the 96-token cap without EOS. Raster movement syntax
+passes on 128 answers and table syntax on 84. All parseable answers hit
+a wall by action three. The other 44 table answers fail format. These
+measurements combine interface, stopping and route errors at the
+frozen horizon. A different horizon needs its own evaluation contract.
+
+The legacy results carried into both views are 0/8 Sudoku, 2/8 graph,
+0/8 maze and 0/4 ConceptARC complete roots. Language retains 63/64
+long, 28/32 short, 31/32 sorting, 32/32 code and 96/96 genuine EOS,
+with 7/11 arithmetic. The 204 unchanged semantic rows in the logical
+table legacy projection share their identical prior measurements.
+The changed maze prompts and new fit/switch cases were measured once.
+Architecture attribution requires a suitable task-fine-tuned causal
+control and a retrained mechanism comparison.
+[Audited crossover results](block8_spatial_input_results_2026-12-25.md).
+
 ## Paired-goal hierarchy-state comparison
 
 The 2026-12-24 comparison reuses 276 matching Qwen passes and adds 144

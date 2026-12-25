@@ -1,6 +1,6 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-24. This ledger turns experimental learning into a
+Working notes, updated 2026-12-25. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
@@ -17,12 +17,15 @@ from native inference work.
 
 ## Per-scale state
 
-The accepted spatial-input crossover is a proposed Block8 component.
-It retains the matched Exposure objective and semantic schedule, changes
-494 public maze prompts, and requires fresh targets for those contexts.
-Crossed input controls, exposed execution, remote-wall response, complete
-solving and retention determine adoption. Its larger source-token count
-requires separate work accounting. New model outcomes remain pending.
+The completed spatial-input crossover supplies a measured local-binding
+gain at Block8. Matching table input achieves 128/128 legal openings,
+99/128 correct firsts and 48/64 legacy maze-prefix moves. Paired exact
+eights remain 0/64, ordinary exposed pairs 0/32 and remote exact twos
+1/39. Its branch-choice, execution and protected-quality criteria fail.
+Treat addressable public input as a useful diagnostic choice while
+requiring a validated continuation and retention recipe for adoption.
+The next experiment remains at Block8 after independent results review
+and separate successor planning.
 [EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
 
 | Physical block size | Recipe state | Recommendation / required evidence before promotion |
@@ -126,18 +129,20 @@ quality/resource evidence before transfer to16.
 | Joint legal-tuple loss reached 21/64 first-eight maze moves against 22/64 for slot-wise and 18/64 for concentration. Both auxiliary fits regressed from 14/32 to 11/32 on sorting. Joint retained 4/4 exposed native Sudoku solves and gained missing-digit accuracy on the repeated development panel. | Keep the no-auxiliary schedule as a control. Treat these exact auxiliary variants as diagnostic results. Require valid transition execution, complete solving and language retention before promoting a constraint-supervision recipe. | One seed. Local legal mass conditions on reference history and includes maze reversals. [Audited joint-legality results](block8_constraint_fit_results_2026-12-22.md). |
 | Balanced and crossed maze orientations scored 1/24 and 0/24 paired wall responses after matched 1,000-update fits. Both passed language retention, retained 4/4 exposed native Sudoku solves and solved zero exposed or development mazes. Crossed reached 19/64 legal first-eight moves versus concentration 18/64. | Continue at physical8 and commit8. Treat the tested directional exposure changes as insufficient for the measured maze operations. Evaluate a substantial representation or intermediate-state hypothesis with matched exposure, whole-root transfer and language retention. | One seed. Balanced free Sudoku digits fell to 113/328 against the primary crossed guard's 118 floor. Architecture attribution still requires matched trained controls. [Audited orientation results](block8_maze_orientation_results_2026-12-23.md). |
 | Paired-goal exposure and added 0.05 state loss each solved the same 2/128 short routes and 0/64 joint first eights after 1,500 updates. State supplied no additional goal solve. Both failed protected sorting and free Sudoku floors. | Treat the tested state coefficient and exposure package as experimental evidence. Prioritize a substantial input-grounding or adjacent-coordination test before scaling. Require paired execution, complete solving and retention for recipe promotion. | One seed. Both gained direction coverage yet selected just 7/44 away openings correctly. Readout distance was predictable from size alone. Same-weight causal decoding exposes a separate adjacent-emission gap. [Audited goal-state results](block8_goal_state_results_2026-12-24.md). |
+| Table-input training gives 128/128 legal maze openings and 99/128 correct first moves, then 0/64 paired exact eights and 1/39 remote exact twos. Ordinary fit is 0/32 J8 and exposed Sudoku falls to 2/4. | Test state-dependent operation learning and task-general within-block computation using the improved local-input assay. Preserve local, later-branch, remote, full-solve and retention checks. End renderer tuning after this crossover. | One seed and about 19% more source positions. The label-only odd-choice ceiling is zero on paired held-out and ordinary fits with current choices fixed. Matched trained controls and independent confirmation remain open. [Audited spatial-input results](block8_spatial_input_results_2026-12-25.md). |
 
 ## Efficient replication and operational requirements
 
-The paired-goal state component completed both selective 1,500-update fits
-and passed raw audit on 2026-12-24. Full regression passed 1,126 tests with
-eight skipped. Both actual full-size fresh-process continuation gates
-passed, and cached-target recovery rechecked all eight alignment witnesses.
-Execution, solving, transfer and protected-quality gates remain unmet.
-The tested 0.05 state coefficient supplies no additional goal-solving gain.
-Preserve the matched Exposure endpoint and accumulated negative evidence
-when choosing the next representation or coordination intervention.
-[EDR-0007](experimental_decision_records/EDR-0007-block8-goal-state-supervision.md).
+The spatial-input component completed a selective 1,500-update fit and
+passed raw audit on 2026-12-25. Full regression passed 1,158 tests with
+eight skipped, plus five actual tensor checks and Ruff. Exact full-size
+fresh-process continuation at geometry 2,329 passed. Target preparation
+verified 1,193 reusable contexts, 494 fresh contexts and eight witnesses.
+Paired execution, ordinary acquisition, remote response, complete solving
+and protected-quality criteria remain unmet. Preserve the matched
+Exposure endpoint and all earlier positive and negative results when
+choosing the next operation or interaction experiment.
+[EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
 
 Promote a final recipe only after it combines the successful choices into a
 tested end-to-end path. Replication should run the necessary data/teacher/codec/target-cache/

@@ -202,3 +202,17 @@ native coordination. These observations keep the next experiment at
 physical8 and commit8. Fresh8, pinned-base fresh16 and later scales
 remain conditional on demonstrated execution, generalization, retention
 and guarded feasibility. [Audited goal-state comparison](block8_goal_state_results_2026-12-24.md).
+
+On 2026-12-25, the spatial-input crossover completed its 1,500-update
+fit and passed raw audit and independent results review. Matching
+table input gives 128/128 legal openings and 99/128 correct first moves,
+with 0/64 paired exact eights and 3/128 solves. Ordinary exposed pairs
+score 0/32 J8. Remote response, later branching and protected sorting,
+Sudoku and ConceptARC criteria remain unmet. A label-only ceiling also
+finds zero paired goals with every odd-position choice correct when
+duplicate slots are ignored. The next accepted experiment should address
+operation acquisition, state-dependent branching or task-general block
+interaction at physical8 and commit8. Fresh8, pinned-base fresh16 and
+larger scales remain conditional on measured execution, transfer,
+retained capability and guarded feasibility.
+[Audited spatial-input comparison](block8_spatial_input_results_2026-12-25.md).

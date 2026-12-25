@@ -1,6 +1,7 @@
 # EDR-0008 — Block8 spatial input and crossed-format execution
 
-Status is Running. The guarded workflow is building its frozen targets.
+Status is Completed. The fixed endpoint, crossed matrix and raw audit
+closed on 2026-12-25.
 
 ## Decision and scientific purpose
 
@@ -242,14 +243,14 @@ actual outcomes and supported components in the recipe ledger. Continue
 at physical8. Fresh8 and fresh16 from pinned Qwen, and subsequent measured
 scaling toward 512, remain gated on execution, transfer and feasibility.
 
-## Frozen evidence
+## Frozen prelaunch evidence
 
 The results review has SHA-256
 6293ab19b845f5a2149a74819a25f24ce0ed40d393b6e521919a2e0f2d78c8c5.
 The separately accepted full proposal has SHA-256
 941641068676f5a9f6dc11e7a9de2b88a0683499e0f1ddb594d67cbc82727768.
 Its preprocessing and tokenizer checks are software witnesses.
-New model outcomes remain pending.
+Model outcomes were pending at the accepted snapshot.
 
 ## 2026-12-24 implementation admission
 
@@ -275,4 +276,42 @@ repair. Full regression passed 1,158 tests with eight skipped and three
 existing fork warnings in 5,087.32 seconds. Five actual tiny-Qwen tensor
 checks and repository-wide Ruff pass on the same source. The guarded
 workflow launched into target construction. Full-size recovery, fitting
-and evaluation outcomes remain pending.
+and evaluation were pending at that admission.
+
+## 2026-12-25 outcomes and recipe decision
+
+All eleven workflow stages, the 1,500-update fit, 4,214 fresh passes
+and lifetime-bound guardian closed successfully. Exact full-size
+selective continuation through updates two and three passed at native
+geometry 2,329. Raw audit reproduced the report and verified the actual
+frozen target tensors, scoring, replay geometry and ownership chain.
+The separate Astra 6.3 xhigh results review completed. Its SHA-256 is
+9f854a3c5317dc526443eba66958878ac29954394cb6c59c9858ed8c08a8fc97.
+
+P/table native yields 128/128 legal openings, 99/128 correct firsts,
+0/64 paired exact eights and 3/128 complete goal routes. The legacy
+maze-prefix transfer gate passes, with 48/64 capped non-revisiting moves.
+Ordinary exposed fit is 0/32 J8 and 4/32 through-turn pairs. Remote
+switches give 1/39 exact two-move pairs. The partial gate misses its
+later net gain against E/raster, and local binding misses the open-toward
+distractor floor at 3/17. Complete solving and protected sorting, Sudoku
+and ConceptARC criteria fail. Recipe promotion and width progression
+remain conditional.
+
+The post hoc label-only witness fixes odd choices and ignores duplicate
+slots. It finds zero held-out and ordinary-fit pairs with all odd choices
+correct. State-dependent branch choice therefore needs explicit attention
+alongside the measured native duplicate losses. The evidence activates
+the broader operation-learning or relational-computation branch of this
+EDR, with task-general interaction as another substantive alternative.
+The separately dispatched planner will compare those opportunities.
+
+Current freshness is supplied by audited stage owners. P has 2,526 fresh
+passes, E 1,266 fresh and 1,260 exact core reuses, and original Qwen 422
+fresh and 420 exact reuses. The frozen report's legacy aliases inherit
+historical parent freshness fields. The separate ownership supplement
+qualifies them. Its metadata-only retained-capacity failure is preserved
+and carried into the completed repair. Raw model outcomes retain their
+frozen report and audit references.
+[Detailed results](../block8_spatial_input_results_2026-12-25.md).
+[Updated recipe notes](../training_recipe_ledger.md).

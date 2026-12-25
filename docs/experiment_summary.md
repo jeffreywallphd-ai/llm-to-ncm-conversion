@@ -18,18 +18,47 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Spatial-input crossover running
+## Block8 spatial-input crossover completed
 
-The separately selected successor changes the public maze representation
-while matching the preceding Exposure fit's semantic schedule and objective.
-One new 1,500-update endpoint will be crossed with Exposure over raster and
-reversible room-exit inputs. The 4,214 fresh passes retain Sudoku, graph,
-maze, ConceptARC, language and retention, and add ordinary-fit and remote-wall
-diagnostics. Original Qwen has 420 exact reuses and 422 new contracts pending.
-The complete software comparison fixture and actual tiny-Qwen checks pass.
-Full regression passed 1,158 tests with eight skipped, and Ruff passes.
-The independently guarded workflow is building frozen targets. Model
-outcomes remain pending.
+The 1,500-update fit and all 4,214 fresh evaluation passes closed on
+2026-12-25. Raw audit and separate Astra 6.3 xhigh results review passed.
+Original Qwen contributes 422 fresh contracts and 420 exact reuses.
+The full matrix carries 1,680 core reuses within 9,096 historical context
+passes. A stage-owner supplement qualifies inherited freshness fields
+on the frozen report's legacy profile aliases.
+
+| Free profile | Goal admission /128 | Correct first /128 | Paired exact eight /64 | Goal solves /128 | Legacy maze P8 /64 | Sorting /32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen causal/table | 0 | 0 | 0 | 0 | 0 | 31 |
+| Exposure native/raster | 128 | 55 | 0 | 2 | 15 | 12 |
+| Exposure native/table | 125 | 45 | 0 | 0 | 8 | 12 |
+| Spatial-input native/raster | 128 | 44 | 0 | 0 | 12 | 12 |
+| Spatial-input native/table | 128 | 99 | 0 | 3 | 48 | 12 |
+| Spatial-input causal/table | 128 | 94 | 2 | 1 | 30 | 31 |
+
+Matching table input yields 128/128 legal openings and 25/44 correct
+away choices. With an open toward distractor it scores 3/17 against
+the five-case floor. Correct paired approaches reach a later fork on
+13/32 families, then choose both required turns on 2/13. Remote wall
+switches score 1/39 jointly exact two-move openings natively and 5/39
+causally. Ordinary exposed native fit remains 0/32 paired exact eights.
+
+The review's additional label-only ceiling holds odd-position choices
+fixed and ignores duplicates. Zero of 64 held-out and zero of 32 ordinary
+fitting pairs have every odd choice correct. Native duplicate losses
+also occur. The evidence directs attention to state-dependent branch
+choice and coordinated emission. The legacy maze-prefix transfer gate
+passes on table inputs. Primary execution, ordinary fit, remote response,
+complete solving and protected-quality requirements fail.
+
+All four development solve counts remain 0/8 Sudoku, 4/8 graph, 0/8 maze
+and 0/4 ConceptARC for the new native model. Exposed Sudoku falls to 2/4,
+free Sudoku is 113/328 and native ConceptARC admission is 2/4. Sorting
+12/32 misses the protected 14/32 comparison by 6.25 points. Base Qwen's
+zero goal admissions combine strict format, EOS and route failures at
+the frozen horizon. A separate planner is selecting the next Block8
+experiment. Recipe promotion and width progression remain conditional.
+[Audited spatial-input results](block8_spatial_input_results_2026-12-25.md).
 [EDR-0008](experimental_decision_records/EDR-0008-block8-spatial-input.md).
 
 ## Block8 paired goals and verified hierarchy states
