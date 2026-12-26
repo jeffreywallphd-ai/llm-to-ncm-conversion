@@ -1,5 +1,32 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-26 — EDR-0009 closes and informs task-general Block8 planning
+
+The fixed learned-relation fit, 2,974 fresh outcome passes and 790 internal
+canvases are complete. Raw audit and independent Astra 6.3 xhigh AI review
+completed. Registered acquisition, execution, operation and protected-quality
+gates fail. Native held-out paired exact eight remains 0/64. The ordinary
+fit reaches 1/32 paired eights and 5/32 through. Retain physical8/commit8
+while a separate planner selects the next experiment for the greatest
+credible information gain across the accumulated record.
+
+A post hoc check finds the reachable option ranked higher on all 64 new
+rail prompts, with the two values exchanging exactly in all 32 pairs.
+Native answers are invariant across those pairs. This gives a prospective
+availability-and-use question. Initialization controls, independent graph
+families and causal interventions are required for its interpretation.
+The next plan should weigh task-general coordination, broader certified
+supervision and independently trained acquisition controls.
+
+The diagnostic capture and resume-routing failures have preserved receipts.
+A strictly scoped repair completed the remaining two stages under finite
+additional metadata accounting. Full source validation passed 1,177 tests,
+11 skips, eight actual tiny-Qwen checks and Ruff. The frozen comparison is
+qualified for its table-control alias and original private preflight estimate.
+The explicit table metrics preserve the failed four-suite promotion result.
+Original Qwen now contributes 906 measured contracts.
+[Audited results](block8_learned_relations_results_2026-12-26.md).
+
 ## 2026-12-25 — EDR-0009 admits a learned-operation test inside Block8
 
 Adopt the separate Astra 6.3 xhigh results review and successor proposal

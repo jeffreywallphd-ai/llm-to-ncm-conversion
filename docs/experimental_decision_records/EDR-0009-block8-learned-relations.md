@@ -1,6 +1,6 @@
 # EDR-0009 — Learned relational operations inside Block8
 
-Status is Running. Software validation and CUDA continuation admission passed.
+Status is Completed and independently reviewed. Registered promotion gates fail.
 
 ## Evidence and decision
 
@@ -400,3 +400,49 @@ Peak allocated/reserved CUDA memory was 26.29/26.76 GiB. The fixed
 budgets. A 176 MiB remote-desktop GPU context was present at admission.
 The training checkpoint and evaluation results will receive their own
 audited closure.
+
+
+## Closure on 2026-12-26
+
+All 1,500 updates, 2,974 fresh outcome passes and 790 diagnostic canvases
+completed. Raw audit and a separate Astra 6.3 xhigh AI results review passed.
+A separate planner is selecting the successor. Physical8/commit8 remains the
+experimental scale. Native held-out paired exact eight is 0/64, ordinary
+exposed paired exact eight is 1/32 and through is 5/32. The candidate solves
+2/128 held-out table routes against the matched predecessor's 3/128.
+Four-suite native completion is 0/8 Sudoku, 4/8 graph, 0/8 maze and 0/4
+ConceptARC. Sorting is 12/32 native and 31/32 causal.
+
+The operation fails scheduled propagation from distance one to distance two.
+Maze soft addresses diffuse away from the reference route. An exploratory
+continuous ordering check succeeds on all 64 new graph prompts. All 32
+counterfactual edits exchange the option values exactly, while native text
+is invariant. Preserve this post hoc observation alongside the failed
+absolute-state and execution criteria. Further training-attribution,
+independent-family and causal-use controls are required.
+
+Graph diagnostics initially failed on an absent spatial-address field.
+A recovery rechecked completed stages and exhausted metadata admission.
+The qualified recovery captures an empty graph-address tensor and dispatches
+diagnostics and comparison. The original 4 GiB metadata reservation is
+retained, with a separately declared 1 GiB/eight-call allowance. Six calls
+were used. The original failures and consumed work are preserved.
+The repaired implementation passed 1,177 tests with 11 skips, eight actual
+tiny-Qwen tensor checks and repository-wide Ruff.
+
+The frozen report carries two table-control aliases that refer to the
+predecessor's raster legacy projection. Explicit P/table cells give the
+matched table comparison. Complete-root gain remains zero in each suite.
+Use 48/64 native and 30/64 causal for predecessor table prefix progress.
+The earlier private preflight's 123,630 calls and 44,224,998 positions count
+reference-length replay. The accepted proposal and final runtime reservations
+agree at 132,560 calls and 47,297,060 positions because replay leases its full
+cap. These fit the registered 175,000-call and 100-million-position caps.
+Actual fresh outcome inference used 36,605 calls. Diagnostics have separate
+accounting, including the failed call.
+
+Original Qwen contributes 64 fresh graph contracts and 842 exact reuses.
+A bound supplemental qualification records the comparator and reservation
+reconciliation. Its SHA-256 is
+`eb97af2c1b276d6d0cf709582e7927145c3e84f6bbee71a47bcb2015e41be0b8`.
+[Complete results](../block8_learned_relations_results_2026-12-26.md).

@@ -1,6 +1,6 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-25. This ledger turns experimental learning into a
+Working notes, updated 2026-12-26. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
@@ -15,23 +15,28 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
-## Learned-operation recipe under test at Block8
+## Learned-operation recipe assessed at Block8
 
-EDR-0009 tests a matched 1,500-update continuation from uniform1000 with
-the existing 32-update hierarchy. A small learned relational operation
-receives certified train-only node-round labels and supplies a soft read
-to the final refinement. The 5 new FP32 tensors use a third AdamW group
-with peak rate 0.003. The old Q/V and hierarchy peaks remain 2e-6 and 2e-5.
-Native CE, 0.1 codec aggregation, 0.1 causal anchoring and the original
-ordered 12,000 views are retained. Operation loss has coefficient 0.25.
+EDR-0009 completed one matched 1,500-update continuation from uniform1000.
+The 4,135-parameter FP32 operation uses 64 rounds, coefficient 0.25 and a
+third AdamW group at peak 0.003. Existing Q/V and hierarchy peaks are 2e-6
+and 2e-5. The 12,000 ordered views, native CE, 0.1 codec aggregation and
+0.1 causal anchoring retain their registered definitions.
 
-Software validation and real maximum-length mixed-precision continuation
-passed. The fixed fit and quality evaluation are running. Record the
-operation, address, text-conversion and retention results before adopting
-this addition into a fresh-training recipe. Original Qwen, matched P,
-same-weight causal decoding and the four structured suites remain in
-the comparison. Fresh 8-token and 16-token training awaits the Block8 quality gates.
-[EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+This dose fails the ordinary acquisition branch, with 1/32 paired exact
+eights and 5/32 through. Held-out paired exact eight is 0/64. The operation
+misses scheduled second-hop propagation, and maze addressing loses the true
+location. Graph reads have an exploratory ordering signal on all 64 new
+prompts, while native answers are invariant across all 32 counterfactual
+pairs. Independent initialization, task-family and causal-use controls are
+required to interpret that signal.
+
+Recipe adoption requires stronger acquisition, joint execution, structured
+completion and retention evidence. The next experiment should test a
+broader coordination or operation-learning explanation under matched
+supervision and capacity. Separate planning is in progress. Fresh8 and
+fresh16 remain tied to the measured Block8 transition evidence.
+[Audited results](block8_learned_relations_results_2026-12-26.md).
 
 ## Per-scale state
 

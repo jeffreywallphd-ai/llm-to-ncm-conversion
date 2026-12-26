@@ -39,6 +39,16 @@ def active_cases(plan, budget):
     return cases
 
 
+def prediction_tensors(operation):
+    values = {key: getattr(operation, key) for key in (
+        "reach_logits", "relation_logits", "reach", "relations", "addresses", "read")}
+    if values["addresses"] is None:
+        if operation.graph.kind != "graph":
+            raise ValueError("a maze diagnostic requires its actual soft addresses")
+        values["addresses"] = operation.read.new_empty((0, len(operation.graph.vertices)))
+    return {key: value.detach().cpu().contiguous() for key, value in values.items()}
+
+
 def execute(run, plan, fitted):
     budget = DiagnosticMeter(run)
     profile = candidate_profiles(plan, fitted, budget)[0]
@@ -78,8 +88,7 @@ def execute(run, plan, fitted):
                         or result.relations[0] is None or parameter_stamp(backend.model) != stamp):
                     raise ValueError("the actual diagnostic skipped its frozen native or operation geometry")
                 operation = result.relations[0]
-                tensors = {key: getattr(operation, key).detach().cpu().contiguous() for key in (
-                    "reach_logits", "relation_logits", "reach", "relations", "addresses", "read")}
+                tensors = prediction_tensors(operation)
                 # Persist model predictions before any access to scoring-only operation labels.
                 raw_ref = run.tensor(output / (contract + ".pt"), tensors)
                 cached = dict(contract=contract, record_id=case["id"], root_id=case["root_id"],

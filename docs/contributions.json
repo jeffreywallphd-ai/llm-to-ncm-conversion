@@ -1629,5 +1629,41 @@
   "position_weight_workflow_ai_assistance": "Codex implements/promotes14 scoped files for a separate matched native8 position-loss workflow with owned preparation, full-backbone training, objective-bound fresh-process checkpoints, native/causal/oracle comparisons and mandatory four-suite follow-up. Preserves byte-identical historical training.py, explicitly registers15 separate modules/exact successor and adds rejection tests.70 compatibility/parity tests and34 integration tests pass; exact-source tiny adapter/Ruff gates pass, full1054 tests remain running. Actual source-matching language tokenization/reference QA closes768 cases/2560 isolated tests with zero model updates. Retains all validation failures and fixes the child-interpreter isolation test; verifies whole-workflow controller locking with actual processes.",
   "block8_memory_guard_20261215_ai_assistance": "Codex diagnoses a verified host OOM kill, preserves all three interrupted attempts and505 case files, implements a separate stdlib host-memory guardian with owned-cgroup PID-handle termination and worker lifetime binding, and registers the operational source update.129 focused software tests, Ruff and actual sleeping-service isolation/dependency checks pass. Bounded GB10 synthetic allocator controls produce identical Math SDPA outputs; a separate actual8B two-case diagnostic reproduces cached tokens and completes the previously interrupted840-token case at21.125GB peak reserved CUDA memory and98.511GB minimum host availability. Launches guarded recovery using the unchanged169-file scientific executor, explicit56GiB CUDA/40GiB cgroup ceilings, no worker swap, a12GiB host reserve and original finite work/retry/inactivity budgets. Does not claim new task quality, architecture causality, full current-package QA or independent human review.",
   "scaling512_user_directed_planning_20261215": "User explicitly extends measured width scaling through512 when feasible and requests considered next-experiment selection from completed and prior studies. Codex records decision checkpoints, required within-block/language/code/retention/four-suite measurements, fresh16 plus fresh8 control, evidence/resource gates and permission for validated smaller memory reserves. No new model, width or study is launched from this planning update; active frozen inputs stay unchanged. User additionally directs the greatest credible leap in learning/capability, consideration of broad high-upside alternatives, explicit justification for narrow tests and strategic reassessment when marginal tuning stops teaching useful things. These selection criteria are recorded without altering active results or claiming larger-width feasibility.",
-  "edr_training_recipe_ledger_20261215": "User names scientific choices Experimental Decision Records and requests per-scale training notes that become an efficiently reproducible final recipe. Codex creates an EDR index/template and evidence-linked8–512 recipe ledger, distinguishes tested warm settings/historical stages from unvalidated fresh/larger recipes, records coverage, curriculum/objective/oracle lessons, recovery, caching and phase-specific memory requirements, and adds navigation/operating instructions. Metadata/config/link checks pass with no model construction or CUDA initialization; failed inherited-default validator and accounting addenda are preserved with all prior allocations carried. No final successful recipe or larger-width result is claimed."
+  "edr_training_recipe_ledger_20261215": "User names scientific choices Experimental Decision Records and requests per-scale training notes that become an efficiently reproducible final recipe. Codex creates an EDR index/template and evidence-linked8–512 recipe ledger, distinguishes tested warm settings/historical stages from unvalidated fresh/larger recipes, records coverage, curriculum/objective/oracle lessons, recovery, caching and phase-specific memory requirements, and adds navigation/operating instructions. Metadata/config/link checks pass with no model construction or CUDA initialization; failed inherited-default validator and accounting addenda are preserved with all prior allocations carried. No final successful recipe or larger-width result is claimed.",
+  "block8_learned_relations_20261226": {
+    "human_request": "User authorized continuing experiments, independent Astra 6.3 xhigh results review and successor planning, guarded execution, reproducible recipe records and screened repository publication.",
+    "ai_assistance": "Codex implemented and tested the public-graph parser, 64-round learned operation, final-refinement soft read, external operation criterion, three-group optimization, sharded continuation, matched evaluations and stored internal diagnostics. Codex repaired graph tensor capture and remaining-stage dispatch, performed raw audit and verified lossless storage maintenance.",
+    "implementation": {
+      "training_and_outcome_source_sha256": "dcc7482854f2fc217b97e9925ab33d3a07d191e8ee1a84b797ee0e55bcb2a433",
+      "diagnostic_recovery_source_sha256": "aeb20a723b81531a0fe68409c9116b180d5f7f07355eff787a33775aec12187c",
+      "added_parameters": 4135,
+      "physical_block": 8,
+      "commit_tokens": 8,
+      "hierarchy_updates": 32,
+      "codec_losses": 16
+    },
+    "validation": {
+      "full_pytest_passed": 1177,
+      "optional_skipped": 11,
+      "actual_tiny_qwen_tensor_tests": 8,
+      "ruff": "passed",
+      "cuda_selected_state_continuation": "matched updates two and three at 2329 positions across 256 tensors and three optimizer groups"
+    },
+    "measured_execution": {
+      "optimizer_updates": 1500,
+      "fresh_outcome_passes": 2974,
+      "diagnostic_canvases": 790,
+      "original_qwen_fresh_passes": 64,
+      "original_qwen_reused_passes": 842,
+      "raw_audit": "passed"
+    },
+    "observed_outcome": "Registered acquisition, execution, operation and protected-quality gates fail. Native candidate and matched predecessor have zero held-out paired exact eights. An independent post hoc check found correct continuous ordering on 64 constructed graph prompts, with native answers invariant across all 32 pairs.",
+    "reporting_qualifications": "The frozen report retains a table-comparator alias qualification and the original private preflight reservation estimate. The accepted proposal and final ledgers provide the applicable full-cap reservations.",
+    "independent_ai_review": {
+      "model": "Astra 6.3 xhigh",
+      "sha256": "94fba0877f8272a28afb3a2f689fc9368eafb1fe904d911a3a1e09fab0405208"
+    },
+    "independent_human_review": null,
+    "scope": "One fitting seed and repeated development tracking. Stronger architectural and generalization claims require further controls and confirmation."
+  }
 }

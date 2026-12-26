@@ -1,6 +1,8 @@
 """Owned learned-operation fitting, frozen controls and diagnostic workflow."""
 
 import argparse
+import ast
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -62,9 +64,95 @@ class RelationRun(SpatialRun):
         super().storage(additional)
 
 
+def _operational_view(path, name):
+    module = ast.parse(Path(path).read_text())
+    if name.endswith("relation_study.py"):
+        helpers = {"_operational_view", "_executor_changes", "selected_executor",
+                   "_recovery_metadata", "_admit_metadata", "recovery_jobs"}
+        module.body = [node for node in module.body
+                       if not (isinstance(node, ast.FunctionDef) and node.name in helpers)
+                       and not (isinstance(node, ast.Import) and [alias.name for alias in node.names] == ["ast"])
+                       and not (isinstance(node, ast.ImportFrom) and node.module == "hashlib")]
+    else:
+        helper = [node for node in module.body if isinstance(node, ast.FunctionDef) and node.name == "prediction_tensors"]
+        if helper and (len(helper) != 1 or sha256(ast.dump(helper[0], include_attributes=False).encode()).hexdigest()
+                       != "69a8dc45c3ad529a3978fb3d3295868d0ca3a5c2c58016f5035b5a4789efb6b3"):
+            raise ValueError("unreviewed diagnostic tensor capture")
+        module.body = [node for node in module.body if node not in helper]
+
+    class Normalize(ast.NodeTransformer):
+        def visit_Call(self, node):
+            if isinstance(node.func, ast.Name) and node.func.id == "selected_executor":
+                return ast.parse('plan["initial_executor"]', mode="eval").body
+            if isinstance(node.func, ast.Name) and node.func.id == "_admit_metadata":
+                return ast.parse("metadata_admission(root, caps=INTAKE_CAPS)", mode="eval").body
+            if isinstance(node.func, ast.Name) and node.func.id == "recovery_jobs":
+                return ast.Name(id="JOBS", ctx=ast.Load())
+            if isinstance(node.func, ast.Name) and node.func.id == "prediction_tensors":
+                return ast.parse(
+                    '{key: getattr(operation, key).detach().cpu().contiguous() for key in ('
+                    '"reach_logits", "relation_logits", "reach", "relations", "addresses", "read")}', mode="eval").body
+            if isinstance(node.func, ast.Attribute) and node.func.attr == "supervise":
+                node.keywords = [keyword for keyword in node.keywords if keyword.arg != "executor_selector"]
+            return self.generic_visit(node)
+
+    return ast.dump(Normalize().visit(module), include_attributes=False)
+
+
+def _executor_changes(root, previous, executor):
+    before, after = verified_executor(root, previous), verified_executor(root, executor)
+    if set(before["files"]) != set(after["files"]):
+        raise ValueError("diagnostic recovery cannot add or remove implementation files")
+    changes = {name: dict(before=before["files"][name], after=value)
+               for name, value in after["files"].items() if value != before["files"][name]}
+    if set(changes) != {"ncm_lab/block8/relation_study.py", "ncm_lab/block8/relation_diagnostics.py"}:
+        raise ValueError("only diagnostic capture and its recovery dispatch may change")
+    for name in changes:
+        if _operational_view(Path(before["source_root"]) / name, name) != _operational_view(
+                Path(after["source_root"]) / name, name):
+            raise ValueError("diagnostic recovery changed model, fitting or outcome measurement logic")
+    return changes
+
+
+def selected_executor(root, plan):
+    root = Path(root)
+    pointer = root / "executor-current.json"
+    if not pointer.exists():
+        return plan["initial_executor"]
+    descriptor = checked(panels.small_json(pointer))
+    if (descriptor["schema"] != SCHEMA + "_diagnostic_recovery"
+            or descriptor["plan"] != reference(root / "plan.json")
+            or descriptor["scientific_identity"] != plan["identity"]
+            or descriptor["remaining_jobs"] != ["diagnostics", "compare"]
+            or descriptor["metadata_admission"] != _recovery_metadata(root)
+            or not descriptor["reason"].strip()
+            or descriptor["changes"] != _executor_changes(root, plan["initial_executor"], descriptor["executor"])
+            or any(published(root, job, plan) is None for job in JOBS[:JOBS.index("diagnostics")])):
+        raise ValueError("the exact closed-outcome diagnostic recovery contract is required")
+    return descriptor["executor"]
+
+
+def _recovery_metadata(root):
+    return dict(root="diagnostic-recovery", prior=reference(Path(root) / "metadata-read-reservations.json"),
+                caps=dict(per_invocation=128 * 1024**2, aggregate=1024**3,
+                          max_invocations=8, ledger_bytes=65536))
+
+
+def _admit_metadata(root):
+    if (Path(root) / "executor-current.json").exists():
+        contract = _recovery_metadata(root)
+        metadata_admission(Path(root) / contract["root"], caps=contract["caps"])
+    else:
+        metadata_admission(root, caps=INTAKE_CAPS)
+
+
+def recovery_jobs(root):
+    return JOBS[JOBS.index("diagnostics"):] if (Path(root) / "executor-current.json").exists() else JOBS
+
+
 def load_plan(output):
     root = Path(output).resolve()
-    metadata_admission(root, caps=INTAKE_CAPS)
+    _admit_metadata(root)
     budget = Intake()
     path = root / "plan.json"
     plan = panels.small_json(path)
@@ -78,7 +166,7 @@ def load_plan(output):
             or spec["expected_fresh_passes"] != 2974 or spec["diagnostic_canvases"] != 790
             or any(key in plan for key in ("recovery_proof", "carried_target_cache", "source_only_preparation_rebind"))):
         raise ValueError("the complete immutable learned-operation policy is required")
-    verified_executor(root, plan["initial_executor"])
+    verified_executor(root, selected_executor(root, plan))
     for key in ("corpus", "draws", "evaluation_roster", "checkpoint", "baseline"):
         bounded_input(plan[key], budget)
     raw(plan["decision"]["manifest"], limit=64 * 1024)
@@ -139,7 +227,7 @@ def worker(output, job):
 
     with panels.kernel_lock(Path(output) / "worker.lock"):
         path, plan, _ = load_plan(output)
-        if job not in JOBS or implementation_hash() != checked(plan["initial_executor"])["sha256"]:
+        if job not in JOBS or implementation_hash() != checked(selected_executor(path.parent, plan))["sha256"]:
             raise ValueError("the worker must execute its registered job and exact frozen source")
         validate(checked(reference(os.environ["NCM_COPY_ACCEPTANCE"])), source_identity())
         if published(path.parent, job, plan):
@@ -200,7 +288,8 @@ def main(argv=None):
     _, _, _ = load_plan(args.output)
     if not (args.output / "attempts" / "targets").exists() and shutil.disk_usage(args.output).free < INITIAL_FREE:
         raise BudgetStop("the complete prospective learned-relation storage envelope is required")
-    result = panels.supervise(args.output, loader=load_plan, jobs=JOBS, worker_module=MODULE)
+    result = panels.supervise(args.output, loader=load_plan, jobs=recovery_jobs(args.output), worker_module=MODULE,
+                             executor_selector=selected_executor)
     print(json.dumps(result))
     return 0 if result["status"] == "completed" else 2
 

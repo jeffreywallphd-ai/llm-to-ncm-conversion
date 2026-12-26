@@ -1,12 +1,15 @@
 """Synthetic software checks for the public parser and learned recurrence."""
 
 from dataclasses import replace
+import inspect
 from types import SimpleNamespace
 
 import pytest
 import torch
 
+from ncm_lab.block8 import relation_study
 from ncm_lab.block8.relation_data import certify
+from ncm_lab.block8.relation_diagnostics import prediction_tensors
 from ncm_lab.block8.relation_loss import operation_loss
 from ncm_lab.block8.relation_work import reserve
 from ncm_lab.block8.spatial_input_serialization import render_table
@@ -221,3 +224,79 @@ def test_independent_certifier_checks_directed_target():
     assert record["distances"] == [0, 1, -1, -1]
     with pytest.raises(ValueError):
         certify("fixture", value, dict(row, reference="v3"), Budget())
+
+
+def test_graph_and_maze_diagnostic_tensor_capture(tmp_path):
+    model = LearnedRelations()
+    _, predictions = model([graph(), path_graph()], return_aux=True)
+    for prediction in predictions:
+        captured = prediction_tensors(prediction)
+        assert all(value.dtype == torch.float32 and value.device.type == "cpu"
+                   and not value.requires_grad for value in captured.values())
+        path = tmp_path / (prediction.graph.kind + ".pt")
+        torch.save(captured, path)
+        restored = torch.load(path, weights_only=True)
+        assert all(torch.equal(value, restored[name]) for name, value in captured.items())
+        if prediction.graph.kind == "graph":
+            assert prediction.addresses is None
+            assert captured["addresses"].shape == (0, 4)
+        else:
+            assert torch.equal(captured["addresses"], prediction.addresses)
+            prediction.addresses = None
+            with pytest.raises(ValueError, match="maze diagnostic"):
+                prediction_tensors(prediction)
+
+
+@pytest.mark.parametrize("changed", [None, "model", "capture", "outcome"])
+def test_diagnostic_executor_scope_rejects_scientific_changes(tmp_path, monkeypatch, changed):
+    names = ("ncm_lab/block8/relation_study.py", "ncm_lab/block8/relation_diagnostics.py")
+    old_study = 'def worker(plan):\n    return checked(plan["initial_executor"])\n'
+    new_study = ('import ast\nfrom hashlib import sha256\ndef worker(plan):\n'
+                 '    return checked(selected_executor(root, plan))\n')
+    expression = ('{key: getattr(operation, key).detach().cpu().contiguous() for key in ('
+                  '"reach_logits", "relation_logits", "reach", "relations", "addresses", "read")}')
+    old_diagnostic = "def capture(operation):\n    return " + expression + "\n"
+    new_diagnostic = inspect.getsource(prediction_tensors) + "\ndef capture(operation):\n    return prediction_tensors(operation)\n"
+    if changed == "capture":
+        new_diagnostic = new_diagnostic.replace("new_empty", "new_zeros")
+    if changed == "outcome":
+        new_diagnostic += "\ndef score():\n    return True\n"
+    before, after = {}, {}
+    for label, contents, result in (("old", (old_study, old_diagnostic), before),
+                                     ("new", (new_study, new_diagnostic), after)):
+        directory = tmp_path / label
+        for name, text in zip(names, contents, strict=True):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        result.update(source_root=str(directory), files=dict.fromkeys(names, label))
+    if changed == "model":
+        before["files"]["ncm_lab/embedded/model.py"] = "old"
+        after["files"]["ncm_lab/embedded/model.py"] = "new"
+    monkeypatch.setattr(relation_study, "verified_executor", lambda root, ref: {"old": before, "new": after}[ref])
+    if changed is None:
+        assert set(relation_study._executor_changes(tmp_path, "old", "new")) == set(names)
+    else:
+        with pytest.raises(ValueError):
+            relation_study._executor_changes(tmp_path, "old", "new")
+
+
+@pytest.mark.parametrize("recovery", [False, True])
+def test_recovery_dispatch_and_separate_finite_metadata_allowance(tmp_path, monkeypatch, recovery):
+    (tmp_path / "metadata-read-reservations.json").write_text("{}")
+    if recovery:
+        (tmp_path / "executor-current.json").write_text("{}")
+    calls = []
+    monkeypatch.setattr(relation_study, "metadata_admission", lambda root, caps: calls.append((root, caps)))
+    relation_study._admit_metadata(tmp_path)
+    directory, caps = calls[0]
+    assert len(calls) == 1
+    assert caps["per_invocation"] * caps["max_invocations"] == caps["aggregate"]
+    if recovery:
+        assert directory == tmp_path / "diagnostic-recovery"
+        assert caps["max_invocations"] == 8 and caps["aggregate"] == 1024**3
+        assert relation_study.recovery_jobs(tmp_path) == ("diagnostics", "compare")
+        assert relation_study._recovery_metadata(tmp_path)["prior"]["sha256"]
+    else:
+        assert directory == tmp_path and caps == relation_study.INTAKE_CAPS
+        assert relation_study.recovery_jobs(tmp_path) == relation_study.JOBS

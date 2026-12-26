@@ -1,14 +1,21 @@
 # Base Qwen evaluation baseline
 
-## Running learned-relation comparison
+## Learned-relation comparison completed
 
-EDR-0009 carries all 842 Qwen prompt contracts from the audited
-spatial-input crossover under the identical checkpoint and inference
-contract. It schedules 64 fresh graph-switch prompts at depths five
-and seven. Those new results are pending. Existing Sudoku, graph,
-maze, ConceptARC, language, sorting, code and EOS measurements remain
-visible below and in the experiment summary.
-[EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+EDR-0009 carries 842 exact Qwen contracts and adds 64 fresh directed-graph
+switch prompts, giving 906 measured contracts. On the fresh panel Qwen
+admits 36/64 answers, completes 19/64 individual queries and completes
+0/32 paired families. The output contract requires a short answer and
+genuine EOS. Its admission failures qualify comparisons of raw totals.
+The fresh native candidate and matched predecessor each admit 60/64,
+complete 30/64 and complete 0/32 paired families.
+
+The reused legacy development results are 0/8 Sudoku, 2/8 graph search,
+0/8 maze and 0/4 ConceptARC. Language remains 63/64 long and 28/32 short
+answers, with 31/32 sorting, 32/32 functional code and 96/96 genuine EOS.
+Carry each result forward with its identical checkpoint, data and inference
+contract. The local progress index binds the complete 906-contract control.
+[Audited learned-relation results](block8_learned_relations_results_2026-12-26.md).
 
 ## Spatial-input crossover
 

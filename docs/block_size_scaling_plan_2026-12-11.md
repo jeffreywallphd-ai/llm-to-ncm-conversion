@@ -216,3 +216,19 @@ interaction at physical8 and commit8. Fresh8, pinned-base fresh16 and
 larger scales remain conditional on measured execution, transfer,
 retained capability and guarded feasibility.
 [Audited spatial-input comparison](block8_spatial_input_results_2026-12-25.md).
+
+## Learned-relation transition evidence on 2026-12-26
+
+EDR-0009 completed 1,500 updates, 2,974 fresh outcomes and 790 internal
+canvases, followed by raw audit and independent AI results review. Native
+held-out paired exact eight is 0/64, ordinary fit 1/32 and through 5/32.
+Development completion is 0/8 Sudoku, 4/8 graph, 0/8 maze and 0/4 ConceptARC.
+The registered acquisition and promotion gates fail. The experiment stays
+at physical8/commit8 while separate planning selects a broader informative
+intervention. A continuous graph ordering signal warrants independent
+initialization, task-family and causal-use controls.
+
+The fresh8/fresh16 transition requires the recorded quality and guarded
+feasibility evidence. Each future scale needs its own measured geometry,
+training, recovery, retention and structured-task results.
+[Audited learned-relation results](block8_learned_relations_results_2026-12-26.md).

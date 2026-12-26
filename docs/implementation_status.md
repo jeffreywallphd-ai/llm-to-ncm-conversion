@@ -13,34 +13,39 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Learned-relation workflow running
+## Learned-relation workflow audited
 
-The separate EDR-0009 workflow is executing its 1,500-update Block8 fit.
-The versioned public-input parser, 64-round FP32 operation, final-refinement
-soft read, train-only operation criterion, three-group optimizer, sharded
-recovery, full evaluation roster and internal diagnostics are implemented.
-All 32 hierarchy updates, 16 code losses and one original-backbone traversal
-per native canvas are retained.
+The 1,500-update endpoint, all 2,974 fresh outcomes and 790 diagnostic
+canvases are complete. Raw audit and independent Astra 6.3 xhigh AI results
+review passed. Separate successor planning is selecting the next Block8
+experiment. The candidate has 0/64 held-out paired exact eights and 2/128
+complete table routes. Four-suite development completion remains 0/8
+Sudoku, 4/8 graph, 0/8 maze and 0/4 ConceptARC for native decoding.
 
-Source `dcc7482854f2fc217b97e9925ab33d3a07d191e8ee1a84b797ee0e55bcb2a433`
-passed 1,170 tests with ten skipped, seven actual tiny-Qwen tensor checks
-and repository-wide Ruff. The initial sandbox invocation was interrupted
-after isolated-code fixture failures. The complete host-service run passed,
-and the interrupted invocation retains its reserved work accounting.
-Three existing fork deprecation warnings were reported.
+Current source `aeb20a723b81531a0fe68409c9116b180d5f7f07355eff787a33775aec12187c`
+passed 1,177 tests with 11 skips, eight actual tiny-Qwen tensor checks and
+repository-wide Ruff. Three existing fork warnings occurred in the full
+suite. Training and outcome source is
+`dcc7482854f2fc217b97e9925ab33d3a07d191e8ee1a84b797ee0e55bcb2a433`.
+The strict recovery qualification covers graph-address capture and
+remaining-stage dispatch. The record preserves the failed graph capture,
+metadata exhaustion and their consumed work.
 
-All 1,687 actual cached target tensors and eight reused alignment witnesses
-passed verification. The new real CUDA recovery gate reproduced updates
-two and three exactly at 2,329 positions, including all 256 selected tensors
-and three learning-rate groups. Peak allocated/reserved memory measured
-26.29/26.76 GiB. The running study retains the 56 GiB CUDA ceiling, 36/40 GiB
-CPU controls, zero worker swap and lifetime-bound host-memory guardian.
-An existing 176 MiB remote-desktop GPU context was observed at admission.
+The completed metadata envelope retains the original 4 GiB plus a finite
+1 GiB recovery allowance, with six of eight recovery calls used. Original
+Qwen has 906 measured contracts, including 64 fresh graph switches. The
+local progress index binds reports, checkpoint profiles and current work.
+The lifetime guardian closed successfully under the 56 GiB CUDA ceiling,
+36/40 GiB CPU controls and zero worker swap.
 
-Quality measurements are pending. The study schedules 2,974 fresh passes
-and 790 internal diagnostic canvases, including all four structured suites
-and general retention. Original Qwen carries 842 exact contracts and
-receives 64 new graph contracts. [EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+Two reporting qualifications require attention in the next implementation.
+The table comparison aliases use the predecessor's raster projection.
+Explicit P/table cells give the applicable matched table measurements.
+The private preflight counted reference-length replay while runtime leases
+its full cap. Final reservations are 132,560 calls and 47,297,060 positions,
+within the 175,000-call and 100-million-position caps. The scored results
+and registered promotion decision are supported by the bound supplement.
+[Audited results](block8_learned_relations_results_2026-12-26.md).
 
 ## Previous audited spatial-input study
 

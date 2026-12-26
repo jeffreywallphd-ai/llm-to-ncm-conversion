@@ -18,26 +18,40 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 learned-relation experiment running
+## Block8 learned-relation experiment completed
 
-EDR-0009 starts one matched 1,500-update fit from uniform1000. It adds
-a 4,135-parameter learned graph operation and soft state read inside
-the final hierarchy refinement. The matched predecessor is the audited
-spatial-input P endpoint. The training corpus, ordered views, frozen
-teacher/codec codes and existing objectives are retained.
+The fixed 1,500-update fit, 2,974 fresh outcome passes and 790 internal
+diagnostic canvases have closed. The independent raw audit and separate Astra 6.3 xhigh AI results review
+passed on 2026-12-26. Independent successor planning is in progress.
 
-Full software validation passed 1,170 tests with ten skipped, seven
-actual tiny-Qwen tensor checks and repository-wide Ruff. Actual CUDA
-warm/fresh continuation matched updates two and three at length 2,329,
-with 256 selected tensors across three optimizer groups. Peak allocated
-CUDA memory was 26.29 GiB. The fixed fit is running under the independent
-memory guardian. Quality results are pending.
+| Development profile | Sudoku /8 | Graph /8 | Maze /8 | ConceptARC /4 | Sorting /32 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen causal, reused | 0 | 2 | 0 | 0 | 31 |
+| Matched P native, reused | 0 | 4 | 0 | 0 | 12 |
+| Learned-relation L native, fresh | 0 | 4 | 0 | 0 | 12 |
+| Learned-relation L causal, fresh | 0 | 4 | 0 | 0 | 31 |
 
-The evaluation registers 2,974 fresh outcome passes and 790 instrumented
-first canvases. It carries 842 exact Qwen prompt contracts and adds 64
-fresh directed graph-switch prompts for Qwen. Sudoku, graph search,
-maze planning, ConceptARC, language, sorting, code, arithmetic and EOS
-remain in scope. [EDR-0009](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+The L/table native goal panel has 95/128 correct first moves, 0/64 paired
+exact first eights and 2/128 complete routes. P/table records 99/128,
+0/64 and 3/128. The new native graph-switch panel solves 0/32 paired
+families for both L and P. Base Qwen also solves 0/32 under its frozen
+strict-answer contract, admitting 36/64 individual prompts. Registered
+promotion and protected-quality criteria fail. Physical8 remains the
+experimental scale.
+
+Original Qwen contributes 64 fresh graph-switch passes alongside 842
+exact reuses, giving 906 measured contracts. Its checkpoint and contract
+bindings are available in the local progress index. The full matrix carries
+13,310 historical context passes, including 3,368 exact core reuses.
+The four suites, language, code, arithmetic, sorting and EOS remain visible.
+
+The graph-address capture and remaining-stage resume path received
+operational repairs. The current implementation passed 1,177 tests with
+11 skips, eight actual tiny-Qwen tensor checks and repository-wide Ruff.
+The raw audit reproduced the outcome report and diagnostic sidecar.
+[Experimental Decision Record](experimental_decision_records/EDR-0009-block8-learned-relations.md).
+
+[Audited learned-relation results](block8_learned_relations_results_2026-12-26.md).
 
 ## Block8 spatial-input crossover completed
 

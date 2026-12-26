@@ -14,6 +14,7 @@ from ncm_lab.block8.interface_supervision import select_parameters
 from ncm_lab.block8.model import load_model
 from ncm_lab.block8.opd_training import physical_updates
 from ncm_lab.block8.relation_data import certify
+from ncm_lab.block8.relation_diagnostics import prediction_tensors
 from ncm_lab.block8.relation_loss import criterion
 from ncm_lab.block8.training import EXPORT, _save_candidate, example_loss, load_export
 from ncm_lab.embedded.relation_input import PublicGraph
@@ -172,3 +173,22 @@ def test_actual_qwen_mixed_three_group_shards_and_normal_export(block8_fixture, 
             assert torch.equal(model(ids, ids.bool()).answer_states, loaded(ids, ids.bool()).answer_states)
     finally:
         run.meter.close()
+
+
+def test_actual_qwen_graph_diagnostic_capture(block8_fixture, tmp_path):
+    model, _ = fixture_model(block8_fixture["settings"])
+    model.to(dtype=torch.bfloat16).eval()
+    ids = torch.tensor([[1, 4, 7]])
+    with torch.inference_mode(), physical_updates(model) as updates:
+        result = model(ids, torch.ones_like(ids, dtype=torch.bool), return_aux=True)
+    assert len(updates) == 32 and len(result.cumulative_codes) == 16
+    prediction, = result.relations
+    assert prediction.addresses is None
+    captured = prediction_tensors(prediction)
+    assert captured["addresses"].shape == (0, 3)
+    assert captured["reach_logits"].shape == (64, 3)
+    assert captured["relation_logits"].shape == (64, 3, 6)
+    path = tmp_path / "graph-diagnostic.pt"
+    torch.save(captured, path)
+    restored = torch.load(path, weights_only=True)
+    assert all(torch.equal(value, restored[name]) for name, value in captured.items())
