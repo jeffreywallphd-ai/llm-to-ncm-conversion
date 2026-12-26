@@ -244,3 +244,19 @@ and wider models remain conditional on the measured transition gates.
 The new branch and data recipe are provisional pending full-size
 feasibility, audited quality and retained capability.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+
+## 2026-12-26 — EDR-0010 sequence practice and prefix access
+
+Two matched 768-update continuations retain all 36 original blocks,
+32 hierarchy updates and 16 codec losses. Both transfer to complete
+sorting and movement copying. D reaches 71/128 new held-out pairs and
+S 78/128. S misses the registered primary, late-slot and source-use gates.
+Its same-weight causal mode reaches 123/128 pairs. The native gap remains.
+
+Full Sudoku, maze and ConceptARC development solves remain zero, and true
+maze-opening decisions decline against P. The shared package remains
+provisional. Keep physical8/commit8 while the separate successor planner
+uses this evidence and the accumulated record to select a consequential
+architectural or training test. Fresh8 and fresh16 still require pinned-base
+initialization and separately measured feasibility and quality.
+[Measured results](block8_prefix_scan_results_2026-12-26.md).

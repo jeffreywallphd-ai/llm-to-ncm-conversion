@@ -15,48 +15,48 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
-## Proposed earlier-slot access and sequence-practice recipe
+## Earlier-slot access and sequence-practice recipe assessed at Block8
 
-EDR-0010 tests two matched 768-update warm continuations from the closed
-table-input step-1,500 checkpoint. Each uses 256 complete sorting roots,
-256 move-copy roots and stratified original puzzle/language rehearsal.
-Actual tokenization gives 42,940 labels and 1,728 terminal anchors per arm.
-The schedule includes middle and terminal views, whole-family separation
-and exposed acquisition checks. The target plan reuses 1,687 owned frozen
-rows and constructs 512 changed-context rows once.
+EDR-0010 supplies a measured shared-practice candidate. Each 768-update
+continuation from P uses 256 complete sorting roots, 256 move-copy roots
+and 3,072 prior rehearsal occurrences. Six views per new root cover
+middle and terminal blocks. Each arm sees 42,940 labels and 1,728 genuine
+terminal anchors. Whole roots and equivalent families remain separated.
+Target construction reuses 1,687 owned rows and adds 512 frozen rows once.
 
-Both arms add the same 128-channel FP32 affine module before final norm.
-The prefix arm can read earlier hidden states through three balanced
-composition rounds. The local arm uses the receiver state at every source
-role. Each retains all 32 hierarchy refinements, all 16 codec losses and
-the existing selected Q/V and hierarchy parameters. AdamW peaks are 2e-6,
-2e-5 and 3e-4 with 20 warmup updates, a fixed 768-update endpoint, clip 1,
-native CE, 0.1 codec loss and 0.1 causal anchoring.
+The fixed AdamW schedule peaks at 2e-6 for selected Q/V tensors, 2e-5 for
+hierarchy tensors and 3e-4 for the added module, with 20 warmup updates,
+cosine decay to 0.1 and clip 1. Native CE, 0.1 codec loss and 0.1 causal
+anchoring retain their definitions. Both preserve all 32 refinements and
+16 code losses. The matched local/prefix module has 128 FP32 channels and
+three balanced reduction rounds.
 
-The module and broader sequence practice are proposed components. Their
-quality, retention and transfer measurements remain pending. The S-minus-D
-contrast estimates the incremental directed-access effect at this seed.
-A shared improvement would motivate a trained no-module continuation to
-separate the shared practice and capacity changes. Preserve source-use
-interventions, strict whole-sequence/EOS scoring, all four suites, Qwen
-and language/code controls before adopting a recipe change.
+Both fits improve complete new sequences and legacy sorting. D reaches
+33/64 sorting pairs and 38/64 move pairs, S 35/64 and 43/64. Their causal
+profiles reach 62/64 sorting and 62/64 or 61/64 movement. S meets both
+exposed acquisition criteria. Its seven incremental family wins miss
+the registered twelve-family minimum and both source-use criteria.
+The shared package remains provisional. Added capacity, broader practice
+and continued backbone/hierarchy adaptation vary together against P.
 
-The initial target phase completed all 512 new rows. A reader-size
-failure stopped the first gate before model loading. All 2,199 stored
-target tensors verified after the failure. The operational recovery
-retains those targets and the original scientific plan while applying
-the registered 16 MiB corpus bound at the normal training entry point.
-This supplies a cache-reuse and admission lesson. Model outcomes remain
-pending.
+Recipe safeguards must include genuine choices, complete constraints and
+retention. Both fits copy 8/8 movement routes, with 0/64 paired maze
+eights and declining true opening-fork choices. Sudoku copy completion
+falls to 1/8. The native long-versus-causal gap remains eleven cases.
+Retain original Qwen, task-specific counts, same-weight causal execution,
+whole-family uncertainty and first-error localization in future decisions.
+Fresh8 and fresh16 training still require their own evidence.
 
-The local full-size selected-state proof matches fresh-process updates
-two and three at length 2,329 across all 262 active tensors and three
-optimizer groups. It peaks at 26.3 GiB allocated and 26.7 GiB reserved CUDA
-memory. The local fit starts independently from P after proof-state
-retirement. This establishes the observed local-route continuation and
-resource behavior. The prefix route and recipe-quality criteria remain
-pending.
+Both full-size selected-state proofs reproduce updates two and three at
+2,329 positions across 262 tensors and three groups. Restore peaks are
+26.31 GiB allocated and 26.72 GiB reserved. Store and verify corpus byte
+allowances at normal admission. Preserve owned targets across operational
+recovery. On the shared-memory host, measured CUDA-free memory should
+accompany Linux available-memory observations. Read-only clean cache
+release for closed model artifacts resolved the observed pinned-base
+load failure while preserving the existing memory thresholds.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+[Audited results](block8_prefix_scan_results_2026-12-26.md).
 
 ## Learned-operation recipe assessed at Block8
 

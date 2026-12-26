@@ -1,43 +1,32 @@
 # Native decisions — 2026-10-29
 
-## 2026-12-26 — EDR-0010 accepts a matched earlier-slot access comparison
+## 2026-12-26 — EDR-0010 closes and retains Block8
 
-Accept the separate Astra 6.3 xhigh successor plan after the audited
-learned-relation result and independent results review. Repeated native
-copying and sorting gaps motivate a task-general coordination test.
-Two fixed 768-update arms independently continue the table-input
-step-1,500 endpoint with the same broader sequence practice and an
-identical 128-channel affine module. The primary intervention changes
-the module's access to earlier answer states. Both retain the complete
-native hierarchy and causal preservation objective.
+The raw audit and separate Astra 6.3 xhigh AI review verify both
+768-update endpoints, 8,316 fresh outcomes and 2,560 source-use canvases.
+The shared package improves sorting and movement copying. The seven-family
+S advantage misses the registered primary and mechanism requirements.
+True opening-fork choices decline, and full structured solves retain
+major gaps. Keep the shared package provisional and physical8/commit8
+while the separate planner selects the next high-information experiment.
 
-Data preparation verified 512 new roots and 42,940 labels with 1,728
-terminal anchors per arm. The plan retains all four suites, language,
-code, retention, matched P and original Qwen. New measurements require
-8,316 outcome passes and 2,560 internal intervention calls. Whole-family
-comparisons, acquisition, late-slot response, source-use and protection
-criteria are registered before either fit.
+The qualified 16 MiB reader recovery preserves all 2,199 target tensors
+and the original scientific computation. Both full-size continuation
+proofs reproduce updates two and three exactly. The corrected source
+passed 1,242 tests with 21 skips, eighteen actual tiny-Qwen checks and
+Ruff, with three existing fork warnings. A zero-case original-Qwen CUDA
+load failure then resolved after read-only clean cache advice on closed
+model files. All 288 remaining base measurements completed under the
+existing memory ceilings. Failed receipts and leases remain recorded.
 
-Eighteen actual tiny-Qwen tensor tests, complete comparator software
-fixtures and Ruff pass. Full regression passed 1,238 tests with 21 skips
-and three existing fork warnings after a diagnosed service-profile
-failure. The interrupted receipt and all consumption remain recorded.
-Verified archival retained closed software scratch and recovered physical
-capacity. Same-source acceptance and actual storage admission passed.
-The workflow launched frozen-target construction under its independent
-lifetime-bound guardian. Both fits and quality measurements remain pending.
-The recipe components remain provisional and physical8 remains the scale.
+The frozen report retains historical resampling and candidate aliases.
+Its audit supplement checks net stable-eighth losses, the registered seed
+and prior-L protection. Both component conjunctions fail. The passed
+legacy progress test uses the older concentration baseline. Direct maze
+progress against P declines. This distinction must carry into future
+Experimental Decision Records and the training-recipe ledger.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
-
-The target phase subsequently completed all 512 new rows. The first
-continuation gate found an inherited 8 MiB reader limit and stopped
-before loading a model or taking an optimizer step. A two-file scoped
-correction admits the registered 16 MiB corpus and adds source-qualified
-resume dispatch. All 2,199 saved targets reverified. Thirty-nine focused
-checks, eighteen actual tiny-Qwen tests and Ruff pass. Full regression
-passed 1,242 tests with 21 skips and three existing fork warnings.
-The source-qualified recovery activated and resumed guarded continuation
-checks against the original scientific plan and saved target publication.
+[Audited results](block8_prefix_scan_results_2026-12-26.md).
 
 ## 2026-12-26 — EDR-0009 closes and informs task-general Block8 planning
 

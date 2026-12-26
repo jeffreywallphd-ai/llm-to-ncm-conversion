@@ -13,53 +13,37 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Earlier-slot access workflow running after reader recovery
+## Earlier-slot access workflow audited
 
-The matched local and prefix workflow is implemented for physical8 and
-commit8. It preserves all 36 backbone blocks, 32 hierarchy refinements
-and 16 codec losses. The optional FP32 module has 11 tensors and
-2,165,760 parameters. Source selection changes between arms while the
-parameter inventory, arithmetic and private initialization stay matched.
-Prompt-only generation, genuine EOS, scoped diagnostics and explicit
-export metadata are covered by actual tensor tests.
+The fixed D/local and S/prefix fits each completed 768 updates. All 8,316
+fresh outcomes, 3,624 exact current-control reuses and 2,560 diagnostic
+canvases closed. The independent raw audit and separate Astra 6.3 xhigh
+AI results review verified the record. S reaches 78/128 complete sequence
+pairs and D 71/128, versus P 17/128 and original Qwen causal 76/128.
+Task-specific results remain necessary for interpretation.
 
-Offline data preparation and the complete comparison software fixture
-passed. Target preflight verified all 1,687 inherited tensors. Resource
-preflight checked the original serializer layout and selected recovery
-inventory. Eighteen actual tiny-Qwen tensor tests and Ruff passed on
-source `4dd9d5ab88e725ef2a2cf78d04e943c779bd59ff166e7a9edd7b3ccad94e47d7`.
-The full regression retry passed 1,238 tests with 21 skips and three
-existing fork warnings in 5,193.55 seconds. Its earlier service-profile
-failure and consumed work are retained. A standard isolated-function
-check passes with the corrected profile.
+Both full-size selected-state continuation proofs reproduce updates two
+and three at length 2,329 across 262 tensors and three optimizer groups.
+Peak allocated/reserved CUDA memory is about 26.31/26.72 GiB. Each fit
+retains all 36 original blocks, 32 hierarchy updates and 16 codec losses.
+The qualified source passed 1,242 tests with 21 skips, eighteen actual
+tiny-Qwen tensor tests and Ruff, with three existing fork warnings.
 
-The workflow launched frozen-target construction on 2026-12-26 after
-same-source acceptance and actual storage admission. Continuation proofs,
-both 768-update fits and model outcomes remain pending. Closed software
-scratch has a byte-compared recoverable archive. The lifetime-bound
-independent guardian retains 56 GiB CUDA, 36/40 GiB cgroup
-controls, zero worker swap, four-hour inactivity checks and a 30 GB
-physical disk reserve.
-[EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+The original target owner completed all 512 new tensors before a
+zero-update corpus-reader failure. The bounded two-file recovery reused
+all 2,199 verified targets. Following 8,028 outcome passes, the base-Qwen
+load stopped before scoring with a CUDA allocation error. Read-only
+clean cache advice on closed model files raised measured CUDA-free
+memory from 7.4 GB to 56.8 GB. The pinned fingerprint verified and all
+remaining measurements completed under the existing memory ceilings.
+Failed owners, elapsed observations and leases remain recorded.
 
-The target phase completed 512 new tensors and retained all 1,687 original
-tensors. The first continuation gate then stopped before model loading at
-the shared reader's inherited 8 MiB bound. The scoped correction admits
-the already registered 16 MiB corpus and adds verified source dispatch
-against the unchanged plan. All 2,199 cached tensors reverified on CPU.
-Source `cdf3eafed7509b7d40f4f5a0fcde0e1c33f830066952e5d18ce348ded4f5097e`
-passes 39 focused checks, eighteen actual tensor tests and Ruff. Full
-regression passed 1,242 tests with 21 skips and three existing fork
-warnings in 5,115.63 seconds. Guarded continuation checks resumed from
-all 2,199 saved targets. The source qualification verifies unchanged model,
-data, optimization and outcome-measurement ASTs. The failed owner, zero
-optimizer work and completed target publication remain intact.
-
-The local full-size proof reproduced updates two and three exactly
-across 262 selected tensors and three optimizer groups at geometry 2,329.
-Its peak allocated/reserved CUDA memory was 26.3/26.7 GiB. Proof state
-retired successfully. The first fixed 768-update fit has started from P,
-with the prefix arm queued. The independent guardian remains active.
+The audit supplement preserves the frozen outcomes while checking net
+stable-eighth losses, historical bootstrap seeds and prior-L retention.
+S fails the registered primary, late-slot and source-use criteria.
+Structured solving and true maze-opening choices remain blockers.
+The active scale remains physical8/commit8.
+[Audited results](block8_prefix_scan_results_2026-12-26.md).
 
 ## Learned-relation workflow audited
 

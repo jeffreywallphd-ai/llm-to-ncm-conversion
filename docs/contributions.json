@@ -1696,7 +1696,7 @@
       "warnings": 3,
       "full_pytest_seconds": 5193.55
     },
-    "real_model_execution": "Guarded frozen-target construction completed 512 new rows. The first gate stopped at an inherited corpus-reader limit before model loading and optimizer updates. Qualified recovery reused all 2199 saved targets. The local full-size continuation matched updates two and three across 262 tensors and three groups at 2329 positions. The local 768-update fit has started from P after proof-state retirement. The prefix arm and quality outcomes remain pending.",
+    "real_model_execution": "Both matched768-update fits and full-size selected-state continuation proofs completed, preserving all36 original blocks,32 refinements and16 code losses. The complete outcome and diagnostic matrix closed under its lifetime-bound guardian.",
     "corpus_reader_recovery": {
       "source_sha256": "cdf3eafed7509b7d40f4f5a0fcde0e1c33f830066952e5d18ce348ded4f5097e",
       "scope": "Registered 16-MiB corpus admission and strictly qualified dispatch against the unchanged scientific plan",
@@ -1711,8 +1711,66 @@
       "warnings": 3,
       "full_pytest_seconds": 5115.63
     },
-    "quality_results": "pending",
+    "quality_results": {
+      "status": "audited",
+      "fresh_outcomes": 8316,
+      "exact_current_control_reuses": 3624,
+      "diagnostic_canvases": 2560,
+      "sequence_pairs": {
+        "denominator": 128,
+        "local_native": 71,
+        "prefix_native": 78,
+        "prior_native": 17,
+        "original_qwen_causal": 76
+      },
+      "routing_gains": 7,
+      "routing_losses": 0,
+      "registered_component": false,
+      "registered_protection": true,
+      "sudoku_graph_maze_conceptarc": {
+        "local_native": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "prefix_native": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "original_qwen_causal": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "denominators": [
+          8,
+          8,
+          8,
+          4
+        ]
+      },
+      "raw_audit_sha256": "580142d836e79e7d5965e3c0a915e3e5197508791af815a08b9cc80aa7d0241f",
+      "qualification_sha256": "091fb3fce703f4ac4e53789a27a46833387c7ef03ebb5e008bafe0e477efbf5d",
+      "independent_confirmation": false
+    },
     "independent_human_review": null,
-    "scope": "Software validation, model-free preparation and guarded target construction. Model capability and recipe effects remain pending."
+    "scope": "One matched training seed and repeated development panels. Shared gains remain provisional, source-use criteria fail and native execution and genuine choices retain substantial gaps. Physical8/commit8 continues while separate successor planning completes.",
+    "independent_ai_results_review": {
+      "model": "Astra6.3 xhigh",
+      "sha256": "0e61e2b3047a20f9bfb3a2e28a1a19e4967922dd1d9de4dd3859c755d171281d",
+      "date": "2026-12-26"
+    },
+    "qwen_cache_recovery": {
+      "failed_scoring_calls": 0,
+      "replayed_completed_calls": 0,
+      "cuda_free_before_bytes": 7404908544,
+      "cuda_free_after_bytes": 56843538432,
+      "original_science_unchanged": true,
+      "receipt_sha256": "d72b6935256b64c54c7fd82461f27e72a958b075f14311c9ec8c22a3db2b0b69"
+    }
   }
 }

@@ -18,45 +18,53 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 earlier-slot access comparison running after reader recovery
+## Block8 earlier-slot access comparison completed
 
-EDR-0010 accepts the separate Astra 6.3 xhigh successor proposal after the
-closed learned-relation audit and independent results review. Two fixed
-768-update continuations will start independently from the table-input
-step-1,500 checkpoint. The local arm D and prefix arm S share an added
-128-channel module, initialization, optimizer, sequence practice and all
-32 hierarchy refinements. Their registered contrast changes access to
-earlier answer states in the added module.
+EDR-0010 completed two independently initialized 768-update continuations
+from P, the table-input step-1,500 checkpoint. D uses local access and S
+uses strict-prefix access in a matched added module. All 36 original
+blocks, 32 hierarchy refinements and 16 codec losses remain present.
+The raw audit and separate Astra 6.3 xhigh AI results review passed.
 
-Offline preparation verified 512 new training rows and 6,144 scheduled
-views per arm, containing 42,940 labels and 1,728 genuine terminal anchors.
-All 1,687 prior frozen target tensors passed their owner and byte checks.
-The guarded workflow completed all 512 new target tensors. Its first
-continuation gate stopped before model loading because the shared reader
-still used an 8 MiB limit for the larger prefix corpus. All 2,199 original
-and new target tensors reverified successfully. The local 768-update fit
-is running. The matched prefix arm is queued.
+| Profile | Sorting pairs /64 | Movement-copy pairs /64 |
+| --- | ---: | ---: |
+| Original Qwen causal, fresh | 55 | 21 |
+| Prior P native, fresh | 17 | 0 |
+| D local native, fresh | 33 | 38 |
+| S prefix native, fresh | 35 | 43 |
+| D causal, fresh | 62 | 62 |
+| S causal, fresh | 62 | 61 |
 
-The scoped repair uses the registered 16 MiB limit and preserves the
-original plan, targets, budgets and scientific computation. Thirty-nine
-focused tests, eighteen actual tiny-Qwen tensor checks and Ruff pass.
-Full regression passed 1,242 tests with 21 skips and three existing fork
-warnings. Guarded continuation checks have resumed from the saved targets.
-The initial source passed 1,238 tests with
-21 skips and three existing fork warnings.
+S gains seven whole families and loses zero against D. The nominal 95%
+interval is +2.34 to +9.38 points. It misses the registered twelve-family
+minimum, six sorting gains, late-digit and source-use criteria. Both fits
+show large shared gains. S meets exposed acquisition in both new banks.
+Its incremental wins occur after the first canvas, beyond the location
+of the frozen source-exchange diagnostics.
 
-The local full-size warm/fresh proof matched updates two and three
-exactly at 2,329 positions across 262 selected tensors and three optimizer
-groups. Successful proof state retired before the fit initialized from P.
-The fresh-process proof peaked at 26.3 GiB allocated and 26.7 GiB reserved
-CUDA memory. Model-quality measurements remain pending.
+Full development solves remain 0/8 Sudoku, 4/8 graph, 0/8 maze and
+0/4 ConceptARC for both native arms. Original Qwen's reused row is
+0/8, 2/8, 0/8 and 0/4. Both new native arms reach 8/8 supplied movement
+copies. Sudoku copy completion falls from P's 3/8 to 1/8. True table-goal
+first moves decline from P 99/128 to D 87/128 and S 86/128. Paired exact
+eights remain 0/64. The frozen historical progress gain uses the older
+concentrated reference. Direct table legal progress is P 48/64, D 46/64
+and S 44/64.
 
-The outcome plan requires 8,316 fresh passes and 2,560 source-intervention
-canvases. It retains Sudoku, graph search, maze planning, ConceptARC,
-language, code, retention and same-weight causal controls. P receives
-864 new sequence passes. Original Qwen reuses 906 exact contracts and
-receives 288 new sequence passes. Its reused four-suite row remains
-0/8, 2/8, 0/8 and 0/4. New quality results remain pending.
+Both native arms retain 26/32 short, 31/32 functional code, 96/96 genuine
+EOS and 6/11 arithmetic. Long results improve to 53/64 with 22/32 legacy
+sorting. Those ten long gains coincide with sorting gains. Both causal
+profiles reach 64/64 long and 32/32 sorting. Registered protection passes.
+The shared training package remains provisional while the separate
+successor planner selects the next Block8 experiment.
+
+All 8,316 fresh outcome passes, 3,624 exact current-control reuses and
+2,560 intervention canvases have closed. Qwen contributed 288 fresh
+sequence passes and 906 exact old contracts. Failed reader admission and
+zero-case Qwen loading retain their receipts. Recovery preserved the
+original science, target cache, outcomes and memory limits. Both full-size
+continuation proofs reproduced updates two and three exactly.
+[Full results](block8_prefix_scan_results_2026-12-26.md).
 [Experimental Decision Record](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
 
 ## Block8 learned-relation experiment completed

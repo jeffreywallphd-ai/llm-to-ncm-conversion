@@ -244,3 +244,44 @@ and three exactly at 2,329 positions across 262 selected tensors and three
 optimizer groups. The proof's peak allocated/reserved CUDA memory was
 26.3/26.7 GiB. Successful proof state retired before the local fit started
 from P. The prefix proof and fit remain queued. Quality results are pending.
+
+## Completed assessment — 2026-12-26
+
+Both fixed 768-update fits, 8,316 fresh outcomes, 3,624 exact current-control
+reuses and 2,560 source-use canvases completed. Raw audit and separate
+Astra 6.3 xhigh AI results review verified the record.
+
+D and S solve 71/128 and 78/128 held-out sequence pairs, versus P 17/128
+and original Qwen causal 76/128. Per-bank D counts are 33/64 sorting and
+38/64 movement, S 35/64 and 43/64, P 17/64 and 0/64, Qwen 55/64 and
+21/64. S has seven paired gains and zero losses against D. Its nominal
+95% interval is +2.34 to +9.38 points. It misses the registered overall
+and sorting gain minima, late-digit improvement and source-use criteria.
+Both arms pass registered protected quality. The component decision fails.
+
+Both gain ten legacy sorting successes and eight movement copies over P.
+Full development Sudoku, maze and ConceptARC solves remain zero. True
+opening-fork paired first actions fall from P 15/32 to 6/32 in each fit.
+The passed historical maze progress test compares with concentration
+18/64. Direct table progress is P 48/64, D 46/64 and S 44/64. Keep the
+shared training package provisional and maintain physical8/commit8.
+
+All seven incremental S pair wins occur after canvas one. The first-canvas
+signed intervention interval crosses zero, greedy donor switches total
+zero and intact/rerouted S both score 126/128 paired first eights.
+These findings localize the supported mechanism evidence to the measured
+first canvas. The net/gross unchanged-eighth qualification is immaterial
+for the observed zero gains and zero losses. The audit separately checks
+historical seeds and prior-L retention while preserving the frozen record.
+
+The original-Qwen load later failed before scoring. Read-only clean cache
+release for closed model artifacts raised CUDA-visible free memory from
+7.4 GB to 56.8 GB. The same pinned fingerprint then verified and all 288
+remaining Qwen measurements completed. The third guarded service retained
+the original scientific plan, all completed outputs and memory ceilings.
+All failure receipts and charged leases remain bound to their owners.
+
+Plan SHA-256 is `caedc1c71894d6be320e32c745002801dca6d39091e66d2ccf358178d3d42764`.
+Raw-audit SHA-256 is `580142d836e79e7d5965e3c0a915e3e5197508791af815a08b9cc80aa7d0241f`.
+AI-review SHA-256 is `0e61e2b3047a20f9bfb3a2e28a1a19e4967922dd1d9de4dd3859c755d171281d`.
+[Complete measured results](../block8_prefix_scan_results_2026-12-26.md).

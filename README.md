@@ -9,13 +9,13 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 
 ## Current Block8 experiment
 
-The [earlier-slot access comparison](docs/experimental_decision_records/EDR-0010-block8-prefix-scan.md)
-has started its local 768-update fit after exact full-size recovery checks.
-The matched prefix arm is queued. Both arms retain
-all 32 hierarchy refinements and add sequence-practice,
-source-use, four-suite and language controls. Original Qwen carries
-906 exact reused contracts and has 288 new sequence measurements planned.
-New model quality results remain pending.
+The [earlier-slot access study](docs/block8_prefix_scan_results_2026-12-26.md)
+completed two matched 768-update fits, 8,316 fresh outcomes and 2,560
+source-use canvases. Local and prefix native arms solve 71/128 and 78/128
+new sequence pairs. Original Qwen causal solves 76/128, with substantial
+task-specific differences. The prefix route misses its registered gates.
+Puzzle-solving and native execution gaps keep the next experiment at Block8.
+A separate Astra 6.3 xhigh planner is assessing the closed evidence.
 
 A proposed parallel-answer generator initialized from pinned Qwen3-8B weights.
 It computes a fixed answer canvas in one backbone traversal, with four learned
