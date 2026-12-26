@@ -183,6 +183,10 @@ class RealBackend:
         module = getattr(self.model, "relations", None)
         if module is not None and module.specification() != profile.get("relation_module"):
             raise ValueError("the learned-relation endpoint requires its explicit versioned profile contract")
+        module = getattr(self.model, "prefix_scan", None)
+        if (module is not None) != (profile.get("prefix_scan") is not None) or (
+                module is not None and module.specification() != profile["prefix_scan"]):
+            raise ValueError("the affine-prefix endpoint requires its exact explicit route contract")
         actual = model_fingerprint(self.model, budget.check)
         if profile.get("fingerprint") and actual != profile["fingerprint"]:
             raise ValueError("loaded fixed endpoint fingerprint differs")
@@ -200,6 +204,7 @@ class RealBackend:
 
     def generate(self, prompt_ids, cap):
         from ncm_lab.block8.relation_work import observed as relation_observed
+        from ncm_lab.block8.prefix_work import evaluation_observed as prefix_observed
         from ncm_lab.block8.commitment_inference import backbone_calls
         from ncm_lab.block8.coverage_scaling_inference import causal_generate, generate_committing
         from ncm_lab.block8.mechanism import parameter_stamp
@@ -216,7 +221,7 @@ class RealBackend:
         def charge(source=0, answer=0, canvas=0, steps=0):
             lease.charge(source=source, answer=answer, canvas=canvas, steps=steps)
 
-        with torch.inference_mode(), backbone_calls(self.model) as counted, relation_observed(
+        with torch.inference_mode(), prefix_observed(self) as prefix_work, backbone_calls(self.model) as counted, relation_observed(
                 self, prompt_ids, cap // 8 if self.profile["mode"] == "native" else cap) as operation_work:
             if self.profile["mode"] == "native":
                 with hierarchy(self.model) as observed:
@@ -236,6 +241,8 @@ class RealBackend:
             raise ValueError("actual traversal count/frozen-state invariant failed")
         if generated["generation_policy"] != POLICY:
             raise ValueError("unregistered inference policy")
+        if getattr(self.model, "prefix_scan", None) is not None and self.profile["mode"] == "native":
+            generated["prefix_scan_work"] = dict(prefix_work)
         generated.update(elapsed_seconds=time.monotonic()-started,
                          actual_first_layer_query_positions=counted["first_layer_query_positions"],
                          profile_peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if not self.fixture else 0,

@@ -718,7 +718,7 @@ def _stop(child):
 
 
 def supervise(output, *, loader=None, jobs=None, worker_module="ncm_lab.block8.panel_evaluation", executor_selector=None,
-              completion_hook=None):
+              completion_hook=None, storage_check=None):
     with kernel_lock(Path(output) / "writer.lock"):
         path, plan, policy = (loader or load_plan)(output)
         root = path.parent
@@ -735,7 +735,10 @@ def supervise(output, *, loader=None, jobs=None, worker_module="ncm_lab.block8.p
             write_meters = writers(root, name, plan, "controller-" + uuid.uuid4().hex)
 
             def save_status():
-                if tree_bytes(root) + len(json.dumps(state, indent=2).encode()) + 65536 > plan["limits"]["aggregate_storage"]:
+                additional = len(json.dumps(state, indent=2).encode()) + 65536
+                if storage_check is not None:
+                    storage_check(root, plan, additional)
+                elif tree_bytes(root) + additional > plan["limits"]["aggregate_storage"]:
                     raise BudgetStop("finite panel controller storage exhausted")
                 for writer in write_meters:
                     logical_write(writer, len(json.dumps(state).encode()) + 4096)
@@ -764,7 +767,9 @@ def supervise(output, *, loader=None, jobs=None, worker_module="ncm_lab.block8.p
                             invocation_cap = plan["limits"].get("max_worker_log_bytes_per_invocation")
                             if invocation_cap is not None and log.tell() - initial_log_bytes + len(chunk) > invocation_cap:
                                 raise BudgetStop("finite panel per-invocation worker-log allowance exhausted")
-                            if tree_bytes(root) + len(chunk) + 65536 > plan["limits"]["aggregate_storage"]:
+                            if storage_check is not None:
+                                storage_check(root, plan, len(chunk) + 65536)
+                            elif tree_bytes(root) + len(chunk) + 65536 > plan["limits"]["aggregate_storage"]:
                                 raise BudgetStop("finite panel aggregate log storage exhausted")
                             for writer in write_meters:
                                 logical_write(writer, len(chunk))

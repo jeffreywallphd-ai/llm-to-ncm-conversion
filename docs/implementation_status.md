@@ -13,12 +13,41 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Earlier-slot access workflow running
+
+The matched local and prefix workflow is implemented for physical8 and
+commit8. It preserves all 36 backbone blocks, 32 hierarchy refinements
+and 16 codec losses. The optional FP32 module has 11 tensors and
+2,165,760 parameters. Source selection changes between arms while the
+parameter inventory, arithmetic and private initialization stay matched.
+Prompt-only generation, genuine EOS, scoped diagnostics and explicit
+export metadata are covered by actual tensor tests.
+
+Offline data preparation and the complete comparison software fixture
+passed. Target preflight verified all 1,687 inherited tensors. Resource
+preflight checked the original serializer layout and selected recovery
+inventory. Eighteen actual tiny-Qwen tensor tests and Ruff passed on
+source `4dd9d5ab88e725ef2a2cf78d04e943c779bd59ff166e7a9edd7b3ccad94e47d7`.
+The full regression retry passed 1,238 tests with 21 skips and three
+existing fork warnings in 5,193.55 seconds. Its earlier service-profile
+failure and consumed work are retained. A standard isolated-function
+check passes with the corrected profile.
+
+The workflow launched frozen-target construction on 2026-12-26 after
+same-source acceptance and actual storage admission. Continuation proofs,
+both 768-update fits and model outcomes remain pending. Closed software
+scratch has a byte-compared recoverable archive. The lifetime-bound
+independent guardian retains 56 GiB CUDA, 36/40 GiB cgroup
+controls, zero worker swap, four-hour inactivity checks and a 30 GB
+physical disk reserve.
+[EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+
 ## Learned-relation workflow audited
 
 The 1,500-update endpoint, all 2,974 fresh outcomes and 790 diagnostic
 canvases are complete. Raw audit and independent Astra 6.3 xhigh AI results
-review passed. Separate successor planning is selecting the next Block8
-experiment. The candidate has 0/64 held-out paired exact eights and 2/128
+review passed. Separate successor planning selected EDR-0010. The candidate
+has 0/64 held-out paired exact eights and 2/128
 complete table routes. Four-suite development completion remains 0/8
 Sudoku, 4/8 graph, 0/8 maze and 0/4 ConceptARC for native decoding.
 

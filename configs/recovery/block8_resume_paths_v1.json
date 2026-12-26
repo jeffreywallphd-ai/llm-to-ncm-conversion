@@ -1,5 +1,5 @@
 {
   "schema": "block8_resume_implementation_transition_v1",
   "predecessor_implementation_sha256": "63e53b8db3387868b828fba6ff72ce715939cb97cb4c5566827e4e0d5af36ef3",
-  "successor_implementation_sha256": "aeb20a723b81531a0fe68409c9116b180d5f7f07355eff787a33775aec12187c"
+  "successor_implementation_sha256": "4dd9d5ab88e725ef2a2cf78d04e943c779bd59ff166e7a9edd7b3ccad94e47d7"
 }

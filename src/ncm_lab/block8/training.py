@@ -121,6 +121,10 @@ def _save_candidate(model, settings, data, run, family, step, score, extra):
             if model.relations.suppressed:
                 raise ValueError("an inference export requires the intact relation read")
             metadata["relation_module"] = model.relations.specification()
+        if getattr(model, "prefix_scan", None) is not None:
+            if model.prefix_scan.diagnostic_active:
+                raise ValueError("an inference export requires the ordinary affine-prefix route")
+            metadata["prefix_scan"] = model.prefix_scan.specification()
     else:
         files = {}
         metadata["hidden_size"] = model.spec["hidden_size"]

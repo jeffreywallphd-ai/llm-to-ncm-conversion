@@ -232,3 +232,15 @@ The fresh8/fresh16 transition requires the recorded quality and guarded
 feasibility evidence. Each future scale needs its own measured geometry,
 training, recovery, retention and structured-task results.
 [Audited learned-relation results](block8_learned_relations_results_2026-12-26.md).
+
+## Earlier-slot access comparison at Block8
+
+EDR-0010 accepts the separate successor proposal for a matched local/prefix
+comparison at physical8 and commit8. Both 768-update arms retain all 32
+hierarchy refinements and receive identical broader sequence practice.
+Sorting, move copying, causal controls, source interventions and all four
+structured suites will test coordination and transfer. Fresh8, fresh16
+and wider models remain conditional on the measured transition gates.
+The new branch and data recipe are provisional pending full-size
+feasibility, audited quality and retained capability.
+[EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).

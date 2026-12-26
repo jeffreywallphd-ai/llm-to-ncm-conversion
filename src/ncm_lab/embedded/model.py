@@ -65,12 +65,22 @@ class EmbeddedGenerator(nn.Module):
         self.diagnostic_observer = None
         self.relations = None
         self.relation_parser = None
+        self.prefix_scan = None
+
+    def enable_prefix_scan(self, spec):
+        from ncm_lab.embedded.prefix_scan import PrefixScan
+
+        if (self.prefix_scan is not None or self.relations is not None
+                or self.architecture.canvas != 8 or len(self.architecture.resolutions) != 32
+                or self.architecture.resolutions[-1] != 8):
+            raise ValueError("the affine-prefix extension requires its separate physical8 hierarchy")
+        self.prefix_scan = PrefixScan(self.backbone.config.hidden_size, spec).to(device=self.queries.device)
 
     def enable_relations(self, spec=None, tokenizer=None):
         from ncm_lab.embedded.relation_input import RelationParser
         from ncm_lab.embedded.relations import LearnedRelations
 
-        if (self.relations is not None or self.architecture.canvas != 8
+        if (self.relations is not None or self.prefix_scan is not None or self.architecture.canvas != 8
                 or self.architecture.latent_width != 384 or len(self.architecture.resolutions) != 32
                 or self.architecture.resolutions[-1] != 8):
             raise ValueError("the relation extension requires its exact physical8 hierarchy")
@@ -99,6 +109,7 @@ class EmbeddedGenerator(nn.Module):
         """Inference-only native traversal; transient hierarchy KVs never enter the text cache."""
         if (
             self.relations is not None
+            or self.prefix_scan is not None
             or self.training
             or torch.is_grad_enabled()
             or prompt_input_ids.shape[0] != 1
@@ -118,6 +129,8 @@ class EmbeddedGenerator(nn.Module):
     def _forward(self, prompt_input_ids, prompt_attention_mask, *, return_aux=False, prefix_cache=None):
         if prompt_input_ids.ndim != 2 or prompt_input_ids.shape != prompt_attention_mask.shape:
             raise ValueError("prompt IDs and mask must have equal [batch,prompt] shape")
+        if self.prefix_scan is not None and prefix_cache is not None:
+            raise ValueError("the affine-prefix policy requires uncached native inference")
         graphs = None
         if self.relations is not None:
             if prefix_cache is not None:
@@ -205,6 +218,8 @@ class EmbeddedGenerator(nn.Module):
                     )
                 if return_aux:
                     auxiliary.append(compact)
+        if self.prefix_scan is not None:
+            answer = self.prefix_scan(answer)
         return NativeOutput(self.backbone.model.norm(answer), tuple(auxiliary), tuple(trace), relation_auxiliary)
 
     def parameter_coverage(self):
@@ -231,4 +246,6 @@ def from_metadata(metadata, device):
     )
     if metadata.get("relation_module") is not None:
         model.enable_relations(metadata["relation_module"])
+    if metadata.get("prefix_scan") is not None:
+        model.enable_prefix_scan(metadata["prefix_scan"])
     return model

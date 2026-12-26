@@ -7,6 +7,15 @@ and the contract used to carry them into subsequent reports.
 The [Experimental Decision Records](docs/experimental_decision_records/README.md)
 link scientific choices to the [per-scale training-recipe ledger](docs/training_recipe_ledger.md).
 
+## Current Block8 experiment
+
+The [earlier-slot access comparison](docs/experimental_decision_records/EDR-0010-block8-prefix-scan.md)
+is running frozen-target preparation before two matched 768-update continuations,
+retaining all 32 hierarchy refinements and adding sequence-practice,
+source-use, four-suite and language controls. Original Qwen carries
+906 exact reused contracts and has 288 new sequence measurements planned.
+New model quality results remain pending.
+
 A proposed parallel-answer generator initialized from pinned Qwen3-8B weights.
 It computes a fixed answer canvas in one backbone traversal, with four learned
 queries and 32 embedded hierarchy updates. The prompt is its only model input;

@@ -15,6 +15,33 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
+## Proposed earlier-slot access and sequence-practice recipe
+
+EDR-0010 tests two matched 768-update warm continuations from the closed
+table-input step-1,500 checkpoint. Each uses 256 complete sorting roots,
+256 move-copy roots and stratified original puzzle/language rehearsal.
+Actual tokenization gives 42,940 labels and 1,728 terminal anchors per arm.
+The schedule includes middle and terminal views, whole-family separation
+and exposed acquisition checks. The target plan reuses 1,687 owned frozen
+rows and constructs 512 changed-context rows once.
+
+Both arms add the same 128-channel FP32 affine module before final norm.
+The prefix arm can read earlier hidden states through three balanced
+composition rounds. The local arm uses the receiver state at every source
+role. Each retains all 32 hierarchy refinements, all 16 codec losses and
+the existing selected Q/V and hierarchy parameters. AdamW peaks are 2e-6,
+2e-5 and 3e-4 with 20 warmup updates, a fixed 768-update endpoint, clip 1,
+native CE, 0.1 codec loss and 0.1 causal anchoring.
+
+The module and broader sequence practice are proposed components. Their
+quality, retention and transfer measurements remain pending. The S-minus-D
+contrast estimates the incremental directed-access effect at this seed.
+A shared improvement would motivate a trained no-module continuation to
+separate the shared practice and capacity changes. Preserve source-use
+interventions, strict whole-sequence/EOS scoring, all four suites, Qwen
+and language/code controls before adopting a recipe change.
+[EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+
 ## Learned-operation recipe assessed at Block8
 
 EDR-0009 completed one matched 1,500-update continuation from uniform1000.
@@ -34,7 +61,7 @@ required to interpret that signal.
 Recipe adoption requires stronger acquisition, joint execution, structured
 completion and retention evidence. The next experiment should test a
 broader coordination or operation-learning explanation under matched
-supervision and capacity. Separate planning is in progress. Fresh8 and
+supervision and capacity. EDR-0010 accepts that comparison. Fresh8 and
 fresh16 remain tied to the measured Block8 transition evidence.
 [Audited results](block8_learned_relations_results_2026-12-26.md).
 

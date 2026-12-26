@@ -1,5 +1,17 @@
 # Base Qwen evaluation baseline
 
+## Earlier-slot access comparison planned
+
+EDR-0010 carries forward the 906 exact contracts from the closed
+learned-relation study. It adds 288 causal sequence measurements for
+sorting and move copying. Those new measurements remain pending.
+The unchanged four-suite row remains 0/8 Sudoku, 2/8 graph, 0/8 maze
+and 0/4 ConceptARC, with 31/32 legacy sorting and 32/32 functional code.
+New sequence results will appear alongside both trained arms and the
+table-input predecessor. Independent task-fine-tuned causal controls
+remain part of the publication-attribution requirements.
+[EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+
 ## Learned-relation comparison completed
 
 EDR-0009 carries 842 exact Qwen contracts and adds 64 fresh directed-graph

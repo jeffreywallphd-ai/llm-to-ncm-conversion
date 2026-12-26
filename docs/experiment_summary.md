@@ -18,11 +18,37 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 earlier-slot access comparison running
+
+EDR-0010 accepts the separate Astra 6.3 xhigh successor proposal after the
+closed learned-relation audit and independent results review. Two fixed
+768-update continuations will start independently from the table-input
+step-1,500 checkpoint. The local arm D and prefix arm S share an added
+128-channel module, initialization, optimizer, sequence practice and all
+32 hierarchy refinements. Their registered contrast changes access to
+earlier answer states in the added module.
+
+Offline preparation verified 512 new training rows and 6,144 scheduled
+views per arm, containing 42,940 labels and 1,728 genuine terminal anchors.
+All 1,687 prior frozen target tensors passed their owner and byte checks.
+The guarded workflow has started the 512 new target tensors. Both
+real-model continuation proofs and fits remain pending. Eighteen actual
+tiny-Qwen tensor tests and repository-wide Ruff passed. The full regression
+passed 1,238 tests with 21 skips and three existing fork warnings.
+
+The outcome plan requires 8,316 fresh passes and 2,560 source-intervention
+canvases. It retains Sudoku, graph search, maze planning, ConceptARC,
+language, code, retention and same-weight causal controls. P receives
+864 new sequence passes. Original Qwen reuses 906 exact contracts and
+receives 288 new sequence passes. Its reused four-suite row remains
+0/8, 2/8, 0/8 and 0/4. New quality results remain pending.
+[Experimental Decision Record](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+
 ## Block8 learned-relation experiment completed
 
 The fixed 1,500-update fit, 2,974 fresh outcome passes and 790 internal
 diagnostic canvases have closed. The independent raw audit and separate Astra 6.3 xhigh AI results review
-passed on 2026-12-26. Independent successor planning is in progress.
+passed on 2026-12-26. Its separate successor plan is accepted in EDR-0010.
 
 | Development profile | Sudoku /8 | Graph /8 | Maze /8 | ConceptARC /4 | Sorting /32 |
 | --- | ---: | ---: | ---: | ---: | ---: |

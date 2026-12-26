@@ -80,7 +80,12 @@ def setup(run, plan, arm, *, staging_copies=2):
         if gate:
             initialization["parity"] = verify_parity(before, parity_observe(run, model, parity_inputs(rows)))
         run.save(run.path / "relation-initialization.json", initialization)
-    active = select_parameters(model, "joint_copy" if arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) else arm)
+    if "prefix_scan" in plan:
+        from ncm_lab.block8.prefix_training import initialize
+
+        initialize(run, model, corpus, arm)
+    joint = arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) or "prefix_scan" in plan
+    active = select_parameters(model, "joint_copy" if joint else arm)
     expected = plan["inventory"]["causal_names" if arm == "causal_copy" else "joint_names"]
     if sorted(active) != expected:
         raise ValueError("actual optimizer parameter names differ from the sealed subset")
@@ -94,6 +99,12 @@ def setup(run, plan, arm, *, staging_copies=2):
             raise ValueError("the exact five FP32 operation tensors must enter the third optimizer group")
         optimizer.groups[1]["names"] = [name for name in optimizer.groups[1]["names"] if name not in names]
         optimizer.groups.append(dict(name="relations", names=names, lr=LEARNING_RATE))
+    if "prefix_scan" in plan:
+        names = [name for name in active if name.startswith("prefix_scan.")]
+        if len(names) != 11 or sum(active[name].numel() for name in names) != 2165760:
+            raise ValueError("all eleven added FP32 affine tensors must enter the third optimizer group")
+        optimizer.groups[1]["names"] = [name for name in optimizer.groups[1]["names"] if name not in names]
+        optimizer.groups.append(dict(name="prefix_scan", names=names, lr=3e-4))
     schedule = Schedule(options.steps, options.warmup_steps, options.minimum_lr_ratio)
     peaks = [group["lr"] for group in optimizer.groups]
     state = dict(step=0, supervised_positions=0, terminal_anchors=0, views=dict(copy=0, short=0, long=0),
@@ -127,6 +138,17 @@ def freeze_digest(context, check):
 
 
 def update(run, context, batch, targets, *, gate=False, trace=None):
+    if "prefix_scan" not in run.plan:
+        return _update(run, context, batch, targets, gate=gate, trace=trace)
+    from ncm_lab.block8.prefix_training import backbone_observation
+
+    with backbone_observation(run, context) as execution:
+        result = _update(run, context, batch, targets, gate=gate, trace=trace)
+    result["prefix_training"]["original_layer_execution"] = execution
+    return result
+
+
+def _update(run, context, batch, targets, *, gate=False, trace=None):
     model, optimizer, options = context.model, context.optimizer, context.options
     meter = context.arm+"_gate_updates" if context.arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) else "gate_updates"
     run.reserve(meter if gate else context.arm+"_updates", 1)
@@ -136,6 +158,10 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
             run.reserve("goal_fit_updates", 1)
     if "learned_relations" in run.plan:
         context.operation_support.clear()
+    if "prefix_scan" in run.plan:
+        from ncm_lab.block8.prefix_training import before_update
+
+        before_update(context)
     state = context.state
     step = state["step"]+1
     positions = sum(draw["length"] for draw in batch)
@@ -145,6 +171,8 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
     model.train()
     metrics = Counter()
     for draw in batch:
+        if "prefix_scan" in run.plan:
+            context.prefix_execution_phase = "forward"
         row = context.records[draw["id"]]
         if row["split"] not in ("train", "shared", "long_train"):
             raise ValueError("fitting requires a sealed training root")
@@ -165,6 +193,10 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
                 run.reserve(context.arm+"_constraint_tuples", len(support["tuples"]))
                 native_criterion = partial(criterion, support=support, mode=context.arm, family=family)
             criterion_context = nullcontext(native_criterion)
+            if "prefix_scan" in run.plan:
+                from ncm_lab.block8.prefix_training import observation
+
+                criterion_context = observation(run, context, row, answer)
             if context.arm in GOAL_ARMS:
                 from ncm_lab.block8.goal_state_training import state_criterion
 
@@ -191,6 +223,8 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
             raise ValueError("finite selected copy objective required")
         run.charge(steps=1)
         weight = len(answer)/positions
+        if "prefix_scan" in run.plan:
+            context.prefix_execution_phase = "backward"
         (loss*weight).backward()
         metrics["objective"] += float(loss.detach())*weight
         for key, value in components.items():
@@ -206,7 +240,7 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
         raise ValueError("selected gradient participation differs from the matched protocol")
     report = optimizer.check_gradients()
     group_norms = None
-    if "learned_relations" in run.plan:
+    if "learned_relations" in run.plan or "prefix_scan" in run.plan:
         from ncm_lab.training.precision import check_gradients
 
         group_norms = {group["name"]: check_gradients(
@@ -215,6 +249,10 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
     if trace is not None:
         trace["gradients_before_clipping"] = gradient_fingerprint(run, optimizer)
     report.clip_(options.gradient_clip)
+    if "prefix_scan" in run.plan:
+        from ncm_lab.block8.prefix_training import gradient_trace
+
+        branch_gradients = gradient_trace(context)
     if trace is not None:
         trace["gradients_after_clipping"] = gradient_fingerprint(run, optimizer)
     context.schedule.apply(optimizer, context.peaks, step)
@@ -236,7 +274,11 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
     if group_norms is not None:
         result.update(gradient_norm_by_group=group_norms,
                       gradient_clip_factor=min(1.0, options.gradient_clip / (report.norm + 1e-12)),
-                      operation_support=dict(context.operation_support))
+                      operation_support=dict(getattr(context, "operation_support", {})))
+    if "prefix_scan" in run.plan:
+        from ncm_lab.block8.prefix_training import after_update
+
+        result["prefix_training"] = after_update(context, branch_gradients)
     return result
 
 
@@ -365,6 +407,10 @@ def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor
         batches = (mixed, longest, mixed)
     else:
         batches = (longest, longest, mixed)
+    if "prefix_scan" in run.plan:
+        mixed = run.plan["prefix_scan"]["mixed_gate"]
+        longest = run.plan["prefix_scan"]["stress_gate"]
+        batches = (mixed, longest, mixed)
     metadata = dict(recovery_metadata(run, context, target_ref, gate=True),
                     numerical_policy=run.plan["fitting_numerics"], batches=canonical_hash(batches))
     frozen = freeze_digest(context, run.meter.check)

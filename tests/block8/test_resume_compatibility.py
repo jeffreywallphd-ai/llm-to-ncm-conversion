@@ -110,7 +110,10 @@ def test_compatibility_rejects_an_unregistered_successor(block8_fixture, monkeyp
                                  "maze_orientation_plan.py", "maze_orientation_training.py",
                                  "goal_state_data.py", "goal_state_targets.py", "goal_state_loss.py",
                                  "goal_state_plan.py", "goal_state_training.py", "goal_state_evaluation.py",
-                                 "goal_state_statistics.py", "goal_state_probe_data.py", "goal_state_diagnostics.py"])
+                                 "goal_state_statistics.py", "goal_state_probe_data.py", "goal_state_diagnostics.py",
+                                 "prefix_data.py", "prefix_preparation.py", "prefix_plan.py", "prefix_work.py",
+                                 "prefix_training.py", "prefix_storage.py", "prefix_study.py", "prefix_evaluation.py",
+                                 "prefix_diagnostics.py", "prefix_scoring.py", "prefix_statistics.py", "prefix_comparison.py"])
 def test_separate_diagnostic_edits_still_require_registered_source(tmp_path,monkeypatch,module):
     package = Path(runtime.__file__).resolve().parents[1]
     copied = tmp_path/"src/ncm_lab"

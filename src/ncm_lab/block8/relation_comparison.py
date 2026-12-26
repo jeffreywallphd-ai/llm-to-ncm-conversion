@@ -25,6 +25,12 @@ ANALYSIS_CAPS = dict(read_bytes=2 * GIB, write_bytes=128 * MIB, retained_bytes=6
 ENDPOINTS = (("L", "learned_relations"), ("P", "spatial_input"), ("Qwen", "original"))
 
 
+def legacy_control(control, representation, mode):
+    if representation not in ("raster", "table") or mode not in ("native", "causal"):
+        raise ValueError("an explicit legacy representation and decoding mode are required")
+    return f"P/{representation}/{mode}" if control == "spatial_input" else control + "-" + mode
+
+
 def paired(left, right, groups, fields, budget, maximum=1):
     keys = sorted(left)
     meta = {key: tuple(left[key][field] for field in fields) for key in keys}
@@ -81,13 +87,13 @@ def legacy_profiles(context, plan, budget):
         for mode in ("native", "causal"):
             key = f"L/{representation}/{mode}"
             for control in (*REFERENCES, "exposure", "spatial_input"):
-                prior = control + "-" + mode
+                prior = legacy_control(control, representation, mode)
                 evidence = contrast(result[key], decisions[key], result[prior], decisions[prior], roots,
                                     budget, SEED, resamples=5000)
                 result[key]["against_" + control] = dict(evidence, **solve_effect(evidence["paired_roots"]))
             math = result[key]["arithmetic"]["correct"]
             retention[key] = (math >= (5 if mode == "native" else 7)
-                              and all(math >= result[control + "-" + mode]["arithmetic"]["correct"] - 1
+                              and all(math >= result[legacy_control(control, representation, mode)]["arithmetic"]["correct"] - 1
                                       for control in ("exposure", "spatial_input"))
                               and all(result[key]["against_" + control]["retention_gate"]
                                       for control in (*REFERENCES, "exposure", "spatial_input")))

@@ -66,12 +66,17 @@ PILOT_ADDITIONS |= {"embedded/relation_input.py", "embedded/relations.py", "bloc
                     "block8/relation_loss.py", "block8/relation_work.py", "block8/relation_preparation.py",
                     "block8/relation_plan.py", "block8/relation_training.py", "block8/relation_evaluation.py",
                     "block8/relation_diagnostics.py", "block8/relation_comparison.py", "block8/relation_study.py"}
+PILOT_ADDITIONS |= {"embedded/prefix_scan.py", "block8/prefix_data.py", "block8/prefix_preparation.py",
+                    "block8/prefix_plan.py", "block8/prefix_work.py", "block8/prefix_training.py",
+                    "block8/prefix_storage.py", "block8/prefix_study.py", "block8/prefix_evaluation.py",
+                    "block8/prefix_diagnostics.py", "block8/prefix_scoring.py", "block8/prefix_statistics.py",
+                    "block8/prefix_comparison.py"}
 RELATION_PREDECESSOR_FILES = {
     "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",
     "inference/export.py": "ff1565ff232ad5195b703de89415dfb9ac9c349eb3063427265229bb31747d66",
 }
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
-CONSTRAINT_BLOCK8_TRAINING = "3b560091ec4b02b07e1e752864ddd4b23e447ba563673c867585e0d170458c7a"
+CONSTRAINT_BLOCK8_TRAINING = "c70d405a072a567f7eb1bfbd1057d34fe63e6aa69b12da1cdb4b269a5d0a5122"
 
 
 def checked(ref):
