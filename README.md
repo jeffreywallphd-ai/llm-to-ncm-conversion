@@ -10,9 +10,9 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 ## Current Block8 experiment
 
 The [earlier-slot access comparison](docs/experimental_decision_records/EDR-0010-block8-prefix-scan.md)
-is running continuation checks from recovered targets before two matched
-768-update fits,
-retaining all 32 hierarchy refinements and adding sequence-practice,
+has started its local 768-update fit after exact full-size recovery checks.
+The matched prefix arm is queued. Both arms retain
+all 32 hierarchy refinements and add sequence-practice,
 source-use, four-suite and language controls. Original Qwen carries
 906 exact reused contracts and has 288 new sequence measurements planned.
 New model quality results remain pending.

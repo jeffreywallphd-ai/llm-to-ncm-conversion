@@ -48,6 +48,14 @@ retains those targets and the original scientific plan while applying
 the registered 16 MiB corpus bound at the normal training entry point.
 This supplies a cache-reuse and admission lesson. Model outcomes remain
 pending.
+
+The local full-size selected-state proof matches fresh-process updates
+two and three at length 2,329 across all 262 active tensors and three
+optimizer groups. It peaks at 26.3 GiB allocated and 26.7 GiB reserved CUDA
+memory. The local fit starts independently from P after proof-state
+retirement. This establishes the observed local-route continuation and
+resource behavior. The prefix route and recipe-quality criteria remain
+pending.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
 
 ## Learned-operation recipe assessed at Block8

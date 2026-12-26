@@ -238,3 +238,9 @@ pass. Full regression passed 1,242 tests with 21 skips and three existing
 fork warnings in 5,115.63 seconds. The qualified source activated and
 guarded continuation checks resumed from the complete saved target cache.
 Failed attempts and all charged work remain bound to their original receipts.
+
+The local full-size continuation proof subsequently matched updates two
+and three exactly at 2,329 positions across 262 selected tensors and three
+optimizer groups. The proof's peak allocated/reserved CUDA memory was
+26.3/26.7 GiB. Successful proof state retired before the local fit started
+from P. The prefix proof and fit remain queued. Quality results are pending.

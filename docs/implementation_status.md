@@ -55,6 +55,12 @@ all 2,199 saved targets. The source qualification verifies unchanged model,
 data, optimization and outcome-measurement ASTs. The failed owner, zero
 optimizer work and completed target publication remain intact.
 
+The local full-size proof reproduced updates two and three exactly
+across 262 selected tensors and three optimizer groups at geometry 2,329.
+Its peak allocated/reserved CUDA memory was 26.3/26.7 GiB. Proof state
+retired successfully. The first fixed 768-update fit has started from P,
+with the prefix arm queued. The independent guardian remains active.
+
 ## Learned-relation workflow audited
 
 The 1,500-update endpoint, all 2,974 fresh outcomes and 790 diagnostic

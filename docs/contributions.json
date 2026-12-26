@@ -1696,7 +1696,7 @@
       "warnings": 3,
       "full_pytest_seconds": 5193.55
     },
-    "real_model_execution": "Guarded frozen-target construction completed 512 new rows. The first gate stopped at an inherited corpus-reader limit before model loading and optimizer updates. Qualified recovery resumed continuation checks from all 2199 saved targets. Both fits and model outcomes remain pending.",
+    "real_model_execution": "Guarded frozen-target construction completed 512 new rows. The first gate stopped at an inherited corpus-reader limit before model loading and optimizer updates. Qualified recovery reused all 2199 saved targets. The local full-size continuation matched updates two and three across 262 tensors and three groups at 2329 positions. The local 768-update fit has started from P after proof-state retirement. The prefix arm and quality outcomes remain pending.",
     "corpus_reader_recovery": {
       "source_sha256": "cdf3eafed7509b7d40f4f5a0fcde0e1c33f830066952e5d18ce348ded4f5097e",
       "scope": "Registered 16-MiB corpus admission and strictly qualified dispatch against the unchanged scientific plan",

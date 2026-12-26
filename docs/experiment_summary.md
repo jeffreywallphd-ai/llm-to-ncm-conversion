@@ -34,7 +34,8 @@ All 1,687 prior frozen target tensors passed their owner and byte checks.
 The guarded workflow completed all 512 new target tensors. Its first
 continuation gate stopped before model loading because the shared reader
 still used an 8 MiB limit for the larger prefix corpus. All 2,199 original
-and new target tensors reverified successfully. Both fits remain at zero.
+and new target tensors reverified successfully. The local 768-update fit
+is running. The matched prefix arm is queued.
 
 The scoped repair uses the registered 16 MiB limit and preserves the
 original plan, targets, budgets and scientific computation. Thirty-nine
@@ -43,6 +44,12 @@ Full regression passed 1,242 tests with 21 skips and three existing fork
 warnings. Guarded continuation checks have resumed from the saved targets.
 The initial source passed 1,238 tests with
 21 skips and three existing fork warnings.
+
+The local full-size warm/fresh proof matched updates two and three
+exactly at 2,329 positions across 262 selected tensors and three optimizer
+groups. Successful proof state retired before the fit initialized from P.
+The fresh-process proof peaked at 26.3 GiB allocated and 26.7 GiB reserved
+CUDA memory. Model-quality measurements remain pending.
 
 The outcome plan requires 8,316 fresh passes and 2,560 source-intervention
 canvases. It retains Sudoku, graph search, maze planning, ConceptARC,
