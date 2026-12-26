@@ -10,7 +10,8 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 ## Current Block8 experiment
 
 The [earlier-slot access comparison](docs/experimental_decision_records/EDR-0010-block8-prefix-scan.md)
-is running frozen-target preparation before two matched 768-update continuations,
+is running continuation checks from recovered targets before two matched
+768-update fits,
 retaining all 32 hierarchy refinements and adding sequence-practice,
 source-use, four-suite and language controls. Original Qwen carries
 906 exact reused contracts and has 288 new sequence measurements planned.

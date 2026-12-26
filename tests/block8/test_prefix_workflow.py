@@ -1,6 +1,7 @@
 """Budget, resume, target ownership and analysis fixtures for the new workflow."""
 
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -19,6 +20,109 @@ from ncm_lab.block8.prefix_work import UNITS, observed
 from ncm_lab.block8.structured_eval.runtime import canonical, reference, write
 from ncm_lab.embedded.prefix_scan import PrefixScan, specification
 from ncm_lab.runtime.budget import BudgetStop
+
+
+@pytest.mark.parametrize("arm", ARMS)
+def test_normal_setup_accepts_large_prefix_corpus_before_model_loading(tmp_path, monkeypatch, arm):
+    from ncm_lab.block8 import interface_training
+
+    corpus = tmp_path / "corpus.json"
+    corpus_ref = write(corpus, dict(records=[], payload="x" * (9 * 1024**2)))
+    settings = write(tmp_path / "settings.json", {})
+    plan = dict(prefix_scan={}, corpus=corpus_ref, inputs=dict(settings=settings), optimization={},
+                seed=1, checkpoint=settings, original_dataset=settings)
+    entered = []
+
+    def model_entry(*_args):
+        entered.append(True)
+        raise RuntimeError("verified corpus reached model entry")
+
+    monkeypatch.setattr(interface_training, "admission", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(interface_training, "warm_model", model_entry)
+    monkeypatch.setattr(interface_training.torch, "manual_seed", lambda *_args: None)
+    monkeypatch.setattr(interface_training.random, "seed", lambda *_args: None)
+    run = SimpleNamespace(reserve=lambda *_args: None)
+    with pytest.raises(RuntimeError, match="verified corpus"):
+        interface_training.setup(run, plan, arm)
+    assert entered == [True]
+    legacy = {key: value for key, value in plan.items() if key != "prefix_scan"}
+    with pytest.raises(ValueError, match="over-budget"):
+        interface_training.setup(run, legacy, "joint_copy")
+    oversized = tmp_path / "oversized.json"
+    with oversized.open("wb") as stream:
+        stream.truncate(16 * 1024**2 + 1)
+    with pytest.raises(ValueError, match="over-budget"):
+        interface_training.setup(run, dict(plan, corpus=dict(corpus_ref, manifest=str(oversized))), arm)
+    with corpus.open("r+b") as stream:
+        stream.seek(64)
+        stream.write(b"y")
+    with pytest.raises(ValueError, match="changed"):
+        interface_training.setup(run, plan, arm)
+    assert entered == [True]
+
+
+def test_reader_recovery_allows_only_the_declared_operational_change(tmp_path, monkeypatch):
+    names = ("ncm_lab/block8/interface_training.py", "ncm_lab/block8/prefix_study.py")
+    old = ('def setup(arm, plan):\n    metadata_cap = (16 if arm in GOAL_ARMS else 8) * 1024**2\n    return 8\n',
+           'def worker(root, plan):\n    return plan["initial_executor"]\n')
+    new = (old[0].replace("arm in GOAL_ARMS", 'arm in GOAL_ARMS or "prefix_scan" in plan'),
+           'import ast\ndef selected_executor(root, plan):\n    return plan["initial_executor"]\n'
+           'def worker(root, plan):\n    return selected_executor(root, plan)\n')
+    manifests = []
+    for label, sources in (("before", old), ("after", new)):
+        directory = tmp_path / label
+        files = {}
+        for name, source in zip(names, sources, strict=True):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(source)
+            files[name] = sha256(source.encode()).hexdigest()
+        manifests.append(dict(source_root=str(directory), files=files))
+    monkeypatch.setattr(prefix_study, "verified_executor", lambda _root, ref: manifests[ref])
+    assert set(prefix_study._executor_changes(tmp_path, 0, 1)) == set(names)
+    changed = tmp_path / "after" / names[0]
+    for damaged in (new[0].replace("else 8", "else 32"), new[0].replace("return 8", "return 16")):
+        changed.write_text(damaged)
+        with pytest.raises(ValueError, match="bounded admission|optimization"):
+            prefix_study._executor_changes(tmp_path, 0, 1)
+    changed.write_text(new[0])
+    for name in names:
+        assert isinstance(prefix_study._operational_view(tmp_path / "after" / name, name), str)
+
+
+def test_reader_recovery_requires_owned_zero_update_failure_and_completed_targets(tmp_path, monkeypatch):
+    plan = dict(identity="a" * 64, initial_executor={"original": True})
+    plan_ref = write(tmp_path / "plan.json", plan)
+    assert prefix_study.selected_executor(tmp_path, plan) == plan["initial_executor"]
+    target_ref = write(tmp_path / "results-targets.json", {"fixture": True})
+    attempt = "20261226T030000Z-1234abcd"
+    failed_path = tmp_path / "attempts/gate_local" / attempt / "receipt.json"
+    failure = dict(status="failed", name="gate_local", plan=plan_ref, attempt=attempt,
+                   charged_work=[dict(steps=0)],
+                   result=dict(error="ValueError: changed or over-budget panel dependency"))
+    failed_ref = write(failed_path, failure)
+    executor = {"replacement": True}
+    descriptor = dict(schema=prefix_study.SCHEMA + "_corpus_reader_recovery_v1", plan=plan_ref,
+                      scientific_identity=plan["identity"], targets=target_ref, failed_gate=failed_ref,
+                      executor=executor, changes={"fixture": True}, reason="bounded reader repair")
+    descriptor_path = tmp_path / "corpus-reader-recovery.json"
+
+    def publish(value):
+        ref = write(descriptor_path, value, immutable=False)
+        write(tmp_path / "executor-current.json", ref, immutable=False)
+
+    monkeypatch.setattr(prefix_study, "publication", lambda *_args: {"completed": True})
+    monkeypatch.setattr(prefix_study, "_executor_changes", lambda *_args: descriptor["changes"])
+    publish(descriptor)
+    assert prefix_study.selected_executor(tmp_path, plan) == executor
+    for field, value in (("schema", "changed"), ("scientific_identity", "changed"), ("reason", " ")):
+        publish(dict(descriptor, **{field: value}))
+        with pytest.raises(ValueError, match="zero-update"):
+            prefix_study.selected_executor(tmp_path, plan)
+    bad_failure = write(failed_path, dict(failure, charged_work=[dict(steps=1)]), immutable=False)
+    publish(dict(descriptor, failed_gate=bad_failure))
+    with pytest.raises(ValueError, match="zero-update"):
+        prefix_study.selected_executor(tmp_path, plan)
 
 
 def test_complete_fixed_jobs_budgets_and_route_matching():

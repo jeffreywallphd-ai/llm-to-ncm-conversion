@@ -53,7 +53,7 @@ def admission(run, plan, arm, *, staging_copies=2):
 
 def setup(run, plan, arm, *, staging_copies=2):
     admission(run, plan, arm, staging_copies=staging_copies)
-    metadata_cap = (16 if arm in GOAL_ARMS else 8) * 1024**2
+    metadata_cap = (16 if arm in GOAL_ARMS or "prefix_scan" in plan else 8) * 1024**2
     corpus = read(runtime.checked(plan["corpus"], maximum=metadata_cap))
     run.reserve("asset_read_bytes", 64*1024**3)
     settings = read(runtime.checked(plan["inputs"]["settings"]))

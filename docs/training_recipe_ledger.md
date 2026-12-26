@@ -40,6 +40,14 @@ A shared improvement would motivate a trained no-module continuation to
 separate the shared practice and capacity changes. Preserve source-use
 interventions, strict whole-sequence/EOS scoring, all four suites, Qwen
 and language/code controls before adopting a recipe change.
+
+The initial target phase completed all 512 new rows. A reader-size
+failure stopped the first gate before model loading. All 2,199 stored
+target tensors verified after the failure. The operational recovery
+retains those targets and the original scientific plan while applying
+the registered 16 MiB corpus bound at the normal training entry point.
+This supplies a cache-reuse and admission lesson. Model outcomes remain
+pending.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
 
 ## Learned-operation recipe assessed at Block8

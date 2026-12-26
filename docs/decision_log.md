@@ -29,6 +29,16 @@ lifetime-bound guardian. Both fits and quality measurements remain pending.
 The recipe components remain provisional and physical8 remains the scale.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
 
+The target phase subsequently completed all 512 new rows. The first
+continuation gate found an inherited 8 MiB reader limit and stopped
+before loading a model or taking an optimizer step. A two-file scoped
+correction admits the registered 16 MiB corpus and adds source-qualified
+resume dispatch. All 2,199 saved targets reverified. Thirty-nine focused
+checks, eighteen actual tiny-Qwen tests and Ruff pass. Full regression
+passed 1,242 tests with 21 skips and three existing fork warnings.
+The source-qualified recovery activated and resumed guarded continuation
+checks against the original scientific plan and saved target publication.
+
 ## 2026-12-26 — EDR-0009 closes and informs task-general Block8 planning
 
 The fixed learned-relation fit, 2,974 fresh outcome passes and 790 internal

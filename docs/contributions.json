@@ -1696,7 +1696,21 @@
       "warnings": 3,
       "full_pytest_seconds": 5193.55
     },
-    "real_model_execution": "Guarded frozen-target construction launched. Continuation proofs, both fixed fits and model outcomes remain pending.",
+    "real_model_execution": "Guarded frozen-target construction completed 512 new rows. The first gate stopped at an inherited corpus-reader limit before model loading and optimizer updates. Qualified recovery resumed continuation checks from all 2199 saved targets. Both fits and model outcomes remain pending.",
+    "corpus_reader_recovery": {
+      "source_sha256": "cdf3eafed7509b7d40f4f5a0fcde0e1c33f830066952e5d18ce348ded4f5097e",
+      "scope": "Registered 16-MiB corpus admission and strictly qualified dispatch against the unchanged scientific plan",
+      "actual_target_tensors_reverified": 2199,
+      "optimizer_updates_before_repair": 0,
+      "focused_tests_passed": 39,
+      "actual_tiny_qwen_tensor_tests": 18,
+      "ruff": "passed",
+      "full_pytest": "passed",
+      "full_pytest_passed": 1242,
+      "optional_skipped": 21,
+      "warnings": 3,
+      "full_pytest_seconds": 5115.63
+    },
     "quality_results": "pending",
     "independent_human_review": null,
     "scope": "Software validation, model-free preparation and guarded target construction. Model capability and recipe effects remain pending."

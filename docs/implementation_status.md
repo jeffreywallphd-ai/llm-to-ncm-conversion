@@ -13,7 +13,7 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Earlier-slot access workflow running
+## Earlier-slot access workflow running after reader recovery
 
 The matched local and prefix workflow is implemented for physical8 and
 commit8. It preserves all 36 backbone blocks, 32 hierarchy refinements
@@ -41,6 +41,19 @@ independent guardian retains 56 GiB CUDA, 36/40 GiB cgroup
 controls, zero worker swap, four-hour inactivity checks and a 30 GB
 physical disk reserve.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+
+The target phase completed 512 new tensors and retained all 1,687 original
+tensors. The first continuation gate then stopped before model loading at
+the shared reader's inherited 8 MiB bound. The scoped correction admits
+the already registered 16 MiB corpus and adds verified source dispatch
+against the unchanged plan. All 2,199 cached tensors reverified on CPU.
+Source `cdf3eafed7509b7d40f4f5a0fcde0e1c33f830066952e5d18ce348ded4f5097e`
+passes 39 focused checks, eighteen actual tensor tests and Ruff. Full
+regression passed 1,242 tests with 21 skips and three existing fork
+warnings in 5,115.63 seconds. Guarded continuation checks resumed from
+all 2,199 saved targets. The source qualification verifies unchanged model,
+data, optimization and outcome-measurement ASTs. The failed owner, zero
+optimizer work and completed target publication remain intact.
 
 ## Learned-relation workflow audited
 

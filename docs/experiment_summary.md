@@ -18,7 +18,7 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 earlier-slot access comparison running
+## Block8 earlier-slot access comparison running after reader recovery
 
 EDR-0010 accepts the separate Astra 6.3 xhigh successor proposal after the
 closed learned-relation audit and independent results review. Two fixed
@@ -31,10 +31,18 @@ earlier answer states in the added module.
 Offline preparation verified 512 new training rows and 6,144 scheduled
 views per arm, containing 42,940 labels and 1,728 genuine terminal anchors.
 All 1,687 prior frozen target tensors passed their owner and byte checks.
-The guarded workflow has started the 512 new target tensors. Both
-real-model continuation proofs and fits remain pending. Eighteen actual
-tiny-Qwen tensor tests and repository-wide Ruff passed. The full regression
-passed 1,238 tests with 21 skips and three existing fork warnings.
+The guarded workflow completed all 512 new target tensors. Its first
+continuation gate stopped before model loading because the shared reader
+still used an 8 MiB limit for the larger prefix corpus. All 2,199 original
+and new target tensors reverified successfully. Both fits remain at zero.
+
+The scoped repair uses the registered 16 MiB limit and preserves the
+original plan, targets, budgets and scientific computation. Thirty-nine
+focused tests, eighteen actual tiny-Qwen tensor checks and Ruff pass.
+Full regression passed 1,242 tests with 21 skips and three existing fork
+warnings. Guarded continuation checks have resumed from the saved targets.
+The initial source passed 1,238 tests with
+21 skips and three existing fork warnings.
 
 The outcome plan requires 8,316 fresh passes and 2,560 source-intervention
 canvases. It retains Sudoku, graph search, maze planning, ConceptARC,

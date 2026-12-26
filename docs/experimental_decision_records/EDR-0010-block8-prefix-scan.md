@@ -217,3 +217,24 @@ The frozen scientific source remains
 `4dd9d5ab88e725ef2a2cf78d04e943c779bd59ff166e7a9edd7b3ccad94e47d7`.
 Training monitoring reports fifty-update milestones. Other observation
 milestones use one hundred completed cases within 256 total snapshots.
+
+## Corpus-reader recovery on 2026-12-26
+
+The guarded target phase completed all 512 new rows and verified its eight
+alignment witnesses. The first local continuation gate then failed before
+model loading at the shared reader's inherited 8 MiB bound. The prepared
+corpus already falls within the registered 16 MiB allowance. Optimizer work
+before the failure is zero.
+
+The correction applies that allowance at the normal training entry point
+and adds strictly scoped executor dispatch against the original plan.
+The source qualification permits exactly two implementation files and
+verifies unchanged model, data, optimization and outcome-measurement ASTs.
+All 2,199 saved original and new target tensors reverified on CPU.
+The corrected source is
+`cdf3eafed7509b7d40f4f5a0fcde0e1c33f830066952e5d18ce348ded4f5097e`.
+Thirty-nine focused tests, eighteen actual tiny-Qwen tensor checks and Ruff
+pass. Full regression passed 1,242 tests with 21 skips and three existing
+fork warnings in 5,115.63 seconds. The qualified source activated and
+guarded continuation checks resumed from the complete saved target cache.
+Failed attempts and all charged work remain bound to their original receipts.

@@ -1,6 +1,7 @@
 """Matched warm local/prefix continuation with owned resumable stage publications."""
 
 import argparse
+import ast
 import json
 import os
 from pathlib import Path
@@ -61,6 +62,73 @@ def publication(root, name, plan, budget=None):
     if not owner.exists() or json.loads(raw(owner, budget=budget))["status"] != "completed":
         return None
     return owned(reference(root / "plan.json", budget), plan, name, ref, budget)
+
+
+def _operational_view(path, name):
+    module = ast.parse(Path(path).read_text())
+    if name.endswith("interface_training.py"):
+        before = ast.parse("metadata_cap = (16 if arm in GOAL_ARMS else 8) * 1024**2").body[0]
+        after = ast.parse('metadata_cap = (16 if arm in GOAL_ARMS or "prefix_scan" in plan else 8) * 1024**2').body[0]
+        sites = [node for node in ast.walk(module) if isinstance(node, ast.Assign)
+                 and any(isinstance(target, ast.Name) and target.id == "metadata_cap" for target in node.targets)]
+        if len(sites) != 1 or ast.dump(sites[0]) not in (ast.dump(before), ast.dump(after)):
+            raise ValueError("the corpus-reader repair must retain its exact bounded admission")
+        sites[0].value = before.value
+    else:
+        helpers = {"_operational_view", "_executor_changes", "selected_executor"}
+        module.body = [node for node in module.body
+                       if not (isinstance(node, ast.FunctionDef) and node.name in helpers)
+                       and not (isinstance(node, ast.Import) and [alias.name for alias in node.names] == ["ast"])]
+
+        class Normalize(ast.NodeTransformer):
+            def visit_Call(self, node):
+                if isinstance(node.func, ast.Name) and node.func.id == "selected_executor":
+                    return ast.parse('plan["initial_executor"]', mode="eval").body
+                if isinstance(node.func, ast.Attribute) and node.func.attr == "supervise":
+                    node.keywords = [keyword for keyword in node.keywords if keyword.arg != "executor_selector"]
+                return self.generic_visit(node)
+
+        module = Normalize().visit(module)
+    return ast.dump(module, include_attributes=False)
+
+
+def _executor_changes(root, previous, executor):
+    before, after = verified_executor(root, previous), verified_executor(root, executor)
+    if set(before["files"]) != set(after["files"]):
+        raise ValueError("corpus-reader recovery cannot add or remove implementation files")
+    changes = {name: dict(before=before["files"][name], after=value)
+               for name, value in after["files"].items() if value != before["files"][name]}
+    if set(changes) != {"ncm_lab/block8/interface_training.py", "ncm_lab/block8/prefix_study.py"}:
+        raise ValueError("only the bounded corpus reader and its recovery dispatch may change")
+    for name in changes:
+        if _operational_view(Path(before["source_root"]) / name, name) != _operational_view(
+                Path(after["source_root"]) / name, name):
+            raise ValueError("the reader repair changed model, data, optimization or measurements")
+    return changes
+
+
+def selected_executor(root, plan):
+    root = Path(root)
+    pointer = root / "executor-current.json"
+    if not pointer.exists():
+        return plan["initial_executor"]
+    descriptor = checked(panels.small_json(pointer))
+    failed = checked(descriptor["failed_gate"])
+    if (descriptor["schema"] != SCHEMA + "_corpus_reader_recovery_v1"
+            or descriptor["plan"] != reference(root / "plan.json")
+            or descriptor["scientific_identity"] != plan["identity"]
+            or descriptor["targets"] != reference(root / "results-targets.json")
+            or publication(root, "targets", plan) is None
+            or failed["status"] != "failed" or failed["name"] != "gate_local"
+            or failed["plan"] != descriptor["plan"]
+            or any(work["steps"] for work in failed["charged_work"])
+            or failed["result"]["error"] != "ValueError: changed or over-budget panel dependency"
+            or Path(descriptor["failed_gate"]["manifest"]).resolve()
+                != root / "attempts/gate_local" / failed["attempt"] / "receipt.json"
+            or not descriptor["reason"].strip()
+            or descriptor["changes"] != _executor_changes(root, plan["initial_executor"], descriptor["executor"])):
+        raise ValueError("the closed targets and diagnosed zero-update reader recovery are required")
+    return descriptor["executor"]
 
 
 class PrefixRun(Run):
@@ -148,7 +216,7 @@ def load_plan(output):
             or plan["metadata_admission"] != INTAKE
             or any(key in plan for key in ("recovery_proof", "carried_target_cache", "source_only_preparation_rebind"))):
         raise ValueError("the complete immutable matched prefix-study contract is required")
-    verified_executor(root, plan["initial_executor"])
+    verified_executor(root, selected_executor(root, plan))
     for key in ("corpus", "draws", "checkpoint", "baseline", "baseline_plan"):
         bounded_input(plan[key], budget)
     for key in ("parent", "parent_audit", "relation_parent", "relation_audit", "preparation", "overlay"):
@@ -226,7 +294,7 @@ def worker(output, job):
 
     with panels.kernel_lock(Path(output) / "worker.lock"):
         path, plan, policy = load_plan(output)
-        if job not in JOBS or implementation_hash() != checked(plan["initial_executor"])["sha256"]:
+        if job not in JOBS or implementation_hash() != checked(selected_executor(path.parent, plan))["sha256"]:
             raise ValueError("the worker must execute its registered job and exact frozen source")
         validate(checked(reference(os.environ["NCM_COPY_ACCEPTANCE"])), source_identity())
         budget = policy.intake
@@ -290,7 +358,7 @@ def main(argv=None):
                               completed=list(JOBS), model_work=0)))
         return 0
     result = panels.supervise(args.output, loader=load_plan, jobs=pending,
-                              worker_module=MODULE, storage_check=disk_admission)
+                              worker_module=MODULE, storage_check=disk_admission, executor_selector=selected_executor)
     print(json.dumps(result))
     return 0 if result["status"] == "completed" else 2
 
