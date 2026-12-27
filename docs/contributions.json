@@ -1772,5 +1772,89 @@
       "original_science_unchanged": true,
       "receipt_sha256": "d72b6935256b64c54c7fd82461f27e72a958b075f14311c9ec8c22a3db2b0b69"
     }
+  },
+  "block8_early_separation_20261226": {
+    "human_request": "User authorized evidence-driven continuing Block8 experiments, separate Astra 6.3 xhigh results review and successor planning, guarded execution and screened daily main publication through January 2.",
+    "ai_assistance": "Codex implemented the independently proposed matched parameter-free geometry, complete target reuse, explicit inference/export/recovery identity, physical work accounting, full-size numerical and continuation qualification, ordered-child diagnostics, protected comparisons and scoped storage/resource operations.",
+    "independent_ai_successor_plan": {
+      "model": "Astra 6.3 xhigh",
+      "sha256": "6ea40e3af0b2dbf683031c8612836968532ff025d4123ead1a4b41fca9ca4caa"
+    },
+    "implementation": {
+      "source_sha256": "17a3eacd8036601cbb78c7d07bee9bd757fa36609918a1b7c368355d86a4feb7",
+      "added_parameters": 0,
+      "physical_block": 8,
+      "commit_tokens": 8,
+      "hierarchy_updates": 32,
+      "codec_losses": 16,
+      "selected_tensors": 251,
+      "selected_parameters": 814839840,
+      "answer_row_layers": 232,
+      "compact_update_cells": 184
+    },
+    "data": {
+      "reused_frozen_target_tensors": 2199,
+      "views_per_arm": 6144,
+      "labels_per_arm": 42940,
+      "terminal_anchors_per_arm": 1728
+    },
+    "validation": {
+      "full_pytest_passed": 1268,
+      "optional_skipped": 21,
+      "warnings": 3,
+      "dedicated_actual_tensor_tests": 44,
+      "focused_geometry_and_resume": 111,
+      "ruff": "passed"
+    },
+    "full_size_calibration": {
+      "status": "passed",
+      "optimizer_updates": 0,
+      "supported_predictions": 95,
+      "matches": 93,
+      "native_ce_difference": 0.004801641178097557,
+      "gradient_groups": {
+        "backbone": {
+          "original_norm": 13.941184771746327,
+          "tied_norm": 13.66328357419159,
+          "cosine": 0.998342762145156,
+          "norm_ratio": 0.9800661706946212,
+          "relative_l2": 0.060380154582791834,
+          "maximum_absolute": 0.0224609375,
+          "passed": true
+        },
+        "hierarchy": {
+          "original_norm": 1.9627725394195636,
+          "tied_norm": 1.9065248079716473,
+          "cosine": 0.998095558624155,
+          "norm_ratio": 0.9713427153079337,
+          "relative_l2": 0.06723816238000702,
+          "maximum_absolute": 0.05078125,
+          "passed": true
+        }
+      },
+      "peak_cuda_allocated": 21693159936,
+      "peak_cuda_reserved": 22120759296
+    },
+    "continuation_proofs": {
+      "status": "both_passed_exact_before_fits",
+      "restored_steps": [
+        2,
+        3
+      ],
+      "selected_optimizer_tensors": 251,
+      "peak_cuda_allocated": 27966607872,
+      "peak_cuda_reserved": 28441575424
+    },
+    "quality_results": {
+      "status": "pending",
+      "fixed_updates_per_arm": 768,
+      "fresh_outcomes": 7164,
+      "diagnostic_canvases": 15360,
+      "exact_control_reuses": 11940,
+      "original_qwen_reuses": 1194,
+      "independent_confirmation": false
+    },
+    "independent_human_review": null,
+    "scope": "Software, measured zero-update calibration and full-size exact continuation evidence. The fixed training and evaluation matrix precedes model-quality conclusions and separate AI results review."
   }
 }

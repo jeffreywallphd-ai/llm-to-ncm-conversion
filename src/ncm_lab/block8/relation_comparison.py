@@ -31,29 +31,30 @@ def legacy_control(control, representation, mode):
     return f"P/{representation}/{mode}" if control == "spatial_input" else control + "-" + mode
 
 
-def paired(left, right, groups, fields, budget, maximum=1):
+def paired(left, right, groups, fields, budget, maximum=1, *, seed=SEED):
     keys = sorted(left)
     meta = {key: tuple(left[key][field] for field in fields) for key in keys}
     return {metric: paired_statistics({key: left[key][metric] for key in keys},
                                      {key: right[key][metric] for key in keys}, meta, budget,
-                                     maximum=maximum if metric == "leading" else 1, seed=SEED)
+                                     maximum=maximum if metric == "leading" else 1, seed=seed)
             for metric in groups}
 
 
-def route_changes(left, right, budget):
+def route_changes(left, right, budget, *, seed=SEED):
     return {label: paired({key: row for key, row in left["pairs"].items() if pivot is None or row["pivot"] == pivot},
                           right["pairs"], ("j8", "through", "leading", "solved"),
-                          ("size", "distance", "pivot", "detour"), budget, maximum=8)
+                          ("size", "distance", "pivot", "detour"), budget, maximum=8, seed=seed)
             for label, pivot in (("all", None), ("opening", 0), ("late", 4))}
 
 
-def switch_changes(left, right, budget):
+def switch_changes(left, right, budget, *, seed=SEED):
     return {label: paired({key: row for key, row in left["pairs"].items() if size is None or row["size"] == size},
-                          right["pairs"], ("first", "opening", "j8", "solved"), ("size",), budget)
+                          right["pairs"], ("first", "opening", "j8", "solved"), ("size",), budget, seed=seed)
             for label, size in (("all", None), ("9", 9), ("13", 13))}
 
 
 def legacy_profiles(context, plan, budget):
+    seed = plan.get("early_separation", {}).get("bootstrap_seed", SEED)
     older = bounded_input(context.parent["goal_state"]["parent"], budget)
     legality = bounded_input(older["orientation"]["parent"], budget)
     alphabets = bounded_input(legality["constraints"]["supports"], budget)["alphabets"]
@@ -89,7 +90,7 @@ def legacy_profiles(context, plan, budget):
             for control in (*REFERENCES, "exposure", "spatial_input"):
                 prior = legacy_control(control, representation, mode)
                 evidence = contrast(result[key], decisions[key], result[prior], decisions[prior], roots,
-                                    budget, SEED, resamples=5000)
+                                    budget, seed, resamples=5000)
                 result[key]["against_" + control] = dict(evidence, **solve_effect(evidence["paired_roots"]))
             math = result[key]["arithmetic"]["correct"]
             retention[key] = (math >= (5 if mode == "native" else 7)
@@ -212,11 +213,11 @@ def internal_diagnosis(context, plan, canvases, routes, fits, switches, graph, b
                 original_qwen_internal_state="inapplicable", matched_P_internal_state="inapplicable")
 
 
-def decisions(profiles, retention, routes, fits, switches, walls, local, graph, operation, roots, budget):
+def decisions(profiles, retention, routes, fits, switches, walls, local, graph, operation, roots, budget, *, seed=SEED):
     cell, control = "L/table/native", "P/table/native"
     totals, fit = routes[cell]["totals"], fits[cell]["totals"]
-    changes = route_changes(routes[cell], routes[control], budget)
-    remote = switch_changes(switches[cell], switches[control], budget)
+    changes = route_changes(routes[cell], routes[control], budget, seed=seed)
+    remote = switch_changes(switches[cell], switches[control], budget, seed=seed)
     own, previous = switches[cell]["totals"], switches[control]["totals"]
     admitted = totals["admitted_queries"] >= 122
     primary = (admitted and totals["j8"] >= 8 and changes["all"]["j8"]["net"] >= 6
@@ -243,7 +244,7 @@ def decisions(profiles, retention, routes, fits, switches, walls, local, graph, 
     old = profiles["joint_concentrated-native"]["diagnostics"]["maze_development"]
     progress = paired_statistics({key: row["p8"] for key, row in details["maze_development"].items()},
                                  {key: row["p8"] for key, row in old.items()},
-                                 {key: roots[key]["difficulty"] for key in old}, budget, maximum=8, seed=SEED)
+                                 {key: roots[key]["difficulty"] for key in old}, budget, maximum=8, seed=seed)
     transfer = details["maze_p8"] >= 44 and progress["gains"] >= 4
     protections = {}
     for representation in ("raster", "table"):

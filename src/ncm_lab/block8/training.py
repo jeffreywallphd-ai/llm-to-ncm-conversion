@@ -91,6 +91,13 @@ def example_loss(model, context, answer, fine_targets, scales, policy, *, native
 
 
 def _save_candidate(model, settings, data, run, family, step, score, extra):
+    if family == EXPORT:
+        from ncm_lab.embedded.early_separation import require_unintervened
+
+        require_unintervened(model)
+        if (getattr(model, "answer_separation", None) is not None
+                and settings["architecture"] != model.architecture.to_dict()):
+            raise ValueError("the inference export must bind the actual answer geometry")
     folder = run.path / "exports" / f"step-{step:09d}"
     folder.mkdir(parents=True)
     metadata = dict(
@@ -168,7 +175,7 @@ def _candidate_reader(path, family, check=None):
     return manifest, reader
 
 
-def load_export(path, device, *, check=None):
+def load_export(path, device, *, check=None, load_admission=None):
     from transformers import AutoTokenizer
     from ncm_lab.embedded.model import from_metadata
     from ncm_lab.teacher.model import validate_model_spec
@@ -192,6 +199,8 @@ def load_export(path, device, *, check=None):
     tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True, trust_remote_code=False)
     if canonical_hash(tokenizer.chat_template) != metadata["template_sha256"]:
         raise ValueError("hierarchical prompt template changed")
+    if load_admission is not None:
+        load_admission()
     model = from_metadata(metadata, device)
     reader.load_model(model)
     if getattr(model, "relations", None) is not None:

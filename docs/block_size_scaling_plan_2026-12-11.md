@@ -260,3 +260,23 @@ uses this evidence and the accumulated record to select a consequential
 architectural or training test. Fresh8 and fresh16 still require pinned-base
 initialization and separately measured feasibility and quality.
 [Measured results](block8_prefix_scan_results_2026-12-26.md).
+
+## 2026-12-27 — EDR-0011 qualifies a matched Block8 geometry comparison
+
+The separately planned successor retains physical8/commit8 and every
+hierarchy update. T and E separate the final hidden pair after original
+block 8, with matched key corrections and 232 answer-row layer inputs.
+Their rotary positions differ in blocks 9–23. Both use the original
+251 selected tensors, the same P initialization, 2,199 frozen targets
+and 768 updates. Software qualification passed. Actual full-size BF16
+control calibration reached 93/95 supported greedy agreement with P,
+0.0048 nat native-CE difference and gradient cosines above 0.998.
+
+The two full-size sharded continuation proofs precede both fits. The
+complete outcome matrix includes the four solver suites, language/code
+retention, sequence copying and ordering, genuine choices and all-canvas
+ordered-child interventions. Quality and transition evidence are pending.
+Fresh8 and fresh16 training require their own pinned-base initialization,
+codecs, data, physical geometry, recovery and quality measurements. The
+scaling sequence continues from the accumulated Block8 evidence.
+[Experimental Decision Record](experimental_decision_records/EDR-0011-block8-early-position-separation.md).

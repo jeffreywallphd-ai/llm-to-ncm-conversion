@@ -26,6 +26,12 @@ def fixture_tokenizer():
 
 
 def export_generator(model, metadata, path, meter, shard_bytes, spec, *, selected_step=None):
+    from ncm_lab.embedded.early_separation import require_unintervened
+
+    require_unintervened(model)
+    if (getattr(model, "answer_separation", None) is not None
+            and metadata["architecture"] != model.architecture.to_dict()):
+        raise ValueError("the inference metadata must bind the actual answer geometry")
     path = Path(path)
     disk_path(path).mkdir(parents=True, exist_ok=False)
     tokenizer = (

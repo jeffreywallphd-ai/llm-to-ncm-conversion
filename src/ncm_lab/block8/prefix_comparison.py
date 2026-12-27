@@ -63,7 +63,8 @@ def legacy(context, arm, plan, budget):
                 walls[name] = novel_scores(rows, legacy_rows, view.edits, {**legacy_cases, **cases})
     unused_operation = dict(usable_maze=False, usable_graph=False, bridge_sensitive=False)
     gates = solver_decisions(profiles, retention, routes, fits, switches, walls, local, graphs,
-                             unused_operation, roots, budget)
+                             unused_operation, roots, budget,
+                             seed=plan.get("early_separation", {}).get("bootstrap_seed", 20261225))
     for key in ("operation_mechanism_supported", "shared_operation_supported"):
         gates.pop(key)
     return SimpleNamespace(profiles=profiles, retention=retention, roots=roots,

@@ -4,6 +4,8 @@ from dataclasses import asdict, dataclass
 import math
 
 PIN = "b968826d9c46dd6066d109eabc6255188de91218"
+ANSWER_SEPARATION_MODES = ("tied_v1", "early_v1")
+BLOCK8_RESOLUTIONS = (4,) * 6 + (5,) * 9 + (6,) * 7 + (7,) * 7 + (8,) * 3
 RESOLUTIONS = (
     4,
     5,
@@ -53,6 +55,7 @@ class Architecture:
     gate_initial: float = 0.1
     longer_skips: bool = False
     activation_checkpointing: bool = True
+    answer_separation: str | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "resolutions", tuple(self.resolutions))
@@ -82,6 +85,13 @@ class Architecture:
             or not 0 < self.gate_initial < 1
         ):
             raise ValueError("invalid initial query count or nonzero gate")
+        if self.answer_separation is not None and (
+            self.answer_separation not in ANSWER_SEPARATION_MODES
+            or (self.canvas, self.initial_queries, self.early_blocks, self.hierarchy_blocks, self.late_blocks)
+            != (8, 4, 8, 16, 12)
+            or self.resolutions != BLOCK8_RESOLUTIONS
+        ):
+            raise ValueError("versioned answer separation requires the exact Block8 geometry")
 
     @property
     def blocks(self):
@@ -90,6 +100,8 @@ class Architecture:
     def to_dict(self):
         result = asdict(self)
         result["resolutions"] = list(self.resolutions)
+        if self.answer_separation is None:
+            del result["answer_separation"]
         return result
 
 

@@ -18,6 +18,25 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 early-position separation running
+
+The separate Astra 6.3 xhigh successor plan selected an architectural
+comparison after EDR-0010. T and E use the same P weights, fixed R5 data,
+251 selected tensors, zero new parameters and 768 updates per arm. Earlier
+rotary separation of the final pair is the main intervention. Copying,
+sorting, genuine choices, all four solver suites and language retention
+remain in the evaluation matrix.
+
+The complete software qualification passed. Full-size BF16 control
+calibration matched 93/95 supported IDs, with 0.0048 nat native-CE
+difference, gradient cosines above 0.998 and norm ratios within the
+prospective bounds. Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
+The experiment will
+collect 7,164 fresh outcomes and 15,360 diagnostic canvases. All 1,194
+original-Qwen outcomes are exact-contract reuses. New quality outcomes
+remain pending and the active scale remains physical8/commit8.
+[Experimental Decision Record](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
+
 ## Block8 earlier-slot access comparison completed
 
 EDR-0010 completed two independently initialized 768-update continuations

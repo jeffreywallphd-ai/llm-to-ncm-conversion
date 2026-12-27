@@ -53,3 +53,8 @@ are retained. New scientific decisions use the EDR convention. No new successor
 EDR is accepted while the current mandatory structured comparison is incomplete.
 The [scaling plan](../block_size_scaling_plan_2026-12-11.md) governs the measured
 8→16→32→64→128→256→512 sequence.
+
+## Latest accepted experiment
+
+[EDR-0011 — Earlier separation of the final Block8 pair](EDR-0011-block8-early-position-separation.md)
+accepts implementation and qualification of the next two-arm test.

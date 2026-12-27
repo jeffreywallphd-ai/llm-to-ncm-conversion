@@ -9,13 +9,22 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 
 ## Current Block8 experiment
 
-The [earlier-slot access study](docs/block8_prefix_scan_results_2026-12-26.md)
-completed two matched 768-update fits, 8,316 fresh outcomes and 2,560
-source-use canvases. Local and prefix native arms solve 71/128 and 78/128
-new sequence pairs. Original Qwen causal solves 76/128, with substantial
-task-specific differences. The prefix route misses its registered gates.
-Puzzle-solving and native execution gaps keep the next experiment at Block8.
-A separate Astra 6.3 xhigh planner is assessing the closed evidence.
+[EDR-0011](docs/experimental_decision_records/EDR-0011-block8-early-position-separation.md)
+compares earlier separation of the final output pair with a matched tied
+control. Both retain all 32 hierarchy updates, use zero additional
+trainable parameters and continue the same P checkpoint for 768 updates.
+The complete Sudoku, graph search, maze, ConceptARC, language, code and
+retention panels remain in the outcome matrix. Original Qwen's 1,194
+identical contracts carry forward explicitly.
+
+Software qualification passed 1,268 full-suite tests, 44 dedicated tensor
+checks and Ruff. Full-size BF16 calibration passed with 93/95 supported
+predictions matching P, 0.0048 nat native-CE difference and selected-group
+gradient cosines above 0.998. Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
+New quality outcomes remain pending. The
+[last completed study](docs/block8_prefix_scan_results_2026-12-26.md)
+records D 71/128, S 78/128 and original Qwen causal 76/128 complete sequence
+pairs, with substantial task differences and persistent solver gaps.
 
 A proposed parallel-answer generator initialized from pinned Qwen3-8B weights.
 It computes a fixed answer canvas in one backbone traversal, with four learned

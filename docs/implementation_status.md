@@ -13,6 +13,39 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Early-position separation workflow qualified and running
+
+EDR-0011 runs matched tied and early continuations from P. The final pair
+receives relative rotary positions (6,6) or (6,7) in blocks 9–23, with
+identical physical shapes and duplicated-key correction. Both retain
+36 original blocks, 32 hierarchy updates, 184 compact update cells,
+16 cumulative-code losses and 251 selected tensors. The model adds zero
+trainable parameters. Each arm uses 232 answer-row layer inputs per
+native canvas. The original P geometry uses 217.
+
+Full pytest passed 1,268 tests with 21 optional skips and three existing
+warnings. Dedicated actual tensor integration passed all 44 cases.
+The 18 flag-gated tensor skips also passed in that dedicated cohort.
+Three CUDA-specific software tests were skipped. Targeted geometry and legacy-resume checks passed 111 cases.
+Ruff passed. All 2,199 reused target tensors verified against their exact
+contextual owners.
+
+Actual full-size BF16 calibration matched 93/95 supported native IDs in
+both training and inference and measured 0.00480164 nat pooled native-CE
+difference. Backbone and hierarchy gradient cosines were 0.998343 and
+0.998096, with norm ratios 0.980066 and 0.971343. Peak CUDA allocation and
+reservation were 21,693,159,936 and 22,120,759,296 bytes. The calibration
+uses zero optimizer updates and supplies numerical/resource evidence.
+Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
+
+The fixed experiment includes two 768-update fits, 7,164 fresh outcome
+passes, 15,360 ordered-child diagnostic canvases and 11,940 identical
+P/D/S/Qwen control reuses. All four solver suites and language/retention
+remain required. New model-quality results remain pending. The independent
+memory guardian retains the 56-GiB CUDA ceiling, 36/40-GiB cgroup envelope
+and four-hour inactivity checks.
+[EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
+
 ## Earlier-slot access workflow audited
 
 The fixed D/local and S/prefix fits each completed 768 updates. All 8,316

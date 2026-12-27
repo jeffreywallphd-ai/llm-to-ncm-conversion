@@ -1,6 +1,6 @@
 """One traversal of original Qwen blocks, with sequential embedded refinements."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import torch
 from torch import nn
 from torch.utils.checkpoint import checkpoint
@@ -18,7 +18,8 @@ class Refinement(nn.Module):
         )
         self.up = nn.Linear(width, hidden, bias=False)
 
-    def forward(self, hidden, compact, features, embedding, gate, observer=None, *, relation_residual=None):
+    def forward(self, hidden, compact, features, embedding, gate, observer=None, *, relation_residual=None,
+                return_bridge=False):
         delta = self.network(self.down(hidden) + compact + self.position(features) + embedding)
         residual = gate * delta
         if relation_residual is not None:
@@ -26,6 +27,8 @@ class Refinement(nn.Module):
         bridge = self.up(residual)
         if observer is not None:
             observer(hidden, compact, residual, bridge, gate)
+        if return_bridge:
+            return hidden + bridge, compact + residual, bridge
         return hidden + bridge, compact + residual
 
 
@@ -63,14 +66,28 @@ class EmbeddedGenerator(nn.Module):
         nn.init.normal_(self.level_embeddings, std=0.02)
         self.phase = "full"
         self.diagnostic_observer = None
+        self.geometry_observer = None
         self.relations = None
         self.relation_parser = None
         self.prefix_scan = None
+        self.answer_separation = None
+        if self.architecture.answer_separation is not None:
+            self.enable_answer_separation(self.architecture.answer_separation)
+
+    def enable_answer_separation(self, mode):
+        from ncm_lab.embedded.early_separation import EarlySeparation
+
+        if self.answer_separation is not None or self.relations is not None or self.prefix_scan is not None:
+            raise ValueError("answer separation requires its isolated original hierarchy")
+        architecture = replace(self.architecture, answer_separation=mode)
+        self.answer_separation = EarlySeparation(mode)
+        self.answer_separation.train(self.training)
+        self.architecture = architecture
 
     def enable_prefix_scan(self, spec):
         from ncm_lab.embedded.prefix_scan import PrefixScan
 
-        if (self.prefix_scan is not None or self.relations is not None
+        if (self.prefix_scan is not None or self.relations is not None or self.answer_separation is not None
                 or self.architecture.canvas != 8 or len(self.architecture.resolutions) != 32
                 or self.architecture.resolutions[-1] != 8):
             raise ValueError("the affine-prefix extension requires its separate physical8 hierarchy")
@@ -80,7 +97,8 @@ class EmbeddedGenerator(nn.Module):
         from ncm_lab.embedded.relation_input import RelationParser
         from ncm_lab.embedded.relations import LearnedRelations
 
-        if (self.relations is not None or self.prefix_scan is not None or self.architecture.canvas != 8
+        if (self.relations is not None or self.prefix_scan is not None or self.answer_separation is not None
+                or self.architecture.canvas != 8
                 or self.architecture.latent_width != 384 or len(self.architecture.resolutions) != 32
                 or self.architecture.resolutions[-1] != 8):
             raise ValueError("the relation extension requires its exact physical8 hierarchy")
@@ -110,6 +128,7 @@ class EmbeddedGenerator(nn.Module):
         if (
             self.relations is not None
             or self.prefix_scan is not None
+            or self.answer_separation is not None
             or self.training
             or torch.is_grad_enabled()
             or prompt_input_ids.shape[0] != 1
@@ -127,10 +146,20 @@ class EmbeddedGenerator(nn.Module):
         )
 
     def _forward(self, prompt_input_ids, prompt_attention_mask, *, return_aux=False, prefix_cache=None):
+        from ncm_lab.embedded.early_separation import validate_geometry
+
+        validate_geometry(self)
         if prompt_input_ids.ndim != 2 or prompt_input_ids.shape != prompt_attention_mask.shape:
             raise ValueError("prompt IDs and mask must have equal [batch,prompt] shape")
         if self.prefix_scan is not None and prefix_cache is not None:
             raise ValueError("the affine-prefix policy requires uncached native inference")
+        separation_mode = None
+        if self.answer_separation is not None:
+            if prefix_cache is not None:
+                raise ValueError("early answer separation requires uncached native inference")
+            separation_mode = self.answer_separation.current_mode()
+            if self.training and self.answer_separation.diagnostic_active:
+                raise ValueError("answer-geometry interventions cannot enter training")
         graphs = None
         if self.relations is not None:
             if prefix_cache is not None:
@@ -138,6 +167,8 @@ class EmbeddedGenerator(nn.Module):
             graphs = [self.relation_parser.parse(ids[mask.bool()].detach().cpu().tolist())
                       for ids, mask in zip(prompt_input_ids, prompt_attention_mask, strict=True)]
         prompt_size = prompt_input_ids.shape[1]
+        if self.answer_separation is not None:
+            self.answer_separation.begin_canvas(prompt_input_ids.shape[0], prompt_size)
         prompt = self.backbone.model.embed_tokens(prompt_input_ids) if prefix_cache is None else None
         answer = self.queries[None].expand(prompt_input_ids.shape[0], -1, -1)
         compact = answer.new_zeros(answer.shape[0], answer.shape[1], self.architecture.latent_width)
@@ -148,9 +179,14 @@ class EmbeddedGenerator(nn.Module):
         for index, layer in enumerate(self.backbone.model.layers):
             if prefix_cache is None:
                 hidden = torch.cat([prompt, answer], 1)
-                mask, positions = attention_geometry(
-                    prompt_attention_mask, answer.shape[1], self.architecture.canvas, hidden.dtype
-                )
+                if separation_mode is not None and 8 <= index <= 22:
+                    mask, positions = self.answer_separation.attention(
+                        prompt_attention_mask, answer.shape[1], hidden.dtype, separation_mode
+                    )
+                else:
+                    mask, positions = attention_geometry(
+                        prompt_attention_mask, answer.shape[1], self.architecture.canvas, hidden.dtype
+                    )
             else:
                 from ncm_lab.embedded.geometry import intervals
 
@@ -187,13 +223,22 @@ class EmbeddedGenerator(nn.Module):
                     "sequence_positions": hidden.shape[1],
                 }
             )
+            if separation_mode is not None and index == 7:
+                answer = self.answer_separation.split(answer)
             group = index - self.architecture.early_blocks
             if 0 <= group < self.architecture.hierarchy_blocks:
                 for offset in range(2):
                     level = 2 * group + offset
                     slots = self.architecture.resolutions[level]
-                    answer = resize(answer, slots, self.architecture.canvas)
+                    physical_input = answer if self.geometry_observer is not None else None
+                    carried = separation_mode is not None and level < 29
+                    children = answer[:, -2:] if carried else None
+                    coarse = self.answer_separation.fold(answer) if carried else answer
+                    coarse = resize(coarse, slots, self.architecture.canvas)
                     compact = resize(compact, slots, self.architecture.canvas)
+                    if self.answer_separation is not None and level == 29:
+                        coarse = self.answer_separation.before_full_resolution(coarse, compact)
+                    coarse_input, compact_input = coarse, compact
                     features = position_features(
                         self.architecture.canvas,
                         slots,
@@ -205,8 +250,8 @@ class EmbeddedGenerator(nn.Module):
                     relation_residual = None
                     if level == 31 and graphs is not None and any(graph is not None for graph in graphs):
                         relation_residual, relation_auxiliary = self.relations(graphs, return_aux=return_aux)
-                    answer, compact = self.refinements[group](
-                        answer,
+                    updated = self.refinements[group](
+                        coarse,
                         compact,
                         features,
                         self.level_embeddings[level],
@@ -215,11 +260,22 @@ class EmbeddedGenerator(nn.Module):
                         if self.diagnostic_observer is not None
                         else None,
                         relation_residual=relation_residual,
+                        return_bridge=carried,
                     )
+                    if carried:
+                        coarse, compact, bridge = updated
+                        answer = torch.cat((coarse[:, :-1], children + bridge[:, -1:]), dim=1)
+                    else:
+                        answer, compact = updated
+                    if self.geometry_observer is not None:
+                        self.geometry_observer(level, physical_input, coarse_input, answer,
+                                               compact_input, compact, bridge if carried else None)
                 if return_aux:
                     auxiliary.append(compact)
         if self.prefix_scan is not None:
             answer = self.prefix_scan(answer)
+        if self.answer_separation is not None:
+            self.answer_separation.finish_canvas(trace)
         return NativeOutput(self.backbone.model.norm(answer), tuple(auxiliary), tuple(trace), relation_auxiliary)
 
     def parameter_coverage(self):

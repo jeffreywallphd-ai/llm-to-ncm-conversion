@@ -1,6 +1,6 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-26. This ledger turns experimental learning into a
+Working notes, updated 2026-12-27. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
@@ -14,6 +14,27 @@ remain unmeasured. Preserve the full native hierarchy and one original-backbone
 traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
+
+## Proposed earlier-position recipe comparison at Block8
+
+EDR-0011 tests a parameter-free change to when the final pair acquires
+distinct original-backbone positions. Both fits retain the compact
+hierarchy and the R5 sequence-practice schedule. The tied control gives
+an additional view of continued training with the original parameter set.
+The early candidate changes one rotary index in blocks 9–23. Their
+physical shapes, key-mass corrections, targets and optimizer doses match.
+
+These remain proposed recipe components. Full software qualification and
+zero-update full-size BF16 calibration passed. Supported greedy agreement
+was 93/95, native-CE difference 0.0048 nat and selected-group gradient
+cosines exceeded 0.998. The deployed tied computation has measured BF16
+drift from the original geometry. The registered same-weight folded
+comparison remains required after fitting. Both full-size sharded
+continuation proofs precede the fixed 768-update fits. Keep the separate copying, sorting,
+first-error, genuine-choice, solver and retention criteria. Original Qwen
+and prior P/D/S contracts carry forward explicitly. Fresh8 and fresh16
+remain conditional on measured Block8 evidence.
+[EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
 
 ## Earlier-slot access and sequence-practice recipe assessed at Block8
 

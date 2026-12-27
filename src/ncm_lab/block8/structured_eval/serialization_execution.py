@@ -20,6 +20,7 @@ def gold_prefix(backend, variant, cap, context_limit):
     from ncm_lab.block8.transfer_evaluation import logits_measure
     from ncm_lab.block8.relation_work import observed as relation_observed
     from ncm_lab.block8.prefix_work import evaluation_observed as prefix_observed
+    from ncm_lab.block8.separation_work import evaluation_observed as separation_observed
 
     torch, model = backend.torch, backend.model
     prompt, answer = variant["prompt_ids"], variant["answer_ids"]
@@ -27,7 +28,7 @@ def gold_prefix(backend, variant, cap, context_limit):
         raise ValueError("gold-prefix case exceeds its frozen budget")
     stamp, views, positions = parameter_stamp(model), [], 0
     lease = InferenceLease(backend.budget, len(prompt), cap, 8)
-    with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH), prefix_observed(backend) as prefix_work, relation_observed(
+    with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH), separation_observed(backend) as separation_work, prefix_observed(backend) as prefix_work, relation_observed(
             backend, prompt, (len(answer) + 7) // 8) as operation_work:
         require_frozen(model)
         for start in range(0, len(answer), 8):
@@ -49,6 +50,8 @@ def gold_prefix(backend, variant, cap, context_limit):
         work["relations"] = dict(operation_work)
     if getattr(model, "prefix_scan", None) is not None:
         work["prefix_scan"] = dict(prefix_work)
+    if getattr(model, "answer_separation", None) is not None:
+        work["answer_separation"] = dict(separation_work)
     return dict(views=views, work=work)
 
 
@@ -85,7 +88,7 @@ def case_tasks(plan_ref, profile, roster, output, budget):
                 identity = dict(profile=profile["id"], weights_sha256=profile["fingerprint"],
                                 record_id=case["id"], root_id=case["root_id"], suite=case["suite"],
                                 role=case["role"], difficulty=case["difficulty"], encoding=encoding, kind=kind)
-                if "relation_module" in profile or "prefix_scan" in profile:
+                if "relation_module" in profile or "prefix_scan" in profile or "answer_separation" in profile:
                     identity["inference_extension"] = profile["inference_extension"]
                 cached = None
                 if path.exists():

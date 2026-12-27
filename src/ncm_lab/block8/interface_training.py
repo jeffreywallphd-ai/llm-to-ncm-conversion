@@ -53,7 +53,7 @@ def admission(run, plan, arm, *, staging_copies=2):
 
 def setup(run, plan, arm, *, staging_copies=2):
     admission(run, plan, arm, staging_copies=staging_copies)
-    metadata_cap = (16 if arm in GOAL_ARMS or "prefix_scan" in plan else 8) * 1024**2
+    metadata_cap = (16 if arm in GOAL_ARMS or "prefix_scan" in plan or "early_separation" in plan else 8) * 1024**2
     corpus = read(runtime.checked(plan["corpus"], maximum=metadata_cap))
     run.reserve("asset_read_bytes", 64*1024**3)
     settings = read(runtime.checked(plan["inputs"]["settings"]))
@@ -61,7 +61,14 @@ def setup(run, plan, arm, *, staging_copies=2):
     torch.manual_seed(plan["seed"])
     random.seed(plan["seed"])
     sampler = random.Random(plan["seed"])
-    model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings)
+    load_admission = None
+    if "early_separation" in plan:
+        from ncm_lab.block8.separation_storage import cold_load_admission
+
+        load_admission = partial(cold_load_admission, run, plan)
+    load_options = {} if load_admission is None else dict(load_admission=load_admission)
+    model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings,
+                                   **load_options)
     if model_fingerprint(model, run.meter.check) != plan["expected_initial_fingerprint"]:
         raise ValueError("initial model bytes differ from the matched uniform export")
     if "learned_relations" in plan:
@@ -84,7 +91,12 @@ def setup(run, plan, arm, *, staging_copies=2):
         from ncm_lab.block8.prefix_training import initialize
 
         initialize(run, model, corpus, arm)
-    joint = arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) or "prefix_scan" in plan
+    if "early_separation" in plan:
+        from ncm_lab.block8.separation_training import initialize
+
+        initialize(run, model, arm)
+        settings = dict(settings, architecture=model.architecture.to_dict())
+    joint = arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) or "prefix_scan" in plan or "early_separation" in plan
     active = select_parameters(model, "joint_copy" if joint else arm)
     expected = plan["inventory"]["causal_names" if arm == "causal_copy" else "joint_names"]
     if sorted(active) != expected:
@@ -138,13 +150,23 @@ def freeze_digest(context, check):
 
 
 def update(run, context, batch, targets, *, gate=False, trace=None):
-    if "prefix_scan" not in run.plan:
+    if "prefix_scan" not in run.plan and "early_separation" not in run.plan:
         return _update(run, context, batch, targets, gate=gate, trace=trace)
     from ncm_lab.block8.prefix_training import backbone_observation
 
-    with backbone_observation(run, context) as execution:
+    geometry = nullcontext([])
+    if gate and "early_separation" in run.plan:
+        from ncm_lab.block8.separation_geometry import observed
+
+        geometry = observed(context.model, run)
+    with backbone_observation(run, context) as execution, geometry as witnesses:
         result = _update(run, context, batch, targets, gate=gate, trace=trace)
-    result["prefix_training"]["original_layer_execution"] = execution
+    key = "separation_training" if "early_separation" in run.plan else "prefix_training"
+    result[key]["original_layer_execution"] = execution
+    if gate and "early_separation" in run.plan:
+        if len(witnesses) != 8:
+            raise ValueError("each full-size proof view requires its actual geometry witness")
+        result[key]["geometry"] = witnesses
     return result
 
 
@@ -162,6 +184,9 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
         from ncm_lab.block8.prefix_training import before_update
 
         before_update(context)
+    if "early_separation" in run.plan:
+        context.separation_views = []
+        context.separation_work = Counter()
     state = context.state
     step = state["step"]+1
     positions = sum(draw["length"] for draw in batch)
@@ -171,7 +196,7 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
     model.train()
     metrics = Counter()
     for draw in batch:
-        if "prefix_scan" in run.plan:
+        if "prefix_scan" in run.plan or "early_separation" in run.plan:
             context.prefix_execution_phase = "forward"
         row = context.records[draw["id"]]
         if row["split"] not in ("train", "shared", "long_train"):
@@ -195,6 +220,10 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
             criterion_context = nullcontext(native_criterion)
             if "prefix_scan" in run.plan:
                 from ncm_lab.block8.prefix_training import observation
+
+                criterion_context = observation(run, context, row, answer)
+            if "early_separation" in run.plan:
+                from ncm_lab.block8.separation_training import observation
 
                 criterion_context = observation(run, context, row, answer)
             if context.arm in GOAL_ARMS:
@@ -223,7 +252,7 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
             raise ValueError("finite selected copy objective required")
         run.charge(steps=1)
         weight = len(answer)/positions
-        if "prefix_scan" in run.plan:
+        if "prefix_scan" in run.plan or "early_separation" in run.plan:
             context.prefix_execution_phase = "backward"
         (loss*weight).backward()
         metrics["objective"] += float(loss.detach())*weight
@@ -240,7 +269,7 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
         raise ValueError("selected gradient participation differs from the matched protocol")
     report = optimizer.check_gradients()
     group_norms = None
-    if "learned_relations" in run.plan or "prefix_scan" in run.plan:
+    if "learned_relations" in run.plan or "prefix_scan" in run.plan or "early_separation" in run.plan:
         from ncm_lab.training.precision import check_gradients
 
         group_norms = {group["name"]: check_gradients(
@@ -279,6 +308,10 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
         from ncm_lab.block8.prefix_training import after_update
 
         result["prefix_training"] = after_update(context, branch_gradients)
+    if "early_separation" in run.plan:
+        result["separation_training"] = dict(views=context.separation_views,
+                                               work=dict(context.separation_work),
+                                               parameter_update=dict(optimizer.last_update_summary))
     return result
 
 
@@ -295,10 +328,18 @@ def recovery_metadata(run, context, target_ref, *, gate=False):
             base_fingerprint=run.plan["expected_initial_fingerprint"],
             frozen_fingerprint=freeze_digest(context, run.meter.check),
             layout=layout_fingerprint(context.model)))
+    if getattr(context.model, "answer_separation", None) is not None:
+        value["answer_separation"] = context.model.answer_separation.specification()
     return value
 
 
 def save_recovery(run, context, metadata):
+    from ncm_lab.embedded.early_separation import require_unintervened
+
+    require_unintervened(context.model)
+    module = getattr(context.model, "answer_separation", None)
+    if metadata.get("answer_separation") != (None if module is None else module.specification()):
+        raise ValueError("recovery metadata must bind the actual answer geometry")
     run.event("checkpoint_writing", step=context.state["step"], allocator=checkpoint_memory(context.model))
     selected_bytes = run.plan.get("selected_recovery_bytes")
     recovery_bytes = selected_bytes or run.plan["inventory"]["raw_recovery_bytes"]
@@ -317,6 +358,12 @@ def save_recovery(run, context, metadata):
 
 
 def restore(run, context, metadata, ref):
+    from ncm_lab.embedded.early_separation import require_unintervened
+
+    require_unintervened(context.model)
+    module = getattr(context.model, "answer_separation", None)
+    if metadata.get("answer_separation") != (None if module is None else module.specification()):
+        raise ValueError("recovery cannot cross versioned answer geometries")
     selected_bytes = run.plan.get("selected_recovery_bytes")
     recovery_bytes = selected_bytes or run.plan["inventory"]["raw_recovery_bytes"]
     run.reserve("asset_read_bytes", 2*(recovery_bytes+1024**3))
@@ -410,6 +457,10 @@ def ordinary_recovery_gate(run, context, draws, targets, target_ref, predecessor
     if "prefix_scan" in run.plan:
         mixed = run.plan["prefix_scan"]["mixed_gate"]
         longest = run.plan["prefix_scan"]["stress_gate"]
+        batches = (mixed, longest, mixed)
+    if "early_separation" in run.plan:
+        mixed = run.plan["early_separation"]["mixed_gate"]
+        longest = run.plan["early_separation"]["stress_gate"]
         batches = (mixed, longest, mixed)
     metadata = dict(recovery_metadata(run, context, target_ref, gate=True),
                     numerical_policy=run.plan["fitting_numerics"], batches=canonical_hash(batches))

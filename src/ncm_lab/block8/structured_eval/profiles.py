@@ -176,7 +176,15 @@ class RealBackend:
             self.model = load_original(profile["model_spec"], device, dtype, frozen=True)
             self.tokenizer = load_tokenizer(profile["model_spec"])
         else:
-            self.model, self.tokenizer, _ = load_export(profile["export"]["manifest"], device, check=budget.check)
+            load_admission = None
+            if "early_separation" in plan and not tensor_fixture:
+                from functools import partial
+                from ncm_lab.block8.separation_storage import cold_load_admission
+
+                load_admission = partial(cold_load_admission, budget.run, plan)
+            load_options = {} if load_admission is None else dict(load_admission=load_admission)
+            self.model, self.tokenizer, _ = load_export(profile["export"]["manifest"], device, check=budget.check,
+                                                        **load_options)
             if self.model.architecture.to_dict() != profile["architecture"]:
                 raise ValueError("loaded physical hierarchy differs from planned profile")
         self.model.requires_grad_(False).eval()
@@ -187,6 +195,10 @@ class RealBackend:
         if (module is not None) != (profile.get("prefix_scan") is not None) or (
                 module is not None and module.specification() != profile["prefix_scan"]):
             raise ValueError("the affine-prefix endpoint requires its exact explicit route contract")
+        module = getattr(self.model, "answer_separation", None)
+        if (module is not None) != (profile.get("answer_separation") is not None) or (
+                module is not None and module.specification() != profile["answer_separation"]):
+            raise ValueError("the answer geometry requires its exact versioned inference contract")
         actual = model_fingerprint(self.model, budget.check)
         if profile.get("fingerprint") and actual != profile["fingerprint"]:
             raise ValueError("loaded fixed endpoint fingerprint differs")
@@ -205,6 +217,7 @@ class RealBackend:
     def generate(self, prompt_ids, cap):
         from ncm_lab.block8.relation_work import observed as relation_observed
         from ncm_lab.block8.prefix_work import evaluation_observed as prefix_observed
+        from ncm_lab.block8.separation_work import evaluation_observed as separation_observed
         from ncm_lab.block8.commitment_inference import backbone_calls
         from ncm_lab.block8.coverage_scaling_inference import causal_generate, generate_committing
         from ncm_lab.block8.mechanism import parameter_stamp
@@ -221,7 +234,7 @@ class RealBackend:
         def charge(source=0, answer=0, canvas=0, steps=0):
             lease.charge(source=source, answer=answer, canvas=canvas, steps=steps)
 
-        with torch.inference_mode(), prefix_observed(self) as prefix_work, backbone_calls(self.model) as counted, relation_observed(
+        with torch.inference_mode(), separation_observed(self) as separation_work, prefix_observed(self) as prefix_work, backbone_calls(self.model) as counted, relation_observed(
                 self, prompt_ids, cap // 8 if self.profile["mode"] == "native" else cap) as operation_work:
             if self.profile["mode"] == "native":
                 with hierarchy(self.model) as observed:
@@ -243,6 +256,8 @@ class RealBackend:
             raise ValueError("unregistered inference policy")
         if getattr(self.model, "prefix_scan", None) is not None and self.profile["mode"] == "native":
             generated["prefix_scan_work"] = dict(prefix_work)
+        if getattr(self.model, "answer_separation", None) is not None and self.profile["mode"] == "native":
+            generated["answer_separation_work"] = dict(separation_work)
         generated.update(elapsed_seconds=time.monotonic()-started,
                          actual_first_layer_query_positions=counted["first_layer_query_positions"],
                          profile_peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if not self.fixture else 0,

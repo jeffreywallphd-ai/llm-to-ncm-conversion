@@ -71,12 +71,19 @@ PILOT_ADDITIONS |= {"embedded/prefix_scan.py", "block8/prefix_data.py", "block8/
                     "block8/prefix_storage.py", "block8/prefix_study.py", "block8/prefix_evaluation.py",
                     "block8/prefix_diagnostics.py", "block8/prefix_scoring.py", "block8/prefix_statistics.py",
                     "block8/prefix_comparison.py"}
+PILOT_ADDITIONS |= {"embedded/early_separation.py", "block8/separation_calibration.py",
+                    "block8/separation_comparison.py", "block8/separation_diagnostics.py",
+                    "block8/separation_evaluation.py", "block8/separation_geometry.py",
+                    "block8/separation_plan.py", "block8/separation_statistics.py",
+                    "block8/separation_storage.py", "block8/separation_study.py",
+                    "block8/separation_training.py", "block8/separation_work.py"}
 RELATION_PREDECESSOR_FILES = {
+    "config/architecture.py": "a9ed4ecf9ed267507f5b93bfbcbc465284f4273d48e2f97b7193d2c0cc4db4e6",
     "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",
     "inference/export.py": "ff1565ff232ad5195b703de89415dfb9ac9c349eb3063427265229bb31747d66",
 }
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
-CONSTRAINT_BLOCK8_TRAINING = "c70d405a072a567f7eb1bfbd1057d34fe63e6aa69b12da1cdb4b269a5d0a5122"
+CONSTRAINT_BLOCK8_TRAINING = "93189e1e659f7303d8f2c57affb9861d60715707252c3a43c4d756b423365481"
 
 
 def checked(ref):

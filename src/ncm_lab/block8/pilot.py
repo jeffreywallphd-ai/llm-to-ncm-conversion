@@ -286,8 +286,9 @@ def prepared_data(root, arm, plan, settings):
         raise
 
 
-def warm_model(plan, settings):
-    model,tokenizer,export = load_export(checked(plan["checkpoint"]),settings["device"])
+def warm_model(plan, settings, *, load_admission=None):
+    load_options = {} if load_admission is None else dict(load_admission=load_admission)
+    model,tokenizer,export = load_export(checked(plan["checkpoint"]),settings["device"], **load_options)
     meta = export["metadata"]
     if meta["architecture"] != settings["architecture"] or meta["template_sha256"] != read(checked(plan["dataset"]))["template_sha256"]:
         raise ValueError("warm start geometry/template differs")

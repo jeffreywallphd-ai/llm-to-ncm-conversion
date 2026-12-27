@@ -1,5 +1,35 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-26 — EDR-0011 accepts a matched early-position test
+
+The separate Astra 6.3 xhigh results review and successor plan support a
+structural test of the final Block8 pair. Both new arms continue P for
+768 updates with the exact R5 data and frozen targets. They retain all
+36 original blocks, 32 hierarchy updates and 16 code losses, with zero
+new trainable parameters. Matched physical computation isolates rotary
+positions (6,6) against (6,7) in blocks 9–23. The original final pair first
+receives distinct backbone positions at block 24.
+
+Full software qualification passed 1,268 tests, 44 dedicated actual tensor
+checks, 111 focused geometry/resume checks and Ruff. The supplied Qwen RMS
+implementation accumulates in FP32 under a double model. An independent
+FP64 normalization fixture verifies the algebraic null at the accepted
+tolerances. Deployment retains the supplied normalization and the fixed
+BF16 calibration bounds. Two preliminary software starts closed while
+completing geometry instrumentation and the legacy resume registration.
+Every reservation remains charged within the unchanged aggregate limits.
+
+Full-size calibration passed with 93/95 supported predictions agreeing
+with P and selected-group gradient cosines above 0.998. Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
+Both 768-step training endpoints and all quality measurements remain
+subject to the complete fixed acquisition and audit process.
+
+One operational clarification allows a single bounded clean-cache advice
+pass per affected cold model-load lease, up to forty loads. The unchanged
+per-pass limits and whole CPU, storage and resource ceilings bind. This
+avoids a lower advice count obstructing the admitted model-load schedule.
+[EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
+
 ## 2026-12-26 — EDR-0010 closes and retains Block8
 
 The raw audit and separate Astra 6.3 xhigh AI review verify both
