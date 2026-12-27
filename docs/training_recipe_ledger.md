@@ -36,6 +36,17 @@ and prior P/D/S contracts carry forward explicitly. Fresh8 and fresh16
 remain conditional on measured Block8 evidence.
 [EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
 
+Both fixed fits completed 768 updates. Evaluation exposed a shared-memory
+operational requirement. A new closed export's duplicate frozen-file cache
+can keep actual CUDA-free memory below admission even when host available
+memory is high. Verify complete exports and matching bytes before sharing
+frozen shards with their pinned owner. Repeat the exact asset validation
+and measure physical/CUDA-free memory afterward. E recovered about
+14.5 GB of storage through 289 verified shared shards, and the retry
+passed the existing 40-GiB free-memory floor. Initial training admission
+used the full unshared E footprint. Model-quality recipe recommendations
+await the complete evaluation and independent raw audit.
+
 ## Earlier-slot access and sequence-practice recipe assessed at Block8
 
 EDR-0010 supplies a measured shared-practice candidate. Each 768-update

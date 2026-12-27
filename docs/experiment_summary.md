@@ -30,9 +30,13 @@ remain in the evaluation matrix.
 The complete software qualification passed. Full-size BF16 control
 calibration matched 93/95 supported IDs, with 0.0048 nat native-CE
 difference, gradient cosines above 0.998 and norm ratios within the
-prospective bounds. Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
-The experiment will
-collect 7,164 fresh outcomes and 15,360 diagnostic canvases. All 1,194
+prospective bounds. Both full-size sharded continuation proofs passed
+before fitting. Both 768-update endpoints are complete. The tied arm has
+3,582 ordinary evaluation records. Early-arm evaluation is running after
+a zero-case cold-load stop and verified byte-identical frozen-shard
+sharing. The original memory thresholds remain enforced.
+
+The fixed matrix contains 7,164 fresh outcomes and 15,360 diagnostic canvases. All 1,194
 original-Qwen outcomes are exact-contract reuses. New quality outcomes
 remain pending and the active scale remains physical8/commit8.
 [Experimental Decision Record](experimental_decision_records/EDR-0011-block8-early-position-separation.md).

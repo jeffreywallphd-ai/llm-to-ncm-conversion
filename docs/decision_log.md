@@ -20,14 +20,33 @@ completing geometry instrumentation and the legacy resume registration.
 Every reservation remains charged within the unchanged aggregate limits.
 
 Full-size calibration passed with 93/95 supported predictions agreeing
-with P and selected-group gradient cosines above 0.998. Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
-Both 768-step training endpoints and all quality measurements remain
-subject to the complete fixed acquisition and audit process.
+with P and selected-group gradient cosines above 0.998. Both full-size
+sharded continuation proofs passed before fitting. Both 768-step endpoints
+are complete. The tied arm has 3,582 ordinary evaluation records. The
+complete fixed acquisition and independent audit precede quality
+conclusions.
 
 One operational clarification allows a single bounded clean-cache advice
 pass per affected cold model-load lease, up to forty loads. The unchanged
 per-pass limits and whole CPU, storage and resource ceilings bind. This
 avoids a lower advice count obstructing the admitted model-load schedule.
+
+On December 27, the first E evaluation load stopped at the original
+physical/CUDA-free admission check before scoring any cases. The closed
+export's duplicate frozen-file pages were outside the existing cache-advice
+allowlist. Verified byte comparison and atomic sharing of 289 frozen
+shards with P recovered about 14.5 GB. Exact CPU loader validation
+constructed zero models. The resumed scientific load measured
+55,502,512,128 bytes free and passed the original 40-GiB floor. Source,
+weights, data, decoding and decision thresholds retain their accepted
+identities. The failed attempt remains charged and preserved. The
+verified 17-stage prefix carries into the resumed progress projection.
+
+Preparatory source inspection also found that the frozen primary interval
+uses task, edit and length strata while the accepted proposal specifies
+movement-length strata. Preserve the producer report and independently
+compute the registered interval and dependent decisions in the audit
+qualification. Both versions must reach the separate results reviewer.
 [EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
 
 ## 2026-12-26 — EDR-0010 closes and retains Block8

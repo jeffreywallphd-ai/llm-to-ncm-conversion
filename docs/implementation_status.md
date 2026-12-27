@@ -36,14 +36,24 @@ difference. Backbone and hierarchy gradient cosines were 0.998343 and
 0.998096, with norm ratios 0.980066 and 0.971343. Peak CUDA allocation and
 reservation were 21,693,159,936 and 22,120,759,296 bytes. The calibration
 uses zero optimizer updates and supplies numerical/resource evidence.
-Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
+Both full-size sharded continuation proofs passed before fitting. Both
+arms completed all 768 updates and their verified full exports. The tied
+arm completed 3,582 ordinary evaluation records. Early-arm evaluation
+resumed after a cold-load admission stop with zero scored cases in the
+failed attempt. Verified sharing of 289 byte-identical frozen shards with
+P recovered about 14.5 GB. The resumed load passed the original 40-GiB
+physical/CUDA-free floor with 55,502,512,128 bytes free. The source,
+resolved scientific configuration and model identities retain their
+accepted hashes. Failed receipts and all completed measurements remain
+recorded.
 
 The fixed experiment includes two 768-update fits, 7,164 fresh outcome
 passes, 15,360 ordered-child diagnostic canvases and 11,940 identical
 P/D/S/Qwen control reuses. All four solver suites and language/retention
 remain required. New model-quality results remain pending. The independent
-memory guardian retains the 56-GiB CUDA ceiling, 36/40-GiB cgroup envelope
-and four-hour inactivity checks.
+memory guardian retains the 56-GiB CUDA ceiling, 36/40-GiB cgroup envelope,
+zero worker swap and four-hour inactivity checks. Progress reconciliation
+preserves the verified completed prefix across controller restarts.
 [EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
 
 ## Earlier-slot access workflow audited

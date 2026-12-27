@@ -1855,6 +1855,31 @@
       "independent_confirmation": false
     },
     "independent_human_review": null,
-    "scope": "Software, measured zero-update calibration and full-size exact continuation evidence. The fixed training and evaluation matrix precedes model-quality conclusions and separate AI results review."
+    "scope": "Software, measured numerical and exact continuation evidence, completed fixed training, and verified operational recovery. Complete outcome acquisition and independent raw audit precede model-quality conclusions and separate AI results review.",
+    "training_completion": {
+      "tied_updates": 768,
+      "early_updates": 768,
+      "verified_full_exports": 2,
+      "ordinary_tied_evaluation_records": 3582,
+      "quality_interpretation": "pending complete matrix and independent raw audit"
+    },
+    "operational_recovery": {
+      "status": "resumed_same_source",
+      "failed_attempt_scored_cases": 0,
+      "verified_shared_frozen_shards": 289,
+      "storage_recovered_approximate_gb": 14.5,
+      "resumed_physical_and_cuda_free_bytes": 55502512128,
+      "original_cold_load_floor_bytes": 42949672960,
+      "thresholds_preserved": true,
+      "source_and_model_identities_preserved": true,
+      "recovery_proof_sha256": "af5383aa040d92e99aa73a1f41b48a4e3d54d646f21a3dc4cdd30e8893ea7caf"
+    },
+    "audit_qualification": {
+      "status": "prepared",
+      "registered_primary_strata": "movement length",
+      "frozen_producer_primary_strata": "task, edit, movement length",
+      "handling": "Preserve the immutable report and independently compute the registered interval and dependent decisions in the audit qualification before separate results review.",
+      "resumed_closure_fixtures_passed": 8
+    }
   }
 }

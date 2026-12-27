@@ -196,8 +196,61 @@ allocation was 27,966,607,872 bytes and reservation stayed below
 28,441,575,424 bytes. Successful temporary proof state was retired under
 the registered storage policy. Failed software records remain available.
 
-The tied 768-update fit has started under the independent memory guardian.
-The early arm follows from the same original P checkpoint and fresh
-optimizer/RNG initialization. Complete quality measurements and separate
-results review remain pending. The measured BF16 control drift retains
-the registered folded-geometry qualification requirement after fitting.
+Both arms completed their fixed 768-update fits under the independent
+memory guardian. Each started from the same original P checkpoint with
+fresh optimizer/RNG initialization. Both verified full exports remain
+available. The tied arm completed 3,582 ordinary evaluation records.
+Complete quality measurements and separate results review remain pending.
+The measured BF16 control drift retains the registered folded-geometry
+qualification requirement after fitting.
+
+## Closed-export cache recovery on 2026-12-27
+
+The first E evaluation attempt stopped before scoring any cases because
+actual physical/CUDA-free memory remained below the 40-GiB admission
+floor after exact asset validation. Host available memory exceeded
+100 GiB. Read-only advice on the existing P/D/S/T allowlist left
+41,659,179,008 bytes physically free. The new E export held duplicate
+frozen-file pages outside that allowlist.
+
+The recovery applies the already qualified closed-export sharing procedure
+to E and its pinned P owner. Both complete exports were hashed, and each
+matching shard was independently byte-compared before atomic sharing.
+All 289 shared shards retain their original payload identities. This
+recovered about 14.5 GB of storage. Initial training admission had already
+used the full unshared E footprint. The additional recovery retains the
+original model, targets, decoding, scientific source and immutable plan.
+
+A bounded CPU probe repeated exact loader asset validation, applied
+read-only advice through the P owner and stopped before model construction.
+It constructed zero models and performed zero model calls. The resumed
+scientific load measured 55,502,512,128 bytes physical/CUDA-free and
+passed the original 40-GiB floor. The 56-GiB CUDA ceiling, 36/40-GiB
+cgroup envelope, zero worker swap, host thresholds and four-hour
+inactivity checks continue to bind. The zero-case failed attempt and
+its model-load lease remain charged. All 17 prior successful stage
+publications and the tied arm's records are preserved. Progress readers
+reconcile those verified publications with the resumed controller suffix.
+
+The recovery-proof SHA-256 is
+`af5383aa040d92e99aa73a1f41b48a4e3d54d646f21a3dc4cdd30e8893ea7caf`.
+
+## Independent audit qualification prepared
+
+Preparatory source inspection found a primary-interval implementation
+deviation. The accepted proposal resamples the 32 independent movement
+families within movement length. The frozen producer also stratifies by
+task and edit. Preserve its immutable report and compute the registered
+within-length interval and dependent capability/component decisions in
+the independent audit qualification. Both intervals and decisions must
+be exposed to the separate Astra results reviewer and successor planner.
+The point estimates and registered decision thresholds retain their
+definitions.
+
+The CPU auditor accepts a resumed controller suffix only after verifying
+all 24 owned successful stage publications and a closed successful
+guardian. Eight closure fixtures cover the resumed suffix, missing or
+duplicate owners, missing publications and live/running-state rejection.
+The unchanged diagnostic analysis reuses its complete 15,360-packet
+software fixture qualification. This supplies software evidence. The
+complete scientific raw audit remains pending.

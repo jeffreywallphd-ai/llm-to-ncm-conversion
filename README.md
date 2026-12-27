@@ -20,8 +20,11 @@ identical contracts carry forward explicitly.
 Software qualification passed 1,268 full-suite tests, 44 dedicated tensor
 checks and Ruff. Full-size BF16 calibration passed with 93/95 supported
 predictions matching P, 0.0048 nat native-CE difference and selected-group
-gradient cosines above 0.998. Both full-size sharded continuation proofs passed before fitting. The tied arm is training.
-New quality outcomes remain pending. The
+gradient cosines above 0.998. Both full-size sharded continuation proofs
+passed before fitting. Both arms completed all 768 updates. The tied arm's
+3,582 ordinary evaluation records are complete, and early-arm evaluation
+is running after a verified closed-shard cache recovery. The complete
+comparison, diagnostics and independent raw audit remain pending. The
 [last completed study](docs/block8_prefix_scan_results_2026-12-26.md)
 records D 71/128, S 78/128 and original Qwen causal 76/128 complete sequence
 pairs, with substantial task differences and persistent solver gaps.
