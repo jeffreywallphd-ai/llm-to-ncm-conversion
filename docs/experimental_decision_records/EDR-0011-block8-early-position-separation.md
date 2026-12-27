@@ -1,6 +1,6 @@
 # Experimental Decision Record 0011 — Earlier separation of the final Block8 pair
 
-Accepted for implementation on 2026-12-26. Software validation, numerical
+Accepted for implementation on 2026-12-26. Completed and independently reviewed on 2026-12-27. Software validation, numerical
 calibration, storage admission and both full-size continuation proofs precede
 either fit. The active scale remains physical8/commit8.
 
@@ -254,3 +254,32 @@ duplicate owners, missing publications and live/running-state rejection.
 The unchanged diagnostic analysis reuses its complete 15,360-packet
 software fixture qualification. This supplies software evidence. The
 complete scientific raw audit remains pending.
+
+
+## Final assessment on 2026-12-27
+
+Both fixed 768-update fits, all 7,164 fresh ordinary records and all
+15,360 diagnostic canvases completed. The independent raw audit and
+separate Astra 6.3 xhigh results review passed. Both native fits solve
+10/32 independent and 70/128 pooled sequence families. The E−T primary
+has two gains, two losses and a nominal interval of −4 to +4 families.
+The registered primary and component criteria fail.
+
+E uses the ordered hidden difference under exchange and crossover.
+Its same-weight tied/folded failure difference is four against three
+allowed. Localization, breadth, cross-task improvement and solver
+protections fail. Language, code and substantial shared continuation
+criteria pass. The six-event frozen T crossover reduction triggers the
+registered precaution against the two-event trained localization gain.
+
+The original report's task/slot coverage was completed with a post-audit
+recount of all sealed packets. Its tables reconcile with every audited
+condition aggregate, and the independent reviewer checked all 413 paired
+entries. The first CPU audit's preparatory predecessor-driver mismatch
+resolved through an authoritative-driver binding with nineteen identical
+reachable helper definitions. All failed receipts remain preserved.
+
+The review recommends retaining the practice package provisionally and
+continuing at physical8/commit8. A separate Astra 6.3 xhigh successor
+planner is selecting the next high-information experiment.
+[Complete results](../block8_early_separation_results_2026-12-27.md).

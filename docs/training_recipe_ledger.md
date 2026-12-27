@@ -15,37 +15,39 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
-## Proposed earlier-position recipe comparison at Block8
+## Earlier-position recipe comparison assessed at Block8
 
-EDR-0011 tests a parameter-free change to when the final pair acquires
-distinct original-backbone positions. Both fits retain the compact
-hierarchy and the R5 sequence-practice schedule. The tied control gives
-an additional view of continued training with the original parameter set.
-The early candidate changes one rotary index in blocks 9–23. Their
-physical shapes, key-mass corrections, targets and optimizer doses match.
+EDR-0011 retains sequence practice provisionally. The original 251
+selected tensors and fixed 768-update schedule give T a 53-family
+pooled gain over P, close to D's 54. E has the same pooled gain.
+Earlier rotary separation adds zero net primary families and misses
+localization, breadth, numerical-use and solver-protection criteria.
+It establishes a measured dependence on ordering under perturbation.
 
-These remain proposed recipe components. Full software qualification and
-zero-update full-size BF16 calibration passed. Supported greedy agreement
-was 93/95, native-CE difference 0.0048 nat and selected-group gradient
-cosines exceeded 0.998. The deployed tied computation has measured BF16
-drift from the original geometry. The registered same-weight folded
-comparison remains required after fitting. Both full-size sharded
-continuation proofs precede the fixed 768-update fits. Keep the separate copying, sorting,
-first-error, genuine-choice, solver and retention criteria. Original Qwen
-and prior P/D/S contracts carry forward explicitly. Fresh8 and fresh16
-remain conditional on measured Block8 evidence.
-[EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
+The current recipe keeps a task-general practice candidate and explicit
+retention checks. Complete language and code guards pass. Both new fits
+still miss Sudoku and ConceptARC protections and genuine opening recovery.
+The controlled outcome supports a frozen-route precaution and further
+Block8 investigation. A separate Astra planner selects the next
+high-information experiment from all prior outcomes. Fresh8 and fresh16
+remain conditional on their declared transition evidence.
 
-Both fixed fits completed 768 updates. Evaluation exposed a shared-memory
-operational requirement. A new closed export's duplicate frozen-file cache
-can keep actual CUDA-free memory below admission even when host available
-memory is high. Verify complete exports and matching bytes before sharing
-frozen shards with their pinned owner. Repeat the exact asset validation
-and measure physical/CUDA-free memory afterward. E recovered about
-14.5 GB of storage through 289 verified shared shards, and the retry
-passed the existing 40-GiB free-memory floor. Initial training admission
-used the full unshared E footprint. Model-quality recipe recommendations
-await the complete evaluation and independent raw audit.
+Actual BF16 qualification remains essential. Initial T calibration
+matched 93/95 supported IDs and both full-size selected-state continuation
+proofs passed. After training, E's tied-versus-folded routes agree on
+99.92% of supported IDs but have four net unequal-pair failure changes,
+exceeding the declared limit of three. Keep algebraic equivalence,
+measured numerical drift and complete-answer benefit as explicit recipe
+measurements.
+
+On this shared-memory host, validate complete exports and matching bytes
+before sharing frozen shards with their pinned owner. E's closed-shard
+recovery shared 289 payloads and recovered about 14.5 GB. The next load
+passed the original 40-GiB physical/CUDA-free floor. Initial training
+admission used the full unshared footprint. Require complete report
+coverage during software acceptance so task, slot, equal/unequal and
+format strata are available at the first scientific closeout.
+[Audited results](block8_early_separation_results_2026-12-27.md).
 
 ## Earlier-slot access and sequence-practice recipe assessed at Block8
 

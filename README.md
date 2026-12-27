@@ -10,24 +10,19 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 ## Current Block8 experiment
 
 [EDR-0011](docs/experimental_decision_records/EDR-0011-block8-early-position-separation.md)
-compares earlier separation of the final output pair with a matched tied
-control. Both retain all 32 hierarchy updates, use zero additional
-trainable parameters and continue the same P checkpoint for 768 updates.
-The complete Sudoku, graph search, maze, ConceptARC, language, code and
-retention panels remain in the outcome matrix. Original Qwen's 1,194
-identical contracts carry forward explicitly.
+completed both matched 768-update fits, 7,164 ordinary outcome passes and
+15,360 ordered-child diagnostic canvases. The independent raw audit and
+separate Astra 6.3 xhigh results review completed. Both native fits solve
+70/128 complete sequence families. Original Qwen causal solves 76/128
+under its explicitly reused contracts. Earlier separation gives zero net
+primary gain against the tied control, with persistent structured-solving
+and numerical-localization gaps. The active scale remains physical8/commit8.
 
-Software qualification passed 1,268 full-suite tests, 44 dedicated tensor
-checks and Ruff. Full-size BF16 calibration passed with 93/95 supported
-predictions matching P, 0.0048 nat native-CE difference and selected-group
-gradient cosines above 0.998. Both full-size sharded continuation proofs
-passed before fitting. Both arms completed all 768 updates. The tied arm's
-3,582 ordinary evaluation records are complete, and early-arm evaluation
-is running after a verified closed-shard cache recovery. The complete
-comparison, diagnostics and independent raw audit remain pending. The
-[last completed study](docs/block8_prefix_scan_results_2026-12-26.md)
-records D 71/128, S 78/128 and original Qwen causal 76/128 complete sequence
-pairs, with substantial task differences and persistent solver gaps.
+The separate Astra successor planner is selecting the next high-information
+experiment from the accumulated results. The four solver suites,
+language/code/retention and unchanged-Qwen comparison continue throughout.
+[Latest audited results](docs/block8_early_separation_results_2026-12-27.md).
+[Per-scale recipe ledger](docs/training_recipe_ledger.md).
 
 A proposed parallel-answer generator initialized from pinned Qwen3-8B weights.
 It computes a fixed answer canvas in one backbone traversal, with four learned

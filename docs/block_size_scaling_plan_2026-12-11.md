@@ -280,3 +280,22 @@ Fresh8 and fresh16 training require their own pinned-base initialization,
 codecs, data, physical geometry, recovery and quality measurements. The
 scaling sequence continues from the accumulated Block8 evidence.
 [Experimental Decision Record](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
+
+## 2026-12-27 — EDR-0011 closes without Block8 promotion
+
+The matched tied/early comparison completed both fixed 768-update fits,
+all 7,164 ordinary passes, all 15,360 diagnostic canvases and independent
+raw/AI review. Both native fits solve 10/32 independent movement families
+and 70/128 pooled families. The early component's primary, localization,
+folded numerical, breadth and solver-protection criteria fail. The
+registered frozen-geometry precaution is triggered. Language and code
+guards pass. Both new profiles score 0/8 Sudoku, 4/8 graph, 0/8 maze
+and 0/4 ConceptARC, with genuine opening recovery still incomplete.
+
+Continue evidence-led physical8/commit8 investigation. The separate
+Astra successor planner selects the next experiment from the accumulated
+results. A measured dependence on ordered states supplies a mechanism
+observation. Transition still requires the declared fresh8 control and
+fresh16 training from pinned base Qwen, their actual hierarchy geometry,
+recovery/resource feasibility and complete quality evidence.
+[Audited results](block8_early_separation_results_2026-12-27.md).

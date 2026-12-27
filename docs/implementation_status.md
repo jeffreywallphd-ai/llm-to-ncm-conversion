@@ -13,48 +13,39 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Early-position separation workflow qualified and running
+## Early-position separation workflow audited
 
-EDR-0011 runs matched tied and early continuations from P. The final pair
-receives relative rotary positions (6,6) or (6,7) in blocks 9–23, with
-identical physical shapes and duplicated-key correction. Both retain
-36 original blocks, 32 hierarchy updates, 184 compact update cells,
-16 cumulative-code losses and 251 selected tensors. The model adds zero
-trainable parameters. Each arm uses 232 answer-row layer inputs per
-native canvas. The original P geometry uses 217.
+EDR-0011 completed both fixed 768-update fits, all 7,164 fresh ordinary
+passes and all 15,360 ordered-child diagnostic canvases. The independent
+raw audit and separate Astra 6.3 xhigh results review passed. T and E
+retain all 36 original blocks, 32 hierarchy updates and 16 code losses,
+with zero new parameters. Both solve 10/32 independent movement families
+and 70/128 pooled sequence families. Original Qwen causal contributes
+76/128 through explicitly reused contracts.
 
-Full pytest passed 1,268 tests with 21 optional skips and three existing
-warnings. Dedicated actual tensor integration passed all 44 cases.
-The 18 flag-gated tensor skips also passed in that dedicated cohort.
-Three CUDA-specific software tests were skipped. Targeted geometry and legacy-resume checks passed 111 cases.
-Ruff passed. All 2,199 reused target tensors verified against their exact
-contextual owners.
+The E−T primary has two gains, two losses and a nominal interval of
+−4 to +4 families. E uses the ordered child difference under intervention,
+but its folded numerical check misses the three-failure limit by one.
+Localization, breadth, solver protection and the overall component
+criteria fail. Language and code guards pass. A frozen-geometry
+precaution is triggered. A separate Astra successor planner is choosing
+the next experiment. The active scale remains physical8/commit8.
 
-Actual full-size BF16 calibration matched 93/95 supported native IDs in
-both training and inference and measured 0.00480164 nat pooled native-CE
-difference. Backbone and hierarchy gradient cosines were 0.998343 and
-0.998096, with norm ratios 0.980066 and 0.971343. Peak CUDA allocation and
-reservation were 21,693,159,936 and 22,120,759,296 bytes. The calibration
-uses zero optimizer updates and supplies numerical/resource evidence.
-Both full-size sharded continuation proofs passed before fitting. Both
-arms completed all 768 updates and their verified full exports. The tied
-arm completed 3,582 ordinary evaluation records. Early-arm evaluation
-resumed after a cold-load admission stop with zero scored cases in the
-failed attempt. Verified sharing of 289 byte-identical frozen shards with
-P recovered about 14.5 GB. The resumed load passed the original 40-GiB
-physical/CUDA-free floor with 55,502,512,128 bytes free. The source,
-resolved scientific configuration and model identities retain their
-accepted hashes. Failed receipts and all completed measurements remain
-recorded.
+The scientific source passed 1,268 full-suite tests, 44 dedicated actual
+tensor cases, 111 focused geometry/resume cases and Ruff. There were
+21 optional skips and three existing warnings. The eighteen flag-gated
+tensor cases passed in the dedicated cohort. Three CUDA-specific
+software tests were skipped. Both full-size exact continuation proofs
+and the measured BF16 calibration passed before fitting.
 
-The fixed experiment includes two 768-update fits, 7,164 fresh outcome
-passes, 15,360 ordered-child diagnostic canvases and 11,940 identical
-P/D/S/Qwen control reuses. All four solver suites and language/retention
-remain required. New model-quality results remain pending. The independent
-memory guardian retains the 56-GiB CUDA ceiling, 36/40-GiB cgroup envelope,
-zero worker swap and four-hour inactivity checks. Progress reconciliation
-preserves the verified completed prefix across controller restarts.
-[EDR-0011](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
+A zero-case E cold-load stop resolved through verified sharing of 289
+byte-identical frozen shards with P and the original free-memory check.
+The first CPU audit stopped on a preparatory predecessor-driver binding.
+Its qualified retry used the authoritative closed auditor and passed.
+Failed receipts are preserved. The completed diagnostic reporting
+supplement reconciles all task/slot tables and 413 paired contrasts.
+The lifetime-bound guardian closed successfully after all 24 owned jobs.
+[Audited results](block8_early_separation_results_2026-12-27.md).
 
 ## Earlier-slot access workflow audited
 

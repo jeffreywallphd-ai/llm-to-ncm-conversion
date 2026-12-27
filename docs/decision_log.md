@@ -1,5 +1,23 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-27 — EDR-0011 closes with dependence and no primary gain
+
+Both matched 768-update fits and the full outcome/diagnostic matrix closed.
+The independent raw audit and separate Astra 6.3 xhigh review passed.
+T and E each solve 10/32 independent and 70/128 pooled sequence families.
+E has two primary gains and two losses, with a nominal −4 to +4 family
+interval. Its ordered-state intervention response is strong. The folded
+numerical qualification, localization, breadth and solver protections
+fail. The registered frozen-geometry precaution is triggered.
+
+Retain sequence practice provisionally and stay at physical8/commit8.
+The original trainable set in T reproduces most of D's shared gain.
+The separate Astra successor planner selects the next experiment for
+the greatest credible information gain across the accumulated evidence.
+The verified task/slot supplement completes the original report's
+subgroup tables. Failed cold-load, audit and reader records remain
+preserved. [Audited results](block8_early_separation_results_2026-12-27.md).
+
 ## 2026-12-26 — EDR-0011 accepts a matched early-position test
 
 The separate Astra 6.3 xhigh results review and successor plan support a

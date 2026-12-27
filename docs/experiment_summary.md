@@ -18,28 +18,38 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 early-position separation running
+## Block8 early-position separation completed
 
-The separate Astra 6.3 xhigh successor plan selected an architectural
-comparison after EDR-0010. T and E use the same P weights, fixed R5 data,
-251 selected tensors, zero new parameters and 768 updates per arm. Earlier
-rotary separation of the final pair is the main intervention. Copying,
-sorting, genuine choices, all four solver suites and language retention
-remain in the evaluation matrix.
+EDR-0011 completed matched 768-update continuations from P with zero
+added parameters. All 7,164 fresh outcomes and 15,360 diagnostic canvases
+closed. The raw audit and separate Astra 6.3 xhigh results review passed.
+The 1,194 original-Qwen contracts carry forward as exact reuses.
 
-The complete software qualification passed. Full-size BF16 control
-calibration matched 93/95 supported IDs, with 0.0048 nat native-CE
-difference, gradient cosines above 0.998 and norm ratios within the
-prospective bounds. Both full-size sharded continuation proofs passed
-before fitting. Both 768-update endpoints are complete. The tied arm has
-3,582 ordinary evaluation records. Early-arm evaluation is running after
-a zero-case cold-load stop and verified byte-identical frozen-shard
-sharing. The original memory thresholds remain enforced.
+| Profile | Sorting pairs /64 | Movement pairs /64 | Pooled /128 |
+| --- | ---: | ---: | ---: |
+| Original Qwen causal, reused | 55 | 21 | 76 |
+| P native, reused | 17 | 0 | 17 |
+| S native, reused | 35 | 43 | 78 |
+| T tied native | 33 | 37 | 70 |
+| E early native | 34 | 36 | 70 |
+| T causal | 62 | 62 | 124 |
+| E causal | 63 | 63 | 126 |
 
-The fixed matrix contains 7,164 fresh outcomes and 15,360 diagnostic canvases. All 1,194
-original-Qwen outcomes are exact-contract reuses. New quality outcomes
-remain pending and the active scale remains physical8/commit8.
-[Experimental Decision Record](experimental_decision_records/EDR-0011-block8-early-position-separation.md).
+Both new native profiles solve 10/32 independent movement families.
+E gains two and loses two, with a nominal interval of −4 to +4 families.
+It avoids two of 198 unequal-pair failures, retains 42 wrong actions
+and adds five equal-pair failures. Exchange and rotary crossover reveal
+strong ordered-state dependence. The E folded check has four net
+failure changes against three allowed. The frozen-route precaution
+is triggered, and the overall component criteria fail.
+
+T reproduces most of D's shared gain using the original trainable
+parameter set. T and E retain language/code guards but score 0/8 Sudoku,
+4/8 graph, 0/8 maze and 0/4 ConceptARC. Genuine joint opening firsts are
+7/32 and 10/32 against P's 15/32. T solves one directed pair and E zero.
+The task/slot reporting supplement reconciles with all audited aggregates.
+The active scale stays physical8/commit8 while the separate Astra planner
+selects the successor. [Audited results](block8_early_separation_results_2026-12-27.md).
 
 ## Block8 earlier-slot access comparison completed
 
