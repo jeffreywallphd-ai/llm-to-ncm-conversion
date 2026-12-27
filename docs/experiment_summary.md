@@ -18,6 +18,23 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 shorter-goal experiment in qualification
+
+EDR-0012 tests whether shorter, verifiable goals improve distant branch
+choice and complete execution. Three fixed 1,280-update continuations
+compare direct practice F, shorter-goal practice H and independent
+causal training A on H's matched views. All start from P. The original
+hierarchy and physical eight-token canvas are retained.
+
+The 256 training and 64 tracking families and 448-question operation
+panel are prepared. Each training arm has 10,240 matched views and
+65,468 labels. Training and new quality measurements remain pending
+software, target, parity and recovery qualification. All four puzzle
+suites, language, code, retention and prior within-block panels remain
+in the measurement plan. Original Qwen carries forward 1,194 identical
+questions and adds 448 pending new measurements.
+[Experimental decision](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+
 ## Block8 early-position separation completed
 
 EDR-0011 completed matched 768-update continuations from P with zero

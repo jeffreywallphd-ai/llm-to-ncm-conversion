@@ -13,6 +13,34 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Shorter-goal and causal-control workflow in qualification
+
+EDR-0012 selects three matched 1,280-update continuations from P.
+F practices complete routes and prefixes under the distant goal.
+H practices matching prefixes under nearer goals. A trains causally
+on H's exact prompts and labels with its inherited hierarchy frozen.
+All use the original Block8 geometry. Native inference retains all
+32 refinements and one original-backbone traversal per canvas.
+
+Preparation produced 256 training families, 64 tracking families,
+448 evaluation questions and a checked 4,759-row joined corpus.
+The matched streams have 10,240 views, 65,468 labels and 2,752 genuine
+terminal labels. The 55 focused checks pass, and repository-wide Ruff
+passes. Final full pytest and dedicated tensor qualification are running.
+The separate CPU qualification reconstructed all 320 public maze
+families, reproduced the complete lease census and verified all 2,199
+inherited frozen target tensors. Owned sacrificial services passed
+memory-floor termination and guardian-loss shutdown checks.
+The legacy resume registration now reconstructs all four supported
+producer identities. The interrupted validation and probe-accounting
+failures are preserved with their charges.
+
+Training is at zero steps in all three arms. Final reader and inherited
+target verification, new contextual targets, zero-update parity and
+three full-size continuation proofs precede fitting. Original Qwen's
+1,194 identical contracts are reused. Its 448 new questions are pending.
+[Accepted experiment](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+
 ## Early-position separation workflow audited
 
 EDR-0011 completed both fixed 768-update fits, all 7,164 fresh ordinary

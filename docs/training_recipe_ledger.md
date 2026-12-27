@@ -15,6 +15,24 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
+## Shorter-goal practice registered at Block8
+
+The separate Astra 6.3 xhigh successor planner selected EDR-0012 after
+reviewing the closed earlier-position experiment. Its next recipe test
+compares matched direct and shorter-goal practice, with independently
+optimized causal practice on the latter's exact views. All three begin
+from P with fresh optimizer state. F and H use the original 251 selected
+tensors. A uses the 72 Q/V tensors with its hierarchy frozen.
+
+Keep 768 ordered rehearsal updates and interleave 512 new updates.
+Each arm receives 10,240 views, 65,468 labels and 2,752 genuine EOS
+labels. Extra prefixes retain the full parent answer and score action
+positions before EOS. New contextual teacher/codec targets are built
+for each actual goal. Training, complete solving, generalization,
+retention and resource outcomes remain pending. The original Qwen
+control reuses 1,194 identical questions and adds 448 new questions.
+[Accepted recipe test](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+
 ## Earlier-position recipe comparison assessed at Block8
 
 EDR-0011 retains sequence practice provisionally. The original 251

@@ -56,6 +56,13 @@ The [scaling plan](../block_size_scaling_plan_2026-12-11.md) governs the measure
 
 ## Latest accepted experiment
 
+[EDR-0012 — Shorter-goal practice and causal training](EDR-0012-block8-short-goal-curriculum.md)
+is accepted and undergoing qualification. Three fixed 1,280-update
+continuations compare direct practice, shorter-goal practice and
+independent causal training from P. All four structured suites,
+language/retention and within-block panels are measured. Original
+Qwen reuses 1,194 identical questions and adds 448 pending questions.
+
 [EDR-0011 — Earlier separation of the final Block8 pair](EDR-0011-block8-early-position-separation.md)
 completed its two-arm test, independent raw audit and separate Astra results review. The component criteria fail and physical8 remains active.
 [Completed results](../block8_early_separation_results_2026-12-27.md).

@@ -1,5 +1,36 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-27 — EDR-0012 selects matched shorter-goal and causal practice
+
+The separate Astra 6.3 xhigh results evaluator and successor planner
+select a broader operation-learning test after EDR-0011. Three
+1,280-update continuations compare direct distant-goal practice,
+matching action prefixes under nearer goals, and independent causal
+training on those same nearer-goal views. Native inference keeps the
+original hierarchy at physical8/commit8 in one backbone traversal.
+
+Bounded preparation produced all 320 families, 448 evaluation questions
+and 4,759 joined rows. The exclusion repair preserves its zero-tree
+failure and reads locked-data root identifiers through a binary field
+projection. The primary uses admitted opening cell moves. Within-block
+eights also require exact action token IDs. Separate near probes,
+neutral edits, complete routes and causal controls diagnose different
+failure modes alongside all four suites and language retention.
+
+The 55 focused software checks pass. A full-suite start was interrupted
+to register the new workflow and default-preserving shared changes for
+legacy resume. All four producer identities reconstruct after the repair.
+Three validation-profile starts failed before isolated calls while
+their receipt reserves were corrected. The qualified trusted fixture
+and repository-wide Ruff now pass. A shared software-fixture factory
+resolved two rejected lint aliases. All charges and original records
+remain retained within the enclosing software work envelope.
+
+Final software, data/target, GPU parity, full-size recovery and resource
+qualification precede training. Original Qwen has 1,194 reused outcomes
+and 448 new questions pending. The active scale stays at eight.
+[EDR-0012](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+
 ## 2026-12-27 — EDR-0011 closes with dependence and no primary gain
 
 Both matched 768-update fits and the full outcome/diagnostic matrix closed.

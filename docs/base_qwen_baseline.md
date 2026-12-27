@@ -1,16 +1,29 @@
 # Base Qwen evaluation baseline
 
-## Earlier-slot access comparison planned
+## Shorter-goal comparison in qualification
+
+EDR-0012 reuses all 1,194 measured original-Qwen contracts and adds
+448 new maze questions. Those new measurements are pending. Their
+fixed horizon is 32 output tokens with a 4,096-token context limit.
+Each new contract is measured once for the pinned original checkpoint.
+The original four-suite and language results carry forward alongside
+both native practice conditions and the independently trained causal arm.
+[Accepted experiment](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+
+## Earlier-slot access comparison completed
 
 EDR-0010 carries forward the 906 exact contracts from the closed
-learned-relation study. It adds 288 causal sequence measurements for
-sorting and move copying. Those new measurements remain pending.
+learned-relation study and completed 288 new causal sequence measurements.
+The original model completes 55/64 sorting pairs, 21/64 movement pairs
+and 76/128 pooled pairs. The movement result contains 11/32 independent
+and 10/32 doubled families. This brings the matched control to 1,194
+measured questions. EDR-0011 reuses that complete control.
 The unchanged four-suite row remains 0/8 Sudoku, 2/8 graph, 0/8 maze
 and 0/4 ConceptARC, with 31/32 legacy sorting and 32/32 functional code.
-New sequence results will appear alongside both trained arms and the
-table-input predecessor. Independent task-fine-tuned causal controls
-remain part of the publication-attribution requirements.
+Independent task-fine-tuned causal controls remain part of the
+publication-attribution requirements.
 [EDR-0010](experimental_decision_records/EDR-0010-block8-prefix-scan.md).
+[Audited sequence comparison](block8_prefix_scan_results_2026-12-26.md).
 
 ## Learned-relation comparison completed
 
