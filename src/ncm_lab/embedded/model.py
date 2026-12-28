@@ -67,6 +67,7 @@ class EmbeddedGenerator(nn.Module):
         self.phase = "full"
         self.diagnostic_observer = None
         self.geometry_observer = None
+        self.native_work_observer = None
         self.relations = None
         self.relation_parser = None
         self.prefix_scan = None
@@ -196,7 +197,10 @@ class EmbeddedGenerator(nn.Module):
                 mask = hidden.new_zeros(1, 1, answer.shape[1], prompt_size + answer.shape[1])
             rotary = self.backbone.model.rotary_emb(hidden, positions)
 
-            def block(value, module=layer, attention=mask, ids=positions, rope=rotary):
+            def block(value, module=layer, attention=mask, ids=positions, rope=rotary,
+                      observer=self.native_work_observer, block_index=index, source_size=prompt_size):
+                if observer is not None:
+                    observer(block_index, source_size, value.shape, attention.shape)
                 return module(
                     value,
                     attention_mask=attention,

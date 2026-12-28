@@ -90,7 +90,8 @@ def backbone_observation(run, context):
     if len(layers) != 36:
         raise ValueError("the declared 36 original backbone layers are required")
     replay = bool(context.model.architecture.activation_checkpointing and torch.is_grad_enabled())
-    maximum = dict(forward=16, backward=16 if replay else 0)
+    traversals = 8 if getattr(context, "arm", None) in ("causal_copy", "causal") else 16
+    maximum = dict(forward=traversals, backward=traversals if replay else 0)
     run.reserve("training_original_forward_layers", 36 * maximum["forward"])
     run.reserve("training_original_backward_replay_layers", 36 * maximum["backward"])
     counts = {phase: [0] * 36 for phase in maximum}

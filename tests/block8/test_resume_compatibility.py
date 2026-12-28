@@ -113,7 +113,14 @@ def test_compatibility_rejects_an_unregistered_successor(block8_fixture, monkeyp
                                  "goal_state_statistics.py", "goal_state_probe_data.py", "goal_state_diagnostics.py",
                                  "prefix_data.py", "prefix_preparation.py", "prefix_plan.py", "prefix_work.py",
                                  "prefix_training.py", "prefix_storage.py", "prefix_study.py", "prefix_evaluation.py",
-                                 "prefix_diagnostics.py", "prefix_scoring.py", "prefix_statistics.py", "prefix_comparison.py"])
+                                 "prefix_diagnostics.py", "prefix_scoring.py", "prefix_statistics.py", "prefix_comparison.py",
+                                 "short_goal_analysis.py", "short_goal_audit.py", "short_goal_audit_statistics.py",
+                                 "short_goal_bootstrap.py", "short_goal_calibration.py", "short_goal_comparison.py",
+                                 "short_goal_data.py", "short_goal_decisions.py", "short_goal_evaluation.py",
+                                 "short_goal_graph.py", "short_goal_io.py", "short_goal_plan.py", "short_goal_preparation.py",
+                                 "short_goal_qualification.py", "short_goal_replay.py", "short_goal_schedule.py",
+                                 "short_goal_statistics.py", "short_goal_storage.py", "short_goal_study.py",
+                                 "short_goal_targets.py", "short_goal_training.py", "short_goal_work.py"])
 def test_separate_diagnostic_edits_still_require_registered_source(tmp_path,monkeypatch,module):
     package = Path(runtime.__file__).resolve().parents[1]
     copied = tmp_path/"src/ncm_lab"

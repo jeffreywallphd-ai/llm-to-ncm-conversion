@@ -119,16 +119,21 @@ def cold_load_admission(run, plan):
     budget = EvaluationMeter(run)
     before = dict(host_memory(), cuda_free=torch.cuda.mem_get_info()[0])
     snapshots, advised, seen = [before], [], set()
-    exports = list(plan["early_separation"]["closed_cache_exports"])
-    # A completed, retired first arm is also a closed input during later loads.
-    from .separation_study import publication
+    if "short_goal" in plan:
+        from .short_goal_storage import closed_cache_exports
 
-    fitted = publication(run.root, "train_tied", plan, budget)
-    retired = publication(run.root, "retire_train_tied", plan, budget)
-    if fitted is not None and retired is not None:
-        exports.append(fitted["export"])
-    if len(exports) > 4:
-        raise ValueError("the closed cache export allowlist exceeds its registration")
+        exports = closed_cache_exports(run, plan, budget)
+    else:
+        exports = list(plan["early_separation"]["closed_cache_exports"])
+        # A completed, retired first arm is also a closed input during later loads.
+        from .separation_study import publication
+
+        fitted = publication(run.root, "train_tied", plan, budget)
+        retired = publication(run.root, "retire_train_tied", plan, budget)
+        if fitted is not None and retired is not None:
+            exports.append(fitted["export"])
+        if len(exports) > 4:
+            raise ValueError("the closed cache export allowlist exceeds its registration")
     advised_bytes = 0
     if min(before["MemFree"], before["cuda_free"]) < 40 * GIB:
         for ref in exports:

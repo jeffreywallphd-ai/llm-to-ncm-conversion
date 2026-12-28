@@ -29,7 +29,7 @@ def select_parameters(model, arm):
     return {name: parameter for name, parameter in ordered.items() if name in enabled}
 
 
-def causal_copy_loss(model, context, answer, head_chunk):
+def causal_copy_loss(model, context, answer, head_chunk, *, observer=None):
     """Score the same eight-slot label view under teacher-forced causal next tokens."""
     if not context or not 1 <= len(answer) <= model.architecture.canvas:
         raise ValueError("causal copy fitting requires one nonempty native label view")
@@ -40,4 +40,7 @@ def causal_copy_loss(model, context, answer, head_chunk):
     labels = torch.tensor([answer], device=device, dtype=torch.long)
     if states.shape[:2] != labels.shape:
         raise ValueError("causal copy label alignment differs from the native view")
-    return chunked_ce(model.backbone.lm_head, states, labels, torch.ones_like(labels, dtype=torch.bool), head_chunk)
+    loss = chunked_ce(model.backbone.lm_head, states, labels, torch.ones_like(labels, dtype=torch.bool), head_chunk)
+    if observer is not None:
+        observer(model.backbone.lm_head, states, labels)
+    return loss

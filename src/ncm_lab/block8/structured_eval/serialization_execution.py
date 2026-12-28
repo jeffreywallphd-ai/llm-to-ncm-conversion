@@ -21,6 +21,7 @@ def gold_prefix(backend, variant, cap, context_limit):
     from ncm_lab.block8.relation_work import observed as relation_observed
     from ncm_lab.block8.prefix_work import evaluation_observed as prefix_observed
     from ncm_lab.block8.separation_work import evaluation_observed as separation_observed
+    from ncm_lab.block8.short_goal_work import evaluation_observed as original_observed
 
     torch, model = backend.torch, backend.model
     prompt, answer = variant["prompt_ids"], variant["answer_ids"]
@@ -28,7 +29,7 @@ def gold_prefix(backend, variant, cap, context_limit):
         raise ValueError("gold-prefix case exceeds its frozen budget")
     stamp, views, positions = parameter_stamp(model), [], 0
     lease = InferenceLease(backend.budget, len(prompt), cap, 8)
-    with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH), separation_observed(backend) as separation_work, prefix_observed(backend) as prefix_work, relation_observed(
+    with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH), original_observed(backend) as original_work, separation_observed(backend) as separation_work, prefix_observed(backend) as prefix_work, relation_observed(
             backend, prompt, (len(answer) + 7) // 8) as operation_work:
         require_frozen(model)
         for start in range(0, len(answer), 8):
@@ -52,6 +53,8 @@ def gold_prefix(backend, variant, cap, context_limit):
         work["prefix_scan"] = dict(prefix_work)
     if getattr(model, "answer_separation", None) is not None:
         work["answer_separation"] = dict(separation_work)
+    if original_work is not None:
+        work["original_native"] = dict(original_work["actual"])
     return dict(views=views, work=work)
 
 
@@ -104,6 +107,10 @@ def case_tasks(plan_ref, profile, roster, output, budget):
 def run_profiles(plan_ref, plan, roster, output, budget):
     results, refs, backends = [], [], None
     total, since_progress = plan["upper_bound"]["cases"], 0
+    execution_owner = None
+    if "short_goal" in plan:
+        execution_owner = dict(stage=budget.run.name, attempt=budget.run.id, plan=budget.run.plan_ref,
+            resource_receipt=reference(budget.run.path / "resource-policy.json", budget))
     try:
         for profile in plan["profiles"]:
             jobs = case_tasks(plan_ref, profile, roster, output, budget)
@@ -133,6 +140,8 @@ def run_profiles(plan_ref, plan, roster, output, budget):
                     else:
                         value = gold_prefix(backends, variant, case["cap"], context)
                     cached = dict(identity, **value)
+                    if execution_owner is not None:
+                        cached["execution_owner"] = execution_owner
                     ref = write(path, dict(contract=contract, body=cached, sha256=canonical(cached)), budget=budget)
                     budget.durable()
                     since_progress += 1

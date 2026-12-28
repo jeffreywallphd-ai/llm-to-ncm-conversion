@@ -22,7 +22,11 @@ class TiledAdamW:
         tile_elements=1048576,
         policy=POLICY,
         seed=1729,
+        observe_group_updates=False,
     ):
+        if type(observe_group_updates) is not bool:
+            raise ValueError("group-update observation must be explicitly enabled or disabled")
+        self.observe_group_updates = observe_group_updates
         self.parameters = {}
         seen = set()
         for name, p in named_parameters:
@@ -117,13 +121,21 @@ class TiledAdamW:
         device = next(iter(self.parameters.values())).device
         valid = torch.ones((), device=device, dtype=torch.bool)
         intended = torch.zeros((), device=device, dtype=torch.float64)
+        group_names = ({name: group["name"] for group in self.groups for name in group["names"]}
+                       if self.observe_group_updates else {})
+        observed_groups = self.groups if self.observe_group_updates else ()
+        group_intended = {group["name"]: torch.zeros_like(intended) for group in observed_groups}
+        group_stored = {group["name"]: torch.zeros_like(intended) for group in observed_groups}
         # Two bounded passes validate all prospective arithmetic before any state mutation.
-        for _, p, sl, _, mean, variance, updated in self._tiles():
+        for name, p, sl, _, mean, variance, updated in self._tiles():
             valid = valid & torch.isfinite(mean).all() & torch.isfinite(variance).all()
             valid = valid & (
                 bf16_supported(updated) if p.dtype == torch.bfloat16 else torch.isfinite(updated).all()
             )
-            intended = intended + (updated.double() - p.view(-1)[sl].double()).square().sum()
+            change = (updated.double() - p.view(-1)[sl].double()).square().sum()
+            intended = intended + change
+            if self.observe_group_updates:
+                group_intended[group_names[name]] = group_intended[group_names[name]] + change
         if not bool(valid):
             raise ValueError("nonfinite/overflow optimizer arithmetic; entire update rejected")
         steps = {}
@@ -141,7 +153,10 @@ class TiledAdamW:
             if p.dtype == torch.bfloat16:
                 updated = stochastic_bf16(updated, self.generator, validated=True)
                 self.rounding_draws += updated.numel()
-            stored = stored + (updated.double() - p.view(-1)[sl].double()).square().sum()
+            change = (updated.double() - p.view(-1)[sl].double()).square().sum()
+            stored = stored + change
+            if self.observe_group_updates:
+                group_stored[group_names[name]] = group_stored[group_names[name]] + change
             p.view(-1)[sl].copy_(updated)
             steps[name] = step
         for name, step in steps.items():
@@ -153,6 +168,12 @@ class TiledAdamW:
             "scalar_elements": sum(p.numel() for p in report.parameters),
             "scope": "last completed optimizer update; all active scalar elements",
         }
+        if self.observe_group_updates:
+            self.last_update_summary["by_group"] = {
+                group["name"]: dict(intended_fp32_l2=float(group_intended[group["name"]].sqrt()),
+                    stored_parameter_l2=float(group_stored[group["name"]].sqrt()),
+                    scalar_elements=sum(self.parameters[name].numel() for name in group["names"]))
+                for group in self.groups}
 
     def state_dict(self):
         return {

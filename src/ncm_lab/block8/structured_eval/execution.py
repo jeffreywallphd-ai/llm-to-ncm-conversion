@@ -81,6 +81,10 @@ def cached(path, contract, row, profile, plan, cap, fixture, budget):
 
 
 def paired(left, right, rows, resamples, seed, budget):
+    shared = getattr(budget, "paired_statistics", None)
+    if shared is not None:
+        metadata = {key: (row["difficulty"], row["distribution"]) for key, row in rows.items()}
+        return shared(left, right, metadata, seed=budget.bootstrap_seed, resamples=resamples)
     keys = sorted(left)
     if set(left) != set(right) or set(keys) != set(rows):
         raise ValueError("identical paired root roster required")

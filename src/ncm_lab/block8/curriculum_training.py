@@ -29,7 +29,11 @@ from ncm_lab.training.checkpoints import CheckpointReader, recovery_payload, res
 from ncm_lab.training.optimizer import TiledAdamW
 
 
-def corpus(plan):
+def corpus(plan, budget=None):
+    if "short_goal" in plan:
+        from ncm_lab.block8.short_goal_io import read_index
+
+        return read_index(plan["corpus"], budget=budget)
     return read(runtime.checked(plan["corpus"]))
 
 
@@ -78,11 +82,23 @@ def targets(run, plan, *, alignment_ids=(), carried_targets=None, alignment_limi
     original = runtime.checked(plan["original_dataset"])
     data = SimpleNamespace(sha256=plan["original_dataset"]["sha256"])
     codec, receipt = load_codec(runtime.checked(plan["codec"]), settings, data, settings["device"], run.meter.check)
-    teacher = load_original(settings["model"], settings["device"], getattr(torch, settings["features"]["teacher_dtype"]), frozen=True)
+    load_options = {}
+    if "short_goal" in plan:
+        from functools import partial
+        from ncm_lab.block8.short_goal_storage import cold_load_admission
+
+        load_options["load_admission"] = partial(cold_load_admission, run, plan)
+    teacher = load_original(settings["model"], settings["device"],
+                            getattr(torch, settings["features"]["teacher_dtype"]), frozen=True, **load_options)
     teacher_stamp, codec_stamp = parameter_stamp(teacher), parameter_stamp(codec)
     if any(p.requires_grad or p.grad is not None for m in (teacher, codec) for p in m.parameters()):
         raise ValueError("frozen teacher/codec required")
-    refs, rows = {}, corpus(plan)["records"]
+    metadata_budget = None
+    if "short_goal" in plan:
+        from ncm_lab.block8.interface_evaluation import EvaluationMeter
+
+        metadata_budget = EvaluationMeter(run)
+    refs, rows = {}, corpus(plan, metadata_budget)["records"]
     carried_targets = {} if carried_targets is None else carried_targets
     registered_ids = {row["id"] for row in rows}
     audit_ids = set(alignment_ids)

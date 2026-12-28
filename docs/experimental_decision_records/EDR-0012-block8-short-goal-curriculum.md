@@ -255,7 +255,8 @@ share the registered family draw matrices.
 
 The 55 focused software tests passed, including native and causal
 zero-update tensor comparisons and stochastic-rounding observation
-parity. Full pytest, dedicated tensors and Ruff are the next checks.
+parity. Final qualification completed on 2026-12-28 with 1,354 full-suite
+passes, 21 skips, 56 dedicated tensor passes and repository-wide Ruff.
 The prospective software allowance counts up to 4,096 tiny forwards
 and 1,024 gradient checks within the two-host-attempt, 21,600-second
 software envelope. Multi-view and paired numerical checks motivate
@@ -275,10 +276,27 @@ their individual teacher-source overrides. A shared software-fixture
 factory resolves two rejected lint aliases. Repository-wide Ruff
 passes. The bounded lint allowance adds one invocation inside the
 existing 16-component, 21,600-second and 6,000-test software envelope.
-Final full pytest and dedicated tensor qualification are running.
+Final full pytest and dedicated tensor qualification pass. Closed
+software scratch was losslessly archived with a complete comparison
+and three restored byte witnesses. The final plan repeated all 320
+family certificates, the evaluation census and all 2,199 inherited
+target checks before sealing the source and audit dependencies.
 
-Contextual target alignment, final software/source qualification,
-three exact full-size continuations and measured GPU/storage admission
-remain pending. Training is at zero updates for F, H and A. Original
+The first target load stopped before teacher execution when physical
+free memory reached 39.78 GB against the registered 40-GiB threshold.
+Read-only page advice on two closed historical exports increased
+measured physical free memory from 41.31 to 57.72 GB. File identities
+and a byte fixture passed, and the original failed attempt retains its
+charges. A recovery helper's initial 2-GiB virtual-address limit failed
+before advice because imported libraries occupied 3.61 GB. Its bounded
+16-GiB metadata allowance preserves the original failure and all other
+limits. The unchanged worker then passed cold admission at 56.83 GB.
+The first 1,280 new contextual targets and six alignment witnesses
+completed with the teacher and codec frozen. The second target stage
+is running under the lifetime-bound guardian.
+
+The complete contextual target union, zero-update calibration and
+three exact full-size continuations remain pending. Training is at
+zero updates for F, H and A. Original
 Qwen has 1,194 exact-contract outcomes reused and 448 new questions
 pending measurement.

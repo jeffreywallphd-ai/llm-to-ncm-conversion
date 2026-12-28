@@ -77,10 +77,23 @@ PILOT_ADDITIONS |= {"embedded/early_separation.py", "block8/separation_calibrati
                     "block8/separation_plan.py", "block8/separation_statistics.py",
                     "block8/separation_storage.py", "block8/separation_study.py",
                     "block8/separation_training.py", "block8/separation_work.py"}
+PILOT_ADDITIONS |= {"block8/short_goal_analysis.py", "block8/short_goal_audit.py",
+                    "block8/short_goal_audit_statistics.py", "block8/short_goal_bootstrap.py",
+                    "block8/short_goal_calibration.py", "block8/short_goal_comparison.py",
+                    "block8/short_goal_data.py", "block8/short_goal_decisions.py",
+                    "block8/short_goal_evaluation.py", "block8/short_goal_graph.py",
+                    "block8/short_goal_io.py", "block8/short_goal_plan.py",
+                    "block8/short_goal_preparation.py", "block8/short_goal_qualification.py",
+                    "block8/short_goal_replay.py", "block8/short_goal_schedule.py",
+                    "block8/short_goal_statistics.py", "block8/short_goal_storage.py",
+                    "block8/short_goal_study.py", "block8/short_goal_targets.py",
+                    "block8/short_goal_training.py", "block8/short_goal_work.py"}
 RELATION_PREDECESSOR_FILES = {
     "config/architecture.py": "a9ed4ecf9ed267507f5b93bfbcbc465284f4273d48e2f97b7193d2c0cc4db4e6",
     "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",
     "inference/export.py": "ff1565ff232ad5195b703de89415dfb9ac9c349eb3063427265229bb31747d66",
+    "teacher/model.py": "37b6abdfd3cc1b81115ba094375fc11b3ac4682a8dfcc126852bfb03f7d17759",
+    "training/optimizer.py": "54105d1696b722b65a4ed5f120216d32736418f218ccd6274d4016ba4998ff03",
 }
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
 CONSTRAINT_BLOCK8_TRAINING = "93189e1e659f7303d8f2c57affb9861d60715707252c3a43c4d756b423365481"
@@ -373,7 +386,7 @@ def compatible_implementation(settings):
     omitted |= PILOT_ADDITIONS
     if digest(package / "block8/training.py") != CONSTRAINT_BLOCK8_TRAINING:
         raise ValueError("block8 implementation changed beyond the approved training adaptation")
-    replacements = dict(replacements, **RELATION_PREDECESSOR_FILES,
+    replacements = dict(RELATION_PREDECESSOR_FILES, **replacements,
                         **{"block8/training.py": ORIGINAL_BLOCK8_TRAINING})
     predecessor = canonical_hash([
         (name, replacements[name] if name in replacements else digest(path))

@@ -299,3 +299,18 @@ observation. Transition still requires the declared fresh8 control and
 fresh16 training from pinned base Qwen, their actual hierarchy geometry,
 recovery/resource feasibility and complete quality evidence.
 [Audited results](block8_early_separation_results_2026-12-27.md).
+
+## 2026-12-28 — EDR-0012 investigates operation learning at Block8
+
+The separate results evaluator and successor planner selected matched
+direct and shorter-goal practice with an independently trained causal
+arm. All three fixed 1,280-update continuations use P initialization.
+The original eight-token hierarchy geometry stays active. Software,
+data and inherited-target qualification pass, and the guarded run is
+generating new goal-context targets before parity and recovery proofs.
+
+Opening branch choices, within-block eights, full routes, nearer-goal
+acquisition and nuisance edits distinguish the outcomes. All four
+solver suites, language/code/retention and original Qwen comparisons
+remain required. New quality and transition evidence are pending.
+[Experimental decision](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).

@@ -9,6 +9,9 @@ from .structured_eval.serialization_data import parse_answer
 
 
 def paired_statistics(left, right, metadata, budget, *, maximum=1, seed=20261224):
+    shared = getattr(budget, "paired_statistics", None)
+    if shared is not None:
+        return shared(left, right, metadata, maximum=maximum, seed=budget.bootstrap_seed)
     keys = sorted(left)
     if not keys or set(keys) != set(right) or set(keys) != set(metadata):
         raise ValueError("paired uncertainty requires identical nonempty whole-family rosters")

@@ -26,8 +26,14 @@ and repository-wide Ruff now pass. A shared software-fixture factory
 resolved two rejected lint aliases. All charges and original records
 remain retained within the enclosing software work envelope.
 
-Final software, data/target, GPU parity, full-size recovery and resource
-qualification precede training. Original Qwen has 1,194 reused outcomes
+Final software passes with 1,354 full-suite tests, 56 dedicated tensor
+checks and Ruff. Final reader, lease and inherited-target qualification
+also pass. The guarded run generated the first 1,280 contextual targets
+with six alignment witnesses. A pre-model cold-admission stop recovered
+through measured read-only advice on closed historical exports under
+the original memory limits. The complete new target union, GPU parity
+and all three full-size recovery proofs precede training.
+Original Qwen has 1,194 reused outcomes
 and 448 new questions pending. The active scale stays at eight.
 [EDR-0012](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
 

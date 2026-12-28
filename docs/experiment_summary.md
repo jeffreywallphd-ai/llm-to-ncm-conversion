@@ -28,8 +28,10 @@ hierarchy and physical eight-token canvas are retained.
 
 The 256 training and 64 tracking families and 448-question operation
 panel are prepared. Each training arm has 10,240 matched views and
-65,468 labels. Training and new quality measurements remain pending
-software, target, parity and recovery qualification. All four puzzle
+65,468 labels. Software qualification passes with 1,354 full-suite tests,
+56 dedicated tensor checks and Ruff. Guarded contextual-target generation
+is running. Training and new quality measurements follow the complete
+target union, zero-update parity and all three recovery proofs. All four puzzle
 suites, language, code, retention and prior within-block panels remain
 in the measurement plan. Original Qwen carries forward 1,194 identical
 questions and adds 448 pending new measurements.

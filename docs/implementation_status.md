@@ -26,7 +26,8 @@ Preparation produced 256 training families, 64 tracking families,
 448 evaluation questions and a checked 4,759-row joined corpus.
 The matched streams have 10,240 views, 65,468 labels and 2,752 genuine
 terminal labels. The 55 focused checks pass, and repository-wide Ruff
-passes. Final full pytest and dedicated tensor qualification are running.
+passes. Final full pytest completed with 1,354 passes and 21 skips.
+All 56 dedicated tensor checks pass.
 The separate CPU qualification reconstructed all 320 public maze
 families, reproduced the complete lease census and verified all 2,199
 inherited frozen target tensors. Owned sacrificial services passed
@@ -35,9 +36,14 @@ The legacy resume registration now reconstructs all four supported
 producer identities. The interrupted validation and probe-accounting
 failures are preserved with their charges.
 
-Training is at zero steps in all three arms. Final reader and inherited
-target verification, new contextual targets, zero-update parity and
-three full-size continuation proofs precede fitting. Original Qwen's
+Final reader and inherited-target verification pass. The guarded launch
+recovered a pre-model cold-admission stop by reclaiming clean cached
+pages from closed historical exports under the same memory limits.
+The first 1,280 contextual targets and six alignment witnesses completed
+with the teacher and codec frozen. The second target stage is running.
+Training is at zero steps in all three arms. The complete new target
+union, zero-update parity and three full-size continuation proofs
+precede fitting. Original Qwen's
 1,194 identical contracts are reused. Its 448 new questions are pending.
 [Accepted experiment](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
 

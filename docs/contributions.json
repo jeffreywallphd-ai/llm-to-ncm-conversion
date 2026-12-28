@@ -1922,5 +1922,53 @@
       "reviewed_paired_entries": 413,
       "model_calls": 0
     }
+  },
+  "block8_short_goal_20261227": {
+    "experimental_decision_record": "docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md",
+    "status": "software_qualified_guarded_contextual_targets_running",
+    "source_sha256": "682ccbd57f38812d4c9845cf69da99324102bdf9fead7e57668bfb3f93d2a442",
+    "implemented": [
+      "Matched distant and ordinary nearer-goal views with whole-family split exclusions",
+      "Independent causal training role with its inherited hierarchy frozen",
+      "Per-context frozen teacher and codec target ownership",
+      "Original geometry observation and zero-update numerical parity checks",
+      "Full-size role-specific sharded continuation gates before fitting",
+      "Independent whole-family resampling and raw-output audit",
+      "All four solver suites, language, code, retention and carried original-Qwen contracts",
+      "Bounded disk sharing, cold-load admission and lifetime-bound memory guardian"
+    ],
+    "software_validation": {
+      "full_pytest_passed": 1354,
+      "full_pytest_skipped": 21,
+      "dedicated_tensor_checks_passed": 56,
+      "ruff": "passed"
+    },
+    "prepared_inputs": {
+      "training_families": 256,
+      "tracking_families": 64,
+      "joined_contextual_rows": 4759,
+      "verified_inherited_targets": 2199,
+      "first_new_target_stage_completed": 1280,
+      "first_stage_alignment_witnesses": 6
+    },
+    "training_plan": {
+      "fixed_updates_per_arm": 1280,
+      "arms": [
+        "direct",
+        "short_goal",
+        "causal"
+      ],
+      "native_selected_parameters": 814839840,
+      "causal_selected_parameters": 754974720,
+      "physical_canvas": 8,
+      "commit_tokens": 8
+    },
+    "quality_results": "pending",
+    "full_size_parity_and_continuation": "pending",
+    "original_qwen": {
+      "identical_questions_reused": 1194,
+      "new_questions_pending": 448
+    },
+    "scope": "Single-seed warm continuation and repeated tracking. New capability, component attribution and scale-transition conclusions require the registered measurements and subsequent independent confirmation."
   }
 }

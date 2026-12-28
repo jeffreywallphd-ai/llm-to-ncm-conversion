@@ -172,11 +172,17 @@ class RealBackend:
         if not tensor_fixture:
             torch.cuda.reset_peak_memory_stats()
         device, dtype = ("cpu", torch.float32) if tensor_fixture else ("cuda", torch.bfloat16)
+        load_admission = None
+        if "short_goal" in plan and not tensor_fixture:
+            from functools import partial
+            from ncm_lab.block8.short_goal_storage import cold_load_admission
+
+            load_admission = partial(cold_load_admission, budget.run, plan)
         if profile["kind"] == "original":
-            self.model = load_original(profile["model_spec"], device, dtype, frozen=True)
+            load_options = {} if load_admission is None else dict(load_admission=load_admission)
+            self.model = load_original(profile["model_spec"], device, dtype, frozen=True, **load_options)
             self.tokenizer = load_tokenizer(profile["model_spec"])
         else:
-            load_admission = None
             if "early_separation" in plan and not tensor_fixture:
                 from functools import partial
                 from ncm_lab.block8.separation_storage import cold_load_admission
@@ -218,6 +224,7 @@ class RealBackend:
         from ncm_lab.block8.relation_work import observed as relation_observed
         from ncm_lab.block8.prefix_work import evaluation_observed as prefix_observed
         from ncm_lab.block8.separation_work import evaluation_observed as separation_observed
+        from ncm_lab.block8.short_goal_work import evaluation_observed as original_observed
         from ncm_lab.block8.commitment_inference import backbone_calls
         from ncm_lab.block8.coverage_scaling_inference import causal_generate, generate_committing
         from ncm_lab.block8.mechanism import parameter_stamp
@@ -234,7 +241,7 @@ class RealBackend:
         def charge(source=0, answer=0, canvas=0, steps=0):
             lease.charge(source=source, answer=answer, canvas=canvas, steps=steps)
 
-        with torch.inference_mode(), separation_observed(self) as separation_work, prefix_observed(self) as prefix_work, backbone_calls(self.model) as counted, relation_observed(
+        with torch.inference_mode(), original_observed(self) as original_work, separation_observed(self) as separation_work, prefix_observed(self) as prefix_work, backbone_calls(self.model) as counted, relation_observed(
                 self, prompt_ids, cap // 8 if self.profile["mode"] == "native" else cap) as operation_work:
             if self.profile["mode"] == "native":
                 with hierarchy(self.model) as observed:
@@ -258,6 +265,8 @@ class RealBackend:
             generated["prefix_scan_work"] = dict(prefix_work)
         if getattr(self.model, "answer_separation", None) is not None and self.profile["mode"] == "native":
             generated["answer_separation_work"] = dict(separation_work)
+        if original_work is not None:
+            generated["original_native_work"] = dict(original_work["actual"])
         generated.update(elapsed_seconds=time.monotonic()-started,
                          actual_first_layer_query_positions=counted["first_layer_query_positions"],
                          profile_peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if not self.fixture else 0,

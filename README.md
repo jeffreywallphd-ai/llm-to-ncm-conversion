@@ -9,6 +9,17 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 
 ## Current Block8 experiment
 
+[EDR-0012](docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md)
+compares direct distant-goal practice, matched shorter-goal practice and
+independent causal training. Each continuation starts from P and has a
+fixed 1,280-update endpoint. Software qualification passes with 1,354
+full-suite tests, 56 dedicated tensor checks and Ruff. The guarded run
+is preparing fresh contextual targets before zero-update calibration
+and all three full-size continuation proofs. Training outcomes are pending.
+Original Qwen carries forward 1,194 identical contracts and adds 448
+new maze questions pending measurement. All four solver suites and
+language/code/retention remain in the evaluation matrix.
+
 [EDR-0011](docs/experimental_decision_records/EDR-0011-block8-early-position-separation.md)
 completed both matched 768-update fits, 7,164 ordinary outcome passes and
 15,360 ordered-child diagnostic canvases. The independent raw audit and
@@ -18,9 +29,8 @@ under its explicitly reused contracts. Earlier separation gives zero net
 primary gain against the tied control, with persistent structured-solving
 and numerical-localization gaps. The active scale remains physical8/commit8.
 
-The separate Astra successor planner is selecting the next high-information
-experiment from the accumulated results. The four solver suites,
-language/code/retention and unchanged-Qwen comparison continue throughout.
+The separate Astra results evaluator and successor planner selected
+EDR-0012 from the accumulated evidence. Physical8/commit8 remains active.
 [Latest audited results](docs/block8_early_separation_results_2026-12-27.md).
 [Per-scale recipe ledger](docs/training_recipe_ledger.md).
 

@@ -41,13 +41,15 @@ def model_identity(spec):
     return identity
 
 
-def load_original(spec, device="cpu", dtype=torch.float32, *, frozen):
+def load_original(spec, device="cpu", dtype=torch.float32, *, frozen, load_admission=None):
     if spec.get("fixture"):
         with torch.random.fork_rng():
             torch.manual_seed(spec.get("seed", 7))
             model = Qwen3ForCausalLM(Qwen3Config(**spec["config"]))
     else:
         verify_cached_assets(spec)
+        if load_admission is not None:
+            load_admission()
         model = AutoModelForCausalLM.from_pretrained(
             cached_path(spec),
             revision=spec["revision"],
