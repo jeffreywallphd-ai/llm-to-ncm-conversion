@@ -291,12 +291,44 @@ charges. A recovery helper's initial 2-GiB virtual-address limit failed
 before advice because imported libraries occupied 3.61 GB. Its bounded
 16-GiB metadata allowance preserves the original failure and all other
 limits. The unchanged worker then passed cold admission at 56.83 GB.
-The first 1,280 new contextual targets and six alignment witnesses
-completed with the teacher and codec frozen. The second target stage
-is running under the lifetime-bound guardian.
+Both 1,280-row target stages and six alignment witnesses per stage
+completed with teacher and codec frozen. All 4,759 joined target tensors
+verified. Zero-update calibration retained the initial model fingerprint,
+and all three full-size sharded continuation proofs reproduced their
+registered subsequent updates exactly. F completed all 1,280 updates
+and its validated final export. H is training and A is queued under
+the lifetime-bound guardian. Original Qwen has 1,194 exact-contract
+outcomes reused and 448 new questions pending measurement.
 
-The complete contextual target union, zero-update calibration and
-three exact full-size continuations remain pending. Training is at
-zero updates for F, H and A. Original
-Qwen has 1,194 exact-contract outcomes reused and 448 new questions
-pending measurement.
+### Export inventory recovery on 2026-12-28
+
+After F's validated export and optimizer-state retirement, sharing stopped
+while counting two 329-shard inventories against a 512-entry allowance.
+Recovery starts at sharing after F's completed final export. A qualified
+operational wrapper changes the four inventory-counter declarations
+while retaining the mathematical executor, immutable plan and original
+failed 512-entry charge. Each sharing attempt permits 1,024 entries.
+Each arm permits 2,048 in aggregate and the global allowance is 3,072.
+The measured original charge plus three successful 658-entry inventories
+uses 2,486 entries. Actual three-role software layouts, byte comparisons,
+linking, overflow and source-tamper checks pass before recovery.
+
+The default source corrects those declarations and advances the registered
+resume identity. Its separate same-source qualification passes 1,355
+full-suite tests with 21 skips and three existing warnings, all 56 dedicated
+tensor checks and Ruff. The active mathematical source is
+`682ccbd57f38812d4c9845cf69da99324102bdf9fead7e57668bfb3f93d2a442`.
+The corrected default source is
+`a7179340e68e38b9bd6749149a0d00f3dd69305d38d5bdd1137fc627d78ce664`.
+The actual closing audit uses the prospectively bound accounting wrapper
+and the original numerical and raw-outcome checks.
+
+The first unchanged-source regression run stopped at its chosen three-GiB
+fixture-output allowance. Its observed output exceeded that cap by about
+1.3 MB. The failure, consumed work and full scratch are preserved. A bounded
+seven-GiB retry passed. The complete qualification envelope carries all
+twenty component attempts and permits 8,000 software tests, 21,600 seconds
+and sixteen GiB of cumulative logical output. Closed scratch retention is
+bounded at 800 MiB through lossless archives and restoration witnesses.
+Concurrent CPU software validation overlaps H training. Reported F/H
+elapsed times therefore include different concurrent host workloads.

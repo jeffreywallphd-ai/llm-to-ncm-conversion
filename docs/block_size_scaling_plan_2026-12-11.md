@@ -305,9 +305,10 @@ recovery/resource feasibility and complete quality evidence.
 The separate results evaluator and successor planner selected matched
 direct and shorter-goal practice with an independently trained causal
 arm. All three fixed 1,280-update continuations use P initialization.
-The original eight-token hierarchy geometry stays active. Software,
-data and inherited-target qualification pass, and the guarded run is
-generating new goal-context targets before parity and recovery proofs.
+The original eight-token hierarchy geometry stays active. Software and
+data qualification, both goal-context target stages, zero-update parity
+and three exact full-size continuation proofs pass. F completed its
+1,280-update endpoint, H is training and A is queued under the guardian.
 
 Opening branch choices, within-block eights, full routes, nearer-goal
 acquisition and nuisance edits distinguish the outcomes. All four

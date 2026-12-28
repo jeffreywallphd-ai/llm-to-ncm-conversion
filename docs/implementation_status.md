@@ -13,7 +13,7 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Shorter-goal and causal-control workflow in qualification
+## Shorter-goal and causal-control workflow running
 
 EDR-0012 selects three matched 1,280-update continuations from P.
 F practices complete routes and prefixes under the distant goal.
@@ -36,14 +36,27 @@ The legacy resume registration now reconstructs all four supported
 producer identities. The interrupted validation and probe-accounting
 failures are preserved with their charges.
 
-Final reader and inherited-target verification pass. The guarded launch
-recovered a pre-model cold-admission stop by reclaiming clean cached
-pages from closed historical exports under the same memory limits.
-The first 1,280 contextual targets and six alignment witnesses completed
-with the teacher and codec frozen. The second target stage is running.
-Training is at zero steps in all three arms. The complete new target
-union, zero-update parity and three full-size continuation proofs
-precede fitting. Original Qwen's
+Both 1,280-row contextual-target stages and their six alignment witnesses
+completed with teacher and codec frozen. All 4,759 joined tensors verified.
+Zero-update calibration and three exact full-size continuation proofs
+passed before fitting. F completed all 1,280 updates and a validated export.
+H is training and A is queued under the lifetime-bound memory guardian.
+The guarded launch also recovered a pre-model cold-admission stop through
+read-only advice on closed historical exports under the same memory limits.
+
+Export sharing originally exhausted a 512-entry allowance while inventorying
+two 329-shard exports. The qualified accounting amendment retains the failed
+512 charge, allows 1,024 entries per inventory and 3,072 in aggregate, and
+resumes sharing with zero F updates replayed. The active mathematical
+executor is `682ccbd57f38812d4c9845cf69da99324102bdf9fead7e57668bfb3f93d2a442`.
+The default source correction is separately qualified at
+`a7179340e68e38b9bd6749149a0d00f3dd69305d38d5bdd1137fc627d78ce664`
+with 1,355 full-suite passes, 21 skips, 56 dedicated tensor passes and Ruff.
+Its first regression attempt exceeded a chosen three-GiB fixture-output
+cap. The unchanged-source retry passed within a bounded seven-GiB cap,
+preserving the failed receipt and its work. CPU validation overlaps H,
+which limits interpretation of relative wall-clock training times.
+Original Qwen's
 1,194 identical contracts are reused. Its 448 new questions are pending.
 [Accepted experiment](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
 

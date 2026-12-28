@@ -18,7 +18,7 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 shorter-goal experiment in qualification
+## Block8 shorter-goal experiment running
 
 EDR-0012 tests whether shorter, verifiable goals improve distant branch
 choice and complete execution. Three fixed 1,280-update continuations
@@ -28,13 +28,20 @@ hierarchy and physical eight-token canvas are retained.
 
 The 256 training and 64 tracking families and 448-question operation
 panel are prepared. Each training arm has 10,240 matched views and
-65,468 labels. Software qualification passes with 1,354 full-suite tests,
-56 dedicated tensor checks and Ruff. Guarded contextual-target generation
-is running. Training and new quality measurements follow the complete
-target union, zero-update parity and all three recovery proofs. All four puzzle
+65,468 labels. Both contextual-target stages completed, and all 4,759
+joined tensors verified. Zero-update calibration and all three full-size
+exact recovery proofs pass. F completed 1,280 updates. H is training and
+A is queued. The export-inventory correction passes 1,355 full-suite
+tests, 56 dedicated tensor checks and Ruff. New quality measurements
+follow the three fixed endpoints. All four puzzle
 suites, language, code, retention and prior within-block panels remain
 in the measurement plan. Original Qwen carries forward 1,194 identical
 questions and adds 448 pending new measurements.
+
+The direct arm's completed export survived a subsequent inventory-counter
+stop. Qualified recovery retains that failed charge and resumes at export
+sharing with zero repeated F updates. CPU software validation overlaps H,
+so elapsed fit-time comparisons include different concurrent host loads.
 [Experimental decision](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
 
 ## Block8 early-position separation completed

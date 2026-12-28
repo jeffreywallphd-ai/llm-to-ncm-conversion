@@ -12,10 +12,12 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 [EDR-0012](docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md)
 compares direct distant-goal practice, matched shorter-goal practice and
 independent causal training. Each continuation starts from P and has a
-fixed 1,280-update endpoint. Software qualification passes with 1,354
-full-suite tests, 56 dedicated tensor checks and Ruff. The guarded run
-is preparing fresh contextual targets before zero-update calibration
-and all three full-size continuation proofs. Training outcomes are pending.
+fixed 1,280-update endpoint. Both contextual-target stages, zero-update
+calibration and all three exact full-size continuation proofs pass.
+F completed 1,280 updates. H is training and A is queued under the
+lifetime-bound resource guardian. The export-inventory correction passes
+1,355 full-suite tests, 56 dedicated tensor checks and Ruff. Quality
+measurements follow all three fixed endpoints.
 Original Qwen carries forward 1,194 identical contracts and adds 448
 new maze questions pending measurement. All four solver suites and
 language/code/retention remain in the evaluation matrix.

@@ -8,7 +8,7 @@
   "authorship_assignments": [],
   "monitoring_human_request": "User supplied the additive monitoring requirements after requesting completion/commit/local main fast-forward of the native migration",
   "monitoring_ai_assistance": "Codex canonical records, native trainer diagnostics/sample hooks, independent TensorBoard projector/server, bounded CPU/event/HTTP/browser verification, tests and documentation",
-  "corrections_human_request": "User supplied C1â€“C8 review requirements and explicitly authorized test, commit, local main fast-forward and push to origin main",
+  "corrections_human_request": "User supplied C1\u00e2\u20ac\u201cC8 review requirements and explicitly authorized test, commit, local main fast-forward and push to origin main",
   "corrections_ai_assistance": "Codex independent numerical implementation, production recovery/validation/replay corrections, bounded CPU/BF16/HTTP checks and documentation; no real-model training or human experiment execution inferred",
   "recovery_lifetime_human_request": "User supplied the focused recovery ownership fix and requested tests, commit, local main fast-forward, no push, and clear README test instructions",
   "recovery_lifetime_ai_assistance": "Codex weak-reference production-path reproduction, narrow completed-report release, BF16/FP32 exact-continuation checks and documentation",
@@ -27,7 +27,7 @@
   "stage1_console_human_request": "User supplied the narrow timer-only status correction and requested implementation, tests, commit, main fast-forward and remote main push.",
   "stage1_console_ai_assistance": "Codex removed the single shared Stage 1 timer-only emitter and its bookkeeping, preserved worker output and process controls, added bounded mocked-clock/output/control/identity regressions, checked compatibility limits, and updated the existing operator guide. Scientific settings, prior logs and the SQLite preparation fix are preserved; no research downloads, real-model training or active-run interruption.",
   "stage2_human_request": "User reported an initial qualitative Stage 1 observation, requested a longer 64-position experiment, and asked for continuous unattended codec and generator training, a Codex prompt, one launcher with post-training chat, and README instructions.",
-  "stage2_ai_assistance": "Codex recipe and shared workflow integration, pinned OASST and bounded Tülu cohort qualification, Stage 1 test group reservation, selected-export chat handoff, local software fixture verification and documentation. No independently measured real-data capacity, quality or hardware result is inferred.",
+  "stage2_ai_assistance": "Codex recipe and shared workflow integration, pinned OASST and bounded T\u00fclu cohort qualification, Stage 1 test group reservation, selected-export chat handoff, local software fixture verification and documentation. No independently measured real-data capacity, quality or hardware result is inferred.",
   "stage3_human_request": "User supplied the Stage 3 single-pass research-candidate workflow and authorized implementation, bounded software tests, commit, main fast-forward and remote main push. Existing Stage 2 work must remain isolated.",
   "stage3_ai_assistance": "Codex independent recipe/launcher, approved-source candidate qualification, durable sequence distillation, exact analytic scheduling and recovery, lighter selected snapshots and retention, resource/write accounting, serial original-Qwen final reference, selected-export chat integration, fixture tests and operator documentation. No production data/model acquisition, full-8B training, convergence, hardware feasibility or speedup evidence is inferred.",
   "stage3_source_storage_human_request": "User supplied the real Stage 3 source-index byte-cap failure and requested diagnosis, fix, tests, commit, main fast-forward and remote main push.",
@@ -89,7 +89,7 @@
       "hierarchy_updates": 32,
       "matched_terminal_anchors_each": 2000
     },
-    "observed_outcome": "On the reused64-case panel long-run outputs changed30→35offline/42onpolicy andEOS25→26offline/12onpolicy; math0/15andsyntax0/8throughout. No generalqualitygainorarchitectureverdict."
+    "observed_outcome": "On the reused64-case panel long-run outputs changed30\u219235offline/42onpolicy andEOS25\u219226offline/12onpolicy; math0/15andsyntax0/8throughout. No generalqualitygainorarchitectureverdict."
   },
   "block8_expanded_eval_human_request": "User authorized parallel evaluation preparation during the500-step pilots, then explicitly authorized launching and monitoring the768-conversation three-export evaluation and reporting recommendations; no further training authorized.",
   "block8_expanded_eval_ai_assistance": "Codex and two delegated agents prepared a frozen balanced development panel, audited split/provenance and input hashes, specified paired uncertainty/power and blinded-review plans, implemented a separate prompt-only evaluator with per-case recovery and finite budgets, reviewed partial startup cleanup and scoring scopes, and passed660 offline CPU tests plus Ruff. Real model scoring and interpretation are recorded separately; independent semantic/functional gold and human review remain absent.",
@@ -781,7 +781,7 @@
   },
   "coverage_seed_replication_selected": {
     "protocol": "docs/block8_seed_replication.md",
-    "status": "completed/audited:four new1000-update arms,20 jobs, zero failed model attempts; controller/monitor exit0. Frozen paired effects5.46875/7.8125/5.859375pp, mean6.38020833pp, range5.46875–7.8125, all retention guards true, registered gate true. No pooled independent cases, seed CI, winner or broad quality/speed/novelty claim. Next768-conversation/512-group/four-mode diagnostic selected; implementation/test/launch pending.",
+    "status": "completed/audited:four new1000-update arms,20 jobs, zero failed model attempts; controller/monitor exit0. Frozen paired effects5.46875/7.8125/5.859375pp, mean6.38020833pp, range5.46875\u20137.8125, all retention guards true, registered gate true. No pooled independent cases, seed CI, winner or broad quality/speed/novelty claim. Next768-conversation/512-group/four-mode diagnostic selected; implementation/test/launch pending.",
     "seeds": [
       [
         20261207,
@@ -1614,7 +1614,7 @@
   "latent_weight_oracle_analysis_ai_assistance": "Codex prepared a bounded independent metadata analyzer and validated the complete tiny fixture plus seven inconsistent-field/fixture-scope rejections. It checks owned endpoint/oracle records, all-block label/slot/EOS alignment and matched native8 first divergences without executing models/candidate code. Identified the frozen partial-tail lm_head projection geometry difference and documented why exact all-gold-block/free-token discrepancies require execution checks before exposure claims. No frozen evaluator/source/outcome changed, no real-pilot analysis or quality claim.",
   "latent_weight_actual_full_state_gate_ai_assistance": "Codex monitored the same original second restore attempt through exact8.25B model/full FP32 moments/private/global RNG/schedule equality and a finite full continued update; performed the independent bounded metadata/source/ownership/descriptor/retirement closure first pass; preserved the earlier admission failure and diagnostic outcomes, and documented tested scope and uncontrolled quiet interval. Successful gate payload was verified and retired by its sealed worker; original common a7cb quality initialization is unchanged. No extra attempt, model restart, root change, actual CUDA peak, uninterrupted trajectory, quality or speed claim. The standing controller proceeds to initial development evaluation.",
   "latent_weight_baseline_reproducibility_ai_assistance": "Codex independently bound the same parameter export/corpus/BF16 uncached native8 policies and owned closed initial/prior publications, checking all384 reused token sequences and stored scores exactly. Dev231/256 and retention94/128 reproduce without new model calls or code execution;21.22MB metadata and29446 token positions checked. This is execution reproduction, not a fresh quality gain. Original fa controller starts the current0.1 arm automatically; fixed endpoints/fresh holdouts remain unchanged.",
-  "latent_weight_observability_validation_interruption_ai_assistance": "Codex preserved the optional df candidate full CPU validation time-cap termination (actual session29815 terminal2, child−15,547 passing progress markers/3 skip markers) and all enclosing consumption. No full pass/source deployment claimed. Deferred a prospectively budgeted rerun until GPU idle; actual fa training remains unchanged and relies on its completed978-test prelaunch validation.",
+  "latent_weight_observability_validation_interruption_ai_assistance": "Codex preserved the optional df candidate full CPU validation time-cap termination (actual session29815 terminal2, child\u221215,547 passing progress markers/3 skip markers) and all enclosing consumption. No full pass/source deployment claimed. Deferred a prospectively budgeted rerun until GPU idle; actual fa training remains unchanged and relies on its completed978-test prelaunch validation.",
   "latent_weight_current250_interim_ai_assistance": "Codex monitored unchanged full8B current0.1 training through250 and a committed step200 full recovery; independently verified paired development/retention manifests and all768 stored cases in a bounded metadata-only sidecar (14.05MB/29452 positions), with a complete synthetic-panel fixture plus ten inconsistent-field rejections and focused Ruff. Recorded long231-to225/256 sorting8-to2/32 regression, unchanged strict code127/128, short94-to95/128 and genuine EOS384/384. Preserved the fixed1000 endpoints and unstarted low0.01 comparison; no fresh/causal/seed result, model source change, generated-code execution or mechanism/quality-improvement claim.",
   "structured_evaluation_research_ai_assistance": "At explicit user request, Codex delegated primary-source research to one agent, reviewed its Markdown report and independently checked original NCM Sudoku and Coconut graph-search papers. Ranked Sudoku/ProsQA, mazes or coloring, ConceptARC and later planning; documented preservation panels, complete-solution metrics, group/leakage safeguards, actual token geometry, matched AR and hierarchy-attribution controls, compute budgets, licensing uncertainties and power limitations. Research only: no new dataset, model/solver run, active-study change or demonstrated hierarchy advantage.",
   "latent_weight_current500_interim_ai_assistance": "Codex monitored the unchanged current0.1 arm through500 and independently recounted all768 initial/current reused evaluation cases (14.05MB/29438 token positions). Recorded long231-to224/256, sort8-to4/32, strict code127-to124/128 with two syntax errors/one failed test, unchanged short94/128 and EOS384/384. Preserved an observer assertion caused by checking for checkpoint500 before the frozen evaluate-then-save order; no model restart, failed native outcome edit or retry reset. Low0.01/fresh/causal results remain unmeasured, fixed1000 endpoints unchanged.",
@@ -1629,7 +1629,7 @@
   "position_weight_workflow_ai_assistance": "Codex implements/promotes14 scoped files for a separate matched native8 position-loss workflow with owned preparation, full-backbone training, objective-bound fresh-process checkpoints, native/causal/oracle comparisons and mandatory four-suite follow-up. Preserves byte-identical historical training.py, explicitly registers15 separate modules/exact successor and adds rejection tests.70 compatibility/parity tests and34 integration tests pass; exact-source tiny adapter/Ruff gates pass, full1054 tests remain running. Actual source-matching language tokenization/reference QA closes768 cases/2560 isolated tests with zero model updates. Retains all validation failures and fixes the child-interpreter isolation test; verifies whole-workflow controller locking with actual processes.",
   "block8_memory_guard_20261215_ai_assistance": "Codex diagnoses a verified host OOM kill, preserves all three interrupted attempts and505 case files, implements a separate stdlib host-memory guardian with owned-cgroup PID-handle termination and worker lifetime binding, and registers the operational source update.129 focused software tests, Ruff and actual sleeping-service isolation/dependency checks pass. Bounded GB10 synthetic allocator controls produce identical Math SDPA outputs; a separate actual8B two-case diagnostic reproduces cached tokens and completes the previously interrupted840-token case at21.125GB peak reserved CUDA memory and98.511GB minimum host availability. Launches guarded recovery using the unchanged169-file scientific executor, explicit56GiB CUDA/40GiB cgroup ceilings, no worker swap, a12GiB host reserve and original finite work/retry/inactivity budgets. Does not claim new task quality, architecture causality, full current-package QA or independent human review.",
   "scaling512_user_directed_planning_20261215": "User explicitly extends measured width scaling through512 when feasible and requests considered next-experiment selection from completed and prior studies. Codex records decision checkpoints, required within-block/language/code/retention/four-suite measurements, fresh16 plus fresh8 control, evidence/resource gates and permission for validated smaller memory reserves. No new model, width or study is launched from this planning update; active frozen inputs stay unchanged. User additionally directs the greatest credible leap in learning/capability, consideration of broad high-upside alternatives, explicit justification for narrow tests and strategic reassessment when marginal tuning stops teaching useful things. These selection criteria are recorded without altering active results or claiming larger-width feasibility.",
-  "edr_training_recipe_ledger_20261215": "User names scientific choices Experimental Decision Records and requests per-scale training notes that become an efficiently reproducible final recipe. Codex creates an EDR index/template and evidence-linked8–512 recipe ledger, distinguishes tested warm settings/historical stages from unvalidated fresh/larger recipes, records coverage, curriculum/objective/oracle lessons, recovery, caching and phase-specific memory requirements, and adds navigation/operating instructions. Metadata/config/link checks pass with no model construction or CUDA initialization; failed inherited-default validator and accounting addenda are preserved with all prior allocations carried. No final successful recipe or larger-width result is claimed.",
+  "edr_training_recipe_ledger_20261215": "User names scientific choices Experimental Decision Records and requests per-scale training notes that become an efficiently reproducible final recipe. Codex creates an EDR index/template and evidence-linked8\u2013512 recipe ledger, distinguishes tested warm settings/historical stages from unvalidated fresh/larger recipes, records coverage, curriculum/objective/oracle lessons, recovery, caching and phase-specific memory requirements, and adds navigation/operating instructions. Metadata/config/link checks pass with no model construction or CUDA initialization; failed inherited-default validator and accounting addenda are preserved with all prior allocations carried. No final successful recipe or larger-width result is claimed.",
   "block8_learned_relations_20261226": {
     "human_request": "User authorized continuing experiments, independent Astra 6.3 xhigh results review and successor planning, guarded execution, reproducible recipe records and screened repository publication.",
     "ai_assistance": "Codex implemented and tested the public-graph parser, 64-round learned operation, final-refinement soft read, external operation criterion, three-group optimization, sharded continuation, matched evaluations and stored internal diagnostics. Codex repaired graph tensor capture and remaining-stage dispatch, performed raw audit and verified lossless storage maintenance.",
@@ -1925,7 +1925,7 @@
   },
   "block8_short_goal_20261227": {
     "experimental_decision_record": "docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md",
-    "status": "software_qualified_guarded_contextual_targets_running",
+    "status": "full_size_qualified_direct_complete_short_goal_training",
     "source_sha256": "682ccbd57f38812d4c9845cf69da99324102bdf9fead7e57668bfb3f93d2a442",
     "implemented": [
       "Matched distant and ordinary nearer-goal views with whole-family split exclusions",
@@ -1949,7 +1949,10 @@
       "joined_contextual_rows": 4759,
       "verified_inherited_targets": 2199,
       "first_new_target_stage_completed": 1280,
-      "first_stage_alignment_witnesses": 6
+      "first_stage_alignment_witnesses": 6,
+      "second_new_target_stage_completed": 1280,
+      "second_stage_alignment_witnesses": 6,
+      "actual_verified_joined_target_tensors": 4759
     },
     "training_plan": {
       "fixed_updates_per_arm": 1280,
@@ -1964,11 +1967,31 @@
       "commit_tokens": 8
     },
     "quality_results": "pending",
-    "full_size_parity_and_continuation": "pending",
+    "full_size_parity_and_continuation": "zero_update_parity_and_all_three_exact_continuations_passed",
     "original_qwen": {
       "identical_questions_reused": 1194,
       "new_questions_pending": 448
     },
-    "scope": "Single-seed warm continuation and repeated tracking. New capability, component attribution and scale-transition conclusions require the registered measurements and subsequent independent confirmation."
+    "scope": "Single-seed warm continuation and repeated tracking. New capability, component attribution and scale-transition conclusions require the registered measurements and subsequent independent confirmation.",
+    "default_correction_source_sha256": "a7179340e68e38b9bd6749149a0d00f3dd69305d38d5bdd1137fc627d78ce664",
+    "default_correction_software_validation": {
+      "full_pytest_passed": 1355,
+      "full_pytest_skipped": 21,
+      "dedicated_tensor_checks_passed": 56,
+      "ruff": "passed"
+    },
+    "training_progress": {
+      "direct_completed_steps": 1280,
+      "short_goal": "running",
+      "causal": "queued"
+    },
+    "operational_recovery": {
+      "export_shards_per_attempt": 1024,
+      "export_shards_aggregate": 3072,
+      "preserved_failed_inventory_charge": 512,
+      "repeated_direct_optimizer_updates": 0,
+      "default_correction_regression": "passed_after_preserved_output_cap_stop",
+      "fit_elapsed_time_context": "CPU software qualification overlaps short_goal"
+    }
   }
 }

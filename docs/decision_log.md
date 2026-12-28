@@ -27,12 +27,21 @@ resolved two rejected lint aliases. All charges and original records
 remain retained within the enclosing software work envelope.
 
 Final software passes with 1,354 full-suite tests, 56 dedicated tensor
-checks and Ruff. Final reader, lease and inherited-target qualification
-also pass. The guarded run generated the first 1,280 contextual targets
-with six alignment witnesses. A pre-model cold-admission stop recovered
-through measured read-only advice on closed historical exports under
-the original memory limits. The complete new target union, GPU parity
-and all three full-size recovery proofs precede training.
+checks and Ruff. Both contextual-target stages and their alignment
+witnesses completed. All 4,759 tensors, zero-update calibration and
+three exact full-size continuation proofs pass. F completed 1,280
+updates, H is training and A is queued. A pre-model cold-admission stop
+recovered through measured read-only advice on closed historical exports
+under the original memory limits.
+
+After F's valid export, the inventory allowance stopped while counting
+both 329-shard exports against 512 entries. Qualified recovery preserves
+the failed charge and resumes sharing without repeating F training.
+The default allowance correction separately passes 1,355 full-suite
+tests, 56 dedicated tensor checks and Ruff. An unchanged-source software
+retry preserves the failed three-GiB scratch reservation and succeeds
+within a seven-GiB cap. H overlaps CPU validation, so wall-time comparisons
+must account for the differing host workload.
 Original Qwen has 1,194 reused outcomes
 and 448 new questions pending. The active scale stays at eight.
 [EDR-0012](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).

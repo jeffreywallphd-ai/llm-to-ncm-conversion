@@ -119,6 +119,17 @@ def test_closed_cache_allows_only_five_bound_old_and_three_retired_new_exports(m
         closed_cache_exports(run, plan, None)
 
 
+def test_sharing_counter_covers_both_exports_and_a_preserved_failed_prefix():
+    counters = limits()["extra"]
+    entries_per_share = 2 * 329
+    assert counters["export_shards"]["per_attempt"] == 1024
+    assert counters["export_shards"]["aggregate"] == 3072
+    assert 3 * entries_per_share + 512 <= counters["export_shards"]["aggregate"]
+    for arm in ARMS:
+        assert entries_per_share <= counters[arm + "_export_shards"]["per_attempt"]
+        assert entries_per_share + 512 <= counters[arm + "_export_shards"]["aggregate"]
+
+
 def test_normal_runtime_leases_and_one_interrupted_case_have_the_registered_complete_matrix(monkeypatch):
     from collections import Counter
     from ncm_lab.block8 import short_goal_qualification
