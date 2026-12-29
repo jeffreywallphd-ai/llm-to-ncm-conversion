@@ -315,3 +315,20 @@ acquisition and nuisance edits distinguish the outcomes. All four
 solver suites, language/code/retention and original Qwen comparisons
 remain required. New quality and transition evidence are pending.
 [Experimental decision](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+
+## 2026-12-29 — EDR-0012 retains Block8 investigation
+
+All three 1,280-update continuations and the full independent raw and
+Astra review closed. H has 0/64 distant J2 families against F's four.
+Nearby prefix gains have zero same-horizon distant transfer among
+H's 27 successful near families. Native independent-symbol sequence
+scores remain 14/32 and 12/32, with persistent repeated-cell and late
+errors. Independent causal A reaches 32/32.
+
+F/H ordinary Sudoku, maze and ConceptARC solves remain zero, with
+4/8 graph roots. The recipe, within-block improvement and solver
+protection criteria fail. The separate Astra 6.3 xhigh planner selected a spatial state-use
+assay addressing goal-directed operations and native emission. Physical8/commit8 stays active. Fresh8
+and fresh16 remain conditional on their declared quality, geometry,
+recovery and resource measurements.
+[Audited results](block8_short_goal_results_2026-12-29.md).

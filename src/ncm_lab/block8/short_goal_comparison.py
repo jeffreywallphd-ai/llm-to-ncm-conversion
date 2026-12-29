@@ -14,8 +14,8 @@ from .short_goal_statistics import operation_summary
 from .structured_eval.runtime import Phase, canonical, reference
 
 
-CAPS = dict(read_bytes=16 * 1024**3, write_bytes=384 * 1024**2,
-            retained_bytes=128 * 1024**2, files=262144, solver_nodes=80000000,
+CAPS = dict(read_bytes=16 * 1024**3, write_bytes=2 * 1024**3,
+            retained_bytes=1024**3, files=262144, solver_nodes=80000000,
             bootstrap_draws=400000000, scalar_reductions=2000000000)
 ENDPOINTS = dict(direct="F", short_goal="H", causal="A", spatial_input="P",
                  local="D", prefix="S", tied="T", early="E", original="Qwen")

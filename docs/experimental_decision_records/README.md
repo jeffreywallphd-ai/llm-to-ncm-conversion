@@ -54,14 +54,15 @@ EDR is accepted while the current mandatory structured comparison is incomplete.
 The [scaling plan](../block_size_scaling_plan_2026-12-11.md) governs the measured
 8→16→32→64→128→256→512 sequence.
 
-## Latest accepted experiment
+## Latest completed experiment
 
 [EDR-0012 — Shorter-goal practice and causal training](EDR-0012-block8-short-goal-curriculum.md)
-is accepted and undergoing qualification. Three fixed 1,280-update
-continuations compare direct practice, shorter-goal practice and
-independent causal training from P. All four structured suites,
-language/retention and within-block panels are measured. Original
-Qwen reuses 1,194 identical questions and adds 448 pending questions.
+completed all three fixed 1,280-update fits, 16,570 fresh evaluations,
+independent raw audit and separate Astra 6.3 xhigh review. The recipe
+and within-block improvement criteria fail. All four structured suites,
+language/retention and original Qwen results are recorded. The separate
+Astra 6.3 xhigh planner selected a spatial state-use assay for
+implementation from these outcomes and the prior history. [Measured results](../block8_short_goal_results_2026-12-29.md).
 
 [EDR-0011 — Earlier separation of the final Block8 pair](EDR-0011-block8-early-position-separation.md)
 completed its two-arm test, independent raw audit and separate Astra results review. The component criteria fail and physical8 remains active.

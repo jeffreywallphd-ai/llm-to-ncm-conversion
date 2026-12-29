@@ -130,6 +130,47 @@ def test_sharing_counter_covers_both_exports_and_a_preserved_failed_prefix():
         assert entries_per_share + 512 <= counters[arm + "_export_shards"]["aggregate"]
 
 
+def test_complete_comparison_has_finite_report_bytes_and_carries_failed_usage(tmp_path, monkeypatch):
+    from ncm_lab.block8 import short_goal_comparison
+    from ncm_lab.block8.structured_eval.runtime import canonical, read, reference
+
+    caps = short_goal_comparison.CAPS
+    assert caps["retained_bytes"] == 1024**3
+    assert caps["write_bytes"] == 2 * 1024**3
+    assert caps["read_bytes"] == 16 * 1024**3
+    assert caps["bootstrap_draws"] == 400000000
+    # The original run stopped after retaining 133,130,132 bytes. A complete
+    # multi-profile comparison and its preserved failure need explicit room.
+    assert 2 * 133130132 < caps["retained_bytes"]
+    run = SimpleNamespace(root=tmp_path, path=tmp_path, plan_ref={"manifest": "plan"})
+    seen = []
+
+    def compare(owner, plan, meter):
+        assert owner is run
+        seen.append(meter.budget.record["prior_used"])
+        meter.budget.charge(retained_bytes=133130132)
+        if len(seen) == 1:
+            raise RuntimeError("interrupted report")
+        return dict(report={"manifest": "report"})
+
+    monkeypatch.setattr(short_goal_comparison, "comparison", compare)
+    with pytest.raises(RuntimeError, match="interrupted report"):
+        short_goal_comparison.compare(run, {})
+    failed = reference(tmp_path / "ledgers/comparison/attempt-01.json")
+    result = short_goal_comparison.compare(run, {})
+    completed = read(tmp_path / "ledgers/comparison/attempt-02.json")
+    policy = read(tmp_path / "ledgers/comparison/policy.json")
+    assert result == dict(report={"manifest": "report"})
+    assert completed["prior_attempts"] == 1 and completed["status"] == "completed"
+    assert completed["prior_used"] == read(failed["manifest"])["used"] == seen[1]
+    assert policy["limits"]["aggregate"] == {key: 2 * value for key, value in caps.items()}
+    assert policy["limits"]["attempts"] == 2
+    assert policy["identity"] == canonical(run.plan_ref)
+    assert policy["limits"]["wall_seconds"] == 3600
+    assert policy["limits"]["stall_seconds"] == 14400
+    assert not (tmp_path / "ledgers/comparison/attempt-03.json").exists()
+
+
 def test_normal_runtime_leases_and_one_interrupted_case_have_the_registered_complete_matrix(monkeypatch):
     from collections import Counter
     from ncm_lab.block8 import short_goal_qualification

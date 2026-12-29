@@ -1,5 +1,31 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-29 — EDR-0012 closes with two unresolved bottlenecks
+
+All three 1,280-update fits, the full fresh matrix and independent raw
+audit completed. A separate Astra 6.3 xhigh review is sealed. H gets
+0/64 distant J2 pairs against F's four. H improves near raw prefixes
+to 27/64 against seven, with zero same-horizon distant transfer among
+those successes. The shortest near cases all begin toward the goal.
+Conflicting-cue branch choice and native repeated-cell/late-slot
+coordination remain separate priorities.
+
+F/H native sequence totals are 81/128 and 76/128, with independent
+families 14/32 and 12/32. Independent causal A reaches 127/128 and
+32/32. The four ordinary puzzle suites remain low. Language and code
+retention pass. The recipe, complete within-block improvement and
+solver-protection requirements fail. Physical8/commit8 remains active.
+
+The full audit preserves output-budget, retirement-receipt and JSON
+representation failures and their charges. The disputed tuple-valued
+report serializes to exactly the saved JSON bytes. Every numerical and
+raw-outcome audit check remains active. Original Qwen's 1,194 older
+contracts are reused and 448 new measurements have zero genuine EOS
+at their cap. The separate successor planner selected a matched spatial state-use
+assay for implementation. The dated preparation and recovery entries
+below preserve their earlier status observations.
+[Audited results](block8_short_goal_results_2026-12-29.md).
+
 ## 2026-12-27 — EDR-0012 selects matched shorter-goal and causal practice
 
 The separate Astra 6.3 xhigh results evaluator and successor planner

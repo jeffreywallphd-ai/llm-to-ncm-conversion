@@ -18,31 +18,37 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 shorter-goal experiment running
+## Block8 shorter-goal experiment audited
 
-EDR-0012 tests whether shorter, verifiable goals improve distant branch
-choice and complete execution. Three fixed 1,280-update continuations
-compare direct practice F, shorter-goal practice H and independent
-causal training A on H's matched views. All start from P. The original
-hierarchy and physical eight-token canvas are retained.
+EDR-0012 completed all three fixed 1,280-update fits, 16,570 fresh
+passes and the full independent raw audit. A separate Astra 6.3 xhigh
+results review is sealed. The separate planner selected a spatial state-use assay for implementation.
+Original Qwen reuses 1,194 exact older contracts and completed 448 new
+questions, all reaching their 32-token cap with zero genuine EOS.
 
-The 256 training and 64 tracking families and 448-question operation
-panel are prepared. Each training arm has 10,240 matched views and
-65,468 labels. Both contextual-target stages completed, and all 4,759
-joined tensors verified. Zero-update calibration and all three full-size
-exact recovery proofs pass. F completed 1,280 updates. H is training and
-A is queued. The export-inventory correction passes 1,355 full-suite
-tests, 56 dedicated tensor checks and Ruff. New quality measurements
-follow the three fixed endpoints. All four puzzle
-suites, language, code, retention and prior within-block panels remain
-in the measurement plan. Original Qwen carries forward 1,194 identical
-questions and adds 448 pending new measurements.
+| Profile | Distant J2 /64 | Distant J8 /64 | Independent sequence /32 | Pooled sequence /128 |
+| --- | ---: | ---: | ---: | ---: |
+| F direct native | 4 | 0 | 14 | 81 |
+| H shorter-goal native | 0 | 0 | 12 | 76 |
+| A independent causal | 4 | 1 | 32 | 127 |
+| Original Qwen causal | 0 | 0 | 11 | 76 |
 
-The direct arm's completed export survived a subsequent inventory-counter
-stop. Qualified recovery retains that failed charge and resumes at export
-sharing with zero repeated F updates. CPU software validation overlaps H,
-so elapsed fit-time comparisons include different concurrent host loads.
-[Experimental decision](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+One action ID is one cell move. J2 is two moves in both siblings and
+J8 is eight. H improves nearby raw prefixes from F's 7/64 to 27/64,
+with zero same-horizon distant transfer among those 27 successes.
+Near-two and near-four openings all point toward the goal. H loses
+13/70 correct individual first actions at the repeated second cell.
+Its causal mode loses zero of 68. The planning recipe and within-block
+improvement criteria fail. Both native fits retain language/code guards
+and score 0/8 Sudoku, 4/8 graph, 0/8 maze and 0/4 ConceptARC.
+
+The audit preserves the output-budget stop, receipt-name correction,
+exact JSON tuple/array reconciliation and every failed charge. The saved
+and independently recounted disputed artifact has identical bytes.
+The raw audit adds zero scientific model calls. The default reporting-byte
+fix passes 1,356 full-suite tests, 21 skips, 56 dedicated tensor checks and Ruff. The next decision must address
+conflicting-cue operation acquisition and native output coordination.
+[Audited results](block8_short_goal_results_2026-12-29.md).
 
 ## Block8 early-position separation completed
 

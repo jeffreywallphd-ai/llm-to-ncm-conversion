@@ -1,6 +1,6 @@
 # LLM–NCM hybrid training-recipe ledger
 
-Working notes, updated 2026-12-27. This ledger turns experimental learning into a
+Working notes, updated 2026-12-29. This ledger turns experimental learning into a
 versioned, reproducible training recipe for each physical block size. Link each
 change to its [Experimental Decision Record (EDR)](experimental_decision_records/README.md)
 and immutable measured evidence. Keep validated components, provisional choices,
@@ -15,23 +15,41 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
-## Shorter-goal practice registered at Block8
+## Shorter-goal practice assessed at Block8
 
-The separate Astra 6.3 xhigh successor planner selected EDR-0012 after
-reviewing the closed earlier-position experiment. Its next recipe test
-compares matched direct and shorter-goal practice, with independently
-optimized causal practice on the latter's exact views. All three begin
-from P with fresh optimizer state. F and H use the original 251 selected
-tensors. A uses the 72 Q/V tensors with its hierarchy frozen.
+EDR-0012 completed matched direct F, shorter-goal H and independent
+causal A continuations from warm P. Each has 1,280 optimizer updates,
+10,240 views, 65,468 supported labels and 2,752 genuine EOS targets.
+F/H use the original 251 selected tensors and A uses 72 Q/V tensors
+with its hierarchy frozen. The full audit and separate Astra 6.3 xhigh
+review passed. Original Qwen carries 1,194 identical older questions
+and 448 newly measured questions.
 
-Keep 768 ordered rehearsal updates and interleave 512 new updates.
-Each arm receives 10,240 views, 65,468 labels and 2,752 genuine EOS
-labels. Extra prefixes retain the full parent answer and score action
-positions before EOS. New contextual teacher/codec targets are built
-for each actual goal. Training, complete solving, generalization,
-retention and resource outcomes remain pending. The original Qwen
-control reuses 1,194 identical questions and adds 448 new questions.
-[Accepted recipe test](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+H's 27/64 paired nearby prefixes exceed F's seven, concentrated at
+two and four cell moves. The same-horizon distant transfer is zero
+among those 27 H successes. H also has zero distant J2 pairs against
+F's four. Shorter prefix views have no terminal target at their
+boundary. H continues past all 128 nearby horizons. Future recipe
+contracts must specify action acquisition, genuine terminal support,
+complete solving and conflicting-cue transfer separately.
+
+F improves independent sequence tracking to 14/32 and pooled to 81/128.
+H gets 12 and 76. Independent causal A gets 32 and 127. Both native
+fits retain repeated-cell and late-slot errors, including under true
+prior blocks. Both score zero Sudoku, maze and ConceptARC roots on
+the ordinary development panels, with 4/8 graph roots. Language/code
+retention passes. Every required puzzle suite stays in the next
+measurement matrix.
+
+The current dose fails recipe promotion. The next decision must test
+whether verifiable goal-directed operations can be learned under
+misleading local cues, while measuring native output coordination.
+The separate planner selected a spatial state-use assay with matched
+endpoint interpolation and predicted timing. Its engineered state and
+new bridge require independent implementation, acquisition and resource
+qualification before fitting. Fresh8, fresh16 and subsequent
+widths remain governed by their recorded quality and resource gates.
+[Audited recipe evidence](block8_short_goal_results_2026-12-29.md).
 
 ## Earlier-position recipe comparison assessed at Block8
 

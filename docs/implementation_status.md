@@ -13,52 +13,50 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Shorter-goal and causal-control workflow running
+## Shorter-goal and causal-control workflow audited
 
-EDR-0012 selects three matched 1,280-update continuations from P.
-F practices complete routes and prefixes under the distant goal.
-H practices matching prefixes under nearer goals. A trains causally
-on H's exact prompts and labels with its inherited hierarchy frozen.
-All use the original Block8 geometry. Native inference retains all
-32 refinements and one original-backbone traversal per canvas.
+EDR-0012 completed F, H and A at their fixed 1,280 optimizer updates.
+Both contextual-target stages, all 4,759 joined target checks,
+zero-update calibration and all three exact full-size sharded
+continuation proofs passed. The complete 16,570-pass fresh matrix and
+48,334-pass assembly closed. The independent raw audit passed, followed
+by a separate Astra 6.3 xhigh results review. The separate successor planner selected a spatial state-use assay for implementation.
 
-Preparation produced 256 training families, 64 tracking families,
-448 evaluation questions and a checked 4,759-row joined corpus.
-The matched streams have 10,240 views, 65,468 labels and 2,752 genuine
-terminal labels. The 55 focused checks pass, and repository-wide Ruff
-passes. Final full pytest completed with 1,354 passes and 21 skips.
-All 56 dedicated tensor checks pass.
-The separate CPU qualification reconstructed all 320 public maze
-families, reproduced the complete lease census and verified all 2,199
-inherited frozen target tensors. Owned sacrificial services passed
-memory-floor termination and guardian-loss shutdown checks.
-The legacy resume registration now reconstructs all four supported
-producer identities. The interrupted validation and probe-accounting
-failures are preserved with their charges.
+Native inference retains physical and committed width eight, all 32
+hierarchy updates and one original-backbone traversal per canvas.
+F/H optimize 814,839,840 parameters across 251 selected tensors. A
+optimizes 754,974,720 Q/V parameters across 72 tensors with its inherited
+hierarchy frozen. All start from the same warm P checkpoint. The
+scientific executor remains
+`682ccbd57f38812d4c9845cf69da99324102bdf9fead7e57668bfb3f93d2a442`.
 
-Both 1,280-row contextual-target stages and their six alignment witnesses
-completed with teacher and codec frozen. All 4,759 joined tensors verified.
-Zero-update calibration and three exact full-size continuation proofs
-passed before fitting. F completed all 1,280 updates and a validated export.
-H is training and A is queued under the lifetime-bound memory guardian.
-The guarded launch also recovered a pre-model cold-admission stop through
-read-only advice on closed historical exports under the same memory limits.
+H gets 0/64 distant J2 pairs against F's four. Nearby raw prefixes
+improve, with weak longer-horizon acquisition and zero same-horizon
+transfer among H's 27 near successes. Native independent-symbol scores
+are F 14/32 and H 12/32, against A causal 32/32 and original Qwen 11/32.
+The recipe, solver-protection and within-block improvement criteria fail.
+Original Qwen carries 1,194 identical older contracts and all 448 new
+measurements. New Qwen scores have zero genuine EOS at the 32-token cap.
+[Measured results](block8_short_goal_results_2026-12-29.md).
 
-Export sharing originally exhausted a 512-entry allowance while inventorying
-two 329-shard exports. The qualified accounting amendment retains the failed
-512 charge, allows 1,024 entries per inventory and 3,072 in aggregate, and
-resumes sharing with zero F updates replayed. The active mathematical
-executor is `682ccbd57f38812d4c9845cf69da99324102bdf9fead7e57668bfb3f93d2a442`.
-The default source correction is separately qualified at
-`a7179340e68e38b9bd6749149a0d00f3dd69305d38d5bdd1137fc627d78ce664`
-with 1,355 full-suite passes, 21 skips, 56 dedicated tensor passes and Ruff.
-Its first regression attempt exceeded a chosen three-GiB fixture-output
-cap. The unchanged-source retry passed within a bounded seven-GiB cap,
-preserving the failed receipt and its work. CPU validation overlaps H,
-which limits interpretation of relative wall-clock training times.
-Original Qwen's
-1,194 identical contracts are reused. Its 448 new questions are pending.
-[Accepted experiment](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+The completed workflow preserves cold-admission and shard-inventory
+failures. The qualified inventory fix was published with 1,355 full-suite
+passes, 21 skips, 56 dedicated tensor passes and Ruff. Report assembly
+subsequently exceeded its original 128-MiB output cap. The qualified
+CPU retry retained its full charge and completed within one GiB.
+Closing audit qualification corrects the producer's receipt name and
+compares exact JSON wire values for tuple-valued counts. Six actual
+retirement proofs, 18 retirement negatives and changed-count/nonfinite
+rejection tests pass. Every original raw and numerical audit check is
+retained. The final audit digest is
+`d3652b1d0674da3eea8640a42f560658ca873a866e3e15618acde6b67325de5f`.
+
+Future-default reporting-byte changes pass 1,356 full-suite tests,
+21 skips, 56 dedicated tensor checks and Ruff at source
+`746d9ce0071140c51bbc33ee591c18846ee23cd42d9a6cc1e02fee8e042fa319`.
+Shared receipt-name and JSON-wire audit corrections are queued for the
+successor's source qualification. CPU qualification overlapped portions
+of fitting, which limits relative wall-clock training comparisons.
 
 ## Early-position separation workflow audited
 

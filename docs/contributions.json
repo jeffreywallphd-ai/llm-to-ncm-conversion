@@ -1925,7 +1925,7 @@
   },
   "block8_short_goal_20261227": {
     "experimental_decision_record": "docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md",
-    "status": "full_size_qualified_direct_complete_short_goal_training",
+    "status": "completed_audited_and_independently_reviewed",
     "source_sha256": "682ccbd57f38812d4c9845cf69da99324102bdf9fead7e57668bfb3f93d2a442",
     "implemented": [
       "Matched distant and ordinary nearer-goal views with whole-family split exclusions",
@@ -1966,11 +1966,14 @@
       "physical_canvas": 8,
       "commit_tokens": 8
     },
-    "quality_results": "pending",
+    "quality_results": "completed",
     "full_size_parity_and_continuation": "zero_update_parity_and_all_three_exact_continuations_passed",
     "original_qwen": {
       "identical_questions_reused": 1194,
-      "new_questions_pending": 448
+      "new_questions_pending": 0,
+      "new_questions_measured_and_audited": 448,
+      "new_genuine_eos": 0,
+      "new_cap_hits": 448
     },
     "scope": "Single-seed warm continuation and repeated tracking. New capability, component attribution and scale-transition conclusions require the registered measurements and subsequent independent confirmation.",
     "default_correction_source_sha256": "a7179340e68e38b9bd6749149a0d00f3dd69305d38d5bdd1137fc627d78ce664",
@@ -1982,8 +1985,10 @@
     },
     "training_progress": {
       "direct_completed_steps": 1280,
-      "short_goal": "running",
-      "causal": "queued"
+      "short_goal": "completed",
+      "causal": "completed",
+      "short_goal_completed_steps": 1280,
+      "causal_completed_steps": 1280
     },
     "operational_recovery": {
       "export_shards_per_attempt": 1024,
@@ -1991,7 +1996,43 @@
       "preserved_failed_inventory_charge": 512,
       "repeated_direct_optimizer_updates": 0,
       "default_correction_regression": "passed_after_preserved_output_cap_stop",
-      "fit_elapsed_time_context": "CPU software qualification overlaps short_goal"
-    }
+      "fit_elapsed_time_context": "CPU software qualification overlaps short_goal",
+      "reporting_retained_bytes": 214386773,
+      "reporting_retained_cap_bytes": 1073741824,
+      "actual_retirement_proofs_verified": 6,
+      "retirement_negative_fixtures": 18,
+      "json_tuple_array_bytes_identical": true,
+      "arithmetic_tolerance_used": false,
+      "scientific_model_calls_replayed": 0
+    },
+    "quality_report": "docs/block8_short_goal_results_2026-12-29.md",
+    "raw_audit_sha256": "d3652b1d0674da3eea8640a42f560658ca873a866e3e15618acde6b67325de5f",
+    "independent_review_sha256": "8f6060501b2b24c8528127d6df7e574b2342dcc4e041d08cbebeb51480275fd5",
+    "fresh_evaluation_passes": 16570,
+    "assembled_passes": 48334,
+    "primary_j2_families": {
+      "direct_native": 4,
+      "short_goal_native": 0,
+      "total": 64
+    },
+    "independent_sequence_families": {
+      "direct_native": 14,
+      "short_goal_native": 12,
+      "causal_causal": 32,
+      "original_qwen_causal": 11,
+      "total": 32
+    },
+    "provisional_short_goal_component": false,
+    "scaling_authorized": false,
+    "successor_planning": "separate_astra_6_3_xhigh_sealed",
+    "future_default_reporting_correction": {
+      "source_sha256": "746d9ce0071140c51bbc33ee591c18846ee23cd42d9a6cc1e02fee8e042fa319",
+      "status": "qualified",
+      "full_pytest_passed": 1356,
+      "full_pytest_skipped": 21,
+      "dedicated_tensor_checks_passed": 56,
+      "ruff": "passed"
+    },
+    "successor_plan_sha256": "2b2e5295882f643a5aca976454e76de717347dca396365e88d940d9f032181a7"
   }
 }

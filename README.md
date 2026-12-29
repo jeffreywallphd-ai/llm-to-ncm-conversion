@@ -10,17 +10,21 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 ## Current Block8 experiment
 
 [EDR-0012](docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md)
-compares direct distant-goal practice, matched shorter-goal practice and
-independent causal training. Each continuation starts from P and has a
-fixed 1,280-update endpoint. Both contextual-target stages, zero-update
-calibration and all three exact full-size continuation proofs pass.
-F completed 1,280 updates. H is training and A is queued under the
-lifetime-bound resource guardian. The export-inventory correction passes
-1,355 full-suite tests, 56 dedicated tensor checks and Ruff. Quality
-measurements follow all three fixed endpoints.
-Original Qwen carries forward 1,194 identical contracts and adds 448
-new maze questions pending measurement. All four solver suites and
-language/code/retention remain in the evaluation matrix.
+completed three fixed 1,280-update continuations, 16,570 fresh evaluations,
+the independent raw audit and a separate Astra 6.3 xhigh results review.
+Direct F reaches 4/64 distant opening pairs and shorter-goal H zero.
+Their independent-symbol sequence scores are 14/32 and 12/32, against
+32/32 for independently fitted causal A and 11/32 for original Qwen.
+Nearby prefix gains fail to transfer to distant branch choices.
+The registered recipe and within-block improvement criteria fail.
+
+Original Qwen carries 1,194 identical older contracts and completed 448
+new questions. All 448 reach the 32-token cap with zero genuine EOS.
+All four solver suites, language/code/retention and within-block outcomes
+are recorded. A separate Astra 6.3 xhigh planner selected a matched spatial state-use
+assay for implementation. Both proposed fits retain the original hierarchy
+and eight-token commitment. Their state read and endpoint-interpolation
+control share a predicted timing cue.
 
 [EDR-0011](docs/experimental_decision_records/EDR-0011-block8-early-position-separation.md)
 completed both matched 768-update fits, 7,164 ordinary outcome passes and
@@ -31,9 +35,9 @@ under its explicitly reused contracts. Earlier separation gives zero net
 primary gain against the tied control, with persistent structured-solving
 and numerical-localization gaps. The active scale remains physical8/commit8.
 
-The separate Astra results evaluator and successor planner selected
-EDR-0012 from the accumulated evidence. Physical8/commit8 remains active.
-[Latest audited results](docs/block8_early_separation_results_2026-12-27.md).
+Physical8/commit8 remains active while goal-directed operation acquisition
+and native output coordination are investigated.
+[Latest audited results](docs/block8_short_goal_results_2026-12-29.md).
 [Per-scale recipe ledger](docs/training_recipe_ledger.md).
 
 A proposed parallel-answer generator initialized from pinned Qwen3-8B weights.
