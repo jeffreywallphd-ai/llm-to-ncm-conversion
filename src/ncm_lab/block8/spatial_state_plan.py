@@ -26,7 +26,7 @@ STATE_COUNTERS = dict(
     state_location_scores=(36000000,135000000), state_coordinate_products=(72000000,270000000),
     state_projection_calls=(55000,206000), state_projection_products=(55000*21504,206000*21504),
     state_projection_gradient_calls=(12300,26000), state_projection_gradient_products=(12300*21504,26000*21504),
-    state_observation_elements=(400000000,1600000000), state_trace_values=(50000000,160000000))
+    state_observation_elements=(1000000000,10000000000), state_trace_values=(50000000,160000000))
 
 
 def scope_caps():

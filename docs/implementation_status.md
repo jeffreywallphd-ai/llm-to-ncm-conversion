@@ -1610,3 +1610,24 @@ is running on unchanged sourceb702bb99 (actual session3754). Read-only real
 preflight verifies a7cb initialization,1,664 cached records and identical1,000
 update banks covering all512 long problems. Real pilot preparation/model work
 has not launched. Continue from `runs/block8_latent_weight/implementation-state.json`.
+
+## R8 recovery update on 2026-12-29
+
+The guarded interpolation fit resumed from its full-state checkpoint at update
+1,024 after a diagnostic observation counter stopped the prior attempt at
+1,085. All 61 replayed completed scientific updates matched exactly. The failed
+checkpoint and all prior charges are preserved. A registered resource overlay
+provides finite observation ceilings and a 20 GB disk reserve with 22 GB
+additional live growth. The independent memory guardian is active.
+
+The default counter repair passed 1,450 full-suite tests with 34 skips and
+three existing fork warnings, 202 dedicated tensor, isolation, resume and
+counter checks, and repository-wide Ruff. Interpolation completed 1,280 trajectory steps,
+passed normal export loading and retired its completed hot recovery. Independent
+recount verified all 1,341 actually completed updates and the interrupted-forward
+charges. Its failed predecessor checkpoint remains intact. Verified scratch
+archival released the spatial phase lock for its fixed 1,280-update fit.
+The spatial endpoint, all required evaluation suites and the independent raw
+audit are pending. Original Qwen's
+1,642 identical-contract comparisons are carried forward as reused results.
+[Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#operational-recovery-on-2026-12-29).

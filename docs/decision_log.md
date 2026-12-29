@@ -3555,3 +3555,35 @@ operational plan references the accepted scientific data, objectives,
 fixed endpoints and outcome gates. The guarded recovery launched using
 the verified cached targets. Full-size optimizer continuation and quality
 are pending.
+
+## 2026-12-29 — Recover R8 through explicit observation and disk budgets
+
+The interpolation arm completed 1,085 updates before its diagnostic counter
+exhausted. Actual residual and bridge geometry requires 471,695,360 observed
+elements for its 1,280-update fit. Register one billion per attempt, ten billion
+across both arms and five billion per arm. Preserve all closed-owner charges
+and migrate only the three declared ceilings under their existing locks.
+
+Resume the original scientific executor at its full-state step-1,024 checkpoint.
+Preserve the failed fit and its 8,148,834,613-byte checkpoint. Compare the 61
+replayed completed updates against their original scientific metrics. The
+full 61-update range matched exactly. The recovery baseline admits 22 GB
+additional live growth with a 20 GB free reserve and separately accounts for prior retained
+growth within 9.3 GB. Its original baseline and all resource receipts remain
+available. An idle spatial-phase lock prevents its full-state allocation from
+overlapping the temporary CPU regression storage peak.
+
+The default repair passed the actual original-controller child transport check,
+202 dedicated checks, repository-wide Ruff and full pytest. The full suite
+finished with 1,450 passes, 34 skips and three existing fork warnings.
+Preserve the earlier transport failure, which preceded a new scientific
+worker. Close all registered quality measurements and the independent raw
+audit before interpreting the intervention.
+[Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).
+
+The interpolation endpoint passed normal export loading and completed hot-state
+retirement. Independent recount verified the 1,280-step trajectory, all 1,341
+actually completed updates, the interrupted-forward charges and the preserved
+failed checkpoint. The existing kernel lock held the spatial phase until CPU
+qualification and verified temporary-storage archival completed. Its release
+admitted the matched spatial fit.

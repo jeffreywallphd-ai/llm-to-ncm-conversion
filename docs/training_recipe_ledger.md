@@ -348,3 +348,30 @@ Guarded fresh-training commands, consolidated fresh8 validation and all larger
 scale recipes remain open deliverables. Do not label these working notes a final
 successful training recipe. Metadata intake and provenance for this update are
 recorded under `runs/block8_position_weight/20261211-position-loss-r1/validation/recipe-notes-intake-20261215-r1/`.
+
+## Observation-budget and recovery lesson from R8
+
+Calculate telemetry allowances from actual tensor dimensions and the complete
+training, evaluation and replay leases. R8 observes 45,056 residual/bridge
+elements per native canvas and 368,512 per eight-view optimizer update. Its
+400-million counter stopped the 1,280-update schedule after 1,085 completed
+updates. A registered finite ceiling repair resumed the full saved state at
+1,024. All 61 replayed completed scientific updates matched exactly.
+
+Preserve failed-owner checkpoints and their original work charges. Include
+that retained state, atomic replacement peaks, closed-export growth and
+concurrent software scratch in physical admission. Release the spatial-phase
+resource lock after complete software qualification and verified recoverable
+scratch archival. Track exact replay and final quality separately before
+promoting this procedure into a replicated training recipe.
+[Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#operational-recovery-on-2026-12-29).
+
+Interpolation subsequently completed 1,280 trajectory steps, passed normal
+export loading and retired its completed hot recovery. Independent raw recount
+verified 1,341 actually completed updates including replay, plus the bounded
+interrupted forward. Its failed predecessor recovery remains intact. Final
+quality and the matched spatial endpoint are pending.
+
+The default resource repair passed 1,450 full-suite tests with 34 skips and
+three existing fork warnings, 202 dedicated checks and repository-wide Ruff.
+The scientific executor retains its original full qualification.

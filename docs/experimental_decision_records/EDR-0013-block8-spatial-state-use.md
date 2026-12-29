@@ -216,3 +216,55 @@ The recipe ledger records actual outcomes after closure. General eight-slot
 weakness and low structured scores stay under investigation at eight.
 Fresh8 and fresh16 from pinned base Qwen remain conditional on their recorded
 quality, geometry, recovery and resource evidence. [Scaling plan](../block_size_scaling_plan_2026-12-11.md).
+
+## Operational recovery on 2026-12-29
+
+The interpolation fit completed 1,085 updates before a diagnostic observation
+counter stopped the following forward pass. The actual residual has shape
+`[1, 8, 384]` and its bridge has shape `[1, 8, 4096]`. The observer charges
+45,056 elements per canvas and 368,512 per complete eight-view update.
+The planned 1,280-update fit requires 471,695,360 elements, exceeding the
+original 400-million per-attempt declaration.
+
+A prospective resource overlay raises the three observation counters to
+one billion per attempt, ten billion across both arms and five billion
+per arm. The complete fitting and evaluation leases determine these finite
+ceilings. Locked ledger migration preserves every earlier owner and charge.
+The original frozen scientific executor, immutable plan, targets, endpoints
+and measurement gates govern the continuation.
+
+Checkpoint 1,024 supplies the saved model, optimizer, buffers and random state.
+The 61 discarded completed updates are replayed and compared against their
+preserved scientific metrics, excluding elapsed-progress estimates. The
+failed fit and its 8,148,834,613-byte recovery payload stay recorded locally.
+All 61 replayed completed updates matched exactly. The resumed fit passed
+the earlier stopping point. The complete fitted evaluation matrix is pending.
+
+Interpolation completed its fixed endpoint and passed normal export loading.
+Its completed hot recovery retired through durable ownership witnesses.
+Independent recount verified 1,280 trajectory steps and 1,341 actually completed
+optimizer updates across both attempts. The interrupted forward accounts for
+11 additional charged primitive steps, 3,039 source positions, 38 answer
+positions and 32 canvas positions. The failed checkpoint's full shard inventory
+remains present. All quality measurements are pending.
+
+The separately registered recovery disk baseline includes that retained failed
+state. It reserves 20 GB free space and permits 22 GB additional live growth,
+with a 9.3 GB bound covering prior retained growth. The original baseline is
+preserved. CUDA, cgroup, swap and host-memory guards retain their qualified
+policies. An idle spatial-phase lock separates its forthcoming full-state
+allocation from CPU regression scratch. Closed software scratch requires
+complete archive comparison and actual restoration witnesses before retirement.
+
+Nine focused CPU regressions and scoped Ruff passed. The operational adapter
+also passed an actual child-process import under the original supervisor's
+environment. The earlier short-module import failure occurred before a new
+scientific worker. Its launch, guardian and logs are preserved. The default
+counter repair passed 202 dedicated tensor, isolation, resume and counter checks,
+repository-wide Ruff and full pytest. The full suite finished with 1,450 passes,
+34 skips and three existing fork warnings. Quality conclusions await all registered measurements
+and the independent raw audit.
+
+Closed software scratch passed complete archive comparison and three actual
+restoration witnesses. Measured free space increased by 4.50 GB. The spatial
+phase lock released after that closeout and admitted its fixed fit.

@@ -89,6 +89,7 @@ PILOT_ADDITIONS |= {"block8/short_goal_analysis.py", "block8/short_goal_audit.py
                     "block8/short_goal_study.py", "block8/short_goal_targets.py",
                     "block8/short_goal_training.py", "block8/short_goal_work.py"}
 PILOT_ADDITIONS |= {"embedded/spatial_state.py", "training/closed_shards.py",
+                    "block8/spatial_state_counter_recovery.py",
                     "block8/spatial_state_analysis.py", "block8/spatial_state_audit.py",
                     "block8/spatial_state_calibration.py", "block8/spatial_state_comparison.py",
                     "block8/spatial_state_decisions.py", "block8/spatial_state_diagnostics.py",
