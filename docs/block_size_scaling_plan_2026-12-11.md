@@ -332,3 +332,14 @@ assay addressing goal-directed operations and native emission. Physical8/commit8
 and fresh16 remain conditional on their declared quality, geometry,
 recovery and resource measurements.
 [Audited results](block8_short_goal_results_2026-12-29.md).
+
+## 2026-12-29 — EDR-0013 qualifies a state-use assay at Block8
+
+The matched spatial-read and interpolation experiment retains physical8/commit8.
+Its training-only state fit and fresh replay pass, with all 12,010 training
+locations ranked correctly. The 32 full-size numerical qualification views
+also pass. Both optimizer continuations pass. Held-out state acquisition, complete
+within-block outputs and every required solver/retention panel follow
+the fixed text fits. Original Qwen carries 1,642 exact-contract reuses.
+Fresh8 and fresh16 remain governed by the declared transition gates.
+[Experimental decision](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).

@@ -43,14 +43,23 @@ def restore_rng(state, sampler):
 
 
 def save_checkpoint(
-    folder, payload, *, kind=RECOVERY, meter=None, shard_bytes=64 * 1024 * 1024, pointer="current.json"
+    folder, payload, *, kind=RECOVERY, meter=None, shard_bytes=64 * 1024 * 1024, pointer="current.json",
+    closed_shards=None,
 ):
     if kind not in {RECOVERY, INFERENCE} or shard_bytes < 1024:
         raise ValueError("native checkpoint kind/shard budget invalid")
     folder = Path(folder)
+    if closed_shards is not None:
+        from ncm_lab.training.closed_shards import ClosedShardReuse
+
+        if kind != INFERENCE or not isinstance(closed_shards, ClosedShardReuse):
+            raise ValueError("verified closed reuse is restricted to independent inference exports")
     disk_path(folder).mkdir(parents=True, exist_ok=True)
+    additional = tensor_bytes(payload) + 1024 * 1024
+    if closed_shards is not None:
+        additional = closed_shards.begin(folder, shard_bytes)
     if meter:
-        meter.check_disk(tensor_bytes(payload) + 1024 * 1024)
+        meter.check_disk(additional)
     version = uuid.uuid4().hex
     pending = folder / (".pending-" + version)
     disk_path(pending).mkdir()
@@ -70,12 +79,18 @@ def save_checkpoint(
         number += 1
         path = pending / name
         from ncm_lab.stage1.io import account
+        if closed_shards is not None:
+            closed_shards.before_write(buffer_bytes + 65536)
         with account(meter, path, buffer_bytes + 65536):
             with disk_path(path).open("xb") as stream:
                 torch.save(buffer, stream)
                 stream.flush()
                 os.fsync(stream.fileno())
-        files[name] = {"sha256": digest(path, meter.check if meter else None), "bytes": disk_path(path).stat().st_size}
+        boundary("candidate_written")
+        if closed_shards is not None and disk_path(path).stat().st_size < buffer_bytes:
+            raise ValueError("the serialized shard is shorter than its tensor payload")
+        files[name] = (closed_shards.finish_shard(path) if closed_shards is not None else
+                       {"sha256": digest(path, meter.check if meter else None), "bytes": disk_path(path).stat().st_size})
         buffer = {}
         buffer_bytes = 0
         boundary("shard_finished")
@@ -144,6 +159,13 @@ def save_checkpoint(
     committed = folder / ("version-" + version)
     os.replace(disk_path(pending), disk_path(committed))
     boundary("after_commit")
+    if closed_shards is not None:
+        descriptor = os.open(disk_path(folder), os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+        closed_shards.complete(committed, files)
     result = {
         "schema": "native_checkpoint_pointer_v1",
         "manifest": str(committed / "manifest.json"),

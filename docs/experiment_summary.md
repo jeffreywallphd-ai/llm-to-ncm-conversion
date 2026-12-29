@@ -18,6 +18,26 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Block8 spatial state-use experiment running
+
+EDR-0013 retains the hierarchy and eight-token commitment while comparing
+spatial reads with endpoint interpolation under the same predicted timing.
+Each arm has 1,280 fixed updates from warm P using F's fixed stream.
+All 4,759 contextual targets were verified and reused. The five learned
+state coefficients passed training-only acquisition checks and reproduced
+identical bytes in a fresh isolated process. All 12,010 training locations
+have the correct top-ranked node, with at least 0.9 supported probability
+mass at 11,733 locations. Held-out acquisition and conversion remain pending.
+
+Full-size zero-projection parity and independent nonzero-read checks passed
+on all 32 qualification views. Both full-size optimizer continuation checks passed. The first fixed
+text fit is running. The complete evaluation keeps the four puzzle suites,
+language/code/retention, within-block probes and six state interventions.
+Original Qwen carries 1,642 identical contracts, with zero new base-model
+measurements required. The study will receive a closed raw audit, a separate
+Astra 6.3 xhigh results review and a separate successor plan.
+[Experimental decision](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).
+
 ## Block8 shorter-goal experiment audited
 
 EDR-0012 completed all three fixed 1,280-update fits, 16,570 fresh

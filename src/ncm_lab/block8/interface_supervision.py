@@ -19,7 +19,8 @@ def select_parameters(model, arm):
         for index in range(model.architecture.blocks)
         for projection in ("q", "v")
     }
-    hierarchy = {name for name in ordered if not name.startswith("backbone.")}
+    frozen_state = {"spatial_state.transition", "spatial_state.address"}
+    hierarchy = {name for name in ordered if not name.startswith("backbone.") and name not in frozen_state}
     if not projections <= ordered.keys() or not hierarchy:
         raise ValueError("expected Q/V matrices and physical hierarchy parameters are required")
     enabled = projections | hierarchy if arm == "joint_copy" else projections

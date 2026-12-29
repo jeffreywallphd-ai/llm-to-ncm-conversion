@@ -25,7 +25,7 @@ POLICY = dict(attempts=2, per_attempt=CAPS, aggregate={key: 2 * value for key, v
               wall_seconds=3600, stall_seconds=14400)
 
 
-def closure(root, budget=None):
+def closure(root, budget=None, *, jobs=JOBS):
     from .short_goal_study import publication
 
     ref = reference(root / "plan.json", budget)
@@ -33,9 +33,9 @@ def closure(root, budget=None):
     require(status["plan"] == ref and status["status"] == "completed" and status["stage"] == "compare"
         and status["completed"][-1:] == ["compare"], "the complete guarded workflow must close before audit")
     completed = status["completed"]
-    require(len(completed) == len(set(completed)) and completed == [job for job in JOBS if job in completed],
+    require(len(completed) == len(set(completed)) and completed == [job for job in jobs if job in completed],
             "the resumed controller has an invalid completed suffix")
-    for job in JOBS:
+    for job in jobs:
         require(publication(root, job, plan, budget) is not None, "a required owned publication is incomplete")
     services = sorted((root / "operations").glob("attempt-*"))
     require(1 <= len(services) <= 4, "the finite service inventory differs")
@@ -61,7 +61,7 @@ def helpers(plan, budget):
     return previous, [ref, reference(path, budget)]
 
 
-def owners(root, run, plan, source):
+def owners(root, run, plan, source, *, jobs=JOBS, scopes=SCOPES):
     from . import panel_evaluation as panels
     from .short_goal_study import publication
 
@@ -93,7 +93,7 @@ def owners(root, run, plan, source):
     require(polls <= 600000, "enclosing guardian observations exceeded")
     stages, attempts = {}, {}
     budgets = [asdict(panels.phase_budget(plan, value)) for value in (False, True)]
-    for job in JOBS:
+    for job in jobs:
         result = publication(root, job, plan, run)
         require(result is not None, "the final stage owner is incomplete")
         stages[job] = result
@@ -116,14 +116,14 @@ def owners(root, run, plan, source):
                     and value["result"] == reference(root / ("results-" + job + ".json"), run)
                     and reference(path / "publication.json", run)["sha256"] == value["result"]["sha256"],
                     "the final publication differs from its successful owner")
-            attempts[path.name] = dict(job=job, scope=SCOPES[job], receipt=receipt_ref,
+            attempts[path.name] = dict(job=job, scope=scopes[job], receipt=receipt_ref,
                                       status=value["status"], work=value["charged_work"][0])
         require(completed == 1, "each stage needs exactly one completed owner")
     require(len(attempts) <= 80, "aggregate worker attempts exceeded")
     return stages, attempts, services
 
 
-def counters(root, run, plan, attempts):
+def counters(root, run, plan, attempts, *, cold_files=2048, cold_bytes=64*GIB):
     by_owner, totals = defaultdict(Counter), {}
     for key, caps in plan["limits"]["extra"].items():
         path = root / "ledgers" / (key + ".json")
@@ -151,8 +151,8 @@ def counters(root, run, plan, attempts):
         require(len(cold) == own["cache_admission_calls"], "cold-load admission inventory differs")
         for path in cold:
             packet = read(path, run)
-            require(not packet["file_contents_changed"] and len(packet["advised"]) <= 2048
-                and sum(item["bytes"] for item in packet["advised"]) <= 64 * GIB
+            require(not packet["file_contents_changed"] and len(packet["advised"]) <= cold_files
+                and sum(item["bytes"] for item in packet["advised"]) <= cold_bytes
                 and packet["elapsed_seconds"] <= 300, "read-only cold-load envelope differs")
             if entry["status"] == "completed":
                 observed = packet["observations"][-1]
@@ -183,22 +183,26 @@ def physical_native(prompt, count):
         dense_attention_cells=sum(36 * n * n + 434 * n + 1415 for n in lengths))
 
 
-def raw_outcomes(root, run, plan, stages, old, tokenizer, attempts):
+def raw_outcomes(root, run, plan, stages, old, tokenizer, attempts, *, pass_counts=PASS_COUNTS,
+                 inputs=None, extra_replay_fields=()):
     from .ordinary_evaluation import collect
     from .short_goal_evaluation import evaluation_inputs
+
+    inputs = evaluation_inputs if inputs is None else inputs
 
     original_replay, measurements, fresh = old.replay, {}, {}
 
     def replay(body, variant, branch, token):
         require(not branch and body["work"]["original_native"] == physical_native(
             len(variant["prompt_ids"]), len(body["views"])), "replay original-route observation differs")
-        clean = dict(body, work={key: value for key, value in body["work"].items() if key != "original_native"})
+        clean = dict(body, work={key: value for key, value in body["work"].items()
+                                if key not in ("original_native",*extra_replay_fields)})
         return original_replay(clean, variant, branch, token)
 
     old.replay = replay
     try:
-        for job, expected in PASS_COUNTS.items():
-            profiles, cases = evaluation_inputs(root, plan, job, run)
+        for job, expected in pass_counts.items():
+            profiles, cases = inputs(root, plan, job, run)
             result = stages[job]
             require(result["raw_passes"] == len(result["cases"]) == expected
                 and result["arms"] == [profile["id"] for profile in profiles], "fresh complete matrix differs")
@@ -220,7 +224,7 @@ def raw_outcomes(root, run, plan, stages, old, tokenizer, attempts):
             measurements[job] = arithmetic
     finally:
         old.replay = original_replay
-    require(len(fresh) == 16570, "the complete 16570-pass fresh census differs")
+    require(len(fresh) == sum(pass_counts.values()), "the complete registered fresh census differs")
     return fresh, measurements
 
 
@@ -279,8 +283,9 @@ def fitted_exports(root, run, plan, stages, old, source):
                 and set(payload["model"]) == set(payload["optimizer"]["state"]) == names
                 and plan["selected_recovery_bytes_by_arm"][arm] <= raw_bytes <= plan["selected_recovery_bytes_by_arm"][arm] + 128 * MIB,
                 "the selected recovery changed its role, corpus, frozen subset or byte inventory")
-            require(not list(Path(ref["manifest"]).parent.glob("*.pt"))
-                and (Path(ref["manifest"]).parent / "retired.json").exists(), "successful hot recovery payloads were not retired")
+            from .interface_retention import verify_retirement
+
+            verify_retirement(root, run, stages, kind, arm)
         sharing = checked(stages["share_" + arm]["sharing"], run)
         require(sharing["byte_equality_verified"] and sharing["manifests_unchanged"]
             and all(Path(link["source"]).samefile(link["target"]) for link in sharing["links"]),
@@ -288,19 +293,20 @@ def fitted_exports(root, run, plan, stages, old, source):
     return result
 
 
-def training_recount(root, run, plan, stages):
+def training_recount(root, run, plan, stages, *, arms=ARMS, trace_key="short_goal_training",
+                     learning_rates=(2e-6,2e-5)):
     from .short_goal_io import read_index
     from ncm_lab.stage3.schedule import Schedule
 
     rows = {row["id"]: row for row in read_index(plan["corpus"], budget=run)["records"]}
     results = {}
-    for arm in ARMS:
+    for arm in arms:
         draws = checked(plan["short_goal"]["draws"][arm], run)
         metrics, executed_work = {}, Counter()
         for path in sorted((root / "attempts" / ("train_" + arm)).glob("*/metrics.jsonl")):
             for line in raw(path, limit=16 * MIB, budget=run).splitlines():
                 value = json.loads(line)
-                step, observed = value["step"], value["short_goal_training"]
+                step, observed = value["step"], value[trace_key]
                 require(type(step) is int and 1 <= step <= 1280, "an unregistered fitting step was recorded")
                 if step in metrics:
                     require({k: v for k, v in value.items() if k != "progress"}
@@ -308,7 +314,7 @@ def training_recount(root, run, plan, stages):
                 metrics[step] = value
                 batch = draws[step - 1]
                 native = arm != "causal"
-                require(value["scheduler"] == Schedule(1280, 20).state([2e-6, 2e-5], step)
+                require(value["scheduler"] == Schedule(1280, 20).state(list(learning_rates), step)
                     and value["commit_tokens"] == (8 if native else 1) and len(observed["views"]) == len(batch) == 8
                     and observed["original_layer_execution"] == dict(forward=[16 if native else 8] * 36,
                         backward=[16 if native else 8] * 36), "schedule, commitment or all-layer execution differs")
@@ -348,7 +354,7 @@ def training_recount(root, run, plan, stages):
         require((labels_count, terminals) == (65468, 2752)
             and stages["train_" + arm]["exposures"] == dict(step=1280, views=dict(pools),
                 supervised_positions=labels_count, terminal_anchors=terminals,
-                scheduler=Schedule(1280, 20).state([2e-6, 2e-5], 1280)), "the fixed endpoint state differs from its full draw stream")
+                scheduler=Schedule(1280, 20).state(list(learning_rates), 1280)), "the fixed endpoint state differs from its full draw stream")
         results[arm] = dict(steps=1280, views=sum(pools.values()), labels=labels_count, terminals=terminals,
                            executed_work=dict(executed_work), trace_sha256=canonical(metrics))
     return results

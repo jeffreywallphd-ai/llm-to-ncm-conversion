@@ -38,6 +38,7 @@ class NativeOutput:
     cumulative_codes: tuple
     trace: tuple
     relations: tuple | None = None
+    spatial_states: tuple | None = None
 
 
 class EmbeddedGenerator(nn.Module):
@@ -72,13 +73,15 @@ class EmbeddedGenerator(nn.Module):
         self.relation_parser = None
         self.prefix_scan = None
         self.answer_separation = None
+        self.spatial_state = None
         if self.architecture.answer_separation is not None:
             self.enable_answer_separation(self.architecture.answer_separation)
 
     def enable_answer_separation(self, mode):
         from ncm_lab.embedded.early_separation import EarlySeparation
 
-        if self.answer_separation is not None or self.relations is not None or self.prefix_scan is not None:
+        if (self.answer_separation is not None or self.relations is not None or self.prefix_scan is not None
+                or self.spatial_state is not None):
             raise ValueError("answer separation requires its isolated original hierarchy")
         architecture = replace(self.architecture, answer_separation=mode)
         self.answer_separation = EarlySeparation(mode)
@@ -89,6 +92,7 @@ class EmbeddedGenerator(nn.Module):
         from ncm_lab.embedded.prefix_scan import PrefixScan
 
         if (self.prefix_scan is not None or self.relations is not None or self.answer_separation is not None
+                or self.spatial_state is not None
                 or self.architecture.canvas != 8 or len(self.architecture.resolutions) != 32
                 or self.architecture.resolutions[-1] != 8):
             raise ValueError("the affine-prefix extension requires its separate physical8 hierarchy")
@@ -99,6 +103,7 @@ class EmbeddedGenerator(nn.Module):
         from ncm_lab.embedded.relations import LearnedRelations
 
         if (self.relations is not None or self.prefix_scan is not None or self.answer_separation is not None
+                or self.spatial_state is not None
                 or self.architecture.canvas != 8
                 or self.architecture.latent_width != 384 or len(self.architecture.resolutions) != 32
                 or self.architecture.resolutions[-1] != 8):
@@ -106,8 +111,27 @@ class EmbeddedGenerator(nn.Module):
         self.relations = LearnedRelations(spec).to(device=self.queries.device)
         self.relation_parser = RelationParser(tokenizer)
 
+    def enable_spatial_state(self, spec, tokenizer=None):
+        from ncm_lab.config.architecture import BLOCK8_RESOLUTIONS
+        from ncm_lab.embedded.relation_input import RelationParser
+        from ncm_lab.embedded.spatial_state import SpatialState
+
+        if (self.spatial_state is not None or self.relations is not None or self.prefix_scan is not None
+                or self.answer_separation is not None
+                or (self.architecture.canvas, self.architecture.initial_queries, self.architecture.early_blocks,
+                    self.architecture.hierarchy_blocks, self.architecture.late_blocks,
+                    self.architecture.latent_width) != (8, 4, 8, 16, 12, 384)
+                or self.architecture.resolutions != BLOCK8_RESOLUTIONS):
+            raise ValueError("the spatial-state extension requires its isolated physical8 hierarchy")
+        module = SpatialState(spec["coefficients"], read=spec["read"]).to(device=self.queries.device)
+        if module.specification() != spec:
+            raise ValueError("the complete registered spatial-state specification is required")
+        module.train(self.training)
+        self.spatial_state = module
+        self.relation_parser = RelationParser(tokenizer)
+
     def bind_relation_tokenizer(self, tokenizer):
-        if self.relations is not None:
+        if self.relations is not None or self.spatial_state is not None:
             self.relation_parser.tokenizer = tokenizer
 
     def set_phase(self, phase):
@@ -118,6 +142,9 @@ class EmbeddedGenerator(nn.Module):
         for name, param in self.named_parameters():
             if not name.startswith("backbone."):
                 param.requires_grad_(True)
+        if self.spatial_state is not None:
+            self.spatial_state.transition.requires_grad_(False)
+            self.spatial_state.address.requires_grad_(False)
 
     def forward(self, prompt_input_ids, prompt_attention_mask, *, return_aux=False):
         return self._forward(prompt_input_ids, prompt_attention_mask, return_aux=return_aux)
@@ -128,6 +155,7 @@ class EmbeddedGenerator(nn.Module):
         """Inference-only native traversal; transient hierarchy KVs never enter the text cache."""
         if (
             self.relations is not None
+            or self.spatial_state is not None
             or self.prefix_scan is not None
             or self.answer_separation is not None
             or self.training
@@ -162,7 +190,7 @@ class EmbeddedGenerator(nn.Module):
             if self.training and self.answer_separation.diagnostic_active:
                 raise ValueError("answer-geometry interventions cannot enter training")
         graphs = None
-        if self.relations is not None:
+        if self.relations is not None or self.spatial_state is not None:
             if prefix_cache is not None:
                 raise ValueError("the learned-relation policy requires uncached native inference")
             graphs = [self.relation_parser.parse(ids[mask.bool()].detach().cpu().tolist())
@@ -177,6 +205,7 @@ class EmbeddedGenerator(nn.Module):
         auxiliary = []
         trace = []
         relation_auxiliary = None
+        spatial_auxiliary = None
         for index, layer in enumerate(self.backbone.model.layers):
             if prefix_cache is None:
                 hidden = torch.cat([prompt, answer], 1)
@@ -252,8 +281,11 @@ class EmbeddedGenerator(nn.Module):
                         answer.dtype,
                     )
                     relation_residual = None
-                    if level == 31 and graphs is not None and any(graph is not None for graph in graphs):
+                    if (level == 31 and self.relations is not None
+                            and any(graph is not None for graph in graphs)):
                         relation_residual, relation_auxiliary = self.relations(graphs, return_aux=return_aux)
+                    if level == 31 and self.spatial_state is not None:
+                        relation_residual, spatial_auxiliary = self.spatial_state(graphs, return_aux=return_aux)
                     updated = self.refinements[group](
                         coarse,
                         compact,
@@ -280,7 +312,8 @@ class EmbeddedGenerator(nn.Module):
             answer = self.prefix_scan(answer)
         if self.answer_separation is not None:
             self.answer_separation.finish_canvas(trace)
-        return NativeOutput(self.backbone.model.norm(answer), tuple(auxiliary), tuple(trace), relation_auxiliary)
+        return NativeOutput(self.backbone.model.norm(answer), tuple(auxiliary), tuple(trace),
+                            relation_auxiliary, spatial_auxiliary)
 
     def parameter_coverage(self):
         return {
@@ -308,4 +341,6 @@ def from_metadata(metadata, device):
         model.enable_relations(metadata["relation_module"])
     if metadata.get("prefix_scan") is not None:
         model.enable_prefix_scan(metadata["prefix_scan"])
+    if metadata.get("spatial_state") is not None:
+        model.enable_spatial_state(metadata["spatial_state"])
     return model

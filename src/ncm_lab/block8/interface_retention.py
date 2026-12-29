@@ -10,6 +10,57 @@ from ncm_lab.training.checkpoints import RECOVERY
 from .structured_eval.runtime import checked, reference, write
 
 
+def verify_retirement(root, budget, stages, kind, arm):
+    """Verify completed ownership and payload absence without changing a file."""
+    if kind not in ("gate", "train") or arm not in ("direct", "short_goal", "causal", "interpolation", "spatial"):
+        raise ValueError("a registered completed training or continuation owner is required")
+    root = Path(root).resolve()
+    stage = kind + "_" + arm
+    source = stages[stage]
+    checkpoint = source["checkpoint" if kind == "gate" else "recovery"]
+    path = Path(checkpoint["manifest"])
+    directory, attempt = path.parent, path.parent.parent.parent
+    if (path != path.resolve() or path.name != "manifest.json" or directory.parent.name != "checkpoints"
+            or attempt.parent != root / "attempts" / stage or attempt.name != source["attempt"]
+            or not re.fullmatch(r"version-[0-9a-f]{32}", directory.name)):
+        raise ValueError("the exact owned retirement directory is required")
+    saved = checked(checkpoint, budget)
+    files = saved["files"]
+    if (saved["schema"] != RECOVERY or not 0 < len(files) <= 10000
+            or not 0 < sum(item["bytes"] for item in files.values()) < 25000000000):
+        raise ValueError("the bounded native recovery inventory is required")
+    for name, item in files.items():
+        payload = directory / name
+        if (not re.fullmatch(r"shard-\d+\.pt", name) or payload.resolve() != payload
+                or payload.exists() or payload.is_symlink() or not 0 < item["bytes"] or len(item["sha256"]) != 64):
+            raise ValueError("a declared hot recovery payload remains or its inventory is invalid")
+    if list(directory.glob("*.pt")):
+        raise ValueError("an undeclared hot recovery payload remains")
+    publication = reference(root / ("results-" + stage + ".json"), budget)
+    owner_ref = reference(attempt / "receipt.json", budget)
+    owner = checked(owner_ref, budget)
+    if (owner["status"] != "completed" or owner["plan"] != reference(root / "plan.json", budget)
+            or owner["result"] != publication or checked(publication, budget)["result"] != source):
+        raise ValueError("the completed source owner and publication must match")
+    witness = (reference(root / ("results-restore_" + arm + ".json"), budget) if kind == "gate" else
+               dict(export=source["export"], verification=source["export_verification"]))
+    if kind=="train" and arm in ("interpolation","spatial"):
+        reloaded = stages.get("reload_"+arm)
+        if (reloaded is None or not reloaded["normal_loader_verified"]
+                or reloaded["export"] != source["export"]
+                or reloaded["weights_sha256"] != source["weights_sha256"]):
+            raise ValueError("the completed normal loader must verify the same final model")
+        witness["normal_reload"] = reference(root/("results-reload_"+arm+".json"),budget)
+    intent = dict(checkpoint=checkpoint, publication=publication, owner=owner_ref, witness=witness,
+                  verified_files=len(files), verified_bytes=sum(item["bytes"] for item in files.values()))
+    retirement = reference(directory / "retirement-completed.json", budget)
+    if (stages["retire_" + stage]["retirement"] != retirement
+            or checked(retirement, budget) != dict(intent, status="completed")
+            or checked(reference(directory / "retirement-verified.json", budget), budget) != intent):
+        raise ValueError("the immutable verified intent and completed retirement proof must match")
+    return retirement
+
+
 def retire_checkpoint(root, stage, checkpoint, witness, check, reserve):
     """Keep both the checkpoint manifest and a resumable retirement receipt."""
     root = Path(root).resolve()

@@ -10,11 +10,12 @@ from .separation_geometry import ORIGINAL_ROWS
 
 
 @contextmanager
-def observed(run, context, *, expected_views=8, backward=True):
+def observed(run, context, *, expected_views=8, backward=True, allow_spatial_state=False):
     model = context.model
     if (model.architecture.canvas != 8 or len(model.backbone.model.layers) != 36
             or model.answer_separation is not None or model.prefix_scan is not None
-            or model.relations is not None or model.native_work_observer is not None):
+            or model.relations is not None or model.native_work_observer is not None
+            or getattr(model, "spatial_state", None) is not None and not allow_spatial_state):
         raise ValueError("the isolated original Block8 geometry is required")
     if sum(ORIGINAL_ROWS) != 217 or sum(model.architecture.resolutions) != 184:
         raise ValueError("the registered original answer and compact row censuses changed")
@@ -103,5 +104,10 @@ def evaluation_observed(backend):
         return
     context = SimpleNamespace(model=backend.model, arm=backend.profile["id"],
                               prefix_execution_phase="forward")
-    with observed(backend.budget.run, context, expected_views=None, backward=False) as work:
+    observer = observed
+    if "spatial_state" in backend.plan:
+        from .spatial_state_work import observed as spatial_observed
+
+        observer = spatial_observed
+    with observer(backend.budget.run, context, expected_views=None, backward=False) as work:
         yield work

@@ -1,0 +1,218 @@
+# Experimental Decision Record 0013 — Spatial state use at Block8
+
+Accepted for implementation and bounded qualification on 2026-12-29.
+Scientific execution follows the software, data, storage, numerical and
+recovery gates below. Physical and committed width remain eight.
+
+## Qualification update on 2026-12-29
+
+Source `ff41ddddf75bb64d17834bb78a8ca9b889e1cf4103ebf5f6e6d066a02992b86b`
+passes 1,441 full-suite tests, 34 skips, 193 dedicated tensor/isolation/resume
+checks and Ruff. The isolated CPU fit and fresh replay reproduce identical
+FP32 bytes. Training-only transition margin is approximately 0.5, with zero
+first-hit errors. All 12,010 training locations rank correctly, and 11,733
+have at least 0.9 supported probability mass. Held-out acquisition remains
+pending. All 32 full-size zero-projection and independent nonzero-read
+qualification views pass. Both full-size exact selected-optimizer continuations passed. The first
+fixed text fit is running. Original Qwen carries 1,642 identical
+contracts through explicitly reused results.
+
+The legacy-resume guard now registers the new modules, exact training
+adaptation and original checkpoint writer. Every failed test attempt and
+resource charge remains preserved. Verified lossless archival covers 433,027
+software entries. Engineering continuation raises the invocation allowances
+to 28 software components, nine adoption components and six software-qualification services,
+with eight million file operations and two GiB compressed retention.
+The live-software bound stays 12 GiB, with a 16-GiB conservative retained-charge
+ceiling across completed and superseded work. The archive's full comparison
+and extraction witnesses pass. The incomplete earlier derived archive remains.
+
+A prospective disk-admission overlay uses 52 GB, with the original 30-GB
+free-space floor and 22-GB occupied-growth cap enforced on each operation.
+Outside writes count within occupied growth. This follows the measured
+52.8 GB available after archival. GPU workers use a 56-GiB CUDA ceiling, a 40-GiB cgroup ceiling,
+zero swap and the qualified 12/8-GiB host-memory stop thresholds. The frozen
+contract below binds the model, data, objective and decoding choices.
+The local accepted snapshot is immutable. [Operational record](../decision_log.md).
+
+The independent Astra 6.3 xhigh results review is sealed at
+`8f6060501b2b24c8528127d6df7e574b2342dcc4e041d08cbebeb51480275fd5`.
+The separate Astra 6.3 xhigh proposal is sealed at
+`2b2e5295882f643a5aca976454e76de717347dca396365e88d940d9f032181a7`.
+The local accepted snapshot preserves the complete proposal, its native
+references, the review, the document-version archives and all numerical gates.
+
+## Evidence and opportunity
+
+EDR-0012 completed three 1,280-update continuations. Shorter-goal H gets
+zero distant J2 pairs against direct F's four of 64. Its nearby raw prefixes
+improve from seven to 27 families, with zero same-horizon distant transfer
+among those successes. The shortest near questions all begin toward the goal.
+Native repeated-cell and late-slot errors persist, including under correct
+earlier blocks. Independently fitted causal A reaches 32/32 independent
+sequence families yet rarely chooses both correct distant openings.
+[Audited predecessor](../block8_short_goal_results_2026-12-29.md).
+
+The next question is whether accurate intermediate spatial information can
+be converted into eight correct moves through the native hierarchy. This
+tests a stronger intervention than another dose, scalar loss weight or rotary
+offset. It separates state acquisition, source sensitivity, emission, stopping
+and complete solving.
+
+| Candidate | Information gained | Decision |
+| --- | --- | --- |
+| Learned spatial state with matched endpoint interpolation and timing | Tests conversion of verifiable state into complete blocks, with direct interventions and a second graph domain | Select |
+| All eight hidden rows from the first layer with a matched trained control | Tests broad output access and communication, while leaving branch acquisition open | Retain as the strongest execution alternative |
+| Broader deduction traces across four suites | Tests more general supervision with several new data and formatting variables | Revisit after acquisition and conversion are separated |
+| Fresh causal, full hierarchical and retrained hierarchy-ablation controls | Supports architecture-versus-fine-tuning attribution after a protected gain exists | Preserve for the attribution stage |
+
+Neural algorithm execution studies motivate measuring intermediate transitions
+and their conversion to answers. Discrete-state reasoning and shared algorithmic
+benchmarks inform the separate acquisition and state checks. The specific
+recurrence, spatial features, bridge, controls and thresholds here are proposed
+experimental choices. [Neural Execution of Graph Algorithms](https://arxiv.org/abs/1910.10593),
+[Discrete Neural Algorithmic Reasoning](https://proceedings.mlr.press/v267/rodionov25a.html),
+[CLRS benchmark](https://arxiv.org/abs/2205.15659).
+
+## Frozen experimental contract
+
+### Data and matching
+
+Fit I and G independently from the same P step-1,500 export used by F.
+P export identity is
+`59691eac0922d8a1283051144450288da22357c7a5d9ec10f89fe2d3e66ef4a5`.
+Use the exact direct F stream, ordered digest
+`eba32a8e99aa900ee1f352ee1c55e8af692af4da814591069810a117aef794b9`.
+Each arm has 1,280 updates, 10,240 views, 65,468 supported labels and
+2,752 genuine terminal targets. All 4,759 existing contextual targets are
+verified and reused. New teacher and codec calls are budgeted at zero.
+
+The static census selects 2,333 distinct training records. Only the 832
+selected table mazes and 58 directed records supply operation supervision.
+The remaining selected records have an inactive operation. Preserve all
+whole-family, parent, sibling, symmetry and query grouping and the original
+tracking rosters. Training-only graph certification and the 12,010 location
+targets require independent reconstruction before execution.
+
+### State and native integration
+
+The native API receives prompt IDs, their attention mask and existing execution
+flags. Public graph information is parsed internally from the canonical user
+body. Visible committed history supplies only the actual offset. Targets,
+correct histories for the current block, answer lengths and case objects stay
+outside that API.
+
+Fit one shared CPU state stage from the selected training records. Three FP32
+coefficients learn a threshold transition from four local signatures through
+128 fixed full-batch steps. Two coefficients learn attention over squared
+offsets through 512 fixed full-batch Adam steps and the certified locations.
+Fit in FP64, cast to FP32, reproduce the final bytes and freeze the five values
+for both text fits. The deployed computation uses 70 synchronous propagation
+rounds, predicted first-hit times and nine parallel location queries per canvas.
+Maze parsing is bounded at 71 nodes and 140 incidences.
+
+G receives successive soft coordinates from the learned state. I receives
+straight interpolation between the same endpoints at the same predicted
+distance. Both execute both reads and receive the same predicted terminal
+feature and directed-option state. A zero-initialized, bias-free FP32
+7→384 projection enters the final hierarchy update after original layer 24.
+All 32 updates, 16 training code losses, original masks and one original
+backbone traversal per native canvas remain. The original resolutions are
+4×6, 5×9, 6×7, 7×7 and 8×3. The projection adds 2,688 trainable values.
+
+The planned model contains 8,250,603,173 parameter values. Each text fit selects
+252 tensors with 814,842,528 trainable values. Keep F's native CE plus 0.1 code
+and 0.1 causal anchor, private stochastic rounding, seed 20261220, 20-step
+warmup and fixed cosine endpoint. Peak rates are 2e−6 Q/V, 2e−5 hierarchy and
+3e−3 projection. The processor coefficients remain frozen. Save at 10, 256,
+512, 768, 1,024 and 1,280 and evaluate only the fixed final endpoint.
+
+The parser, graph incidences, recurrence, coordinates, first-hit extraction
+and query features are designed inductive biases. The spatial representation
+can encode most of a route. This is an assay of state use. Results require
+separate interpretation for engineered-state quality, native conversion,
+task-general learning and hierarchy-specific contribution. [Attribution controls](../block8_publication_comparison.md).
+
+### Measurements and decisions
+
+One action ID is one cell move. Two identical cell moves form one room edge.
+J2 counts both siblings correct through two moves. J8 counts both through eight
+exact action IDs, four room edges, with whole-response admission.
+
+The single primary is G native minus I native on distant tracking J8. Require
+G at least 16/64, at least 12 net families over I and F separately, a positive
+paired lower bound against I, positive size and distance marginals, and the
+registered non-toward and admission floors. Whole-family resampling uses
+5,000 draws, seed 20261229 and quantile indices 124 and 4,874. Report every
+failed conjunct, gains, losses, ties and exact discordant sign probability.
+
+Each candidate receives 4,926 ordinary passes over all 1,642 cases in native,
+correct-prior native and same-weight causal modes. Each also receives 2,709
+tagged diagnostics covering intact first canvases, zero bridge, read crossover,
+sibling-state swaps, neutral donors and directed-option swaps. The complete
+ordinary assembly has 58,186 fresh and carried passes. The 5,418 additional
+diagnostics are reported separately. Original Qwen reuses all 1,642 exact
+contracts with its admission and cap caveats.
+
+Keep Sudoku, graph search, maze planning, ConceptARC, language, functional code,
+arithmetic, EOS, independent and doubled movement, sorting and retention.
+Acquisition, state accuracy, causal use, complete execution, older transfer,
+general within-block improvement and all protection gates remain distinct.
+The full proposal binds their numerical thresholds. Same-weight interventions
+establish conditional use with their distribution-shift limitations. Stronger
+architecture claims require fresh matched training and a hierarchy ablation.
+
+## Qualification and resources
+
+Run full pytest, Ruff, dedicated real tensor geometry and gradient tests,
+complete software reporting fixtures, zero-projection full-size parity and
+both actual sharded continuation proofs before fitting. Verify frozen teacher,
+codec and processor, all attention/position tensors, all 32 updates, all 16
+positive training losses and prompt-only invariance. Correct the shared audit
+receipt-name and JSON-wire checks with explicit negative regressions.
+
+The small state stage is the first scientific stage after complete qualification.
+Its fixed 128 and 512 steps, 890 inputs and 12,010 labels are bounded separately.
+Its software-valid scientific negative still leads to the registered two-arm
+measurement. A state failure limits subsequent conversion interpretations.
+
+Use one GPU owner with the independent lifetime guardian, CUDA ceiling 56 GiB,
+cgroup high/max 36/40 GiB and zero swap. Host warning, stop and emergency floors
+remain 16/12/8 GiB. After asset checks require 40 GiB physical and CUDA free
+and 64 GiB available memory. Only verified closed unchanged files receive
+bounded read-only page advice. Full jobs retain four-hour inactivity checks.
+
+The ordinary writer requires a measured 61.5 GB admission. The selected
+conditional writer requires 53 GB with a 30 GB free reserve, 22 GB run-growth
+ceiling and one GB outside allowance. This capability is pending implementation
+and independent qualification. It must serialize one bounded shard at a time,
+verify exact closed-source bytes before regular hard links and retain full
+logical charges. Qualify actual layout, peak, normal reload and interruption
+recovery before crediting its savings.
+
+The full proposal bounds four guarded services, 80 worker attempts, 56 model
+loads, one million charged primitive steps, 360 million source positions,
+six million answer/canvas positions, 640 GiB cumulative writes and an 80 GB
+logical tree. Each fit permits 1,536 executed updates including at most 256
+replayed, with exactly 1,280 completed. The combined ordinary and diagnostic
+evaluation leases 15,270 passes and 362,622 backbone calls. Processor rounds,
+incidences, query scores, bridge work, backward replay, donors, audits,
+software, recovery and external monitoring have separate finite caps.
+CPU clocks stay enabled. Failed attempts and immutable outcomes are preserved.
+
+## Outcome-dependent next actions
+
+| Outcome | Next decision |
+| --- | --- |
+| Accurate state, protected J8 and complete-route benefit | Retain a provisional task-specific state interface and test new generators and representations |
+| Accurate state with weak exposed conversion or absent measured use | Investigate the path from state to output and loss competition |
+| Correct openings followed by repeated-cell or late-slot errors | Prioritize a broad trained all-slot execution or representation test |
+| I and G improve together with little incremental G benefit | Quantify timing, interpolation, common graph state and fitting effects |
+| State acquisition fails | Diagnose the fixed state stage and preserve the negative outcome |
+| Gains restricted to engineered graph inputs | Test a task-general state learner and matched state access controls |
+| Protection or resource criteria fail | Preserve the result and select a prospective repair from the full evidence |
+
+The recipe ledger records actual outcomes after closure. General eight-slot
+weakness and low structured scores stay under investigation at eight.
+Fresh8 and fresh16 from pinned base Qwen remain conditional on their recorded
+quality, geometry, recovery and resource evidence. [Scaling plan](../block_size_scaling_plan_2026-12-11.md).

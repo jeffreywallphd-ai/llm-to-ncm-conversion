@@ -79,6 +79,10 @@ def setup(run, plan, arm, *, staging_copies=2):
         from ncm_lab.block8.short_goal_storage import cold_load_admission
 
         load_admission = partial(cold_load_admission, run, plan)
+    if "spatial_state" in plan:
+        from .spatial_state_storage import cold_load_admission
+
+        load_admission = partial(cold_load_admission, run, plan)
     load_options = {} if load_admission is None else dict(load_admission=load_admission)
     model, tokenizer = warm_model(dict(checkpoint=plan["checkpoint"], dataset=plan["original_dataset"]), settings,
                                    **load_options)
@@ -109,6 +113,10 @@ def setup(run, plan, arm, *, staging_copies=2):
 
         initialize(run, model, arm)
         settings = dict(settings, architecture=model.architecture.to_dict())
+    if "spatial_state" in plan:
+        from .spatial_state_training import initialize
+
+        initialize(run, model, arm, tokenizer)
     joint = (arm in (*MODES, *ORIENTATION_ARMS, *GOAL_ARMS) or "prefix_scan" in plan
              or "early_separation" in plan or ("short_goal" in plan and not causal_arm(arm)))
     objective_arm = arm
@@ -138,6 +146,10 @@ def setup(run, plan, arm, *, staging_copies=2):
             raise ValueError("all eleven added FP32 affine tensors must enter the third optimizer group")
         optimizer.groups[1]["names"] = [name for name in optimizer.groups[1]["names"] if name not in names]
         optimizer.groups.append(dict(name="prefix_scan", names=names, lr=3e-4))
+    if "spatial_state" in plan:
+        from .spatial_state_training import optimizer_group
+
+        optimizer_group(model, optimizer)
     schedule = Schedule(options.steps, options.warmup_steps, options.minimum_lr_ratio)
     peaks = [group["lr"] for group in optimizer.groups]
     state = dict(step=0, supervised_positions=0, terminal_anchors=0, views=dict(copy=0, short=0, long=0),
@@ -184,6 +196,9 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
     if "short_goal" in run.plan:
         from ncm_lab.block8.short_goal_work import observed
 
+        if "spatial_state" in run.plan:
+            from .spatial_state_work import observed
+
         native_work = observed(run, context)
         if gate and not causal_arm(context.arm):
             from ncm_lab.block8.separation_geometry import observed as geometry_observed
@@ -191,7 +206,8 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
             geometry = geometry_observed(context.model, run)
     with backbone_observation(run, context) as execution, geometry as witnesses, native_work as work:
         result = _update(run, context, batch, targets, gate=gate, trace=trace)
-    key = ("short_goal_training" if "short_goal" in run.plan else
+    key = ("spatial_state_training" if "spatial_state" in run.plan else
+           "short_goal_training" if "short_goal" in run.plan else
            "separation_training" if "early_separation" in run.plan else "prefix_training")
     result[key]["original_layer_execution"] = execution
     if work is not None:
@@ -203,6 +219,8 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
         if gate:
             result[key]["native_work"]["packets"] = work["packets"]
             result[key]["geometry"] = witnesses
+        if "spatial_state" in work:
+            result[key]["spatial_state_work"] = work["spatial_state"]
     if gate and "early_separation" in run.plan:
         if len(witnesses) != 8:
             raise ValueError("each full-size proof view requires its actual geometry witness")
@@ -235,6 +253,10 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
     if len(batch) != 8 or not positions:
         raise ValueError("complete matched eight-view update required")
     optimizer.zero_grad()
+    if "spatial_state" in run.plan:
+        from .spatial_state_training import before_update
+
+        before_update(context)
     model.train()
     metrics = Counter()
     for draw in batch:
@@ -367,6 +389,10 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
         result["short_goal_training"] = dict(views=context.short_goal_views,
             parameter_update=dict(optimizer.last_update_summary),
             objective="causal_ce" if causal_arm(context.arm) else "native_ce+0.1_codec+0.1_ar_anchor")
+    if "spatial_state" in run.plan:
+        from .spatial_state_training import after_update
+
+        result["spatial_state_training"] = after_update(run, context, result.pop("short_goal_training"))
     return result
 
 
@@ -386,6 +412,8 @@ def recovery_metadata(run, context, target_ref, *, gate=False):
             layout=layout_fingerprint(context.model)))
     if getattr(context.model, "answer_separation", None) is not None:
         value["answer_separation"] = context.model.answer_separation.specification()
+    if getattr(context.model, "spatial_state", None) is not None:
+        value["spatial_state"] = context.model.spatial_state.specification()
     return value
 
 
@@ -396,6 +424,9 @@ def save_recovery(run, context, metadata):
     module = getattr(context.model, "answer_separation", None)
     if metadata.get("answer_separation") != (None if module is None else module.specification()):
         raise ValueError("recovery metadata must bind the actual answer geometry")
+    state_module = getattr(context.model, "spatial_state", None)
+    if metadata.get("spatial_state") != (None if state_module is None else state_module.specification()):
+        raise ValueError("recovery metadata must bind the actual frozen spatial coefficients and read")
     run.event("checkpoint_writing", step=context.state["step"], allocator=checkpoint_memory(context.model))
     selected_bytes = selected_recovery_bytes(run.plan, context.arm)
     recovery_bytes = selected_bytes or run.plan["inventory"]["raw_recovery_bytes"]
@@ -623,13 +654,22 @@ def fit(run, context, draws, targets, target_ref):
     data = SimpleNamespace(sha256=plan["corpus"]["sha256"],
                            manifest=dict(template_sha256=context.corpus["template_sha256"]))
     run.reserve("asset_read_bytes", 2*(plan["inventory"]["weights_bytes"]+1024**3))
-    if "selected_recovery_bytes" in plan:
+    if "selected_recovery_bytes" in plan and "spatial_state" not in plan:
         run.storage(plan["inventory"]["weights_bytes"]+128*1024**2)
-    exported = _save_candidate(context.model, configured, data, run, EXPORT, context.state["step"], None,
-        dict(interface_plan=run.plan_ref, initial=plan["checkpoint"], training_arm=arm,
-             codec=plan["codec"], selection_rule="Fixed completed-update endpoint"))
+    extra = dict(interface_plan=run.plan_ref, initial=plan["checkpoint"], training_arm=arm,
+                 codec=plan["codec"], selection_rule="Fixed completed-update endpoint")
+    serialization = None
+    if "spatial_state" in plan:
+        from .spatial_state_training import export_with_closed_shards
+
+        exported, serialization = export_with_closed_shards(run, context, configured, data, extra)
+    else:
+        exported = _save_candidate(context.model, configured, data, run, EXPORT, context.state["step"], None, extra)
     verification = verify_export(run, exported)
-    return dict(export=exported, export_verification=verification,
+    result = dict(export=exported, export_verification=verification,
                 weights_sha256=model_fingerprint(context.model, run.meter.check),
                 completed_steps=context.state["step"], selection="fixed endpoint",
                 exposures=context.state, recovery=recovery, artifacts=[exported])
+    if serialization is not None:
+        result["closed_serialization"] = serialization
+    return result

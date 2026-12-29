@@ -13,6 +13,35 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
+## Spatial state-use workflow running
+
+The shared implementation includes train-only state certification, isolated
+fitting and fresh replay, matched text-fitting roles, normal export reload,
+six read interventions, independent reconstruction and frozen decision rules.
+The model adds five frozen FP32 coefficients and one trainable 384-by-7 FP32
+projection. Both roles preserve all 36 backbone layers, 32 hierarchy updates
+and 16 code-loss taps. A complete export has 581 parameter tensors and
+8,250,603,173 values. Each text fit selects 252 tensors with 814,842,528 values.
+
+Source `ff41ddddf75bb64d17834bb78a8ca9b889e1cf4103ebf5f6e6d066a02992b86b`
+passed 1,441 full-suite tests, 34 skips, 193 dedicated checks and Ruff. Legacy
+resume checks cover all four registered producers and unregistered edits to
+the new workflow. Partial CPU-fit writes retain their attempt-local owners.
+The complete original 329-shard serializer layout passed byte verification.
+The training-only state fit and fresh replay passed. All 32 full-size
+zero-projection and independent nonzero-read qualification views passed.
+Both full-size selected-optimizer continuations passed, including exact
+weights, FP32 moments, RNG state and repeated native updates. The first
+1,280-update text fit is running. Fitted quality remains pending.
+
+The independently tested lifetime-bound guardian remains active. CUDA and
+CPU/cgroup ceilings are 56 GiB and 40 GiB, with worker swap disabled.
+Initial disk admission uses 52 GB while retaining the 30-GB free-space floor
+and 22-GB occupied-growth cap. Outside writes count toward that same cap.
+All failed software attempts and the incomplete derived archive remain
+preserved alongside the verified complete archive. Original Qwen carries
+1,642 exact-contract comparisons. [Experimental decision](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).
+
 ## Shorter-goal and causal-control workflow audited
 
 EDR-0012 completed F, H and A at their fixed 1,280 optimizer updates.

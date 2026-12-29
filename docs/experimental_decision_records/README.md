@@ -54,6 +54,15 @@ EDR is accepted while the current mandatory structured comparison is incomplete.
 The [scaling plan](../block_size_scaling_plan_2026-12-11.md) governs the measured
 8→16→32→64→128→256→512 sequence.
 
+## Latest accepted experiment
+
+[EDR-0013 — Spatial state use at Block8](EDR-0013-block8-spatial-state-use.md)
+implements the separate Astra 6.3 xhigh successor proposal. Software, isolated
+training-only state fitting, fresh replay and all 32 full-size numerical
+qualification views passed. Both full-size optimizer continuations passed. The first of two fixed
+1,280-update text fits is running. The hierarchy, all four suites, language/retention
+and 1,642 reused original-Qwen comparisons remain in the contract.
+
 ## Latest completed experiment
 
 [EDR-0012 — Shorter-goal practice and causal training](EDR-0012-block8-short-goal-curriculum.md)

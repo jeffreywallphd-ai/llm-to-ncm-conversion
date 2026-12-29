@@ -1,5 +1,36 @@
 # Native decisions — 2026-10-29
 
+## 2026-12-29 — EDR-0013 qualifies matched spatial state use
+
+The separate Astra results review and successor plan select a larger
+state-acquisition and emission assay after the shorter-goal outcome.
+I and G share the learned state, predicted timing, original hierarchy and
+fixed F stream. They compare endpoint interpolation with spatial reads.
+The training-only fit and independent replay agree byte-for-byte. All
+12,010 training locations have the correct top-ranked node. Full-size
+zero-projection and independent nonzero-read checks pass on all 32 views.
+Both full-size optimizer continuations passed, and the first fixed text
+fit is running. Original Qwen
+carries 1,642 identical contracts.
+
+Software qualification exposed missing legacy-resume file registrations.
+The repair reconstructs all four original producers and rejects unregistered
+edits. Qualification then passed 1,441 full-suite tests, 34 skips, 193
+dedicated checks and Ruff. Every interrupted attempt and its charge remain.
+Lossless archival required a 433,027-entry inventory and a larger compressed
+retention allowance. Full comparison and extraction witnesses passed before
+the closed scratch was retired. The incomplete earlier archive is retained.
+The engineering continuation allows 28 software components, nine adoption
+components, six software-qualification services, eight million file operations and two GiB of
+compressed retention. The fixed model-work budgets govern both text fits and their complete evaluation.
+
+Initial physical disk admission uses 52 GB, the sum of the existing 30-GB
+free-space floor and 22-GB occupied-growth cap. This prospective operational
+overlay follows the measured 52.8 GB available after lossless archival.
+Outside writes remain included in occupied growth. GPU workers use a 56-GiB CUDA ceiling,
+a 40-GiB cgroup ceiling, zero swap and the qualified 12/8-GiB
+host-memory stop thresholds. [Experimental decision](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).
+
 ## 2026-12-29 — EDR-0012 closes with two unresolved bottlenecks
 
 All three 1,280-update fits, the full fresh matrix and independent raw

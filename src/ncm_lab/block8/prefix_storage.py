@@ -12,6 +12,7 @@ from . import panel_evaluation as panels
 from .concentration_plan import owned
 from .structured_eval.runtime import checked, reference
 from ncm_lab.runtime.budget import BudgetStop
+from ncm_lab.training.closed_shards import identity as identity, properties as properties
 
 
 def admission(root, plan, additional=0):
@@ -27,15 +28,6 @@ def admission(root, plan, additional=0):
         raise BudgetStop("the incremental worker envelope or physical free-space reserve is exhausted")
     return dict(free_bytes=current, incremental_occupied_bytes=incremental, admitted_additional=additional,
                 method="Conservative filesystem growth from the sealed post-validation baseline; external reclamation is prohibited during the workflow")
-
-
-def properties(path, info):
-    attrs = {name: os.getxattr(path, name, follow_symlinks=False) for name in os.listxattr(path, follow_symlinks=False)}
-    return info.st_dev, info.st_mode, info.st_uid, info.st_gid, attrs
-
-
-def identity(info):
-    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_mode, info.st_uid, info.st_gid
 
 
 class Verification:

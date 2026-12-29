@@ -9,6 +9,17 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 
 ## Current Block8 experiment
 
+[EDR-0013](docs/experimental_decision_records/EDR-0013-block8-spatial-state-use.md)
+compares learned spatial reads with matched endpoint interpolation in two
+fixed 1,280-update continuations. Software qualification passed 1,441 tests,
+34 skips, 193 dedicated checks and Ruff. The training-only state fit passed
+and reproduced identical bytes in a fresh isolated process. Full-size
+zero-projection parity and independent nonzero-read checks passed on all
+32 qualification views. Both full-size selected-optimizer continuation checks passed. The first
+fixed text fit is running. Original Qwen contributes 1,642 explicitly
+reused comparisons. Held-out model-quality results remain pending.
+
+
 [EDR-0012](docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md)
 completed three fixed 1,280-update continuations, 16,570 fresh evaluations,
 the independent raw audit and a separate Astra 6.3 xhigh results review.

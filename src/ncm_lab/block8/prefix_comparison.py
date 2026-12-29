@@ -82,7 +82,7 @@ def sidecar(run, budget, name, value):
         raise ValueError("new result sidecars must remain below the admitted eight-MiB boundary")
     path = run.root / "reports" / (name + ".json")
     if path.exists():
-        if checked(reference(path, budget), budget) != value:
+        if checked(reference(path, budget), budget) != json.loads(encoded):
             raise ValueError("the existing immutable result differs from the independent recount")
     else:
         budget.budget.charge(write_bytes=len(encoded) + 1, retained_bytes=len(encoded) + 1)

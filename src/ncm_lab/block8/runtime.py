@@ -88,15 +88,26 @@ PILOT_ADDITIONS |= {"block8/short_goal_analysis.py", "block8/short_goal_audit.py
                     "block8/short_goal_statistics.py", "block8/short_goal_storage.py",
                     "block8/short_goal_study.py", "block8/short_goal_targets.py",
                     "block8/short_goal_training.py", "block8/short_goal_work.py"}
+PILOT_ADDITIONS |= {"embedded/spatial_state.py", "training/closed_shards.py",
+                    "block8/spatial_state_analysis.py", "block8/spatial_state_audit.py",
+                    "block8/spatial_state_calibration.py", "block8/spatial_state_comparison.py",
+                    "block8/spatial_state_decisions.py", "block8/spatial_state_diagnostics.py",
+                    "block8/spatial_state_evaluation.py", "block8/spatial_state_fit.py",
+                    "block8/spatial_state_plan.py", "block8/spatial_state_preparation.py",
+                    "block8/spatial_state_qualification.py", "block8/spatial_state_reference.py",
+                    "block8/spatial_state_roster.py", "block8/spatial_state_storage.py",
+                    "block8/spatial_state_study.py", "block8/spatial_state_training.py",
+                    "block8/spatial_state_work.py"}
 RELATION_PREDECESSOR_FILES = {
     "config/architecture.py": "a9ed4ecf9ed267507f5b93bfbcbc465284f4273d48e2f97b7193d2c0cc4db4e6",
     "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",
     "inference/export.py": "ff1565ff232ad5195b703de89415dfb9ac9c349eb3063427265229bb31747d66",
     "teacher/model.py": "37b6abdfd3cc1b81115ba094375fc11b3ac4682a8dfcc126852bfb03f7d17759",
     "training/optimizer.py": "54105d1696b722b65a4ed5f120216d32736418f218ccd6274d4016ba4998ff03",
+    "training/checkpoints.py": "5682fd320e4b8e2be346d76c1162fdf1f6899bde4e9464a14ba571b1ecf8a8fb",
 }
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
-CONSTRAINT_BLOCK8_TRAINING = "93189e1e659f7303d8f2c57affb9861d60715707252c3a43c4d756b423365481"
+CONSTRAINT_BLOCK8_TRAINING = "93eb28e5df2c620520cfc806a2b60262a9f6bfde6f87fdf13a3b64893c415e22"
 
 
 def checked(ref):

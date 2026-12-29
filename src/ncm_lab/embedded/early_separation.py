@@ -161,3 +161,6 @@ def require_unintervened(model):
     module = validate_geometry(model)
     if module is not None and module.diagnostic_active:
         raise ValueError("an intervened answer geometry cannot enter an export or recovery")
+    state = getattr(model, "spatial_state", None)
+    if state is not None and state.diagnostic_active:
+        raise ValueError("a diagnostic spatial state cannot enter an export or recovery")

@@ -90,7 +90,7 @@ def example_loss(model, context, answer, fine_targets, scales, policy, *, native
     )
 
 
-def _save_candidate(model, settings, data, run, family, step, score, extra):
+def _save_candidate(model, settings, data, run, family, step, score, extra, *, closed_shards=None):
     if family == EXPORT:
         from ncm_lab.embedded.early_separation import require_unintervened
 
@@ -132,6 +132,8 @@ def _save_candidate(model, settings, data, run, family, step, score, extra):
             if model.prefix_scan.diagnostic_active:
                 raise ValueError("an inference export requires the ordinary affine-prefix route")
             metadata["prefix_scan"] = model.prefix_scan.specification()
+        if getattr(model, "spatial_state", None) is not None:
+            metadata["spatial_state"] = model.spatial_state.specification()
     else:
         files = {}
         metadata["hidden_size"] = model.spec["hidden_size"]
@@ -143,6 +145,7 @@ def _save_candidate(model, settings, data, run, family, step, score, extra):
         kind=INFERENCE,
         meter=run.meter,
         shard_bytes=settings["training" if family == EXPORT else "codec"]["shard_bytes"],
+        closed_shards=closed_shards,
     )
     manifest = dict(
         schema=family,
@@ -203,7 +206,10 @@ def load_export(path, device, *, check=None, load_admission=None):
         load_admission()
     model = from_metadata(metadata, device)
     reader.load_model(model)
-    if getattr(model, "relations", None) is not None:
+    if (getattr(model, "spatial_state", None) is not None
+            and model.spatial_state.specification() != metadata["spatial_state"]):
+        raise ValueError("the loaded spatial coefficients differ from the exported identity")
+    if getattr(model, "relations", None) is not None or getattr(model, "spatial_state", None) is not None:
         model.bind_relation_tokenizer(tokenizer)
     model.set_phase("full")
     return model.eval(), tokenizer, manifest

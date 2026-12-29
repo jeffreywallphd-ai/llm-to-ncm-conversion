@@ -178,6 +178,11 @@ class RealBackend:
             from ncm_lab.block8.short_goal_storage import cold_load_admission
 
             load_admission = partial(cold_load_admission, budget.run, plan)
+        if "spatial_state" in plan and not tensor_fixture:
+            from functools import partial
+            from ncm_lab.block8.spatial_state_storage import cold_load_admission
+
+            load_admission = partial(cold_load_admission, budget.run, plan)
         if profile["kind"] == "original":
             load_options = {} if load_admission is None else dict(load_admission=load_admission)
             self.model = load_original(profile["model_spec"], device, dtype, frozen=True, **load_options)
@@ -205,6 +210,10 @@ class RealBackend:
         if (module is not None) != (profile.get("answer_separation") is not None) or (
                 module is not None and module.specification() != profile["answer_separation"]):
             raise ValueError("the answer geometry requires its exact versioned inference contract")
+        module = getattr(self.model, "spatial_state", None)
+        if (module is not None) != (profile.get("spatial_state") is not None) or (
+                module is not None and module.specification() != profile["spatial_state"]):
+            raise ValueError("the spatial-state endpoint requires its exact explicit inference contract")
         actual = model_fingerprint(self.model, budget.check)
         if profile.get("fingerprint") and actual != profile["fingerprint"]:
             raise ValueError("loaded fixed endpoint fingerprint differs")
@@ -267,6 +276,8 @@ class RealBackend:
             generated["answer_separation_work"] = dict(separation_work)
         if original_work is not None:
             generated["original_native_work"] = dict(original_work["actual"])
+            if "spatial_state" in original_work:
+                generated["spatial_state_work"] = original_work["spatial_state"]
         generated.update(elapsed_seconds=time.monotonic()-started,
                          actual_first_layer_query_positions=counted["first_layer_query_positions"],
                          profile_peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if not self.fixture else 0,

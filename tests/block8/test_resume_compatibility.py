@@ -120,7 +120,15 @@ def test_compatibility_rejects_an_unregistered_successor(block8_fixture, monkeyp
                                  "short_goal_graph.py", "short_goal_io.py", "short_goal_plan.py", "short_goal_preparation.py",
                                  "short_goal_qualification.py", "short_goal_replay.py", "short_goal_schedule.py",
                                  "short_goal_statistics.py", "short_goal_storage.py", "short_goal_study.py",
-                                 "short_goal_targets.py", "short_goal_training.py", "short_goal_work.py"])
+                                 "short_goal_targets.py", "short_goal_training.py", "short_goal_work.py",
+                                 "spatial_state_analysis.py", "spatial_state_audit.py",
+                                 "spatial_state_calibration.py", "spatial_state_comparison.py",
+                                 "spatial_state_decisions.py", "spatial_state_diagnostics.py",
+                                 "spatial_state_evaluation.py", "spatial_state_fit.py",
+                                 "spatial_state_plan.py", "spatial_state_preparation.py",
+                                 "spatial_state_qualification.py", "spatial_state_reference.py",
+                                 "spatial_state_roster.py", "spatial_state_storage.py",
+                                 "spatial_state_study.py", "spatial_state_training.py", "spatial_state_work.py"])
 def test_separate_diagnostic_edits_still_require_registered_source(tmp_path,monkeypatch,module):
     package = Path(runtime.__file__).resolve().parents[1]
     copied = tmp_path/"src/ncm_lab"

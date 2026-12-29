@@ -15,6 +15,13 @@ def causal_arm(arm):
 
 
 def selected_recovery_bytes(plan, arm):
+    if "spatial_state" in plan:
+        from .spatial_state_training import ARMS as STATE_ARMS, SELECTED_BYTES
+
+        sizes = plan["selected_recovery_bytes_by_arm"]
+        if arm not in STATE_ARMS or sizes != dict.fromkeys(STATE_ARMS, SELECTED_BYTES):
+            raise ValueError("both spatial roles require their exact selected-state inventory")
+        return sizes[arm]
     if "short_goal" in plan:
         sizes = plan.get("selected_recovery_bytes_by_arm", {})
         if (arm not in ARMS or set(sizes) != set(ARMS)

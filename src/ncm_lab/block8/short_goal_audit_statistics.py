@@ -6,6 +6,7 @@ import random
 import numpy as np
 
 from .short_goal_bootstrap import FamilyBootstrap
+from .short_goal_graph import SEED
 from .structured_eval.runtime import canonical
 from .structured_eval.serialization_data import parse_answer
 
@@ -18,8 +19,8 @@ def require(condition, message):
 class VerifiedBootstrap(FamilyBootstrap):
     """Check index draws independently and use multiplicities for reductions."""
 
-    def __init__(self, budget):
-        super().__init__(budget)
+    def __init__(self, budget, *, seed=SEED):
+        super().__init__(budget,seed=seed)
         self.weights = {}
 
     def matrix(self, metadata):

@@ -310,6 +310,13 @@ def ordinary_retirement(run, plan, stage):
             raise ValueError("final export verification changed before retirement")
         checkpoint = source["recovery"]
         witness = dict(export=source["export"], verification=verification)
+        if "spatial_state" in plan:
+            reloaded = published(run.root,"reload_"+arm,plan)
+            if (reloaded is None or not reloaded["normal_loader_verified"]
+                    or reloaded["export"] != source["export"]
+                    or reloaded["weights_sha256"] != source["weights_sha256"]):
+                raise ValueError("final hot retirement requires its independent complete normal reload")
+            witness["normal_reload"] = reference(run.root/("results-reload_"+arm+".json"))
     run.charge_logical(65536)
     receipt = retire_checkpoint(run.root, stage, checkpoint, witness, run.meter.check,
                                 lambda count: run.reserve("asset_read_bytes", count))

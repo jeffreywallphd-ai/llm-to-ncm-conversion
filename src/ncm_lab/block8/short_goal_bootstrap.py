@@ -40,7 +40,8 @@ class FamilyBootstrap:
             self.cache[identity] = np.asarray(values, dtype=np.int32)
         return keys, self.cache[identity], identity
 
-    def paired(self, left, right, metadata, *, maximum=1, seed=SEED, resamples=5000):
+    def paired(self, left, right, metadata, *, maximum=1, seed=None, resamples=5000):
+        seed = self.seed if seed is None else seed
         if (seed != self.seed or resamples != self.draws or type(maximum) is not int or maximum < 1
                 or set(left) != set(right) or set(left) != set(metadata)):
             raise ValueError("the complete registered paired support, seed and draw count are required")

@@ -2034,5 +2034,64 @@
       "ruff": "passed"
     },
     "successor_plan_sha256": "2b2e5295882f643a5aca976454e76de717347dca396365e88d940d9f032181a7"
+  },
+  "block8_spatial_state_use_20261229": {
+    "status": "training_running_software_numerical_and_continuation_qualification_passed",
+    "experimental_decision_record": "docs/experimental_decision_records/EDR-0013-block8-spatial-state-use.md",
+    "source_sha256": "ff41ddddf75bb64d17834bb78a8ca9b889e1cf4103ebf5f6e6d066a02992b86b",
+    "separate_results_review_sha256": "8f6060501b2b24c8528127d6df7e574b2342dcc4e041d08cbebeb51480275fd5",
+    "separate_successor_plan_sha256": "2b2e5295882f643a5aca976454e76de717347dca396365e88d940d9f032181a7",
+    "comparison": [
+      "interpolation",
+      "spatial"
+    ],
+    "physical_canvas": 8,
+    "commit_tokens": 8,
+    "planned_optimizer_steps_per_arm": 1280,
+    "added_trainable_parameters": 2688,
+    "added_frozen_parameters": 5,
+    "complete_model_parameters": 8250603173,
+    "selected_parameter_values": 814842528,
+    "selected_parameter_tensors": 252,
+    "software": {
+      "full_pytest_passed": 1441,
+      "full_pytest_skipped": 34,
+      "dedicated_checks_passed": 193,
+      "ruff": "passed"
+    },
+    "verified_contextual_target_reuses": 4759,
+    "state_acquisition": {
+      "scope": "training_only",
+      "passed": true,
+      "fresh_replay_byte_identical": true,
+      "transition_min_signed_margin": 0.4999993049577381,
+      "hit_errors": 0,
+      "location_labels": 12010,
+      "top_one_correct": 12010,
+      "mass_at_least_point_nine": 11733
+    },
+    "full_size_numerical_qualification": {
+      "passed": true,
+      "actual_views": 32,
+      "optimizer_updates": 0,
+      "zero_projection_read_paths": [
+        "interpolation",
+        "spatial"
+      ],
+      "independent_nonzero_read_paths": [
+        "interpolation",
+        "spatial"
+      ]
+    },
+    "full_size_optimizer_continuation": "both_exact_passed",
+    "heldout_quality": "pending",
+    "original_qwen": {
+      "identical_contracts_reused": 1642,
+      "fresh_measurements": 0
+    },
+    "scientific_scope": "Matched engineered spatial-state use within the existing hierarchy",
+    "recipe_promotion": false,
+    "scaling_authorized": false,
+    "qualification_observed_utc": "2026-12-29T16:49:59.512281+00:00"
   }
 }

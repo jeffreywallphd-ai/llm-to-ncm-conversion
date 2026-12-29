@@ -38,18 +38,21 @@ def padded_target(run, context, row, draw, targets):
     return result
 
 
-def batch(run, context, draws, targets, *, causal, instrumented):
+def batch(run, context, draws, targets, *, causal, instrumented, native_role=None,
+          expected_names=None, comparison_names=None):
     model = context.model
     selected = select_parameters(model, "causal_copy" if causal else "joint_copy")
     expected = run.plan["inventory"]["causal_names" if causal else "joint_names"]
+    if expected_names is not None:
+        expected = expected_names
     if sorted(selected) != expected or len(draws) != 8:
         raise ValueError("the exact selected subset and eight complete views are required")
-    context.arm = "causal" if causal else "direct"
+    context.arm = native_role or ("causal" if causal else "direct")
     context.short_goal_views = []
     model.zero_grad(set_to_none=True)
     model.train()
     positions = sum(draw["length"] for draw in draws)
-    details, captured, inputs, codes = [], [], [], []
+    details, captured, inputs, codes, answers = [], [], [], [], []
     current = {}
 
     def capture_inputs(_module, args):
@@ -70,12 +73,19 @@ def batch(run, context, draws, targets, *, causal, instrumented):
 
     def capture_codes(_module, _args, output):
         codes.append(canonical_hash(fingerprint_tree(output.cumulative_codes, run.meter.check)))
+        if comparison_names is not None:
+            answers.append(canonical_hash(fingerprint_tree(output.answer_states,run.meter.check)))
 
     hooks = [model.backbone.model.embed_tokens.register_forward_pre_hook(capture_inputs),
              model.backbone.model.norm.register_forward_hook(capture_head),
              model.register_forward_hook(capture_codes)]
     geometry = nullcontext([]) if causal else geometry_observed(model, run)
-    native_work = observed(run, context) if instrumented else nullcontext(None)
+    native_observer = observed
+    if getattr(model,"spatial_state",None) is not None:
+        from .spatial_state_work import observed as spatial_observed
+
+        native_observer = spatial_observed
+    native_work = native_observer(run,context) if instrumented else nullcontext(None)
     try:
         with backbone_observation(run, context) as layers, geometry as shapes, native_work as work:
             for draw in draws:
@@ -124,12 +134,23 @@ def batch(run, context, draws, targets, *, causal, instrumented):
                  for name, backbone in (("backbone", True), ("hierarchy", False))}
         if norms["backbone"] <= 0 or (not causal and norms["hierarchy"] <= 0) or (causal and norms["hierarchy"] != 0):
             raise ValueError("the selected objective has missing or unexpected group gradients")
-        return dict(views=details, geometry=shapes, original_layer_execution=layers,
+        fingerprint_names = list(selected) if comparison_names is None else comparison_names
+        if not set(fingerprint_names) <= selected.keys():
+            raise ValueError("the comparison gradient roster must be selected by the actual model")
+        result = dict(views=details, geometry=shapes, original_layer_execution=layers,
             code_fingerprints=codes, selected_names=sorted(selected), norm=report.norm, group_norms=norms,
             gradients_before_clipping=canonical_hash(fingerprint_tree(
-                {name: value.grad for name, value in selected.items()}, run.meter.check)),
+                {name:selected[name].grad for name in fingerprint_names}, run.meter.check)),
             rng=canonical_hash(fingerprint_tree(rng_state(context.sampler), run.meter.check)),
             native_work=None if work is None else dict(work["actual"]))
+        if comparison_names is not None:
+            module = getattr(model,"spatial_state",None)
+            result.update(gradient_fingerprint_names=sorted(fingerprint_names),
+                answer_state_fingerprints=answers,
+                shared_gradient_norm=check_gradients([selected[name] for name in fingerprint_names],
+                                                     context.options.optimizer_tile_elements).norm,
+                projection_gradient_norm=0. if module is None else float(module.projection.grad.float().norm()))
+        return result
     finally:
         for hook in hooks:
             hook.remove()

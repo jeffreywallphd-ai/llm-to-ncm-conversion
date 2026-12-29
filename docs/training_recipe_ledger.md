@@ -15,6 +15,25 @@ traversal per inference canvas, with no drafter or AR correction. Training's
 causal-anchor objective can add a separate pass; record training work separately
 from native inference work.
 
+## Spatial state-use assay qualified at Block8
+
+EDR-0013 tests whether accurate intermediate spatial information can support
+complete native blocks. Both planned 1,280-update text fits reuse warm P,
+F's fixed stream and all 4,759 verified contextual targets. One training-only
+state fit learns five coefficients and reproduces identical FP32 bytes in a
+fresh isolated process. Its 12,010 training locations all have the correct
+top-ranked node, with supported mass at least 0.9 at 11,733 locations.
+Held-out acquisition, text conversion and complete-solving evidence remain
+pending. Original Qwen carries 1,642 identical comparison contracts.
+
+Full-size zero-projection parity and independent nonzero-read checks pass
+on all 32 views. Both full-size selected-state optimizer continuations passed. The first
+fixed text fit is running. Conditional inference serialization verifies actual byte equality
+before sharing unchanged closed shards, while retaining full logical write
+charges. These are provisional mechanisms in a warm-started experiment.
+Fresh8, fresh16 and a reproducible per-scale recipe still require their
+declared outcome and resource gates. [Experimental decision](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).
+
 ## Shorter-goal practice assessed at Block8
 
 EDR-0012 completed matched direct F, shorter-goal H and independent

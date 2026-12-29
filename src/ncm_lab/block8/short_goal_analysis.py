@@ -11,10 +11,10 @@ from .structured_eval.runtime import canonical, checked, raw, reference
 
 
 class AnalysisMeter:
-    def __init__(self, run, budget):
+    def __init__(self, run, budget, *, seed=SEED):
         self.run, self.budget = EvaluationMeter(run), budget
-        self.bootstrap_seed = SEED
-        self.resampling = FamilyBootstrap(self)
+        self.bootstrap_seed = seed
+        self.resampling = FamilyBootstrap(self,seed=seed)
 
     def check(self):
         self.budget.check()
@@ -88,7 +88,7 @@ def task_cells(rows, cases):
     return result
 
 
-def training_trace(run, arm, budget):
+def training_trace(run, arm, budget, *, trace_key="short_goal_training"):
     root = run.root / "attempts" / ("train_" + arm)
     paths = sorted(root.glob("*/metrics.jsonl"))
     if not 1 <= len(paths) <= 2:
@@ -117,14 +117,14 @@ def training_trace(run, arm, budget):
     windows, total_views, total_native = {}, 0, 0
     for quarter in range(4):
         chosen = [rows[step] for step in range(320 * quarter + 1, 320 * (quarter + 1) + 1)]
-        views = [view for value in chosen for view in value["short_goal_training"]["views"]]
+        views = [view for value in chosen for view in value[trace_key]["views"]]
         if len(views) != 2560:
             raise ValueError("a fitting quarter omitted supported views")
         total_views += len(views)
-        native = sum(value["short_goal_training"]["native_work"]["actual"].get("canvases", 0) for value in chosen)
+        native = sum(value[trace_key]["native_work"]["actual"].get("canvases", 0) for value in chosen)
         total_native += native
         expected_layers = [8 if arm == "causal" else 16] * 36
-        if any(value["short_goal_training"]["original_layer_execution"] != dict(
+        if any(value[trace_key]["original_layer_execution"] != dict(
                 forward=expected_layers, backward=expected_layers) for value in chosen):
             raise ValueError("a fitting trace lost an actual original-layer forward or checkpoint replay")
         groups = defaultdict(list)
@@ -152,9 +152,9 @@ def training_trace(run, arm, budget):
             mean_group_gradient_norms={key: statistics.mean(value["gradient_norm_by_group"][key] for value in chosen)
                                        for key in chosen[0]["gradient_norm_by_group"]},
             mean_group_updates={key: {field: statistics.mean(
-                value["short_goal_training"]["parameter_update"]["by_group"][key][field] for value in chosen)
+                value[trace_key]["parameter_update"]["by_group"][key][field] for value in chosen)
                 for field in ("intended_fp32_l2", "stored_parameter_l2")}
-                for key in chosen[0]["short_goal_training"]["parameter_update"]["by_group"]},
+                for key in chosen[0][trace_key]["parameter_update"]["by_group"]},
             native_canvases=native, task_views=by_view)
     if total_views != 10240 or total_native != (0 if arm == "causal" else 10240):
         raise ValueError("the complete native or independent causal training exposure changed")

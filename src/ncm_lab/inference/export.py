@@ -29,6 +29,8 @@ def export_generator(model, metadata, path, meter, shard_bytes, spec, *, selecte
     from ncm_lab.embedded.early_separation import require_unintervened
 
     require_unintervened(model)
+    if getattr(model, "spatial_state", None) is not None:
+        metadata = dict(metadata, spatial_state=model.spatial_state.specification())
     if (getattr(model, "answer_separation", None) is not None
             and metadata["architecture"] != model.architecture.to_dict()):
         raise ValueError("the inference metadata must bind the actual answer geometry")
@@ -96,13 +98,16 @@ def load_export(path, device="cpu", check=None):
         raise ValueError("inference export architecture/metadata identity changed")
     model = from_metadata(metadata, device)
     reader.load_model(model)
+    if (getattr(model, "spatial_state", None) is not None
+            and model.spatial_state.specification() != metadata["spatial_state"]):
+        raise ValueError("the loaded spatial coefficients differ from the exported identity")
     model.eval()
     tokenizer = AutoTokenizer.from_pretrained(
         disk_path(path.parent / "tokenizer"), local_files_only=True, trust_remote_code=False
     )
     if canonical_hash(tokenizer.chat_template) != manifest["template_sha256"]:
         raise ValueError("exported prompt policy changed")
-    if getattr(model, "relations", None) is not None:
+    if getattr(model, "relations", None) is not None or getattr(model, "spatial_state", None) is not None:
         model.bind_relation_tokenizer(tokenizer)
     return model, tokenizer, manifest
 
