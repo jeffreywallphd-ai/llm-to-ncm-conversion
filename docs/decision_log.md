@@ -3604,3 +3604,19 @@ after qualification, retaining the original frozen scientific executor and
 separately sealed observation repair. All quality conclusions await the complete
 registered panels and independent audit. Original Qwen carries forward 1,642
 reused comparisons. [Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#evaluation-observer-recovery-on-2026-12-30).
+
+## CPU comparison recovery on 2026-12-30
+
+R8 closed 15,270 new model passes before its CPU comparison exhausted an
+inherited one-hour clock. Repeated durable writes for individual graph-search
+nodes caused excessive accounting overhead. Reuse prepaid 256-unit work leases,
+retain unused credits, and carry every failed charge into the second analysis
+attempt. The full-run comparison uses the registered inactivity policy and
+finite non-time caps. Preserve all four earlier services under a prospective
+six-service operational allowance. Resume only CPU analysis of saved results.
+
+Seventeen focused checks, 230 dedicated tensor, isolation and recovery checks,
+and repository-wide Ruff pass. Full pytest passed 1,458 tests with 38 skips
+and three existing fork warnings on unchanged repair source. Quality conclusions await complete comparison and independent raw
+verification. The pinned Qwen control supplies 1,642 reused comparisons.
+[Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#cpu-comparison-recovery-on-2026-12-30).

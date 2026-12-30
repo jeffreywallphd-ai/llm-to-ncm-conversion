@@ -3,17 +3,19 @@
 from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from ncm_lab.block8.short_goal_audit_statistics import VerifiedBootstrap
 from ncm_lab.block8.short_goal_bootstrap import FamilyBootstrap
-from ncm_lab.block8.spatial_state_analysis import close
+from ncm_lab.block8.spatial_state_analysis import StateMeasurements, close, queue_distances
 from ncm_lab.block8.spatial_state_comparison import operations
 from ncm_lab.block8.spatial_state_decisions import execution, primary
 from ncm_lab.block8.spatial_state_plan import ARMS, DIAGNOSTICS, EVALUATIONS, JOBS, SEED, limits
 from ncm_lab.block8.spatial_state_reference import StateReference
+from ncm_lab.block8.structured_eval.runtime import WorkLease
 from ncm_lab.embedded.relation_input import PublicGraph
 from ncm_lab.embedded.spatial_state import SpatialState
 from test_short_goal_statistics import Budget, software_outputs
@@ -54,6 +56,71 @@ def test_reference_rejects_nonfinite_or_wrong_support_and_strict_absolute_tolera
         close([[1]],[1],"software fixture")
     with pytest.raises(ValueError,match="differs"):
         close([np.nan],[0],"software fixture")
+
+
+def test_distance_work_lease_preserves_directed_distances_and_prepays_bounded_work():
+    graph = PublicGraph("graph",tuple("v"+str(index) for index in range(71)),
+        tuple((index,index+1,4) for index in range(69)),0,(68,70))
+    direct,calls = Counter(),[]
+    budget = SimpleNamespace(charge=lambda **work:calls.append(work))
+    lease = WorkLease(budget)
+    for seed in range(71):
+        expected = queue_distances(graph,seed,SimpleNamespace(charge=lambda **work:direct.update(work)))
+        actual = queue_distances(graph,seed,lease)
+        assert np.array_equal(actual,expected)
+        assert actual[seed]==0
+        assert actual[70]==(0 if seed==70 else 71)
+        charged = sum(call["solver_nodes"] for call in calls)
+        assert charged>=direct["solver_nodes"]
+        assert charged-direct["solver_nodes"]<256
+    assert lease.actual["solver_nodes"]==direct["solver_nodes"]
+    assert len(calls)<direct["solver_nodes"]//100
+
+
+def test_state_measurements_share_one_distance_lease_and_abort_before_unreserved_work():
+    from ncm_lab.block8.structured_eval.runtime import BudgetStop
+
+    budget = SimpleNamespace(charge=lambda **_:None)
+    measurements = StateMeasurements(COEFFICIENTS,None,budget)
+    assert measurements.solver_work.budget is budget
+    graph = PublicGraph("graph",("v0","v1","v2"),((0,1,4),),0,(1,2))
+    inspected = [dict(graph=graph,expected=dict(hits=np.array([[0,1,71]]),distance=1,
+        states=np.array([[1.,1.,0.]])))]
+    case = dict(id="software-fixture",row=dict(suite="graph",reference="v1",
+        truth=dict(edges=[["v0","v1"]],start="v0",options=["v1","v2"])))
+    measurements.acquire(case,inspected,arm="spatial")
+    lease = measurements.solver_work
+    measurements.acquire(dict(case,id="second-fixture"),inspected,arm="spatial")
+    assert measurements.solver_work is lease and lease.actual["solver_nodes"]==6
+
+    def reject(**_):
+        raise BudgetStop("software fixture reservation exhausted")
+
+    exhausted = StateMeasurements(COEFFICIENTS,None,SimpleNamespace(charge=reject))
+    with pytest.raises(BudgetStop,match="reservation exhausted"):
+        exhausted.acquire(case,inspected,arm="spatial")
+    assert exhausted.scored=={} and exhausted.solver_work.actual=={}
+
+
+@pytest.mark.parametrize("origin,wall",[("real_model",None),("software_fixture",3600),(None,3600)])
+def test_comparison_clock_matches_full_run_policy_and_preserves_all_other_caps(monkeypatch,origin,wall):
+    from contextlib import contextmanager
+    from ncm_lab.block8 import spatial_state_comparison as comparison
+
+    captured = {}
+    @contextmanager
+    def phase(*args):
+        captured["arguments"] = args
+        yield SimpleNamespace(record={},durable=lambda:None)
+    monkeypatch.setattr(comparison,"Phase",lambda *args:SimpleNamespace(open=lambda:phase(*args)))
+    monkeypatch.setattr(comparison,"StateAnalysisMeter",lambda *args:None)
+    monkeypatch.setattr(comparison,"comparison",lambda *args:dict(report="software-fixture"))
+    result = comparison.compare(SimpleNamespace(root="fixture",plan_ref="fixture-plan"),dict(origin=origin))
+    policy = captured["arguments"][-1]
+    assert result==dict(report="software-fixture") and policy["wall_seconds"]==wall
+    assert {key:value for key,value in policy.items() if key!="wall_seconds"}=={
+        key:value for key,value in comparison.POLICY.items() if key!="wall_seconds"}
+    assert comparison.POLICY["wall_seconds"]==3600
 
 
 def test_new_registered_seed_is_shared_with_independent_resampling_and_zero_effect_bound():

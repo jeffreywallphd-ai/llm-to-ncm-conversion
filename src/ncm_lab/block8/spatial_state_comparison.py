@@ -256,7 +256,8 @@ def comparison(run, plan, budget):
 
 
 def compare(run, plan):
-    with Phase(run.root,"comparison",canonical(run.plan_ref),POLICY).open() as phase:
+    policy = dict(POLICY,wall_seconds=None) if plan.get("origin")=="real_model" else POLICY
+    with Phase(run.root,"comparison",canonical(run.plan_ref),policy).open() as phase:
         result = comparison(run,plan,StateAnalysisMeter(run,phase))
         phase.record.update(model_calls=0,generated_code_executions=0,new_passes=9852,diagnostic_passes=5418,result=result["report"])
         phase.durable()

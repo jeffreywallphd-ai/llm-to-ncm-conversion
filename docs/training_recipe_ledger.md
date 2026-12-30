@@ -393,3 +393,20 @@ charges, bind the sealed observation helper and qualify its actual controller
 child import. Quality evidence and a replicated training recipe await the
 complete panels and independent raw audit. Carry forward the 1,642 compatible
 Qwen comparisons as reused results. [Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#evaluation-observer-recovery-on-2026-12-30).
+
+## Bounded CPU analysis from R8
+
+Budget durable accounting overhead alongside model work. After all 15,270 new
+R8 passes closed, per-node shortest-path journal writes exhausted the CPU
+comparison's inherited one-hour limit. Prepay work in bounded chunks with the
+existing work-lease implementation. Share credit across state measurements,
+reserve before execution and retain unused credit after interruption or success.
+Keep actual distance and score calculations identical.
+
+The full-run comparison follows the four-hour inactivity policy and every
+finite non-time cap. Its continuation preserves failed analysis usage and all
+prior service owners. Seventeen focused regressions, 230 dedicated checks and
+repository-wide Ruff pass. Full pytest passed 1,458 tests with 38 skips and
+three existing fork warnings. Independent raw verification remains pending. This operational repair adds no quality evidence to the training
+recipe. Carry forward the 1,642 compatible Qwen comparisons as reused results.
+[Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#cpu-comparison-recovery-on-2026-12-30).

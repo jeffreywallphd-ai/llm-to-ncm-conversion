@@ -9,7 +9,7 @@ import numpy as np
 from .constraint_data import next_cell
 from .relation_data import truth_graph
 from .spatial_state_reference import StateReference
-from .structured_eval.runtime import canonical
+from .structured_eval.runtime import WorkLease, canonical
 
 
 def require(value, message):
@@ -51,6 +51,7 @@ class StateMeasurements:
 
     def __init__(self, coefficients, parser, budget, *, hidden_width=4096):
         self.budget,self.parser = budget,parser
+        self.solver_work = WorkLease(budget)
         self.reference = StateReference(coefficients,budget.charge)
         self.scored = {}
         if type(hidden_width) is not int or hidden_width<=0:
@@ -141,7 +142,7 @@ class StateMeasurements:
         key = arm+"/"+case["id"]
         if key not in self.scored:
             seeds = (graph.anchors[0],graph.source) if graph.kind=="maze" else (graph.source,)
-            truth = np.stack([queue_distances(graph,seed,self.budget) for seed in seeds])
+            truth = np.stack([queue_distances(graph,seed,self.solver_work) for seed in seeds])
             row = dict(id=case["id"],arm=arm,kind=graph.kind,hit_errors=int((expected["hits"]!=truth).sum()),
                 node_support=int(truth.size),never_support=int((truth==71).sum()),
                 never_errors=int(((truth==71)&(expected["hits"]!=71)).sum()),

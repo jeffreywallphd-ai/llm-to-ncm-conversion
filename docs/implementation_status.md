@@ -1645,3 +1645,18 @@ warnings before the guarded evaluation continuation.
 All four structured suites, language, retention, interventions and independent
 raw audit remain pending. Original Qwen's 1,642 identical-contract measurements
 are available as reused comparisons. [Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#evaluation-observer-recovery-on-2026-12-30).
+
+## R8 comparison recovery on 2026-12-30
+
+Both 1,280-step exports and all 15,270 fresh model passes are saved. The CPU
+comparison stopped at its inherited one-hour limit while recording each
+individual graph-search node durably. The repair prepays bounded solver work
+and retains every failed charge. The full-run comparison keeps its four-hour
+inactivity check and finite work/storage caps. A qualified comparison-only
+continuation will use the frozen scientific executor and saved measurements.
+
+Seventeen focused checks and 230 dedicated tensor, isolation and recovery
+checks pass. Repository-wide Ruff passes. Full pytest passed 1,458 tests with
+38 skips and three existing fork warnings on unchanged source. The result report, independent audit and next experiment selection are
+pending. Original Qwen supplies 1,642 reused identical-contract measurements.
+[Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#cpu-comparison-recovery-on-2026-12-30).

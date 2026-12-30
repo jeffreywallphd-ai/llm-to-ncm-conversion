@@ -301,3 +301,35 @@ training and checkpoint-replacement stages have closed. The existing 20 GB free
 floor and 22 GB physical-growth window govern every live write. The registration
 binds the exact remaining 23 evaluation and comparison stages and preserves the
 earlier fresh-fit admission policy.
+
+## CPU comparison recovery on 2026-12-30
+
+All 9,852 fresh ordinary passes and 5,418 tagged diagnostic passes closed.
+The original Qwen control contributes 1,642 explicitly reused comparisons.
+The subsequent CPU comparison exhausted an inherited one-hour absolute clock.
+Its retained phase receipt records 5,141,106 solver-node units and 284 state
+reconstructions. The failure arose while shortest-path accounting persisted a
+journal and shared counters for every visited node.
+
+Reuse the existing work-lease implementation to prepay solver-node work in
+256-unit chunks across the complete state-measurement object. Every node is
+covered before execution. Unused final credit remains charged and stays below
+256 units. Preserve the distance algorithm, all scoring arithmetic and the
+frozen model, data, decoding and decision gates. Seventeen focused checks verify
+unchanged directed distances, safe reservation failure, shared credits and clock
+selection. The dedicated tensor, isolation and recovery gate passed 230 checks.
+Repository-wide Ruff passed. Full pytest passed 1,458 tests with 38 skips and
+three existing fork warnings on the same source. Frozen-source continuation
+also passed two distance-accounting checks, seven tampering checks and the
+actual controller-child transport test.
+
+The real full-run comparison uses a four-hour inactivity check with elapsed
+observations and every existing non-time limit. Software comparisons retain
+their default absolute clock. The recovered comparison carries the failed
+phase's complete usage and consumes the second registered analysis attempt.
+A prospective finite six-service operational allowance preserves the four
+closed services and the existing aggregate guardian-observation allowance.
+Only the final CPU comparison may resume. Qualify the external analysis helper,
+actual child transport and complete owner audit against the frozen executor.
+Interpretation and the next scientific decision await report closure and the
+independent raw audit.
