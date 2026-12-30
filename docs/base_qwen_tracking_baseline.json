@@ -1,0 +1,117 @@
+{
+  "schema": "ncm_base_qwen_tracking_baseline_v1",
+  "status": "completed_and_independently_audited",
+  "recorded_utc": "2026-12-30T04:19:31.754584+00:00",
+  "profile": "original-causal",
+  "model_id": "Qwen/Qwen3-8B",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "thinking": false,
+  "measured_contracts": 1642,
+  "prior_measured_contracts": 1194,
+  "added_measured_contracts": 448,
+  "current_study": {
+    "id": "EDR-0013",
+    "reused_contracts": 1642,
+    "fresh_model_calls": 0
+  },
+  "legacy_development_roots": {
+    "sudoku": {
+      "correct": 0,
+      "total": 8
+    },
+    "graph": {
+      "correct": 2,
+      "total": 8
+    },
+    "maze": {
+      "correct": 0,
+      "total": 8
+    },
+    "conceptarc": {
+      "correct": 0,
+      "total": 4
+    }
+  },
+  "sequence_pairs": {
+    "sort": {
+      "correct": 55,
+      "total": 64
+    },
+    "independent": {
+      "correct": 11,
+      "total": 32
+    },
+    "doubled": {
+      "correct": 10,
+      "total": 32
+    },
+    "pooled": {
+      "correct": 76,
+      "total": 128
+    }
+  },
+  "legacy_language": {
+    "long": {
+      "correct": 63,
+      "total": 64
+    },
+    "short": {
+      "correct": 28,
+      "total": 32
+    },
+    "sorting": {
+      "correct": 31,
+      "total": 32
+    },
+    "code": {
+      "correct": 32,
+      "total": 32
+    },
+    "eos": {
+      "correct": 96,
+      "total": 96
+    }
+  },
+  "legacy_arithmetic": {
+    "correct": 7,
+    "total": 11
+  },
+  "short_goal_panel": {
+    "queries": 448,
+    "max_output_tokens": 32,
+    "max_context_tokens": 4096,
+    "decoding": "greedy_uncached_bfloat16_math_sdpa_first_genuine_eos",
+    "movement_syntax_queries": 309,
+    "genuine_eos_queries": 0,
+    "capped_queries": 448,
+    "admitted_queries": 0,
+    "distant_j2_pairs": {
+      "correct": 0,
+      "total": 64
+    },
+    "distant_j8_pairs": {
+      "correct": 0,
+      "total": 64
+    }
+  },
+  "reuse_requires": [
+    "weight_fingerprint",
+    "tokenizer",
+    "admitted_case_roster_and_prompts",
+    "decode_precision_context_and_horizon",
+    "scoring_and_eos"
+  ],
+  "tracking": true,
+  "independent_confirmation": false,
+  "architecture_attribution": false,
+  "interpretation": "The short-goal scores include format and stopping effects under the 32-token horizon. Each earlier panel retains its recorded inference contract.",
+  "evidence": {
+    "public_report": "docs/block8_short_goal_results_2026-12-29.md",
+    "public_report_sha256": "9ce695103bd41f14c5b0de0445f4a00856024d5bf26767f3afd06628b7fe0c50",
+    "raw_audit_sha256": "d3652b1d0674da3eea8640a42f560658ca873a866e3e15618acde6b67325de5f",
+    "report_sha256": "b911edba63d41781906508bafe20e8b9c9328576015e1722cba452e5665b57ae",
+    "operation_summary_sha256": "edcf888a5d74e27a02119160c41e22387f89019dfafa1bf8b6d8cd61cddc5dc4",
+    "sequence_summary_sha256": "2688d76ea36e6a8e400389e3bd1646806cbb03ef5b1fc38f079f01ba11bbefb3"
+  }
+}

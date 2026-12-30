@@ -1,14 +1,36 @@
 # Base Qwen evaluation baseline
 
-## Shorter-goal comparison in qualification
+## Current matched control
 
-EDR-0012 reuses all 1,194 measured original-Qwen contracts and adds
-448 new maze questions. Those new measurements are pending. Their
-fixed horizon is 32 output tokens with a 4,096-token context limit.
-Each new contract is measured once for the pinned original checkpoint.
-The original four-suite and language results carry forward alongside
-both native practice conditions and the independently trained causal arm.
-[Accepted experiment](experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md).
+All 1,642 original-Qwen contracts are complete and independently audited.
+The shorter-goal study reused 1,194 earlier measurements and completed its
+448 new questions. EDR-0013 carries forward all 1,642 identical contracts.
+Each result retains its checkpoint, data, decoding and scoring contract.
+[Machine-readable tracking baseline](base_qwen_tracking_baseline.json),
+[audited comparison](block8_short_goal_results_2026-12-29.md).
+
+| Measurement | Original Qwen causal, reused |
+| --- | ---: |
+| Sudoku, legacy complete roots | 0/8 |
+| Graph search, legacy complete roots | 2/8 |
+| Maze planning, legacy complete roots | 0/8 |
+| ConceptARC, legacy complete roots | 0/4 |
+| Sorting, sequence pairs | 55/64 |
+| Independent movement, sequence pairs | 11/32 |
+| Doubled movement, sequence pairs | 10/32 |
+| Pooled sequence pairs | 76/128 |
+| Long language answers | 63/64 |
+| Functional code | 32/32 |
+| Distant maze J2 pairs | 0/64 |
+| Distant maze J8 pairs | 0/64 |
+
+All 448 newer maze outputs reached the 32-token cap. Movement syntax passed
+on 309/448, genuine EOS appeared on 0/448 and admission passed on 0/448.
+These scores include stopping, formatting and route errors at that horizon.
+J2 and J8 count both siblings correct through two and eight cell moves,
+with required admission. ConceptARC requires every query within a root.
+The panels provide development tracking evidence. Independent task-fine-tuned
+causal controls and a trained hierarchy ablation remain publication requirements.
 
 ## Earlier-slot access comparison completed
 
