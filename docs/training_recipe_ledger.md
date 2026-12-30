@@ -375,3 +375,21 @@ quality and the matched spatial endpoint are pending.
 The default resource repair passed 1,450 full-suite tests with 34 skips and
 three existing fork warnings, 202 dedicated checks and repository-wide Ruff.
 The scientific executor retains its original full qualification.
+
+## Compositional evaluation observation from R8
+
+Exercise the actual free-generation entry point with every observer enabled.
+Both R8 endpoints trained and loaded successfully, while the first evaluation
+stopped when nested hierarchy inspection replaced the state-work callback.
+The repaired census forwards every callback argument to the enclosing observer
+and restores ownership after success or failure. Four actual tensor fixtures
+reproduce the original failure. Eleven focused checks verify the repair and
+byte-equal native outputs. The expanded dedicated gate passed 213 checks and
+repository-wide Ruff passed. Full pytest passed 1,453 tests with 38 skips and
+three existing fork warnings.
+
+Resume measurements from the two saved 1,280-step exports. Retain failed-owner
+charges, bind the sealed observation helper and qualify its actual controller
+child import. Quality evidence and a replicated training recipe await the
+complete panels and independent raw audit. Carry forward the 1,642 compatible
+Qwen comparisons as reused results. [Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#evaluation-observer-recovery-on-2026-12-30).

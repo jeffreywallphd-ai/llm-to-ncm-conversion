@@ -1631,3 +1631,17 @@ The spatial endpoint, all required evaluation suites and the independent raw
 audit are pending. Original Qwen's
 1,642 identical-contract comparisons are carried forward as reused results.
 [Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#operational-recovery-on-2026-12-29).
+
+## R8 evaluation recovery on 2026-12-30
+
+Both fixed 1,280-step exports passed normal loading and completed hot-state
+retirement. The first evaluation attempt failed a work-accounting assertion
+after hierarchy inspection replaced the state observer. Its receipt and charges
+are preserved. The callback-composition repair passes 11 focused checks and
+213 dedicated tensor, isolation and recovery checks. Repository-wide Ruff
+passed. Full pytest passed 1,453 tests with 38 skips and three existing fork
+warnings before the guarded evaluation continuation.
+
+All four structured suites, language, retention, interventions and independent
+raw audit remain pending. Original Qwen's 1,642 identical-contract measurements
+are available as reused comparisons. [Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#evaluation-observer-recovery-on-2026-12-30).

@@ -19,9 +19,9 @@ pytestmark = pytest.mark.skipif(os.environ.get("NCM_STRUCTURED_TENSOR_TESTS") !=
 def context_for(model):
     used = Counter()
     spec = model.spatial_state.specification()
-    run = SimpleNamespace(plan=dict(spatial_state=dict(models={"spatial": spec})),
+    run = SimpleNamespace(plan=dict(spatial_state=dict(models={spec["read"]: spec})),
                           reserve=lambda key, count: used.update({key: count}))
-    context = SimpleNamespace(model=model, arm="spatial", prefix_execution_phase="forward")
+    context = SimpleNamespace(model=model, arm=spec["read"], prefix_execution_phase="forward")
     return run, context, used
 
 
@@ -83,3 +83,51 @@ def test_original_observer_rejects_unregistered_state_and_cleanup_is_exact(block
             raise RuntimeError("injected")
     assert hooks == (dict(model._forward_hooks), dict(model._forward_pre_hooks))
     assert model.spatial_state.observer is None and model.diagnostic_observer is None
+
+
+@pytest.mark.parametrize("read", ["interpolation", "spatial"])
+@pytest.mark.parametrize("marker", [4, 5])
+def test_real_generation_preserves_state_observations_and_all_native_outputs(block8_fixture, read, marker):
+    from ncm_lab.block8.coverage_scaling_inference import generate_committing
+    from ncm_lab.block8.structured_eval.profiles import RealBackend
+
+    model, _ = fixture_model(block8_fixture["settings"], read=read)
+    model.to(dtype=torch.bfloat16).requires_grad_(False).eval()
+    with torch.no_grad():
+        model.spatial_state.projection.fill_(.03)
+    run, _, used = context_for(model)
+    profile = dict(id=read + "-native", mode="native")
+    plan = dict(short_goal={}, spatial_state=run.plan["spatial_state"], max_context_tokens=64)
+    backend = RealBackend.__new__(RealBackend)
+    backend.model, backend.torch, backend.fixture = model, torch, True
+    backend.profile, backend.plan = profile, plan
+    backend.eos, backend.blocked = [2], []
+    backend.budget = SimpleNamespace(run=run, charge=lambda **work: used.update(work), check=lambda: None)
+    states = []
+
+    def select_tokens(_module, _args, output):
+        logits = torch.full_like(output, -100)
+        logits[..., 8] = 100
+        return logits
+
+    hooks = [model.backbone.lm_head.register_forward_hook(select_tokens),
+             model.register_forward_hook(lambda _module, _args, output: states.append(output.answer_states.clone()))]
+    try:
+        expected = generate_committing(model, [1, marker, 7], dict(max_new_tokens=16, max_blocks=2), [2],
+                                       commit_tokens=8, max_context_tokens=64)
+        generated = backend.generate([1, marker, 7], 16)
+    finally:
+        for hook in hooks:
+            hook.remove()
+    assert generated["token_ids"] == expected["token_ids"] == [8] * 16
+    assert len(states) == 4 and all(torch.equal(a, b) for a, b in zip(states[:2], states[2:], strict=True))
+    assert generated["hierarchy_updates"] == 64 and generated["backbone_calls"] == 2
+    assert generated["original_native_work"]["canvases"] == 2
+    state = generated["spatial_state_work"]
+    assert state["actual"]["projection_calls"] == state["actual"]["processor_calls"] == 2
+    assert state["actual"].get("projection_gradient_calls", 0) == 0
+    assert state["actual"]["observation_elements"] == 2 * (4 * 8 * 384 + 8 * 8)
+    assert len(state["observations"]) == 2 and all(len(packet["reads"]) == 1 for packet in state["observations"])
+    assert all((packet["fp32_state_projection_norm"] > 0) == (marker == 4) for packet in state["observations"])
+    assert model.spatial_state.observer is None and model.diagnostic_observer is None
+    assert model.native_work_observer is None and model.geometry_observer is None

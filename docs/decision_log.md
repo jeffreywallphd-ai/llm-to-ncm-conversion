@@ -3587,3 +3587,20 @@ actually completed updates, the interrupted-forward charges and the preserved
 failed checkpoint. The existing kernel lock held the spatial phase until CPU
 qualification and verified temporary-storage archival completed. Its release
 admitted the matched spatial fit.
+
+## Compositional evaluation observation on 2026-12-30
+
+Both R8 fits reached 1,280 steps and passed normal export loading. Their first
+evaluation stopped when hierarchy inspection replaced the enclosing state-work
+observer. Preserve the failed attempt, its 25 native canvases and all resource
+charges. Compose the two callbacks and restore their ownership on every exit.
+
+Four actual tiny-Qwen reproductions fail under the frozen implementation.
+Eleven repaired callback and generation checks pass with byte-equal native
+outputs. The expanded dedicated gate passed 213 checks and repository-wide
+Ruff passed. Full pytest passed 1,453 tests with 38 skips and three existing
+fork warnings. Continue evaluation from the saved exports
+after qualification, retaining the original frozen scientific executor and
+separately sealed observation repair. All quality conclusions await the complete
+registered panels and independent audit. Original Qwen carries forward 1,642
+reused comparisons. [Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#evaluation-observer-recovery-on-2026-12-30).

@@ -268,3 +268,36 @@ and the independent raw audit.
 Closed software scratch passed complete archive comparison and three actual
 restoration witnesses. Measured free space increased by 4.50 GB. The spatial
 phase lock released after that closeout and admitted its fixed fit.
+
+## Evaluation observer recovery on 2026-12-30
+
+Both arms completed their fixed 1,280-step endpoints, passed normal export
+loading and retired their completed hot recovery states. The first evaluation
+attempt stopped after 25 native canvases because its hierarchy census replaced
+the enclosing state-work callback. The census recorded refinement order while
+the state observer missed the final residual events. Its assertion correctly
+rejected that incomplete observation. The failed receipt and all charged work
+remain preserved.
+
+Compose the hierarchy callback with its enclosing observer and restore callback
+ownership on normal and exceptional exits. Four tiny-Qwen fixtures reproduce
+the original failure. Eleven targeted checks pass with the repair, including
+both read arms, active and inactive public inputs, multiple native canvases,
+exact state-work recounting and byte-equal native output tensors. The expanded
+dedicated tensor, isolation and recovery gate passed 213 checks. Repository-wide
+Ruff passed. Full pytest passed 1,453 tests with 38 skips and three existing
+fork warnings.
+
+The continuation uses both saved fixed exports, the original frozen model
+implementation, the registered datasets and all measurement gates. Seal the
+qualified observer separately and bind its exact source and software acceptance
+to every resumed service. Complete all four suites, language and retention,
+state interventions and the independent raw audit. Carry the 1,642 original
+Qwen comparisons forward as explicitly reused evidence. Quality conclusions
+remain pending.
+
+The evaluation-only continuation requires 30 GB free at admission. Its full-state
+training and checkpoint-replacement stages have closed. The existing 20 GB free
+floor and 22 GB physical-growth window govern every live write. The registration
+binds the exact remaining 23 evaluation and comparison stages and preserves the
+earlier fresh-fit admission policy.

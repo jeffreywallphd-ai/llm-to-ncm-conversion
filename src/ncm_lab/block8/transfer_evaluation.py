@@ -38,7 +38,13 @@ def memory_check(plan, model=None, device=None):
 @contextmanager
 def hierarchy(model):
     previous, observed = model.diagnostic_observer, []
-    model.diagnostic_observer = lambda level, slots, *_: observed.append((level,slots))
+
+    def record(level, slots, *values):
+        observed.append((level, slots))
+        if previous is not None:
+            previous(level, slots, *values)
+
+    model.diagnostic_observer = record
     try:
         yield observed
     finally:
