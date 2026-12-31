@@ -78,8 +78,15 @@ def export_with_closed_shards(run, context, configured, data, extra):
         raise ValueError("the complete exact-source serializer and physical-layout qualification is required")
     previous = bounded_input(spec["predecessor"], budget)
     audit = bounded_input(spec["predecessor_audit"], budget)
+    source_export = previous["checkpoint"]
+    if "slot_queries" in run.plan:
+        source_export = audit["exports"]["spatial"]["export"]
+        if (run.plan["slot_queries"]["parent_arm"] != "spatial"
+                or audit["exports"]["spatial"]["fingerprint"] != run.plan["expected_initial_fingerprint"]
+                or context.model.spatial_state.specification() != previous["spatial_state"]["models"]["spatial"]):
+            raise ValueError("the slot study requires the exact independently audited spatial endpoint")
     if (audit["status"] != "passed" or audit["plan"] != spec["predecessor"]
-            or previous["checkpoint"] != run.plan["checkpoint"]):
+            or source_export != run.plan["checkpoint"]):
         raise ValueError("closed reuse requires the audited unchanged common-start export")
     with panels.kernel_lock(Path(run.plan["checkpoint"]["manifest"]).parent / "sharing.lock"):
         parent = bounded_input(run.plan["checkpoint"], budget)

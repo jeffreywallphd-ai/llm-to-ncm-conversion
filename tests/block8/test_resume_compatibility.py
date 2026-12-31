@@ -128,7 +128,12 @@ def test_compatibility_rejects_an_unregistered_successor(block8_fixture, monkeyp
                                  "spatial_state_plan.py", "spatial_state_preparation.py",
                                  "spatial_state_qualification.py", "spatial_state_reference.py",
                                  "spatial_state_roster.py", "spatial_state_storage.py",
-                                 "spatial_state_study.py", "spatial_state_training.py", "spatial_state_work.py"])
+                                 "spatial_state_study.py", "spatial_state_training.py", "spatial_state_work.py",
+                                 "slot_query_plan.py", "slot_query_qualification.py", "slot_query_work.py",
+                                 "slot_query_preparation.py", "slot_query_evaluation.py", "slot_query_statistics.py",
+                                 "slot_query_decisions.py", "slot_query_training.py", "slot_query_study.py",
+                                 "slot_query_calibration.py", "slot_query_diagnostics.py", "slot_query_data.py",
+                                 "slot_query_audit.py", "slot_query_comparison.py", "../embedded/slot_queries.py"])
 def test_separate_diagnostic_edits_still_require_registered_source(tmp_path,monkeypatch,module):
     package = Path(runtime.__file__).resolve().parents[1]
     copied = tmp_path/"src/ncm_lab"

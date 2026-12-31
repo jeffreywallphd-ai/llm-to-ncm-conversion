@@ -99,6 +99,13 @@ PILOT_ADDITIONS |= {"embedded/spatial_state.py", "training/closed_shards.py",
                     "block8/spatial_state_roster.py", "block8/spatial_state_storage.py",
                     "block8/spatial_state_study.py", "block8/spatial_state_training.py",
                     "block8/spatial_state_work.py"}
+PILOT_ADDITIONS |= {"embedded/slot_queries.py", "block8/slot_query_plan.py",
+                    "block8/slot_query_qualification.py", "block8/slot_query_work.py",
+                    "block8/slot_query_preparation.py", "block8/slot_query_evaluation.py",
+                    "block8/slot_query_statistics.py", "block8/slot_query_decisions.py",
+                    "block8/slot_query_training.py", "block8/slot_query_study.py",
+                    "block8/slot_query_calibration.py", "block8/slot_query_diagnostics.py",
+                    "block8/slot_query_data.py", "block8/slot_query_audit.py", "block8/slot_query_comparison.py"}
 RELATION_PREDECESSOR_FILES = {
     "config/architecture.py": "a9ed4ecf9ed267507f5b93bfbcbc465284f4273d48e2f97b7193d2c0cc4db4e6",
     "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",
@@ -108,7 +115,7 @@ RELATION_PREDECESSOR_FILES = {
     "training/checkpoints.py": "5682fd320e4b8e2be346d76c1162fdf1f6899bde4e9464a14ba571b1ecf8a8fb",
 }
 ORIGINAL_BLOCK8_TRAINING = "a750417c64e3ea89fd44aa7d710fbf1a19a3a69c66dd9e68a515d0a8af0d86fe"
-CONSTRAINT_BLOCK8_TRAINING = "93eb28e5df2c620520cfc806a2b60262a9f6bfde6f87fdf13a3b64893c415e22"
+CONSTRAINT_BLOCK8_TRAINING = "e9981828fc9a22874f7c59ff5ddf32c89baded17a5d4e19250a692aaa6c2818a"
 
 
 def checked(ref):

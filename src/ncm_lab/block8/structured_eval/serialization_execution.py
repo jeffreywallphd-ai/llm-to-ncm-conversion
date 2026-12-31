@@ -57,6 +57,8 @@ def gold_prefix(backend, variant, cap, context_limit):
         work["original_native"] = dict(original_work["actual"])
         if "spatial_state" in original_work:
             work["spatial_state"] = original_work["spatial_state"]
+        if "slot_queries" in original_work:
+            work["slot_queries"] = original_work["slot_queries"]
     return dict(views=views, work=work)
 
 
@@ -93,7 +95,8 @@ def case_tasks(plan_ref, profile, roster, output, budget):
                 identity = dict(profile=profile["id"], weights_sha256=profile["fingerprint"],
                                 record_id=case["id"], root_id=case["root_id"], suite=case["suite"],
                                 role=case["role"], difficulty=case["difficulty"], encoding=encoding, kind=kind)
-                if any(key in profile for key in ("relation_module","prefix_scan","answer_separation","spatial_state")):
+                if any(key in profile for key in ("relation_module","prefix_scan","answer_separation","spatial_state",
+                                                  "slot_queries")):
                     identity["inference_extension"] = profile["inference_extension"]
                 cached = None
                 if path.exists():

@@ -18,25 +18,47 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 spatial state-use experiment running
+## Block8 slot-query experiment under qualification
 
-EDR-0013 retains the hierarchy and eight-token commitment while comparing
-spatial reads with endpoint interpolation under the same predicted timing.
-Each arm has 1,280 fixed updates from warm P using F's fixed stream.
-All 4,759 contextual targets were verified and reused. The five learned
-state coefficients passed training-only acquisition checks and reproduced
-identical bytes in a fresh isolated process. All 12,010 training locations
-have the correct top-ranked node, with at least 0.9 supported probability
-mass at 11,733 locations. Held-out acquisition and conversion remain pending.
+EDR-0014 compares learned query differences at entry and after hierarchy update
+thirty from the same audited G checkpoint. Eight physical answer histories
+persist through every original layer while the compact hierarchy retains its
+32 updates. Each arm receives 1,280 updates, 63,224 supported labels and 4,800
+genuine EOS labels. A separate Astra 6.3 xhigh results reviewer and a second
+planner informed the accepted decision.
 
-Full-size zero-projection parity and independent nonzero-read checks passed
-on all 32 qualification views. Both full-size optimizer continuation checks passed. The first fixed
-text fit is running. The complete evaluation keeps the four puzzle suites,
-language/code/retention, within-block probes and six state interventions.
-Original Qwen carries 1,642 identical contracts, with zero new base-model
-measurements required. The study will receive a closed raw audit, a separate
-Astra 6.3 xhigh results review and a separate successor plan.
-[Experimental decision](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).
+All 4,759 frozen contextual targets verified. Final same-source qualification
+passed 1,527 tests with 60 skips and three existing fork warnings, all 321
+dedicated tensor, isolation and recovery checks, and Ruff. Frozen-target plan
+preparation completed. Guarded full-size calibration is running, with cold-resume
+checks and both training arms following successful qualification. Every new
+endpoint must complete the four puzzle suites, language/code/retention and the
+registered within-block and state-read controls. Carry forward the 1,642
+identical-contract Qwen measurements. The main checkout's Git-ignored
+`runs/EXPERIMENT_STATUS.json` locates the live index for Dot.
+[Experimental decision](experimental_decision_records/EDR-0014-block8-slot-queries.md).
+
+## Block8 spatial state-use experiment audited
+
+R8 completed the full report, independent raw and operational audits, and a
+separate Astra 6.3 xhigh review. These are development-panel observations.
+
+| Profile in R8 | Distant J8 pairs /64 | Independent sequence /32 | Pooled sequence /128 | Long language /64 |
+| --- | ---: | ---: | ---: | ---: |
+| G spatial native | 60 | 16 | 81 | 54 |
+| I interpolation native | 0 | 11 | 75 | 53 |
+| A causal, reused | 1 | 32 | 127 | 64 |
+| Original Qwen causal, reused | 0 | 11 | 76 | 63 |
+
+G produced 119/128 individually optimal distant routes. Read interventions
+removed its sixty paired spatial successes. Directed internal ordering was
+correct on 32/32 pairs while complete text answers reached 2/32. Every near
+answer overran. Directed conversion and structured retention vetoed promotion.
+Sudoku and ConceptARC legacy solves stayed at zero. The original-Qwen operation
+cohort reached the 32-token cap on all 448 requests with zero genuine EOS, which
+qualifies those comparisons. Architecture attribution and independent
+confirmation remain open. Preserve G as a spatial positive reference and keep
+the next model at eight positions. [Audited results](block8_spatial_state_results_2026-12-31.md).
 
 ## Block8 shorter-goal experiment audited
 

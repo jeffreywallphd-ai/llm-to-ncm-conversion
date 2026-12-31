@@ -1675,3 +1675,31 @@ reference, all four suites, language/code and the 1,642 reused Qwen comparisons.
 Local current status and the compact audited result digest are linked from
 `runs/block8_latent_weight/implementation-state.json`.
 [Complete measured results](block8_spatial_state_results_2026-12-31.md).
+
+## R9 slot-query implementation on 2026-12-31
+
+The reviewed two-arm workflow is implemented with eight persistent physical
+answer rows, the original 32-update compact hierarchy, matched early/late query
+ports and a restricted twelve-layer Q/V selection. The normal entry point is
+`scripts/run_block8_slot_queries.py`. Execution requires a prepared immutable
+plan, same-source software acceptance and a bound resource guardian.
+
+The focused roster passed 242 tests, including actual tensor updates and
+legacy recovery compatibility. Full pytest passed 1,524 tests with 60 skips
+and three existing fork warnings. All 318 dedicated tensor/isolation/recovery
+checks and repository-wide Ruff passed on the same source. All 329 closed G
+shards passed byte-identical normal serialization. Guardian pressure and
+lifetime checks passed. CPU data preparation verified all 4,759 frozen targets.
+Plan construction then found an accounting comparison between exact source
+leases and a conservative ceiling. The corrected check and pooled preparation
+retries passed 245 focused tests and Ruff. Final same-source qualification
+passed 1,527 tests with 60 skips and three existing fork warnings, all 321
+dedicated checks and Ruff. CPU plan preparation completed under the pooled work
+budget. The guarded full-size calibration is running.
+Cold continuation, two 1,280-step fits, all-suite evaluation and independent raw
+audit remain pending. Training has
+completed zero steps in each new arm. The local status index carries these
+pending states and the latest audited R8 results for Dot.
+The main checkout also has a Git-ignored `runs/EXPERIMENT_STATUS.json` pointer
+to the live index and its audited results, including original-Qwen comparisons.
+[Experimental decision record](experimental_decision_records/EDR-0014-block8-slot-queries.md).

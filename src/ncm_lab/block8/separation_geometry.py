@@ -26,7 +26,9 @@ def observed(model, run):
         mask = args[1] if len(args) > 1 else kwargs["prompt_attention_mask"]
         module = model.answer_separation
         mode = None if module is None else module.current_mode()
-        rows = ORIGINAL_ROWS if mode is None else SPLIT_ROWS
+        slot_module = getattr(model, "slot_queries", None)
+        dense = slot_module is not None and slot_module.dense()
+        rows = [8]*36 if dense else ORIGINAL_ROWS if mode is None else SPLIT_ROWS
         batch, prompt = ids.shape
         run.reserve("geometry_canvases", batch)
         run.reserve("geometry_original_layers", 36 * batch)
@@ -35,7 +37,7 @@ def observed(model, run):
         prompt_mask = mask.bool()
         allowed = prompt_mask[:, :, None] & prompt_mask[:, None, :] & torch.ones(
             prompt, prompt, device=ids.device, dtype=torch.bool).tril()[None]
-        current = dict(mode=mode, rows=rows, prompt_mask=prompt_mask, allowed=allowed,
+        current = dict(mode=mode, dense=dense, rows=rows, prompt_mask=prompt_mask, allowed=allowed,
                        public=dict(mode=mode, batch=batch, prompt_positions=prompt,
                                    valid_prompt_lengths=prompt_mask.sum(1).cpu().tolist(), layers=[], updates=[]))
 
@@ -55,7 +57,12 @@ def observed(model, run):
                 raise ValueError("an actual original-layer tensor has stale physical geometry")
             split = current["mode"] is not None and 8 <= index <= 22
             coarse = rows - 1 if split else rows
+            if current["dense"]:
+                coarse = ORIGINAL_ROWS[index]
             offsets = [(8 * slot // coarse + 8 * (slot + 1) // coarse - 1) // 2 for slot in range(coarse)]
+            widths = [8*(slot+1)//coarse-8*slot//coarse for slot in range(coarse)]
+            if current["dense"]:
+                offsets = [offset for offset, width in zip(offsets, widths, strict=True) for _ in range(width)]
             if split:
                 offsets.append(7 if current["mode"] == "early_v1" else 6)
             lengths = current["prompt_mask"].sum(1)
@@ -78,6 +85,10 @@ def observed(model, run):
             if split:
                 precision = torch.float64 if mask.dtype == torch.float64 else torch.float32
                 expected_answer[..., -2:] = torch.tensor(-math.log(2), device=mask.device, dtype=precision).to(mask.dtype)
+            if current["dense"]:
+                biases = [-math.log(width) for width in widths for _ in range(width)]
+                precision = torch.float64 if mask.dtype == torch.float64 else torch.float32
+                expected_answer[:] = torch.tensor(biases, device=mask.device, dtype=precision).to(mask.dtype)
             if not torch.equal(mask[:, :, prompt:, prompt:], expected_answer):
                 raise ValueError("the actual answer attention ignored or changed the child key correction")
             cosine, sine = kwargs["position_embeddings"]
@@ -106,6 +117,10 @@ def observed(model, run):
         expected_after = slots + 1 if carried else slots
         expected_before = (5 if current["mode"] is not None else 4) if level == 0 else (
             current["public"]["updates"][-1]["physical_after"][1])
+        if current["dense"]:
+            expected_before = expected_after = 8
+            if bridge is None or bridge.shape != coarse.shape:
+                raise ValueError("a dense child update omitted its coarse pre-addition bridge")
         if (before.shape[1] != expected_before or coarse.shape[1] != slots or after.shape[1] != expected_after
                 or compact_before.shape[1] != slots or compact_after.shape != compact_before.shape):
             raise ValueError("a real coarse, compact or carried-hidden update has the wrong row geometry")

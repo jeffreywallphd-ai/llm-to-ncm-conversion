@@ -431,3 +431,24 @@ retention, independent confirmation and matched architecture attribution remain
 open. The separate reviewed decision will target the largest remaining
 uncertainty. Carry forward original Qwen's 1,642 compatible measurements with
 its cap/EOS qualification. [Results](block8_spatial_state_results_2026-12-31.md).
+
+## Slot-query recipe under qualification
+
+R9 will compare early and late learned child queries from the same G endpoint
+with identical 63,224 supported labels and 4,800 genuine EOS labels per arm.
+Eight physical answer histories persist through every original layer while
+the compact hierarchy retains its original resolutions. Selected Q/V updates
+cover layers 1–4, 17–20 and 33–36. The new child matrix and spatial projection
+have separate FP32 optimizer groups. Each endpoint is fixed at 1,280 updates.
+
+This recipe remains experimental. The restricted Q/V selection, dense geometry,
+new exposure and optimizer restart are shared changes relative to G. Gains
+common to both arms require a trained zero-query control before attributing
+them to learned slot access. Preserve all puzzle and language protections,
+the original Qwen comparisons and eight-position scale during qualification.
+[Experimental decision record](experimental_decision_records/EDR-0014-block8-slot-queries.md).
+
+The final implementation passed 1,527 full-suite tests with 60 skips, all 321
+dedicated tensor/isolation/recovery checks and Ruff. All frozen targets and
+the complete actual work census verified. Full-size numerical and cold-resume
+proofs precede fitting. Recipe adoption awaits the registered outcome gates.

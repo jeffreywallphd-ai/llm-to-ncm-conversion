@@ -96,7 +96,8 @@ def collect(plan_ref, refs, profiles, cases, budget, *, legacy_only=False):
                 or value["sha256"] != canonical(body) or body["weights_sha256"] != profile["fingerprint"]
                 or any(body[k] != case[k] for k in ("root_id", "suite", "difficulty", "role"))):
             raise ValueError("evaluation contract, endpoint fingerprint or case identity differs")
-        if "answer_separation" in profile and body.get("inference_extension") != profile["inference_extension"]:
+        if any(key in profile for key in ("answer_separation", "spatial_state", "slot_queries")) and (
+                body.get("inference_extension") != profile["inference_extension"]):
             raise ValueError("the answer-geometry inference identity changed")
         found[key] = body
     if found.keys() != expected.keys():

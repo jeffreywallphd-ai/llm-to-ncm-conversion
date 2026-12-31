@@ -31,6 +31,8 @@ def export_generator(model, metadata, path, meter, shard_bytes, spec, *, selecte
     require_unintervened(model)
     if getattr(model, "spatial_state", None) is not None:
         metadata = dict(metadata, spatial_state=model.spatial_state.specification())
+    if getattr(model, "slot_queries", None) is not None:
+        metadata = dict(metadata, slot_queries=model.slot_queries.specification())
     if (getattr(model, "answer_separation", None) is not None
             and metadata["architecture"] != model.architecture.to_dict()):
         raise ValueError("the inference metadata must bind the actual answer geometry")
@@ -101,6 +103,9 @@ def load_export(path, device="cpu", check=None):
     if (getattr(model, "spatial_state", None) is not None
             and model.spatial_state.specification() != metadata["spatial_state"]):
         raise ValueError("the loaded spatial coefficients differ from the exported identity")
+    if (getattr(model, "slot_queries", None) is not None
+            and model.slot_queries.specification() != metadata["slot_queries"]):
+        raise ValueError("the loaded slot-query geometry differs from its exported identity")
     model.eval()
     tokenizer = AutoTokenizer.from_pretrained(
         disk_path(path.parent / "tokenizer"), local_files_only=True, trust_remote_code=False

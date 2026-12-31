@@ -30,12 +30,21 @@ def fitted_exports(root, run, plan, stages, old, source):
     parent = checked(plan["checkpoint"],run)
     parent_tree,_,_ = old.shard_layout(checked(parent["weights"],run),"native_inference_v1")
     layout = {name:(value["shape"],value["dtype"]) for name,value in parent_tree["model"].items()}
-    require(len(layout)==578 and sum(math.prod(shape) for shape,_ in layout.values())==8250600480,
+    slot_study = "slot_queries" in plan
+    arms = tuple(plan["slot_queries"]["models"]) if slot_study else ARMS
+    parent_tensors, parent_values = (581, 8250603173) if slot_study else (578, 8250600480)
+    tensors, values, raw_export, selected_tensors, raw_selected = (
+        (582, 8250619557, 16501277268, 205, 3115462464) if slot_study
+        else (581, 8250603173, 16501211732, 252, 8148430656))
+    require(len(layout)==parent_tensors and sum(math.prod(shape) for shape,_ in layout.values())==parent_values,
             "the complete 578-tensor original P inventory differs")
-    layout.update({"spatial_state.transition":([3],"float32"),"spatial_state.address":([2],"float32"),
-                   "spatial_state.projection":([384,7],"float32")})
+    if slot_study:
+        layout["slot_queries.offsets"] = ([4,4096], "float32")
+    else:
+        layout.update({"spatial_state.transition":([3],"float32"),"spatial_state.address":([2],"float32"),
+                       "spatial_state.projection":([384,7],"float32")})
     results = {}
-    for arm in ARMS:
+    for arm in arms:
         fitted = stages["train_"+arm]
         export_ref = fitted["export"]
         expected = root/"attempts"/("train_"+arm)/fitted["attempt"]/"exports/step-000001280/manifest.json"
@@ -44,6 +53,9 @@ def fitted_exports(root, run, plan, stages, old, source):
             and fitted["training_arm"]==arm,"the exact complete owned fixed endpoint is required")
         export = checked(export_ref,run)
         metadata = export["metadata"]
+        if slot_study:
+            require(metadata["slot_queries"]==plan["slot_queries"]["models"][arm],
+                    "the exported child placement differs from its prospective contract")
         require(metadata["training_arm"]==arm and metadata["initial"]==plan["checkpoint"]
             and metadata["implementation_sha256"]==source and metadata["interface_plan"]==run.plan_ref
             and metadata["architecture"]==parent["metadata"]["architecture"]
@@ -53,7 +65,7 @@ def fitted_exports(root, run, plan, stages, old, source):
             "the full export changed its architecture, frozen coefficients, source or selection")
         manifest = checked(export["weights"],run)
         tree,size,wire = old.shard_layout(manifest,"native_inference_v1")
-        require(size==16501211732 and tree["metadata"]==metadata
+        require(size==raw_export and tree["metadata"]==metadata
             and {name:(value["shape"],value["dtype"]) for name,value in tree["model"].items()}==layout,
             "the complete 581-tensor mixed-precision export inventory differs")
         run.charge(asset_read_bytes=wire+2*(64*MIB+1),files=len(manifest["files"])+2)
@@ -71,11 +83,11 @@ def fitted_exports(root, run, plan, stages, old, source):
         run.charge(asset_read_bytes=sum(value["bytes"]+1 for value in payloads.values()),files=len(payloads))
         names = set(plan["inventory"]["joint_names"])
         fingerprint,frozen = old.stream_weights(run,tree["model"],payloads,export["weights"],names)
-        require(len(names)==252 and fingerprint==fitted["weights_sha256"],"the complete selected layout or final fingerprint differs")
+        require(len(names)==selected_tensors and fingerprint==fitted["weights_sha256"],"the complete selected layout or final fingerprint differs")
         reloaded = stages["reload_"+arm]
         require(reloaded["normal_loader_verified"] and reloaded["export"]==export_ref
-            and reloaded["weights_sha256"]==fingerprint and reloaded["parameter_tensors"]==581
-            and reloaded["model_parameters"]==8250603173
+            and reloaded["weights_sha256"]==fingerprint and reloaded["parameter_tensors"]==tensors
+            and reloaded["model_parameters"]==values
             and reloaded["spatial_state"]==metadata["spatial_state"]
             and reloaded["all_deployed_parameters_frozen"] and not reloaded["teacher_codec_or_verifier_required"],
             "the independently owned normal deployment loader did not verify the same complete model")
@@ -83,7 +95,7 @@ def fitted_exports(root, run, plan, stages, old, source):
         require(not warm["exact_continuation"] and cold["exact_continuation"]
             and warm["before"]==cold["before"] and warm["continuation"]==cold["continuation"]
             and warm["checkpoint"]==cold["checkpoint"]
-            and all(value["optimizer_parameters"]==252 and value["gate_geometry"]==2329
+            and all(value["optimizer_parameters"]==selected_tensors and value["gate_geometry"]==2329
                 and 0<value["peak_allocated"]<=value["peak_reserved"]<=56*GIB for value in (warm,cold)),
             "the actual full-size warm versus independent continuation differs")
         for kind in ("gate","train"):
@@ -97,9 +109,12 @@ def fitted_exports(root, run, plan, stages, old, source):
                 and meta["selected_state"]["frozen_fingerprint"]==frozen
                 and meta["selected_state"]["base_fingerprint"]==plan["expected_initial_fingerprint"]
                 and set(selected["model"])==set(selected["optimizer"]["state"])==names
-                and 8148430656<=raw_bytes<=8148430656+128*MIB,
+                and raw_selected<=raw_bytes<=raw_selected+128*MIB,
                 "the complete selected moments, frozen state or continuation inventory differs")
             verify_retirement(root,run,stages,kind,arm)
+            if slot_study:
+                require(meta["slot_queries"]==metadata["slot_queries"]==reloaded["slot_queries"],
+                        "recovery, normal deployment and the export disagree about child placement")
         proof = checked(fitted["closed_serialization"],run)
         require(proof["schema"]=="native_closed_shard_serialization_v1"
             and proof["source"]==parent["weights"] and proof["export"]==export_ref
@@ -122,18 +137,19 @@ def fitted_exports(root, run, plan, stages, old, source):
             "the physical shared and new byte totals differ")
         results[arm] = dict(export=export_ref,weights=export["weights"],fingerprint=fingerprint,
             frozen_fingerprint=frozen,raw_bytes=size,wire_bytes=wire,closed_serialization=fitted["closed_serialization"])
-    require(results[ARMS[0]]["frozen_fingerprint"]==results[ARMS[1]]["frozen_fingerprint"],
+    require(results[arms[0]]["frozen_fingerprint"]==results[arms[1]]["frozen_fingerprint"],
             "both matched read arms must preserve identical complete frozen tensors")
     return results
 
 
-def diagnostics(root, run, plan, stages, context, old, tokenizer, attempts):
+def diagnostics(root, run, plan, stages, context, old, tokenizer, attempts, *,
+                pass_counts=DIAGNOSTICS, physical=previous.physical_native, native_extra=None):
     from .spatial_state_diagnostics import body_as_ordinary
     from .spatial_state_evaluation import profiles
     from .structured_eval.execution import validate_generation
 
     measured = {}
-    for job,count in DIAGNOSTICS.items():
+    for job,count in pass_counts.items():
         arm,condition = job.removeprefix("diagnostics_").rsplit("_",1)
         selected = profiles(plan,arm,stages["train_"+arm],run)[0]
         roster = checked(plan["spatial_state"]["interventions"][condition],run)
@@ -159,10 +175,12 @@ def diagnostics(root, run, plan, stages, context, old, tokenizer, attempts):
             physical,processed = old.physical_work(len(variant["prompt_ids"]),generation["backbone_calls"],True)
             require(body["work"]==physical and generation["actual_first_layer_query_positions"]==physical["source_positions"]
                 and generation["processed_input_positions"]==processed
-                and generation["original_native_work"]==previous.physical_native(len(variant["prompt_ids"]),generation["backbone_calls"])
+                and generation["original_native_work"]==physical(len(variant["prompt_ids"]),generation["backbone_calls"])
                 and old.valid_ids(generation["token_ids"],tokenizer)
                 and body["text"]==tokenizer.inner.decode(generation["token_ids"],skip_special_tokens=True),
                 "diagnostic token suppression, physical work or decoded text differs")
+            if native_extra is not None:
+                native_extra(body, case, selected)
             if condition=="intact":
                 require(body["first_canvas_only"] and body["score"] is None,
                         "a first-canvas repeat cannot claim a solved outcome")

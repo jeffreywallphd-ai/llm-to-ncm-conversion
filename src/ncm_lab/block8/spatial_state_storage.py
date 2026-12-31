@@ -23,8 +23,9 @@ def admission(root, plan, additional=0):
         raise ValueError("a finite nonnegative physical storage request is required")
     root = Path(root)
     baseline = checked(reference(root / "storage-baseline.json"))
-    if (baseline["plan"] != reference(root / "plan.json") or baseline["free_floor"] != 30000000000
-            or baseline["incremental_limit"] != 22000000000 or baseline["outside_allowance"] != 1000000000):
+    floor, growth = (20000000000, 17500000000) if "slot_queries" in plan else (30000000000, 22000000000)
+    if (baseline["plan"] != reference(root / "plan.json") or baseline["free_floor"] != floor
+            or baseline["incremental_limit"] != growth or baseline["outside_allowance"] != 1000000000):
         raise ValueError("the original qualified low-peak physical storage baseline is required")
     free = shutil.disk_usage(root).free
     occupied = max(0, baseline["free_bytes"]-free)
@@ -35,9 +36,11 @@ def admission(root, plan, additional=0):
 
 def closed_cache_exports(run, plan, budget):
     exports = list(plan["spatial_state"]["closed_cache_exports"])
-    if len(exports) != 8:
-        raise ValueError("the eight audited unchanged predecessor exports are required")
-    for arm in ("interpolation", "spatial"):
+    expected = 10 if "slot_queries" in plan else 8
+    arms = tuple(plan["slot_queries"]["models"]) if "slot_queries" in plan else ("interpolation", "spatial")
+    if len(exports) != expected:
+        raise ValueError("the complete audited unchanged predecessor export inventory is required")
+    for arm in arms:
         fitted = publication(run.root,"train_"+arm,plan,budget)
         reloaded = publication(run.root,"reload_"+arm,plan,budget)
         retired = publication(run.root,"retire_train_"+arm,plan,budget)

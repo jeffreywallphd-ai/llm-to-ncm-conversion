@@ -25,7 +25,7 @@ POLICY = dict(attempts=2, per_attempt=CAPS, aggregate={key: 2 * value for key, v
               wall_seconds=3600, stall_seconds=14400)
 
 
-def closure(root, budget=None, *, jobs=JOBS):
+def closure(root, budget=None, *, jobs=JOBS, max_services=4):
     from .short_goal_study import publication
 
     ref = reference(root / "plan.json", budget)
@@ -38,7 +38,7 @@ def closure(root, budget=None, *, jobs=JOBS):
     for job in jobs:
         require(publication(root, job, plan, budget) is not None, "a required owned publication is incomplete")
     services = sorted((root / "operations").glob("attempt-*"))
-    require(1 <= len(services) <= 4, "the finite service inventory differs")
+    require(1 <= len(services) <= max_services, "the finite service inventory differs")
     guard_ref = reference(services[-1] / "guard/completed.json", budget)
     guard = checked(guard_ref, budget)
     require(guard["status"] == "completed" and guard["reason"] == "worker_stopped"
@@ -61,7 +61,7 @@ def helpers(plan, budget):
     return previous, [ref, reference(path, budget)]
 
 
-def owners(root, run, plan, source, *, jobs=JOBS, scopes=SCOPES):
+def owners(root, run, plan, source, *, jobs=JOBS, scopes=SCOPES, max_workers=80):
     from . import panel_evaluation as panels
     from .short_goal_study import publication
 
@@ -119,11 +119,11 @@ def owners(root, run, plan, source, *, jobs=JOBS, scopes=SCOPES):
             attempts[path.name] = dict(job=job, scope=scopes[job], receipt=receipt_ref,
                                       status=value["status"], work=value["charged_work"][0])
         require(completed == 1, "each stage needs exactly one completed owner")
-    require(len(attempts) <= 80, "aggregate worker attempts exceeded")
+    require(len(attempts) <= max_workers, "aggregate worker attempts exceeded")
     return stages, attempts, services
 
 
-def counters(root, run, plan, attempts, *, cold_files=2048, cold_bytes=64*GIB):
+def counters(root, run, plan, attempts, *, cold_files=2048, cold_bytes=64*GIB, slot_geometry=False):
     by_owner, totals = defaultdict(Counter), {}
     for key, caps in plan["limits"]["extra"].items():
         path = root / "ledgers" / (key + ".json")
@@ -143,7 +143,15 @@ def counters(root, run, plan, attempts, *, cold_files=2048, cold_bytes=64*GIB):
             and own["charged_answer_canvas"] == work["answer_positions"] + work["canvas_positions"],
             "a receipt differs from its shared primary work counters")
         n = own["native_canvases"]
-        require(own["native_original_layers"] == 36 * n and own["native_answer_row_layers"] == 217 * n
+        expected_rows = 217*n
+        if slot_geometry:
+            require("slot_queries" in plan, "expanded row accounting requires its registered model extension")
+            expected_rows = (217 if entry["job"].startswith("children_") and entry["job"].endswith("_folded") else 288)*n
+            if entry["job"] == "calibrate":
+                expected_rows = own["native_answer_row_layers"]
+                require(217*n <= expected_rows <= 288*n and (expected_rows-217*n) % 71 == 0,
+                        "mixed calibration row layers require complete folded or dense canvases")
+        require(own["native_original_layers"] == 36 * n and own["native_answer_row_layers"] == expected_rows
             and own["native_compact_cells"] == 184 * n and own["native_hierarchy_updates"] == 32 * n
             and own["total_model_loads"] == sum(own[name + "_model_loads"] for name in
                 ("evaluation", "fitting", "target", "calibration", "export")), "actual physical work or load census differs")
@@ -184,7 +192,7 @@ def physical_native(prompt, count):
 
 
 def raw_outcomes(root, run, plan, stages, old, tokenizer, attempts, *, pass_counts=PASS_COUNTS,
-                 inputs=None, extra_replay_fields=()):
+                 inputs=None, extra_replay_fields=(), physical=physical_native):
     from .ordinary_evaluation import collect
     from .short_goal_evaluation import evaluation_inputs
 
@@ -193,7 +201,7 @@ def raw_outcomes(root, run, plan, stages, old, tokenizer, attempts, *, pass_coun
     original_replay, measurements, fresh = old.replay, {}, {}
 
     def replay(body, variant, branch, token):
-        require(not branch and body["work"]["original_native"] == physical_native(
+        require(not branch and body["work"]["original_native"] == physical(
             len(variant["prompt_ids"]), len(body["views"])), "replay original-route observation differs")
         clean = dict(body, work={key: value for key, value in body["work"].items()
                                 if key not in ("original_native",*extra_replay_fields)})
@@ -217,7 +225,7 @@ def raw_outcomes(root, run, plan, stages, old, tokenizer, attempts, *, pass_coun
                     "a case changed its actual stage, interrupted owner or resource provenance")
                 if key[0].endswith("-native") and key[3] == "free":
                     variant = by_id[key[1]]["variants"][key[2]]
-                    require(body["generation"]["original_native_work"] == physical_native(
+                    require(body["generation"]["original_native_work"] == physical(
                         len(variant["prompt_ids"]), body["work"]["backbone_calls"]), "free original-route observation differs")
             require(not fresh.keys() & measured.keys(), "fresh publications duplicate an actual profile question")
             fresh.update(measured)
@@ -294,7 +302,7 @@ def fitted_exports(root, run, plan, stages, old, source):
 
 
 def training_recount(root, run, plan, stages, *, arms=ARMS, trace_key="short_goal_training",
-                     learning_rates=(2e-6,2e-5)):
+                     learning_rates=(2e-6,2e-5), expected_exposure=(65468,2752), max_trace_bytes=16*MIB):
     from .short_goal_io import read_index
     from ncm_lab.stage3.schedule import Schedule
 
@@ -304,7 +312,7 @@ def training_recount(root, run, plan, stages, *, arms=ARMS, trace_key="short_goa
         draws = checked(plan["short_goal"]["draws"][arm], run)
         metrics, executed_work = {}, Counter()
         for path in sorted((root / "attempts" / ("train_" + arm)).glob("*/metrics.jsonl")):
-            for line in raw(path, limit=16 * MIB, budget=run).splitlines():
+            for line in raw(path, limit=max_trace_bytes, budget=run).splitlines():
                 value = json.loads(line)
                 step, observed = value["step"], value[trace_key]
                 require(type(step) is int and 1 <= step <= 1280, "an unregistered fitting step was recorded")
@@ -351,7 +359,7 @@ def training_recount(root, run, plan, stages, *, arms=ARMS, trace_key="short_goa
                 pools[draw["pool"]] += 1
             require(metrics[step]["supervised_positions"] == labels_count
                 and metrics[step]["terminal_anchors"] == terminals, "cumulative fitting exposure differs")
-        require((labels_count, terminals) == (65468, 2752)
+        require((labels_count, terminals) == expected_exposure
             and stages["train_" + arm]["exposures"] == dict(step=1280, views=dict(pools),
                 supervised_positions=labels_count, terminal_anchors=terminals,
                 scheduler=Schedule(1280, 20).state(list(learning_rates), 1280)), "the fixed endpoint state differs from its full draw stream")

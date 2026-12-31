@@ -14,7 +14,10 @@ def observed(run, context, *, expected_views=8, backward=True):
     model = context.model
     module = model.spatial_state
     arm = context.arm.split("-", 1)[0]
-    if (module is None or module.observer is not None or arm not in ("interpolation", "spatial")
+    slot_study = "slot_queries" in run.plan
+    slot_queries = slot_study and getattr(model, "slot_queries", None) is not None
+    arms = tuple(run.plan["slot_queries"]["models"]) if slot_study else ("interpolation", "spatial")
+    if (module is None or module.observer is not None or arm not in arms
             or module.specification() != run.plan["spatial_state"]["models"][arm]
             or module.transition.requires_grad or module.address.requires_grad
             or backward and not module.projection.requires_grad):
@@ -120,7 +123,7 @@ def observed(run, context, *, expected_views=8, backward=True):
     model.diagnostic_observer = refinement
     try:
         with native_observed(run, context, expected_views=expected_views, backward=backward,
-                             allow_spatial_state=True) as work:
+                             allow_spatial_state=True, allow_slot_queries=slot_queries) as work:
             yield work
             canvases = work["actual"]["canvases"]
             expected_gradients = canvases if backward and torch.is_grad_enabled() else 0

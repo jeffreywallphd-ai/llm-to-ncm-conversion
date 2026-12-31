@@ -113,7 +113,11 @@ def setup(run, plan, arm, *, staging_copies=2):
 
         initialize(run, model, arm)
         settings = dict(settings, architecture=model.architecture.to_dict())
-    if "spatial_state" in plan:
+    if "slot_queries" in plan:
+        from .slot_query_training import initialize
+
+        initialize(run, model, arm)
+    elif "spatial_state" in plan:
         from .spatial_state_training import initialize
 
         initialize(run, model, arm, tokenizer)
@@ -125,6 +129,10 @@ def setup(run, plan, arm, *, staging_copies=2):
     elif causal_arm(arm):
         objective_arm = "causal_copy"
     active = select_parameters(model, objective_arm)
+    if "slot_queries" in plan:
+        from .slot_query_training import select
+
+        active = select(model, active, plan["inventory"])
     expected = plan["inventory"]["causal_names" if causal_arm(arm) else "joint_names"]
     if sorted(active) != expected:
         raise ValueError("actual optimizer parameter names differ from the sealed subset")
@@ -148,6 +156,10 @@ def setup(run, plan, arm, *, staging_copies=2):
         optimizer.groups.append(dict(name="prefix_scan", names=names, lr=3e-4))
     if "spatial_state" in plan:
         from .spatial_state_training import optimizer_group
+
+        optimizer_group(model, optimizer)
+    if "slot_queries" in plan:
+        from .slot_query_training import optimizer_group
 
         optimizer_group(model, optimizer)
     schedule = Schedule(options.steps, options.warmup_steps, options.minimum_lr_ratio)
@@ -199,6 +211,9 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
         if "spatial_state" in run.plan:
             from .spatial_state_work import observed
 
+        if "slot_queries" in run.plan:
+            from .slot_query_work import observed
+
         native_work = observed(run, context)
         if gate and not causal_arm(context.arm):
             from ncm_lab.block8.separation_geometry import observed as geometry_observed
@@ -221,6 +236,10 @@ def update(run, context, batch, targets, *, gate=False, trace=None):
             result[key]["geometry"] = witnesses
         if "spatial_state" in work:
             result[key]["spatial_state_work"] = work["spatial_state"]
+        if "slot_queries" in work:
+            from .slot_query_work import training_summary
+
+            result[key]["slot_query_work"] = training_summary(work["slot_queries"])
     if gate and "early_separation" in run.plan:
         if len(witnesses) != 8:
             raise ValueError("each full-size proof view requires its actual geometry witness")
@@ -255,6 +274,10 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
     optimizer.zero_grad()
     if "spatial_state" in run.plan:
         from .spatial_state_training import before_update
+
+        before_update(context)
+    if "slot_queries" in run.plan:
+        from .slot_query_training import before_update
 
         before_update(context)
     model.train()
@@ -393,6 +416,10 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
         from .spatial_state_training import after_update
 
         result["spatial_state_training"] = after_update(run, context, result.pop("short_goal_training"))
+    if "slot_queries" in run.plan:
+        from .slot_query_training import after_update
+
+        result["spatial_state_training"] = after_update(run, context, result["spatial_state_training"])
     return result
 
 
@@ -414,6 +441,8 @@ def recovery_metadata(run, context, target_ref, *, gate=False):
         value["answer_separation"] = context.model.answer_separation.specification()
     if getattr(context.model, "spatial_state", None) is not None:
         value["spatial_state"] = context.model.spatial_state.specification()
+    if getattr(context.model, "slot_queries", None) is not None:
+        value["slot_queries"] = context.model.slot_queries.specification()
     return value
 
 
@@ -427,6 +456,9 @@ def save_recovery(run, context, metadata):
     state_module = getattr(context.model, "spatial_state", None)
     if metadata.get("spatial_state") != (None if state_module is None else state_module.specification()):
         raise ValueError("recovery metadata must bind the actual frozen spatial coefficients and read")
+    slot_module = getattr(context.model, "slot_queries", None)
+    if metadata.get("slot_queries") != (None if slot_module is None else slot_module.specification()):
+        raise ValueError("recovery metadata must bind the actual slot-query geometry")
     run.event("checkpoint_writing", step=context.state["step"], allocator=checkpoint_memory(context.model))
     selected_bytes = selected_recovery_bytes(run.plan, context.arm)
     recovery_bytes = selected_bytes or run.plan["inventory"]["raw_recovery_bytes"]
@@ -451,6 +483,12 @@ def restore(run, context, metadata, ref):
     module = getattr(context.model, "answer_separation", None)
     if metadata.get("answer_separation") != (None if module is None else module.specification()):
         raise ValueError("recovery cannot cross versioned answer geometries")
+    spatial = getattr(context.model, "spatial_state", None)
+    if metadata.get("spatial_state") != (None if spatial is None else spatial.specification()):
+        raise ValueError("recovery cannot cross frozen spatial coefficients or read contracts")
+    slots = getattr(context.model, "slot_queries", None)
+    if metadata.get("slot_queries") != (None if slots is None else slots.specification()):
+        raise ValueError("recovery cannot cross slot-query placements")
     selected_bytes = selected_recovery_bytes(run.plan, context.arm)
     recovery_bytes = selected_bytes or run.plan["inventory"]["raw_recovery_bytes"]
     run.reserve("asset_read_bytes", 2*(recovery_bytes+1024**3))
@@ -623,9 +661,17 @@ def fit(run, context, draws, targets, target_ref):
         step = metric["step"]
         metric["commit_tokens"] = 1 if "short_goal" in plan and causal_arm(arm) else 8
         metric["progress"] = estimator.advance(step)
+        encoded = json.dumps(metric, allow_nan=False)+"\n"
+        if "slot_queries" in plan:
+            from .slot_query_training import METRIC_ROW_BYTES, METRIC_TRACE_BYTES
+
+            trace_path = run.path/"metrics.jsonl"
+            size = trace_path.stat().st_size if trace_path.exists() else 0
+            if len(encoded.encode()) > METRIC_ROW_BYTES or size+len(encoded.encode()) > METRIC_TRACE_BYTES:
+                raise ValueError("the finite slot metric row or complete JSONL trace allowance is exhausted")
         run.charge_logical(32768)
         with (run.path/"metrics.jsonl").open("a") as stream:
-            stream.write(json.dumps(metric, allow_nan=False)+"\n")
+            stream.write(encoded)
         print(format_step(arm, metric, context.options.steps), flush=True)
         run.event("optimizer_step", step=step, target=context.options.steps, commit_tokens=metric["commit_tokens"])
         if step == 10 or step % context.options.checkpoint_interval == 0 or step == context.options.steps:

@@ -2084,7 +2084,7 @@
       ]
     },
     "full_size_optimizer_continuation": "both_exact_passed",
-    "heldout_quality": "pending",
+    "heldout_quality": "independently_audited_development_tracking",
     "original_qwen": {
       "identical_contracts_reused": 1642,
       "fresh_measurements": 0
@@ -2092,6 +2092,91 @@
     "scientific_scope": "Matched engineered spatial-state use within the existing hierarchy",
     "recipe_promotion": false,
     "scaling_authorized": false,
-    "qualification_observed_utc": "2026-12-29T16:49:59.512281+00:00"
+    "qualification_observed_utc": "2026-12-29T16:49:59.512281+00:00",
+    "closed_result_update": {
+      "observed_date": "2026-12-31",
+      "independent_raw_audit": "passed",
+      "separate_results_review": "Astra 6.3 xhigh",
+      "distant_j8_pairs": 60,
+      "distant_j8_pair_denominator": 64,
+      "individually_optimal_distant_routes": 119,
+      "distant_route_denominator": 128,
+      "directed_complete_pairs": 2,
+      "directed_pair_denominator": 32,
+      "near_overruns": 128,
+      "near_answer_denominator": 128,
+      "promotion": false,
+      "promotion_vetoes": [
+        "directed_conversion",
+        "structured_retention"
+      ],
+      "independent_confirmation": false,
+      "architecture_attribution": false,
+      "report": "docs/block8_spatial_state_results_2026-12-31.md"
+    }
+  },
+  "block8_slot_query_workflow": {
+    "status": "guarded_full_size_calibration_running",
+    "decision": "docs/experimental_decision_records/EDR-0014-block8-slot-queries.md",
+    "review_and_planning": "Separate Astra 6.3 xhigh agents",
+    "parent": "Audited warm G spatial endpoint at step 1280",
+    "physical_answer_rows_per_original_layer": 8,
+    "original_layers": 36,
+    "compact_hierarchy_updates": 32,
+    "compact_latent_width": 384,
+    "physical_canvas": 8,
+    "commit_tokens": 8,
+    "planned_optimizer_steps_per_arm": 1280,
+    "placement_comparison": [
+      "early",
+      "late"
+    ],
+    "added_fp32_child_parameters": 16384,
+    "complete_model_parameters": 8250619557,
+    "selected_parameter_values": 311542432,
+    "selected_parameter_tensors": 205,
+    "selected_raw_recovery_bytes": 3115462464,
+    "planned_views_per_arm": 10240,
+    "planned_supported_labels_per_arm": 63224,
+    "planned_true_eos_labels_per_arm": 4800,
+    "software": {
+      "focused_checks_passed": 245,
+      "dedicated_tensor_isolation_recovery_checks_passed": 321,
+      "ruff": "passed",
+      "full_pytest": "passed_same_source",
+      "full_pytest_passed": 1527,
+      "full_pytest_skipped": 60,
+      "existing_fork_warnings": 3,
+      "actual_closed_g_serializer_shards_passed": 329,
+      "memory_guard_pressure_and_lifetime_checks": "passed",
+      "prior_qualified_source_sha256": "7bcb6b8ddcc562f562be550fd26ca658266870ac27dfa1d68d4f1e1e6beeec4e",
+      "current_source_sha256": "5ac99e8719a6026b474e40c81df83d23f6ed77ed3261b9f126e2b6b46af43894"
+    },
+    "verified_frozen_contextual_targets": 4759,
+    "actual_source_lease_positions": 114623834,
+    "conservative_source_lease_ceiling": 115208538,
+    "preparation_retry_prior_work_and_artifacts_preserved": true,
+    "calibration_geometry_observations_per_attempt": 240,
+    "calibration_geometry_observation_allowance_per_attempt": 256,
+    "enclosing_geometry_observation_allowance": 704,
+    "enclosing_geometry_observations_with_calibration_retry": 608,
+    "scientific_model_calls_at_software_qualification": 0,
+    "full_size_numerical_qualification": "running",
+    "full_size_cold_recovery": "pending",
+    "heldout_quality": "pending",
+    "planned_identical_contract_qwen_reuses": 1642,
+    "planned_fresh_qwen_outcomes": 0,
+    "required_puzzle_suites": [
+      "sudoku",
+      "graph",
+      "maze",
+      "conceptarc"
+    ],
+    "language_code_and_retention_required": true,
+    "scientific_scope": "Matched placement of learned slot access within a warm engineered spatial hierarchy",
+    "architecture_attribution": false,
+    "independent_confirmation": false,
+    "recipe_promotion": false,
+    "scaling_authorized": false
   }
 }

@@ -214,6 +214,10 @@ class RealBackend:
         if (module is not None) != (profile.get("spatial_state") is not None) or (
                 module is not None and module.specification() != profile["spatial_state"]):
             raise ValueError("the spatial-state endpoint requires its exact explicit inference contract")
+        module = getattr(self.model, "slot_queries", None)
+        if (module is not None) != (profile.get("slot_queries") is not None) or (
+                module is not None and module.specification() != profile["slot_queries"]):
+            raise ValueError("the slot-query endpoint requires its exact versioned inference contract")
         actual = model_fingerprint(self.model, budget.check)
         if profile.get("fingerprint") and actual != profile["fingerprint"]:
             raise ValueError("loaded fixed endpoint fingerprint differs")
@@ -278,6 +282,8 @@ class RealBackend:
             generated["original_native_work"] = dict(original_work["actual"])
             if "spatial_state" in original_work:
                 generated["spatial_state_work"] = original_work["spatial_state"]
+            if "slot_queries" in original_work:
+                generated["slot_query_work"] = original_work["slot_queries"]
         generated.update(elapsed_seconds=time.monotonic()-started,
                          actual_first_layer_query_positions=counted["first_layer_query_positions"],
                          profile_peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if not self.fixture else 0,

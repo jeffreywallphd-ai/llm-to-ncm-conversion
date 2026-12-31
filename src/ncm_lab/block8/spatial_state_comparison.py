@@ -36,8 +36,8 @@ ENDPOINTS = dict(interpolation="I",spatial="G",**PREVIOUS_ENDPOINTS)
 
 
 class StateAnalysisMeter(AnalysisMeter):
-    def __init__(self, run, budget):
-        super().__init__(run,budget,seed=SEED)
+    def __init__(self, run, budget, *, seed=SEED):
+        super().__init__(run,budget,seed=seed)
 
     def charge(self, **work):
         state = {key:value for key,value in work.items() if key.startswith("state_")}
@@ -97,12 +97,12 @@ def operations(rows, roster, eos_ids, *, native, budget=None):
     return result
 
 
-def read_diagnostics(run, plan, context, arm, budget, state):
+def read_diagnostics(run, plan, context, arm, budget, state, *, conditions=CONDITIONS):
     fitted = publication(run.root,"train_"+arm,plan,budget)
     profile = profiles(plan,arm,fitted,budget)[0]
     ordinary = {body["record_id"]:body for body in context.rows[arm+"-native"] if body["kind"]=="free"}
     values,refs = {},{}
-    for condition,count in CONDITIONS.items():
+    for condition,count in conditions.items():
         job = "diagnostics_"+arm+"_"+condition
         result = publication(run.root,job,plan,budget)
         roster = bounded_input(plan["spatial_state"]["interventions"][condition],budget)
@@ -127,7 +127,7 @@ def read_diagnostics(run, plan, context, arm, budget, state):
                 validate_repeat(body,ordinary[case["id"]])
         values[condition],refs[condition] = selected,result["cases"]
     operation,graphs = {},{}
-    for condition in (name for name in CONDITIONS if name!="intact"):
+    for condition in (name for name in conditions if name!="intact"):
         replacements = {key:body_as_ordinary(body,context.all_cases[key]) for key,body in values[condition].items()}
         merged = [replacements.get(key,body) for key,body in ordinary.items()]
         operation[condition] = operations(merged,context.operation,plan["eos_ids"],native=False,budget=budget)

@@ -15,6 +15,13 @@ def causal_arm(arm):
 
 
 def selected_recovery_bytes(plan, arm):
+    if "slot_queries" in plan:
+        from .slot_query_training import ARMS as SLOT_ARMS, SELECTED_BYTES
+
+        sizes = plan["selected_recovery_bytes_by_arm"]
+        if arm not in SLOT_ARMS or sizes != dict.fromkeys(SLOT_ARMS, SELECTED_BYTES):
+            raise ValueError("both slot placements require their exact selected-state inventory")
+        return sizes[arm]
     if "spatial_state" in plan:
         from .spatial_state_training import ARMS as STATE_ARMS, SELECTED_BYTES
 

@@ -3633,3 +3633,42 @@ Keep Block8 and preserve G as a positive spatial reference. A separate Astra6.3
 xhigh planner is comparing the next high-information interventions. Original
 Qwen carries forward 1,642 reused comparisons with the registered cap/EOS
 confound. [Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#closed-outcome-on-2026-12-31).
+
+## Slot-query experiment selected on 2026-12-31
+
+The separate Astra 6.3 xhigh planner proposed a matched early-versus-late
+slot-query continuation from G. The lead accepted the proposal after checking
+the sealed results, training census and resource bounds. Both arms carry eight
+physical answer rows through the backbone and retain the original compact
+hierarchy. A zero-initialized child matrix enters at either the first layer or
+after hierarchy update thirty. Each arm receives 1,280 updates and identical
+EOS-inclusive exposure. This study targets the persistent within-block
+conversion failure while protecting G's spatial successes. All four puzzle
+suites, language/code and 1,642 reused Qwen outcomes remain required.
+
+Focused software checks passed 242 tests, including actual tensor updates,
+recovery compatibility and isolated scoring. Full pytest passed 1,524 tests
+with 60 skips and three existing fork warnings. All 318 dedicated tensor,
+isolation and recovery checks passed, along with repository-wide Ruff.
+Full-size numerical/recovery gates remain pending. Every actual G shard passed
+normal serializer byte comparison. Owned guardian pressure and lifetime tests
+passed. These checks support implementation readiness. Model-quality evidence
+will come from the registered experiment.
+[Experimental decision record](experimental_decision_records/EDR-0014-block8-slot-queries.md).
+
+R9 CPU preparation verified all 4,759 targets before plan construction caught
+an exact-versus-conservative source-census comparison. The measured lease is
+114,623,834 positions within the accepted 115,208,538 ceiling. Correct the
+comparison while preserving the original ceiling and every other exact count.
+Preparation retries now retain distinct intermediate paths and pool prior work
+under the original finite allowances. The corrected source passed 245 focused
+checks and Ruff, with full qualification running again. No model call or
+optimizer update has occurred. The architecture and scientific protocol retain
+the reviewed settings.
+
+Final same-source qualification passed 1,527 tests with 60 skips and three
+existing fork warnings, all 321 dedicated tensor, isolation and recovery
+checks, and repository-wide Ruff. Package `5ac99e8719a6` also passed the
+complete actual work census, including 240 calibration geometry observations
+within the 256-per-run and 704-enclosing allowances. CPU preparation has
+restarted under the pooled original budget. Full-size gates precede training.

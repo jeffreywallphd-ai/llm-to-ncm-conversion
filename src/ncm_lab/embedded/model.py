@@ -74,6 +74,7 @@ class EmbeddedGenerator(nn.Module):
         self.prefix_scan = None
         self.answer_separation = None
         self.spatial_state = None
+        self.slot_queries = None
         if self.architecture.answer_separation is not None:
             self.enable_answer_separation(self.architecture.answer_separation)
 
@@ -81,7 +82,7 @@ class EmbeddedGenerator(nn.Module):
         from ncm_lab.embedded.early_separation import EarlySeparation
 
         if (self.answer_separation is not None or self.relations is not None or self.prefix_scan is not None
-                or self.spatial_state is not None):
+                or self.spatial_state is not None or self.slot_queries is not None):
             raise ValueError("answer separation requires its isolated original hierarchy")
         architecture = replace(self.architecture, answer_separation=mode)
         self.answer_separation = EarlySeparation(mode)
@@ -92,7 +93,7 @@ class EmbeddedGenerator(nn.Module):
         from ncm_lab.embedded.prefix_scan import PrefixScan
 
         if (self.prefix_scan is not None or self.relations is not None or self.answer_separation is not None
-                or self.spatial_state is not None
+                or self.spatial_state is not None or self.slot_queries is not None
                 or self.architecture.canvas != 8 or len(self.architecture.resolutions) != 32
                 or self.architecture.resolutions[-1] != 8):
             raise ValueError("the affine-prefix extension requires its separate physical8 hierarchy")
@@ -103,7 +104,7 @@ class EmbeddedGenerator(nn.Module):
         from ncm_lab.embedded.relations import LearnedRelations
 
         if (self.relations is not None or self.prefix_scan is not None or self.answer_separation is not None
-                or self.spatial_state is not None
+                or self.spatial_state is not None or self.slot_queries is not None
                 or self.architecture.canvas != 8
                 or self.architecture.latent_width != 384 or len(self.architecture.resolutions) != 32
                 or self.architecture.resolutions[-1] != 8):
@@ -134,6 +135,23 @@ class EmbeddedGenerator(nn.Module):
         if self.relations is not None or self.spatial_state is not None:
             self.relation_parser.tokenizer = tokenizer
 
+    def enable_slot_queries(self, spec):
+        from ncm_lab.config.architecture import BLOCK8_RESOLUTIONS
+        from ncm_lab.embedded.slot_queries import SlotQueries
+
+        if (not isinstance(spec, dict) or self.slot_queries is not None or self.relations is not None
+                or self.prefix_scan is not None
+                or self.answer_separation is not None
+                or (self.architecture.canvas, self.architecture.initial_queries, self.architecture.early_blocks,
+                    self.architecture.hierarchy_blocks, self.architecture.late_blocks,
+                    self.architecture.latent_width) != (8, 4, 8, 16, 12, 384)
+                or self.architecture.resolutions != BLOCK8_RESOLUTIONS
+                or spec.get("hidden_width") != self.backbone.config.hidden_size):
+            raise ValueError("slot queries require the registered eight-position hierarchy")
+        module = SlotQueries(spec).to(device=self.queries.device)
+        module.train(self.training)
+        self.slot_queries = module
+
     def set_phase(self, phase):
         if phase not in {"warmup", "full"}:
             raise ValueError("unknown training phase")
@@ -158,6 +176,7 @@ class EmbeddedGenerator(nn.Module):
             or self.spatial_state is not None
             or self.prefix_scan is not None
             or self.answer_separation is not None
+            or self.slot_queries is not None
             or self.training
             or torch.is_grad_enabled()
             or prompt_input_ids.shape[0] != 1
@@ -182,6 +201,9 @@ class EmbeddedGenerator(nn.Module):
             raise ValueError("prompt IDs and mask must have equal [batch,prompt] shape")
         if self.prefix_scan is not None and prefix_cache is not None:
             raise ValueError("the affine-prefix policy requires uncached native inference")
+        if self.slot_queries is not None and prefix_cache is not None:
+            raise ValueError("slot-query geometry requires uncached native inference")
+        dense_slots = self.slot_queries is not None and self.slot_queries.dense()
         separation_mode = None
         if self.answer_separation is not None:
             if prefix_cache is not None:
@@ -201,6 +223,10 @@ class EmbeddedGenerator(nn.Module):
         prompt = self.backbone.model.embed_tokens(prompt_input_ids) if prefix_cache is None else None
         answer = self.queries[None].expand(prompt_input_ids.shape[0], -1, -1)
         compact = answer.new_zeros(answer.shape[0], answer.shape[1], self.architecture.latent_width)
+        logical_slots = answer.shape[1]
+        if dense_slots:
+            answer = answer.repeat_interleave(2, dim=1)
+            answer = self.slot_queries.port(answer, "entry")
         lengths = prompt_attention_mask.sum(1)
         auxiliary = []
         trace = []
@@ -209,7 +235,11 @@ class EmbeddedGenerator(nn.Module):
         for index, layer in enumerate(self.backbone.model.layers):
             if prefix_cache is None:
                 hidden = torch.cat([prompt, answer], 1)
-                if separation_mode is not None and 8 <= index <= 22:
+                if dense_slots:
+                    mask, positions = self.slot_queries.attention(
+                        prompt_attention_mask, logical_slots, hidden.dtype
+                    )
+                elif separation_mode is not None and 8 <= index <= 22:
                     mask, positions = self.answer_separation.attention(
                         prompt_attention_mask, answer.shape[1], hidden.dtype, separation_mode
                     )
@@ -266,7 +296,12 @@ class EmbeddedGenerator(nn.Module):
                     physical_input = answer if self.geometry_observer is not None else None
                     carried = separation_mode is not None and level < 29
                     children = answer[:, -2:] if carried else None
-                    coarse = self.answer_separation.fold(answer) if carried else answer
+                    dense_before = answer if dense_slots else None
+                    mean = self.slot_queries.mean(answer, logical_slots) if dense_slots else None
+                    if dense_slots:
+                        coarse = mean.to(answer.dtype)
+                    else:
+                        coarse = self.answer_separation.fold(answer) if carried else answer
                     coarse = resize(coarse, slots, self.architecture.canvas)
                     compact = resize(compact, slots, self.architecture.canvas)
                     if self.answer_separation is not None and level == 29:
@@ -296,22 +331,30 @@ class EmbeddedGenerator(nn.Module):
                         if self.diagnostic_observer is not None
                         else None,
                         relation_residual=relation_residual,
-                        return_bridge=carried,
+                        return_bridge=carried or dense_slots,
                     )
-                    if carried:
+                    if dense_slots:
+                        coarse, compact, bridge = updated
+                        answer = self.slot_queries.restore(dense_before, mean, coarse, bridge, slots)
+                        logical_slots = slots
+                        if level == 29:
+                            answer = self.slot_queries.port(answer, "late")
+                    elif carried:
                         coarse, compact, bridge = updated
                         answer = torch.cat((coarse[:, :-1], children + bridge[:, -1:]), dim=1)
                     else:
                         answer, compact = updated
                     if self.geometry_observer is not None:
                         self.geometry_observer(level, physical_input, coarse_input, answer,
-                                               compact_input, compact, bridge if carried else None)
+                                               compact_input, compact, bridge if carried or dense_slots else None)
                 if return_aux:
                     auxiliary.append(compact)
         if self.prefix_scan is not None:
             answer = self.prefix_scan(answer)
         if self.answer_separation is not None:
             self.answer_separation.finish_canvas(trace)
+        if self.slot_queries is not None:
+            self.slot_queries.finish_canvas(trace)
         return NativeOutput(self.backbone.model.norm(answer), tuple(auxiliary), tuple(trace),
                             relation_auxiliary, spatial_auxiliary)
 
@@ -343,4 +386,6 @@ def from_metadata(metadata, device):
         model.enable_prefix_scan(metadata["prefix_scan"])
     if metadata.get("spatial_state") is not None:
         model.enable_spatial_state(metadata["spatial_state"])
+    if metadata.get("slot_queries") is not None:
+        model.enable_slot_queries(metadata["slot_queries"])
     return model

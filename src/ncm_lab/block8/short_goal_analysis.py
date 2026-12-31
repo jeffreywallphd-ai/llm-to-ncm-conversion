@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 import json
+from hashlib import sha256
 import statistics
 
 from .interface_evaluation import EvaluationMeter
@@ -88,7 +89,8 @@ def task_cells(rows, cases):
     return result
 
 
-def training_trace(run, arm, budget, *, trace_key="short_goal_training"):
+def training_trace(run, arm, budget, *, trace_key="short_goal_training", expected_exposure=(65468, 2752),
+                   max_trace_bytes=16*1024**2):
     root = run.root / "attempts" / ("train_" + arm)
     paths = sorted(root.glob("*/metrics.jsonl"))
     if not 1 <= len(paths) <= 2:
@@ -99,8 +101,8 @@ def training_trace(run, arm, budget, *, trace_key="short_goal_training"):
         owner = checked(config_ref, budget)
         if owner["plan"] != run.plan_ref or owner["name"] != "train_" + arm:
             raise ValueError("a fitted trace has a different plan or scientific role")
-        ref = reference(path, budget)
-        data = raw(path, limit=16 * 1024**2, budget=budget)
+        data = raw(path, limit=max_trace_bytes, budget=budget)
+        ref = dict(schema="native_reference_v1", manifest=str(path.resolve()), sha256=sha256(data).hexdigest())
         for line in data.splitlines():
             value = json.loads(line)
             step = value["step"]
@@ -158,7 +160,7 @@ def training_trace(run, arm, budget, *, trace_key="short_goal_training"):
             native_canvases=native, task_views=by_view)
     if total_views != 10240 or total_native != (0 if arm == "causal" else 10240):
         raise ValueError("the complete native or independent causal training exposure changed")
-    if (rows[1280]["supervised_positions"], rows[1280]["terminal_anchors"]) != (65468, 2752):
+    if (rows[1280]["supervised_positions"], rows[1280]["terminal_anchors"]) != expected_exposure:
         raise ValueError("the actual complete supported-label and terminal exposure differs")
     return dict(steps=1280, scientific_role=arm, trace_owners=owners, raw_metrics=refs, quarters=windows,
                 trace_sha256=canonical(rows), final_labels=rows[1280]["supervised_positions"],

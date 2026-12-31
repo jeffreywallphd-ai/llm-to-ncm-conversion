@@ -41,7 +41,10 @@ def validate_repeat(body, ordinary):
 
 
 def execute(run, plan, job):
-    if job not in DIAGNOSTICS:
+    diagnostics = DIAGNOSTICS
+    if "slot_queries" in plan:
+        from .slot_query_plan import DIAGNOSTICS as diagnostics
+    if job not in diagnostics:
         raise ValueError("one complete predeclared state intervention is required")
     arm,condition = job.removeprefix("diagnostics_").rsplit("_",1)
     budget = EvaluationMeter(run)
@@ -49,7 +52,7 @@ def execute(run, plan, job):
     profile = profiles(plan,arm,fitted,budget)[0]
     roster = bounded_input(plan["spatial_state"]["interventions"][condition],budget)
     requests = roster["requests"]
-    if roster["condition"]!=condition or len(requests)!=DIAGNOSTICS[job]:
+    if roster["condition"]!=condition or len(requests)!=diagnostics[job]:
         raise ValueError("the complete frozen public-input intervention roster changed")
     cases,ordinary = ordinary_records(run,plan,arm,budget)
     jobs = []

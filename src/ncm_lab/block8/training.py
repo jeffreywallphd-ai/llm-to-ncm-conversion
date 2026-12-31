@@ -134,6 +134,8 @@ def _save_candidate(model, settings, data, run, family, step, score, extra, *, c
             metadata["prefix_scan"] = model.prefix_scan.specification()
         if getattr(model, "spatial_state", None) is not None:
             metadata["spatial_state"] = model.spatial_state.specification()
+        if getattr(model, "slot_queries", None) is not None:
+            metadata["slot_queries"] = model.slot_queries.specification()
     else:
         files = {}
         metadata["hidden_size"] = model.spec["hidden_size"]
@@ -209,6 +211,9 @@ def load_export(path, device, *, check=None, load_admission=None):
     if (getattr(model, "spatial_state", None) is not None
             and model.spatial_state.specification() != metadata["spatial_state"]):
         raise ValueError("the loaded spatial coefficients differ from the exported identity")
+    if (getattr(model, "slot_queries", None) is not None
+            and model.slot_queries.specification() != metadata["slot_queries"]):
+        raise ValueError("the loaded slot-query geometry differs from its exported identity")
     if getattr(model, "relations", None) is not None or getattr(model, "spatial_state", None) is not None:
         model.bind_relation_tokenizer(tokenizer)
     model.set_phase("full")

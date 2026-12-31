@@ -59,7 +59,8 @@ class StateMeasurements:
         self.hidden_width = hidden_width
 
     def inspect(self, body, case, arm, *, condition="intact", donor=None):
-        require(arm in ("interpolation","spatial"),"a registered delivered-read role is required")
+        require(arm in ("interpolation","spatial","slotearly","slotlate"),"a registered delivered-read role is required")
+        read_kind = "spatial" if arm in ("slotearly", "slotlate") else arm
         variant, = case["variants"].values()
         free = body["kind"]=="free"
         work = body["generation"]["spatial_state_work"] if free else body["work"]["spatial_state"]
@@ -86,9 +87,9 @@ class StateMeasurements:
                 and row["public_identity"]==(None if graph is None else graph.identity())
                 and row["offset"]==(0 if graph is None else graph.offset)
                 and row["predicted_distance"]==expected["distance"],"a state trace changed its public input or read bytes")
-            selected = expected[arm].copy()
+            selected = expected[read_kind].copy()
             if condition=="crossover" and graph is not None and graph.kind=="maze":
-                selected[:,:4] = expected["interpolation" if arm=="spatial" else "spatial"][:,:4]
+                selected[:,:4] = expected["interpolation" if read_kind=="spatial" else "spatial"][:,:4]
             if donor is not None:
                 donor_variant, = donor["variants"].values()
                 donor_graph = self.parser.parse(donor_variant["prompt_ids"])
@@ -98,7 +99,7 @@ class StateMeasurements:
                 processor(donor_graph)
                 other = self.reference.read(donor_graph)
                 columns = slice(0,4) if graph.kind=="maze" else slice(5,7)
-                selected[:,columns] = other[arm][:,columns]
+                selected[:,columns] = other[read_kind][:,columns]
                 require(row["donor_public_identity"]==donor_graph.identity()
                     and row["donor_visible_offset"]==graph.offset
                     and row["donor_predicted_distance"]==other["distance"],"the donor trace changed its public binding")

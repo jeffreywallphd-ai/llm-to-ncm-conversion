@@ -41,9 +41,16 @@ class Intake:
 
 
 class SpatialStateRun(PrefixRun):
+    arms = ARMS
+    scopes = SCOPES
+    per_model = PER_MODEL
+    jobs = JOBS
+    evaluations = EVALUATIONS
+    diagnostics = DIAGNOSTICS
+
     def __init__(self, root, name, plan):
         Run.__init__(self,root,name,plan)
-        self.budget_scope = SCOPES[name]
+        self.budget_scope = self.scopes[name]
 
     def reserve(self, key, count):
         if key not in self.plan["limits"]["extra"]:
@@ -57,7 +64,7 @@ class SpatialStateRun(PrefixRun):
             self.reserve(("fit" if self.name.startswith("train_") else "gate")+"_model_loads",count)
         if key == "diagnostic_head_applications" and self.name == "calibrate":
             Run.reserve(self,"calibration_head_applications",count)
-        if self.budget_scope in ARMS and key in PER_MODEL:
+        if self.budget_scope in self.arms and key in self.per_model:
             Run.reserve(self,self.budget_scope+"_"+key,count)
         Run.reserve(self,key,count)
 
@@ -67,7 +74,7 @@ class SpatialStateRun(PrefixRun):
         self.reserve("charged_steps",steps)
         self.reserve("charged_source",source)
         self.reserve("charged_answer_canvas",answer_canvas)
-        if self.name in EVALUATIONS or self.name in DIAGNOSTICS:
+        if self.name in self.evaluations or self.name in self.diagnostics:
             self.reserve("evaluation_calls",steps)
             self.reserve("evaluation_source_positions",source)
             self.reserve("evaluation_answer_canvas",answer_canvas)
@@ -95,9 +102,9 @@ class SpatialStateRun(PrefixRun):
             meter.check()
         admission(self.root,self.plan,additional+65536)
         own = panels.tree_bytes(self.path)
-        scoped = sum(panels.tree_bytes(self.root/"attempts"/job) for job in JOBS if SCOPES[job]==self.budget_scope)
-        scoped += sum(panels.tree_bytes(self.root/"evaluations"/job) for job in EVALUATIONS if SCOPES[job]==self.budget_scope)
-        scoped += sum(panels.tree_bytes(self.root/"diagnostics"/job) for job in DIAGNOSTICS if SCOPES[job]==self.budget_scope)
+        scoped = sum(panels.tree_bytes(self.root/"attempts"/job) for job in self.jobs if self.scopes[job]==self.budget_scope)
+        scoped += sum(panels.tree_bytes(self.root/"evaluations"/job) for job in self.evaluations if self.scopes[job]==self.budget_scope)
+        scoped += sum(panels.tree_bytes(self.root/"diagnostics"/job) for job in self.diagnostics if self.scopes[job]==self.budget_scope)
         if (own+additional+65536 > self.plan["limits"]["per_attempt_storage"]
                 or scoped+additional+65536 > self.plan["limits"]["per_model_storage"]
                 or panels.tree_bytes(self.root)+additional+65536 > self.plan["limits"]["aggregate_storage"]):

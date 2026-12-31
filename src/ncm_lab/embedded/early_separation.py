@@ -164,3 +164,6 @@ def require_unintervened(model):
     state = getattr(model, "spatial_state", None)
     if state is not None and state.diagnostic_active:
         raise ValueError("a diagnostic spatial state cannot enter an export or recovery")
+    slots = getattr(model, "slot_queries", None)
+    if slots is not None and slots.diagnostic_active:
+        raise ValueError("diagnostic slot queries cannot enter an export or recovery")
