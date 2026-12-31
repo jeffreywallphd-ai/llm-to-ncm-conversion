@@ -1660,3 +1660,18 @@ checks pass. Repository-wide Ruff passes. Full pytest passed 1,458 tests with
 38 skips and three existing fork warnings on unchanged source. The result report, independent audit and next experiment selection are
 pending. Original Qwen supplies 1,642 reused identical-contract measurements.
 [Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#cpu-comparison-recovery-on-2026-12-30).
+
+## R8 audited closure on 2026-12-31
+
+The full R8 report, independent raw audit, operational audit and separate Astra6.3
+xhigh review passed. Spatial G reached 60/64 distant eight-position route pairs,
+with 119/128 individually optimal routes and five of eight legacy table-maze
+solves. Directed conversion and absolute structured retention vetoed promotion.
+Late generic execution, short termination, Sudoku and ConceptARC remain open.
+
+The lead verified 208 core cells and 142 input references. The separate Astra6.3
+xhigh successor planner is active. Keep width eight and preserve the spatial
+reference, all four suites, language/code and the 1,642 reused Qwen comparisons.
+Local current status and the compact audited result digest are linked from
+`runs/block8_latent_weight/implementation-state.json`.
+[Complete measured results](block8_spatial_state_results_2026-12-31.md).

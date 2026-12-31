@@ -410,3 +410,24 @@ repository-wide Ruff pass. Full pytest passed 1,458 tests with 38 skips and
 three existing fork warnings. Independent raw verification remains pending. This operational repair adds no quality evidence to the training
 recipe. Carry forward the 1,642 compatible Qwen comparisons as reused results.
 [Recovery record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#cpu-comparison-recovery-on-2026-12-30).
+
+## Spatial state execution evidence from R8
+
+A matched 1,280-step continuation from warm P supports a spatial interface
+component. Keep the five training-only state coefficients frozen and deliver
+successive public-state locations through the final hierarchy update. G reached
+60/64 distant eight-position pairs and 119/128 individual optimal routes.
+Interpolation I and prior F each reached zero paired successes. Read ablations
+removed all sixty, and sibling swaps increased donor-following by 124/128.
+This evidence is conditional on a strong engineered topology and location prior.
+
+The full recipe remains provisional. Directed internal state was correct on
+32/32 pairs, with only 2/32 complete text answers. Sudoku and ConceptARC legacy
+solves stayed at zero. G's generic sequence pool matched F, late-slot errors
+persisted under correct preceding blocks and every near response overran.
+All structured protection cells failed their absolute requirements. Keep eight
+positions for the next experiment. Fresh-base8/16 recipes, broader language
+retention, independent confirmation and matched architecture attribution remain
+open. The separate reviewed decision will target the largest remaining
+uncertainty. Carry forward original Qwen's 1,642 compatible measurements with
+its cap/EOS qualification. [Results](block8_spatial_state_results_2026-12-31.md).

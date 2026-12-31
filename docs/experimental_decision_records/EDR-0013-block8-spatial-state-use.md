@@ -333,3 +333,29 @@ Only the final CPU comparison may resume. Qualify the external analysis helper,
 actual child transport and complete owner audit against the frozen executor.
 Interpretation and the next scientific decision await report closure and the
 independent raw audit.
+
+## Closed outcome on 2026-12-31
+
+The complete comparison, independent raw audit, operational audit and separate
+Astra 6.3 xhigh results review passed. The lead reconciled 208 core table cells
+and 142 authenticated inputs. G reached 60/64 distant J8 pairs against 0/64 for
+I and F, with paired 95% interval +87.5 to +98.4375 percentage points. Zero and
+crossover interventions each removed all sixty successes. G solved five of
+eight legacy table mazes and zero raster mazes.
+
+Directed conversion and structured retention vetoed component promotion.
+Directed internal ordering was 32/32, while G completed 2/32 answer pairs.
+Sudoku and ConceptARC remained at zero complete legacy roots. G matched F at
+81/128 pooled sequence pairs, with 25/30 later independent-movement replay
+errors in slots seven and eight. Near prefixes reached 61/64, with every near
+response overrunning. All eight language protection cells passed and all eight
+structured cells failed. The separate general-improvement and multi-suite
+advancement criteria also failed.
+
+Retain G as the positive spatial execution reference. Keep width eight while
+the separate Astra 6.3 xhigh planner selects the next high-information test of
+general execution and conversion. Preserve all four suites, language/code,
+retention, interventions and 1,642 explicitly reused original-Qwen comparisons.
+The Qwen cap/EOS confound, engineered planning prior, repeated development
+tracking and single training seed limit inference. Fresh-base recipes and
+architecture attribution remain open. [Measured results](../block8_spatial_state_results_2026-12-31.md).

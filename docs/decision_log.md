@@ -3620,3 +3620,16 @@ and repository-wide Ruff pass. Full pytest passed 1,458 tests with 38 skips
 and three existing fork warnings on unchanged repair source. Quality conclusions await complete comparison and independent raw
 verification. The pinned Qwen control supplies 1,642 reused comparisons.
 [Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#cpu-comparison-recovery-on-2026-12-30).
+
+## Spatial execution outcome on 2026-12-31
+
+R8 closed its complete report and both independent audits. A separate Astra6.3
+xhigh reviewer verified the results, followed by lead reconciliation of 208
+core cells and 142 inputs. Spatial G reached 60/64 distant J8 pairs against
+zero for interpolation I and prior F. Read perturbations removed the spatial
+successes. Directed conversion and structured retention vetoed promotion.
+General late-slot execution, near stopping, Sudoku and ConceptARC remain weak.
+Keep Block8 and preserve G as a positive spatial reference. A separate Astra6.3
+xhigh planner is comparing the next high-information interventions. Original
+Qwen carries forward 1,642 reused comparisons with the registered cap/EOS
+confound. [Experimental decision record](experimental_decision_records/EDR-0013-block8-spatial-state-use.md#closed-outcome-on-2026-12-31).
