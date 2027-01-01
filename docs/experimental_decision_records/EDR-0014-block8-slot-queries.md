@@ -289,3 +289,44 @@ with an independent lifetime-bound guardian and started full-size calibration.
 Cold save/restore proofs precede both 1,280-step fits. All required outcome panels
 and independent audits follow the fixed endpoints. The live local status index
 publishes stage changes and fifty-step milestones for Dot.
+
+## Full-size qualification on 2026-12-31
+
+Both roles passed calibration on forty registered views with 204 supported
+labels. Zero-offset dense roles agreed exactly with each other in shared
+training arithmetic and inference. Against G, both had 100% supported greedy
+agreement and pooled CE drift of about -0.00598 nat. Shared gradient cosines
+exceeded 0.995, with norm ratios from 0.983 to 1.001. Both learned query ports
+had finite nonzero gradients. Same-weight causal behavior agreed exactly.
+Explicit nonzero-offset witnesses passed at the registered layer boundaries.
+
+Independent fresh-process continuation matched the saved in-memory model,
+optimizer, RNG and complete step traces for both roles, including the
+2,329-position stress geometry. Each optimizer contains 205 selected tensors
+with 311,542,432 values. Peak reserved CUDA memory during these continuation
+checks was 22,491,955,200 bytes. Successful gate hot states retired after their
+exact restoration proofs. The late-query 1,280-step fit has started. These are
+numerical and recovery measurements. Quality gates await endpoint evaluation.
+
+## Late-query endpoint on 2026-12-31
+
+The late-query arm completed its fixed 1,280 updates, 63,224 supported labels
+and 4,800 genuine EOS labels. Observed update time averaged 15.10 seconds,
+excluding initialization. All 329 deployed weight shards and tokenizer files
+verified. Conditional export wrote 760,564,599 new bytes within the qualified
+825,678,394-byte bound. Normal inference reload verified the complete
+8,250,619,557-value model and its learned slot configuration. Successful hot
+optimizer state retired after reload verification. The complete inference
+export remains retained, and the early-query fit has started. Outcome quality
+and recipe adoption await the registered evaluations and independent audit.
+
+## Both endpoints completed on 2026-12-31
+
+The early-query arm completed the same 1,280 updates, 63,224 supported labels
+and 4,800 genuine EOS labels. Its observed update average was 15.14 seconds,
+excluding initialization. The full 329-shard export and normal inference reload
+passed, with 760,564,599 new conditional-export bytes. Successful hot optimizer
+state retired after the reload proof. Both inference endpoints remain retained.
+The complete ordinary, spatial and slot-intervention evaluation roster has
+started. Outcome quality and recipe adoption await completion and independent
+raw verification.

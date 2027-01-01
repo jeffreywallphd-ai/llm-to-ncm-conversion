@@ -30,8 +30,9 @@ planner informed the accepted decision.
 All 4,759 frozen contextual targets verified. Final same-source qualification
 passed 1,527 tests with 60 skips and three existing fork warnings, all 321
 dedicated tensor, isolation and recovery checks, and Ruff. Frozen-target plan
-preparation completed. Guarded full-size calibration is running, with cold-resume
-checks and both training arms following successful qualification. Every new
+preparation completed. Both roles passed full-size numerical calibration and
+exact cold-resume checks. Both arms completed all 1,280 updates and passed normal
+endpoint reload. The complete evaluation roster is running. Every new
 endpoint must complete the four puzzle suites, language/code/retention and the
 registered within-block and state-read controls. Carry forward the 1,642
 identical-contract Qwen measurements. The main checkout's Git-ignored

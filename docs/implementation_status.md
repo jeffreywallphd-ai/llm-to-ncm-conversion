@@ -1695,10 +1695,11 @@ leases and a conservative ceiling. The corrected check and pooled preparation
 retries passed 245 focused tests and Ruff. Final same-source qualification
 passed 1,527 tests with 60 skips and three existing fork warnings, all 321
 dedicated checks and Ruff. CPU plan preparation completed under the pooled work
-budget. The guarded full-size calibration is running.
-Cold continuation, two 1,280-step fits, all-suite evaluation and independent raw
-audit remain pending. Training has
-completed zero steps in each new arm. The local status index carries these
+budget. Both roles passed full-size numerical calibration and exact cold
+continuation. Both arms completed all 1,280 updates and passed normal endpoint
+reload. Each endpoint wrote 760,564,599 new conditional-export bytes. The full
+evaluation roster is running, with the independent raw audit following the
+completed measurements. The local status index carries these
 pending states and the latest audited R8 results for Dot.
 The main checkout also has a Git-ignored `runs/EXPERIMENT_STATUS.json` pointer
 to the live index and its audited results, including original-Qwen comparisons.

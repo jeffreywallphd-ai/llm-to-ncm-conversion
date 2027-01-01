@@ -452,3 +452,16 @@ The final implementation passed 1,527 full-suite tests with 60 skips, all 321
 dedicated tensor/isolation/recovery checks and Ruff. All frozen targets and
 the complete actual work census verified. Full-size numerical and cold-resume
 proofs precede fitting. Recipe adoption awaits the registered outcome gates.
+
+Both full-size numerical and exact cold-resume proofs passed. The stress
+geometry contained 2,329 source positions and the selected optimizer contained
+311,542,432 values. Peak reserved CUDA memory was 22.49 GB during those checks.
+The late-query fit started after successful gate-state retirement. Endpoint
+quality and broader optimizer feasibility require their separate measurements.
+
+Both 1,280-update fits and normal endpoint reloads completed. Each arm saw
+63,224 supported labels and 4,800 genuine EOS labels. Mean observed update times
+were 15.10 seconds for late access and 15.14 seconds for early access. Each
+conditional export required 760,564,599 new bytes. The full outcome roster is
+running. These measurements qualify this restricted optimizer and deployment
+path. Quality-based recipe adoption remains pending.

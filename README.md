@@ -15,8 +15,9 @@ continuations from audited spatial G. It retains eight physical answer rows,
 the compact hierarchy, all four puzzle suites, language/code/retention and
 1,642 reused original-Qwen comparisons. The final same-source qualification
 passed 1,527 tests with 60 skips, all 321 dedicated checks and Ruff. Frozen-target
-plan preparation completed. Guarded full-size calibration is running. Cold-resume
-checks and both training arms follow successful numerical qualification.
+plan preparation completed. Both roles passed full-size numerical calibration
+and exact cold-resume checks. Both arms completed all 1,280 updates and passed
+normal endpoint reload. The complete evaluation roster is running.
 The entry point is [run_block8_slot_queries.py](scripts/run_block8_slot_queries.py).
 
 R8 closed its full report, independent audits and separate results review.

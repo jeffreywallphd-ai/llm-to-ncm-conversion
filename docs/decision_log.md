@@ -3672,3 +3672,9 @@ checks, and repository-wide Ruff. Package `5ac99e8719a6` also passed the
 complete actual work census, including 240 calibration geometry observations
 within the 256-per-run and 704-enclosing allowances. CPU preparation has
 restarted under the pooled original budget. Full-size gates precede training.
+
+Both full-size numerical and exact cold-continuation gates passed. Each fixed
+1,280-update fit completed the registered 63,224 supported labels and 4,800 EOS
+labels. Both normal inference reloads passed before successful hot-state
+retirement. The full outcome roster is running. Model-quality decisions await
+complete evaluation and independent raw audit.
