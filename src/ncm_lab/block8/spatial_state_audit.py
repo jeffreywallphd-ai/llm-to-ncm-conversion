@@ -172,8 +172,8 @@ def diagnostics(root, run, plan, stages, context, old, tokenizer, attempts, *,
                 "a tagged diagnostic changed its checkpoint, request, interrupted owner or resource provenance")
             generation = body["generation"]
             validate_generation(generation,selected,plan,request["cap"],False)
-            physical,processed = old.physical_work(len(variant["prompt_ids"]),generation["backbone_calls"],True)
-            require(body["work"]==physical and generation["actual_first_layer_query_positions"]==physical["source_positions"]
+            observed,processed = old.physical_work(len(variant["prompt_ids"]),generation["backbone_calls"],True)
+            require(body["work"]==observed and generation["actual_first_layer_query_positions"]==observed["source_positions"]
                 and generation["processed_input_positions"]==processed
                 and generation["original_native_work"]==physical(len(variant["prompt_ids"]),generation["backbone_calls"])
                 and old.valid_ids(generation["token_ids"],tokenizer)
@@ -186,7 +186,7 @@ def diagnostics(root, run, plan, stages, context, old, tokenizer, attempts, *,
                         "a first-canvas repeat cannot claim a solved outcome")
             else:
                 old.free_case(body_as_ordinary(body,case),case,variant,selected,plan,tokenizer)
-            totals.update(passes=1,calls=generation["backbone_calls"],source=physical["source_positions"],
+            totals.update(passes=1,calls=generation["backbone_calls"],source=observed["source_positions"],
                           answer=8*generation["backbone_calls"],canvas=8*generation["backbone_calls"])
         measured[job] = dict(totals)
     return measured

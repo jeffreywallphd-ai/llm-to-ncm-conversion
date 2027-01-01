@@ -343,3 +343,21 @@ within-block outputs and every required solver/retention panel follow
 the fixed text fits. Original Qwen carries 1,642 exact-contract reuses.
 Fresh8 and fresh16 remain governed by the declared transition gates.
 [Experimental decision](experimental_decision_records/EDR-0013-block8-spatial-state-use.md).
+
+## 2027-01-01 — EDR-0014 closes and EDR-0015 retains Block8
+
+The complete slot-query experiment and independent raw and Astra reviews
+closed. Late and early native models solve 92/128 and 88/128 complete sequence
+pairs. Both reach 64/64 distant J8 and near optimal pairs. Placement and solver
+protection criteria fail. Correct preceding blocks leave errors concentrated
+in native slots seven and eight, while Sudoku, ConceptARC and raster-maze
+solving remain weak. Original Qwen contributes 1,642 exact-contract reuses.
+
+The separate successor planner selected contextual predictive-state supervision
+against token-mean targets. Both planned 1,280-update fits start from G and
+retain the late-query hierarchy at physical8/commit8. Implementation and all
+software, teacher, parity, storage and recovery gates precede fitting. All four
+solver suites and language/code/retention stay required. Fresh8 and fresh16
+from pinned base Qwen remain conditional on the declared transition evidence.
+[Audited results](block8_slot_query_results_2027-01-01.md),
+[experimental decision](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).

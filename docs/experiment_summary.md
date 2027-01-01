@@ -18,48 +18,64 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 slot-query experiment under qualification
+## Block8 predictive-state experiment selected
 
-EDR-0014 compares learned query differences at entry and after hierarchy update
-thirty from the same audited G checkpoint. Eight physical answer histories
-persist through every original layer while the compact hierarchy retains its
-32 updates. Each arm receives 1,280 updates, 63,224 supported labels and 4,800
-genuine EOS labels. A separate Astra 6.3 xhigh results reviewer and a second
-planner informed the accepted decision.
+EDR-0015 tests context-specific causal teacher states against category, slot and
+target-token mean states. Both independent 1,280-step continuations start from
+G, retain the late-query eight-token hierarchy and share the original losses
+and practice order. Auxiliary states are training targets outside the native
+prompt-only API. Implementation and bounded qualification precede execution.
+The teacher-quality, numerical-parity and exact cold-recovery gates must pass.
+All four puzzle suites, language/code/retention and the unchanged original-Qwen
+baseline remain required. The new forced-state panel adds 1,536 Qwen windows
+and the same windows for G causal, late native and both candidates.
+[Experimental decision](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).
 
-All 4,759 frozen contextual targets verified. Final same-source qualification
-passed 1,527 tests with 60 skips and three existing fork warnings, all 321
-dedicated tensor, isolation and recovery checks, and Ruff. Frozen-target plan
-preparation completed. Both roles passed full-size numerical calibration and
-exact cold-resume checks. Both arms completed all 1,280 updates and passed normal
-endpoint reload. The complete evaluation roster is running. Every new
-endpoint must complete the four puzzle suites, language/code/retention and the
-registered within-block and state-read controls. Carry forward the 1,642
-identical-contract Qwen measurements. The main checkout's Git-ignored
-`runs/EXPERIMENT_STATUS.json` locates the live index for Dot.
-[Experimental decision](experimental_decision_records/EDR-0014-block8-slot-queries.md).
+## Block8 slot-query experiment audited
+
+Both fixed 1,280-update fits, all 48 scientific jobs and 32,680 fresh evaluation
+passes completed. Independent raw and operational audits passed. A separate
+Astra 6.3 xhigh review rehashed 692 metadata entries. The lead reconciled 252
+core table cells and accepted the closed evidence.
+
+| Profile | Independent sequence /32 | Pooled sequence /128 | Distant J8 /64 | Near optimal pairs /64 | Long language /64 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Late queries, native | 19 | 92 | 64 | 64 | 54 |
+| Early queries, native | 18 | 88 | 64 | 64 | 54 |
+| G native, reused | 16 | 81 | 60 | 0 | 54 |
+| Late-query weights, causal | 31 | 127 | 0 | 18 | 64 |
+| Original Qwen causal, reused | 11 | 76 | 0 | 0 | 63 |
+
+The primary early-minus-late independent-pair effect was −1/32, with a paired
+95% interval of −18.75 to +12.50 percentage points. Both placement directions
+failed the registered requirements. Late-versus-G gains are descriptive and
+confound geometry, exposure, optimizer restart and selected Q/V updates.
+
+Correct preceding blocks leave 19/25 late-profile independent-movement errors
+in positions seven and eight. All near answers now stop on time. Directed
+internal ordering is 32/32 for both arms while complete text pairs reach 1/32
+late and 2/32 early. Legacy Sudoku, ConceptARC and raster-maze solves stay at
+zero. Table mazes reach 7/8 late and 6/8 early, with 4/8 graphs for each.
+Original Qwen carries 1,642 exact-contract reuses, including legacy scores of
+0/8 Sudoku, 2/8 graph, 0/8 maze and 0/4 ConceptARC. Its 448 operation answers
+all reached the 32-token cap, with zero genuine EOS.
+
+Two preserved CPU audit failures led to retirement registration and geometry
+callback repairs. The combined source passed 1,549 full-suite tests, 60 skips,
+348 dedicated checks and Ruff. Development and formal raw audits passed with
+zero model calls. The registered combined-adoption and scaling criteria failed.
+Eight positions remain active. The main checkout's Git-ignored
+`runs/EXPERIMENT_STATUS.json` points Dot to the current local index and audited
+result digest. [Audited results](block8_slot_query_results_2027-01-01.md).
 
 ## Block8 spatial state-use experiment audited
 
-R8 completed the full report, independent raw and operational audits, and a
-separate Astra 6.3 xhigh review. These are development-panel observations.
-
-| Profile in R8 | Distant J8 pairs /64 | Independent sequence /32 | Pooled sequence /128 | Long language /64 |
-| --- | ---: | ---: | ---: | ---: |
-| G spatial native | 60 | 16 | 81 | 54 |
-| I interpolation native | 0 | 11 | 75 | 53 |
-| A causal, reused | 1 | 32 | 127 | 64 |
-| Original Qwen causal, reused | 0 | 11 | 76 | 63 |
-
-G produced 119/128 individually optimal distant routes. Read interventions
-removed its sixty paired spatial successes. Directed internal ordering was
-correct on 32/32 pairs while complete text answers reached 2/32. Every near
-answer overran. Directed conversion and structured retention vetoed promotion.
-Sudoku and ConceptARC legacy solves stayed at zero. The original-Qwen operation
-cohort reached the 32-token cap on all 448 requests with zero genuine EOS, which
-qualifies those comparisons. Architecture attribution and independent
-confirmation remain open. Preserve G as a spatial positive reference and keep
-the next model at eight positions. [Audited results](block8_spatial_state_results_2026-12-31.md).
+R8 completed its independent raw and operational audits and separate Astra
+review. G reached 60/64 distant J8 pairs and 81/128 complete sequence pairs.
+Directed conversion and structured retention vetoed promotion. G remains the
+initialization and serialization reference for EDR-0015. The completed R9 late
+model supplies a separate outcome reference.
+[Audited results](block8_spatial_state_results_2026-12-31.md).
 
 ## Block8 shorter-goal experiment audited
 

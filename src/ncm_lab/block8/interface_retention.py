@@ -12,7 +12,8 @@ from .structured_eval.runtime import checked, reference, write
 
 def verify_retirement(root, budget, stages, kind, arm):
     """Verify completed ownership and payload absence without changing a file."""
-    if kind not in ("gate", "train") or arm not in ("direct", "short_goal", "causal", "interpolation", "spatial"):
+    if kind not in ("gate", "train") or arm not in (
+            "direct", "short_goal", "causal", "interpolation", "spatial", "slotlate", "slotearly"):
         raise ValueError("a registered completed training or continuation owner is required")
     root = Path(root).resolve()
     stage = kind + "_" + arm
@@ -44,7 +45,7 @@ def verify_retirement(root, budget, stages, kind, arm):
         raise ValueError("the completed source owner and publication must match")
     witness = (reference(root / ("results-restore_" + arm + ".json"), budget) if kind == "gate" else
                dict(export=source["export"], verification=source["export_verification"]))
-    if kind=="train" and arm in ("interpolation","spatial"):
+    if kind=="train" and arm in ("interpolation","spatial","slotlate","slotearly"):
         reloaded = stages.get("reload_"+arm)
         if (reloaded is None or not reloaded["normal_loader_verified"]
                 or reloaded["export"] != source["export"]

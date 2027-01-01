@@ -56,24 +56,28 @@ The [scaling plan](../block_size_scaling_plan_2026-12-11.md) governs the measure
 
 ## Latest accepted experiment
 
-[EDR-0014 — Early and late independent slot queries](EDR-0014-block8-slot-queries.md)
-implements the next separate Astra 6.3 xhigh proposal after the audited R8
-results review. Both arms retain eight physical answer rows and the original
-compact hierarchy, with matched 1,280-step continuations from G. All four puzzle
-suites, language/code/retention and 1,642 reused Qwen outcomes remain required.
-All 4,759 frozen targets verified. The accounting and preparation-retry repair
-passed 245 focused tests, 321 dedicated checks and Ruff. Full same-source
-requalification is running. Full-size gates and training remain pending.
+[EDR-0015 — Context-specific predictive-state supervision](EDR-0015-block8-predictive-state-transfer.md)
+was selected by the separate Astra 6.3 xhigh successor planner after the formal
+R9 review. Two matched 1,280-step continuations from G compare contextual
+teacher states with token-mean targets. Implementation and software, teacher,
+numerical, storage and recovery qualification are in progress. All four puzzle
+suites and language/code/retention remain required. The ordinary Qwen control
+reuses 1,642 exact contracts, with 1,536 new forced-state windows planned.
 
 ## Latest completed experiment
 
+[EDR-0014 — Early and late independent slot queries](EDR-0014-block8-slot-queries.md)
+completed both fixed fits, all 32,680 fresh passes, independent audits and a
+separate Astra 6.3 xhigh review. Late and early native models reach 92/128 and
+88/128 complete sequence pairs. Both reach 64/64 distant and near pairs. The
+primary, mechanism, breadth, directed and structured-protection criteria fail.
+Physical8 remains active. [Measured results](../block8_slot_query_results_2027-01-01.md).
+
 [EDR-0013 — Spatial state use at Block8](EDR-0013-block8-spatial-state-use.md)
-completed both fixed fits, the complete report, independent raw and operational
-audits and a separate Astra 6.3 xhigh review. G reached 60/64 distant J8 pairs
-and 119/128 individually optimal routes. Directed conversion and structured
-retention vetoed promotion. Generic late slots, near stopping, Sudoku and
-ConceptARC remain weak. Preserve G as a spatial reference and retain eight
-positions for the next experiment. [Measured results](../block8_spatial_state_results_2026-12-31.md).
+completed both fixed fits and independent audit and review. G reached 60/64
+distant J8 pairs. Directed conversion and structured retention vetoed promotion.
+Preserve G as the initialization and serialization reference.
+[Measured results](../block8_spatial_state_results_2026-12-31.md).
 
 [EDR-0012 — Shorter-goal practice and causal training](EDR-0012-block8-short-goal-curriculum.md)
 completed all three fixed 1,280-update fits, 16,570 fresh evaluations,

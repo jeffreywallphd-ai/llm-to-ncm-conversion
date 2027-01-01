@@ -2116,7 +2116,7 @@
     }
   },
   "block8_slot_query_workflow": {
-    "status": "both_fits_completed_evaluations_running",
+    "status": "completed_independently_audited_and_reviewed",
     "decision": "docs/experimental_decision_records/EDR-0014-block8-slot-queries.md",
     "review_and_planning": "Separate Astra 6.3 xhigh agents",
     "parent": "Audited warm G spatial endpoint at step 1280",
@@ -2141,16 +2141,16 @@
     "planned_true_eos_labels_per_arm": 4800,
     "software": {
       "focused_checks_passed": 245,
-      "dedicated_tensor_isolation_recovery_checks_passed": 321,
+      "dedicated_tensor_isolation_recovery_checks_passed": 348,
       "ruff": "passed",
       "full_pytest": "passed_same_source",
-      "full_pytest_passed": 1527,
+      "full_pytest_passed": 1549,
       "full_pytest_skipped": 60,
       "existing_fork_warnings": 3,
       "actual_closed_g_serializer_shards_passed": 329,
       "memory_guard_pressure_and_lifetime_checks": "passed",
       "prior_qualified_source_sha256": "7bcb6b8ddcc562f562be550fd26ca658266870ac27dfa1d68d4f1e1e6beeec4e",
-      "current_source_sha256": "5ac99e8719a6026b474e40c81df83d23f6ed77ed3261b9f126e2b6b46af43894"
+      "current_source_sha256": "55412336d57b992816344029d87b5ddbe9b494758782cffb0653dafb89a7dfe5"
     },
     "verified_frozen_contextual_targets": 4759,
     "actual_source_lease_positions": 114623834,
@@ -2169,7 +2169,7 @@
     "completed_early_query_updates": 1280,
     "early_query_endpoint_normal_reload": "passed",
     "early_query_new_export_bytes": 760564599,
-    "heldout_quality": "pending",
+    "heldout_quality": "registered_combined_adoption_and_scaling_requirements_failed",
     "planned_identical_contract_qwen_reuses": 1642,
     "planned_fresh_qwen_outcomes": 0,
     "required_puzzle_suites": [
@@ -2183,6 +2183,43 @@
     "architecture_attribution": false,
     "independent_confirmation": false,
     "recipe_promotion": false,
+    "scaling_authorized": false,
+    "fresh_evaluation_passes": 32680,
+    "observed_evaluation_traversals": 141333,
+    "late_native_pooled_pairs": 92,
+    "early_native_pooled_pairs": 88,
+    "pooled_pair_denominator": 128,
+    "independent_raw_audit": "passed",
+    "independent_operational_audit": "passed",
+    "independent_results_review": "Astra 6.3 xhigh",
+    "original_model_source_sha256": "5ac99e8719a6026b474e40c81df83d23f6ed77ed3261b9f126e2b6b46af43894",
+    "original_failed_audits_preserved": 2
+  },
+  "block8_predictive_state_plan_20270101": {
+    "status": "accepted_for_implementation_and_bounded_qualification",
+    "ai_assistance": "Separate Astra 6.3 xhigh results review and successor planning, lead evidence reconciliation and experimental decision record",
+    "parent": "Audited G spatial endpoint at step 1280",
+    "outcome_reference": "Audited R9 late-query endpoint",
+    "proposed_arms": [
+      "trajavg",
+      "trajctx"
+    ],
+    "proposed_updates_per_arm": 1280,
+    "physical_canvas": 8,
+    "commit_tokens": 8,
+    "hierarchy_updates": 32,
+    "planned_ordinary_qwen_reuses": 1642,
+    "planned_fresh_qwen_forced_windows": 1536,
+    "required_puzzle_suites": [
+      "sudoku",
+      "graph",
+      "maze",
+      "conceptarc"
+    ],
+    "language_code_and_retention_required": true,
+    "scientific_execution_launched": false,
+    "recipe_promotion": false,
+    "architecture_attribution": false,
     "scaling_authorized": false
   }
 }

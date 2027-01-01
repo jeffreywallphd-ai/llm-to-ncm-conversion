@@ -9,21 +9,26 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 
 ## Current Block8 experiment
 
-[EDR-0014](docs/experimental_decision_records/EDR-0014-block8-slot-queries.md)
-compares early and late learned slot queries in two matched 1,280-step
-continuations from audited spatial G. It retains eight physical answer rows,
-the compact hierarchy, all four puzzle suites, language/code/retention and
-1,642 reused original-Qwen comparisons. The final same-source qualification
-passed 1,527 tests with 60 skips, all 321 dedicated checks and Ruff. Frozen-target
-plan preparation completed. Both roles passed full-size numerical calibration
-and exact cold-resume checks. Both arms completed all 1,280 updates and passed
-normal endpoint reload. The complete evaluation roster is running.
-The entry point is [run_block8_slot_queries.py](scripts/run_block8_slot_queries.py).
+[EDR-0015](docs/experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md)
+selects context-specific predictive-state supervision and a matched token-mean
+control for implementation and qualification. Each proposed arm starts from G
+and receives 1,280 updates. Both preserve the hierarchy and eight-token output.
+Software, teacher, numerical, storage and cold-recovery gates precede fitting.
+All four puzzle suites and language/code/retention remain required. Ordinary
+Qwen measurements carry forward 1,642 exact contracts, with 1,536 fresh forced
+state windows planned for Qwen alongside the four hybrid profiles.
 
-R8 closed its full report, independent audits and separate results review.
-Spatial G reached 60/64 distant J8 pairs, with directed conversion and
-structured retention vetoing promotion. Generic late-slot execution and near
-stopping remain weak. [Audited results](docs/block8_spatial_state_results_2026-12-31.md).
+The preceding slot-query experiment completed both 1,280-step fits, 32,680 fresh
+evaluations, independent raw and operational audits and a separate Astra 6.3
+xhigh results review. Late native queries reached 92/128 complete sequence
+pairs and early queries 88/128, against G's 81/128 and original Qwen's reused
+76/128. Both reached 64/64 distant J8 pairs and 64/64 near optimal pairs.
+The registered placement and structured-protection criteria failed. Sudoku,
+ConceptARC, raster mazes and directed text conversion remain weak. The active
+scale stays at eight. [Audited results](docs/block8_slot_query_results_2027-01-01.md).
+
+[Per-scale recipe ledger](docs/training_recipe_ledger.md).
+
 
 [EDR-0012](docs/experimental_decision_records/EDR-0012-block8-short-goal-curriculum.md)
 completed three fixed 1,280-update continuations, 16,570 fresh evaluations,

@@ -432,36 +432,51 @@ open. The separate reviewed decision will target the largest remaining
 uncertainty. Carry forward original Qwen's 1,642 compatible measurements with
 its cap/EOS qualification. [Results](block8_spatial_state_results_2026-12-31.md).
 
-## Slot-query recipe under qualification
+## Slot-query recipe assessed on 2027-01-01
 
-R9 will compare early and late learned child queries from the same G endpoint
-with identical 63,224 supported labels and 4,800 genuine EOS labels per arm.
-Eight physical answer histories persist through every original layer while
-the compact hierarchy retains its original resolutions. Selected Q/V updates
-cover layers 1–4, 17–20 and 33–36. The new child matrix and spatial projection
-have separate FP32 optimizer groups. Each endpoint is fixed at 1,280 updates.
+Both matched 1,280-update continuations from G completed with 63,224 supported
+labels and 4,800 genuine EOS labels each. Eight physical answer histories
+persisted through all 36 original layers, with 32 compact hierarchy updates
+and sixteen code taps. Q/V updates selected layers 1–4, 17–20 and 33–36.
+The child matrix and spatial projection used separate FP32 optimizer groups.
+The selected optimizer covered 205 tensors and 311,542,432 values.
 
-This recipe remains experimental. The restricted Q/V selection, dense geometry,
-new exposure and optimizer restart are shared changes relative to G. Gains
-common to both arms require a trained zero-query control before attributing
-them to learned slot access. Preserve all puzzle and language protections,
-the original Qwen comparisons and eight-position scale during qualification.
-[Experimental decision record](experimental_decision_records/EDR-0014-block8-slot-queries.md).
+Full-size numerical and exact cold-resume proofs passed, including the
+2,329-position stress geometry. Gate peak reserved CUDA memory was 22.49 GB.
+Observed mean updates took 15.10 seconds late and 15.14 early. Each endpoint
+wrote 760,564,599 conditional-export bytes and passed normal inference reload.
+Successful hot optimizer states retired after verified exports and reloads.
+The complete inference exports remain available for warm starts.
 
-The final implementation passed 1,527 full-suite tests with 60 skips, all 321
-dedicated tensor/isolation/recovery checks and Ruff. All frozen targets and
-the complete actual work census verified. Full-size numerical and cold-resume
-proofs precede fitting. Recipe adoption awaits the registered outcome gates.
+Late native generation reached 92/128 complete sequence pairs and early 88/128,
+against G's 81/128. Both reached 64/64 distant J8 and 64/64 near optimal pairs.
+Both placement directions failed their registered criteria. Shared improvements
+confound dense geometry, exposure, optimizer restart and selected Q/V updates.
+A trained control remains necessary for component attribution. Strong spatial
+results use the fitted five-coefficient prior and supported spatial interface.
 
-Both full-size numerical and exact cold-resume proofs passed. The stress
-geometry contained 2,329 source positions and the selected optimizer contained
-311,542,432 values. Peak reserved CUDA memory was 22.49 GB during those checks.
-The late-query fit started after successful gate-state retirement. Endpoint
-quality and broader optimizer feasibility require their separate measurements.
+Correct preceding blocks still leave most independent-movement errors in slots
+seven and eight. Directed conversion and Sudoku, ConceptARC and raster-maze
+solving remain weak. The combined recipe is unadopted and scaling is blocked.
+Retain the verified resource/recovery implementation and spatial-positive
+reference. Continue measuring all four suites and language retention at eight
+positions. Original Qwen's 1,642 exact-contract outcomes remain explicit.
+[Audited results](block8_slot_query_results_2027-01-01.md).
 
-Both 1,280-update fits and normal endpoint reloads completed. Each arm saw
-63,224 supported labels and 4,800 genuine EOS labels. Mean observed update times
-were 15.10 seconds for late access and 15.14 seconds for early access. Each
-conditional export required 760,564,599 new bytes. The full outcome roster is
-running. These measurements qualify this restricted optimizer and deployment
-path. Quality-based recipe adoption remains pending.
+## Predictive-state recipe proposed on 2027-01-01
+
+Two independent G warm starts will compare contextual causal states with
+unnormalized category, slot and token means for 1,280 updates. The coefficient
+is fixed at 1.0 alongside the existing CE, sixteen latent losses and causal
+anchor. Only four generic sequence categories receive this added supervision.
+Puzzle training keeps its existing objectives. Frozen G teacher states and
+all true labels remain outside the native prompt-only forward API.
+
+The plan uses the audited late-query geometry and existing practice order.
+Teacher quality, context residuals, zero-coefficient parity, live gradient
+delivery and exact full-size recovery must qualify before fitting. The
+1,536-window forced-state panel compares G causal, Qwen causal, late native
+and both candidates with retained BF16 vectors. This is an experimental warm
+recipe. Adoption depends on the registered generation, mechanism, spatial,
+language and solver results. Fresh8 and fresh16 recipes remain open.
+[Experimental decision](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).

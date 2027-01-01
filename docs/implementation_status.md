@@ -1704,3 +1704,44 @@ pending states and the latest audited R8 results for Dot.
 The main checkout also has a Git-ignored `runs/EXPERIMENT_STATUS.json` pointer
 to the live index and its audited results, including original-Qwen comparisons.
 [Experimental decision record](experimental_decision_records/EDR-0014-block8-slot-queries.md).
+
+## Slot-query audit repair on January 1
+
+All scientific jobs completed. Independent CPU audit found that the shared
+retirement verifier omitted the two registered slot-query arm names. The
+correction includes the existing normal-reload witness checks for both arms.
+It passed 342 targeted checks, Ruff and full pytest with 1,543 passed and
+60 skipped. A qualified
+original-source audit continuation is being prepared. Scientific quality review
+and successor selection remain pending.
+
+## Diagnostic callback recovery on January 1
+
+The second CPU audit found a local dictionary shadowing the diagnostic geometry
+callback. The correction passed six focused regression fixtures. A complete
+CPU development audit is running before the next full test suite and final
+audit. Both failed audit attempts and all scientific measurements are preserved.
+Scientific quality adoption and successor selection remain pending.
+
+## R9 audited and predictive-state implementation selected on 2027-01-01
+
+The complete slot-query study, repaired independent raw audit, operational
+audit and separate Astra 6.3 xhigh review passed their verification steps.
+The combined verifier source passed 1,549 full-suite tests, 60 skips, 348
+dedicated checks and Ruff. Both original CPU failures remain recorded. The
+scientific executor and sealed model report retain their original bytes.
+
+Late and early native sequence totals are 92/128 and 88/128. Their registered
+placement and structured-protection requirements fail. Eight positions remain
+active. Original Qwen's 1,642 reused outcomes appear in the current digest.
+The live index is discoverable through the main checkout's Git-ignored
+`runs/EXPERIMENT_STATUS.json` pointer.
+
+The independent successor proposal is accepted for implementation as EDR-0015.
+Its two G-initialized 1,280-step fits compare contextual causal states with
+token-mean targets. Prototype software checks have passed, while complete
+same-source qualification, teacher validation, numerical parity, measured
+storage admission and full-size cold recovery remain pending. Model execution
+must pass those gates. All four puzzle suites and language/code/retention stay
+required. [Audited results](block8_slot_query_results_2027-01-01.md),
+[next decision](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).

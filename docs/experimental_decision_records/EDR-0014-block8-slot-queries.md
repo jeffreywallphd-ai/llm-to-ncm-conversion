@@ -1,8 +1,9 @@
 # EDR-0014 · Early and late independent slot queries at Block 8
 
-Status is accepted for implementation. Scientific execution requires the frozen
-resolved contract, software acceptance, numerical calibration and independent
-full-state recovery gates below.
+Completed on 2027-01-01 with independent raw and operational audits and a
+separate Astra 6.3 xhigh results review. The registered combined-adoption and
+scaling requirements failed. Historical registrations and dated execution
+observations below remain preserved.
 
 ## Evidence and remaining uncertainty
 
@@ -330,3 +331,80 @@ state retired after the reload proof. Both inference endpoints remain retained.
 The complete ordinary, spatial and slot-intervention evaluation roster has
 started. Outcome quality and recipe adoption await completion and independent
 raw verification.
+
+## Closed-audit recovery on January 1
+
+All 48 scientific jobs completed and the worker and guardian closed successfully.
+The first independent CPU audit stopped after 39.72 seconds because the shared
+retirement verifier's registered-arm list omitted `slotlate` and `slotearly`.
+The preserved attempt charged 33,151,778,816 asset-read bytes. Both arms already
+had completed normal-reload witnesses in their immutable retirement records.
+
+The canonical correction registers both names and requires their matching
+normal-reload witnesses. It changes one implementation file. Its package hash is
+`819b1016f3bd46d1e689bb4b82804c0c15daad07e7ee99c1e4ff4b93b72aaf7b`.
+The model, training, inference and comparison executor remains
+`5ac99e8719a6026b474e40c81df83d23f6ed77ed3261b9f126e2b6b46af43894`.
+That repair passed 342 targeted checks, Ruff and full pytest with 1,543 passed,
+60 skipped and three warnings.
+
+A separately qualified CPU continuation will bind the original executor, the
+exact verifier replacement, complete software acceptance and unchanged report.
+It will retain the failed audit's work in the existing two-attempt audit pool.
+The prospective fifth software round allows 29 total components and fifteen
+adoption components, carrying prior usage within the existing read, write, test,
+file, command and live-storage bounds. Outcome review remains pending.
+
+## Diagnostic-audit recovery on January 1
+
+The second CPU audit passed export, retirement, recovery, training and ordinary
+raw-result checks. It then exposed a local work dictionary shadowing the
+registered geometry callback in diagnostic verification. Its preserved attempt
+charged 66,437,775,360 asset-read bytes and 102.54 seconds.
+
+The correction renames that local dictionary and retains the geometry callback.
+Six new fixtures exercise two consecutive records, both original and expanded
+eight-row geometry, and rejection of altered geometry. Those fixtures passed.
+The combined verifier correction has package hash
+`55412336d57b992816344029d87b5ddbe9b494758782cffb0653dafb89a7dfe5`.
+The original models, resolved plan and sealed measurement report are preserved.
+
+A complete CPU development audit now exercises every remaining verification
+step before the sixth software qualification round. Its candidate receipt is
+stored separately from the final outcome audit. The prospective CPU audit pool
+allows six total attempts across the two failures, up to two development checks
+and up to two final checks. Every prior charge is carried forward. Each CPU
+check retains its one-hour deadline and 16-GiB memory cap. The sixth software
+round allows 32 total components and eighteen adoption components within the
+existing software work and live-storage bounds. Closed software fixtures are
+losslessly archived with full byte comparison and restoration witnesses before
+the next round. Outcome adoption and successor selection remain pending.
+
+## Final audited outcome on 2027-01-01
+
+Both 1,280-update fits and all 32,680 fresh evaluation passes completed.
+Late native generation solves 19/32 independent and 92/128 pooled sequence
+pairs, compared with early generation's 18/32 and 88/128. The primary paired
+interval spans −18.75 to +12.50 percentage points. Both profiles reach 64/64
+distant J8 and 64/64 near optimal pairs. Genuine stopping improves substantially.
+The placement, localization, breadth, directed-conversion and structured
+protection requirements fail. Long language remains 54/64 against original
+Qwen's reused 63/64. Sudoku, ConceptARC and raster-maze solves remain zero.
+Original Qwen carries 1,642 unchanged-contract outcomes into the report.
+
+The combined verifier repairs passed 1,549 full-suite tests with 60 skips and
+three existing warnings, all 348 dedicated checks and Ruff. Development and
+formal raw audits passed in 390.79 and 390.21 seconds, with zero model calls.
+The formal report hash is
+`0026a30f23883f1161e8a797a104e788ddc3318118b30edb857a154627f389df`.
+The formal outcome-audit hash is
+`4e80a5a2c7c7ca1d2f9673616dddd3bd614deb83f19b18a53a653086ae4f7d02`.
+Both failed audits and every scientific measurement remain preserved.
+
+The separate results reviewer rehashed 692 metadata entries. The lead
+reconciled 252 table cells. Their final review receipt is
+`a66547bdb9b881bceb4d1ef13323ae99fb3814c4ec4aa93926a8a86bebff5a08`.
+A separate Astra 6.3 xhigh planner selected predictive-state supervision for
+implementation. The lead accepted that scientific plan while retaining all
+qualification gates. [Audited report](../block8_slot_query_results_2027-01-01.md),
+[successor EDR](EDR-0015-block8-predictive-state-transfer.md).

@@ -3678,3 +3678,47 @@ Both full-size numerical and exact cold-continuation gates passed. Each fixed
 labels. Both normal inference reloads passed before successful hot-state
 retirement. The full outcome roster is running. Model-quality decisions await
 complete evaluation and independent raw audit.
+
+## 2027-01-01 — Verify registered slot-query retirements
+
+The closed R9 measurement workflow completed all 48 jobs. Independent audit
+attempt one rejected the two new arm names in the shared retirement verifier.
+The correction registers both names and checks their original normal-loader
+witnesses. The failed audit and all scientific outputs remain preserved.
+The first repair passed 342 targeted checks, Ruff and full pytest with 1,543
+passed and 60 skipped.
+The audit continuation will qualify the exact verifier replacement against the
+closed records and retain the original model executor and failed work charges.
+See [EDR-0014](experimental_decision_records/EDR-0014-block8-slot-queries.md).
+
+## 2027-01-01 — Preserve the diagnostic geometry callback
+
+The second closed audit exposed a local work dictionary shadowing its geometry
+callback. Rename the dictionary and add six positive and rejection fixtures
+covering both original and expanded row geometry. The fixtures passed. A
+complete CPU development audit precedes the next full software qualification
+and final audit. Preserve both failed audits, the original scientific executor
+and every measured output. The finite continuation pools carry all prior work.
+
+## 2027-01-01 — Close R9 and select predictive-state supervision
+
+The complete study passed repaired raw and operational audits after preserving
+both CPU failures. The combined verifier passed 1,549 full-suite tests, 60
+skips, 348 dedicated checks and Ruff. Separate Astra 6.3 xhigh results review
+rehashes 692 metadata entries, and the lead reconciles 252 core cells.
+
+Late native queries reach 92/128 pooled sequence pairs and early queries 88/128.
+Both solve all 64 distant J8 and near optimal pairs. The registered placement,
+mechanism, breadth, directed and structured-protection requirements fail.
+Correct preceding blocks still leave late-canvas errors. Sudoku, ConceptARC
+and raster-maze solves remain zero. Original Qwen's 1,642 exact-contract
+outcomes remain explicit. The active scale stays at eight.
+
+The separate Astra 6.3 xhigh planner compares larger supervision, retrieval and
+constraint-learning opportunities. The lead accepts contextual predictive-state
+supervision against a token-mean control for implementation and qualification.
+Both planned fits start independently from G, preserving its initialization
+authority. The completed R9 late endpoint provides a separate outcome reference.
+New teacher, parity, gradient-delivery, storage and recovery gates precede
+fitting. [Audited results](block8_slot_query_results_2027-01-01.md),
+[EDR-0015](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).

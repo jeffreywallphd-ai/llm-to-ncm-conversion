@@ -25,7 +25,7 @@ def fixture(root, kind, arm):
     witness = (write(root/("results-restore_"+arm+".json"), dict(exact_continuation=True)) if kind == "gate" else
                dict(export=source["export"], verification=source["export_verification"]))
     stages = {stage:source}
-    if kind=="train" and arm=="spatial":
+    if kind=="train" and arm in ("interpolation", "spatial", "slotlate", "slotearly"):
         reloaded = dict(normal_loader_verified=True,export=source["export"],weights_sha256=source["weights_sha256"])
         stages["reload_"+arm] = reloaded
         witness["normal_reload"] = write(root/("results-reload_"+arm+".json"),dict(result=reloaded))
@@ -39,7 +39,7 @@ def fixture(root, kind, arm):
 
 
 @pytest.mark.parametrize("kind", ["gate", "train"])
-@pytest.mark.parametrize("arm", ["direct", "spatial"])
+@pytest.mark.parametrize("arm", ["direct", "short_goal", "causal", "interpolation", "spatial", "slotlate", "slotearly"])
 def test_completed_retirement_checks_original_filename_and_exact_proof(tmp_path, kind, arm):
     folder, stages, completed = fixture(tmp_path, kind, arm)
     before = {str(path): path.read_bytes() for path in tmp_path.rglob("*.json")}
@@ -63,6 +63,30 @@ def test_completed_retirement_checks_original_filename_and_exact_proof(tmp_path,
             verify_retirement(tmp_path, budget, stages, kind, arm)
         path.unlink()
     verify_retirement(tmp_path, budget, stages, kind, arm)
+
+
+@pytest.mark.parametrize("arm", ["interpolation", "spatial", "slotlate", "slotearly"])
+def test_completed_training_retirement_requires_its_normal_reload(tmp_path, arm):
+    _, stages, _ = fixture(tmp_path, "train", arm)
+    budget = SimpleNamespace(charge=lambda **work: None)
+    key = "reload_"+arm
+    reloaded = stages.pop(key)
+    with pytest.raises(ValueError, match="normal loader"):
+        verify_retirement(tmp_path, budget, stages, "train", arm)
+    for changed in (dict(reloaded, normal_loader_verified=False),
+                    dict(reloaded, export=dict(different=True)),
+                    dict(reloaded, weights_sha256="e"*64)):
+        stages[key] = changed
+        with pytest.raises(ValueError, match="normal loader"):
+            verify_retirement(tmp_path, budget, stages, "train", arm)
+    stages[key] = reloaded
+    verify_retirement(tmp_path, budget, stages, "train", arm)
+
+
+@pytest.mark.parametrize(("kind", "arm"), [("other", "slotearly"), ("train", "unregistered")])
+def test_completed_retirement_rejects_unregistered_owners(tmp_path, kind, arm):
+    with pytest.raises(ValueError, match="registered completed"):
+        verify_retirement(tmp_path, SimpleNamespace(), {}, kind, arm)
 
 
 def test_json_sidecar_recount_compares_wire_values_and_rejects_changed_counts(tmp_path):
