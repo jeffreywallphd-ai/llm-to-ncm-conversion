@@ -340,8 +340,6 @@ work, memory, write and retained-storage admission.
 
 <!-- Latest implementation progress is also recorded in implementation_status.md. -->
 
-<!-- Latest implementation progress is also recorded in implementation_status.md. -->
-
 ## 2026-12-19 — Block8 copy-supervision target verification
 
 The guarded preparation exposed a sequence-shape sensitivity in the BF16
@@ -1431,7 +1429,7 @@ common650 export. These are narrow single-seed family-transfer observations,
 with primary expanded-versus-replay confirmation still pending.
 
 [Control report](block8_coverage_replay1000_results_2026-12-05.md),
-closure audit (`docs/block8_coverage_replay_final_audit_2026-12-06.json`, local artifact).
+[closure audit](block8_coverage_replay_final_audit_2026-12-06.json).
 
 ## 2026-12-06 — Complete fixed coverage endpoints before confirmation
 
@@ -1452,7 +1450,7 @@ no model/data/scorer/optimizer/environment changed. These development outcomes
 remain single-seed shared-family evidence.
 
 [Endpoint report](block8_coverage_expanded1000_results_2026-12-06.md),
-expanded closure (`docs/block8_coverage_expanded_final_audit_2026-12-06.json`, local artifact).
+[expanded closure](block8_coverage_expanded_final_audit_2026-12-06.json).
 
 ## 2026-12-06 — Replicate the confirmed coverage effect across training seeds
 
@@ -3759,3 +3757,31 @@ failed-export, vector, metadata and outside-work footprint. The resource receipt
 binds the measured serializer, qualified software and frozen scientific inputs.
 The CPU preparation verifies the existing 4,759 teacher/codec targets before
 compiling the guarded teacher, calibration, recovery and fitting stages.
+
+## 2027-01-02 — Repair the placement-only calibration phase
+
+The frozen G teacher correctly predicts all 33,011 supported training rows.
+Independent cold and causal-suffix witnesses pass. Mean context-residual
+squared norms range from 0.226 to 0.367 across the four supported categories.
+These measurements qualify training targets. Held-out candidate outcomes
+remain pending.
+
+Calibration stops when its placement-only forward inherits the preceding
+backward-phase marker. Set the marker to forward within the placement helper
+and restore the caller's prior marker on success and failure. The strict
+geometry and work checks remain active. Three actual tensor cases and 24
+recovery-scope checks pass. Complete software qualification passed with 1,737
+tests, 77 skips, 553 dedicated checks and Ruff. The interrupted qualification
+is retained after correcting executor-notice handling in the adapter's source
+acceptance check.
+
+Keep the original plan, numerical executor, validated teacher cache, failed
+attempt and charged work. A separately qualified, declared calibration adapter
+supplies the corrected placement helper for the remaining calibration retry.
+Subsequent stages retain the original numerical executor. An additional
+instrumentation audit will accompany the original raw-outcome audit.
+
+Future successful software runs may retire their owned temporary fixtures
+after preserving complete source, configurations, logs and outcomes. Preserve
+failed runs and the archives already bound to the storage qualification. This
+keeps recovery within the measured disk envelope.

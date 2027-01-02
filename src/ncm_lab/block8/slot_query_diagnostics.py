@@ -78,6 +78,9 @@ def placement_proof(run, context, draws):
     row = torch.arange(4, device=module.offsets.device)[:, None]
     column = torch.arange(width, device=module.offsets.device)[None]
     perturbation = .01*((row+column) % 7-3)
+    missing = object()
+    previous_phase = getattr(context, "prefix_execution_phase", missing)
+    context.prefix_execution_phase = "forward"
     try:
         with torch.inference_mode(), sdpa_kernel(SDPBackend.MATH):
             for draw in draws:
@@ -109,6 +112,10 @@ def placement_proof(run, context, draws):
     finally:
         with torch.no_grad():
             module.offsets.copy_(initial)
+        if previous_phase is missing:
+            del context.prefix_execution_phase
+        else:
+            context.prefix_execution_phase = previous_phase
     return dict(status="passed", mode=module.specification()["mode"], views=results,
                 perturbation="0.01*((row+column)%7-3)", optimizer_updates=0, quality_claim=False)
 

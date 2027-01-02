@@ -482,7 +482,7 @@ fits the measured effective capacity. With283.007GB currently free, the fourth
 arm's conservative full-program forecast retains1.176GB beyond two-recovery/
 one-export staging, prior exports, metadata allowance and the50GB reserve.
 This is a current forecast, not a disk reservation; runtime admission is repeated
-for each job. See validation (`docs/block8_seed_replication_validation_2026-12-06.json`, local artifact).
+for each job. See [validation](block8_seed_replication_validation_2026-12-06.json).
 
 ## Controlled long-parameter coverage — 2026-12-05
 
@@ -688,8 +688,8 @@ The export's `selection_loss=0.0` is a legacy format placeholder, not measured
 validation loss; the held-in consecutive rule determined selection. Next-study
 fixed-endpoint exports should use null or a clearly scoped actual measurement.
 See [final report](block8_long8_results_2026-12-05.md),
-closure audit (`docs/block8_long8_final_audit_2026-12-05.json`, local artifact) and
-corrected validation (`docs/block8_long8_retry_validation_2026-12-05.json`, local artifact).
+[closure audit](block8_long8_final_audit_2026-12-05.json) and
+[corrected validation](block8_long8_retry_validation_2026-12-05.json).
 See [the protocol](block8_long_gate.md).
 
 The next selected study tests expanded long-parameter coverage against replay,
@@ -731,8 +731,8 @@ adds only three explicit paths to the historical inventory constant. All ten
 focused compatibility/tamper checks passed. Real evaluation launched from the
 sealed source with about 99.65 GB CUDA free and is loading the original native
 export. No diagnostic quality result is established yet. See [the protocol](block8_transfer.md),
-validation (`docs/block8_transfer_validation_2026-12-05.json`, local artifact) and
-data audit (`docs/block8_transfer_data_audit_2026-12-05.json`, local artifact).
+[validation](block8_transfer_validation_2026-12-05.json) and
+[data audit](block8_transfer_data_audit_2026-12-05.json).
 
 ## Complete-answer comparison finished — 2026-12-04
 
@@ -918,7 +918,7 @@ distilled final model also worsened reference CE and EOS completion. These are
 limited pilot observations, not demonstrated general quality or speed gains.
 
 See [the measured results](block8_two_arm_pilot_results_2026-12-01.md),
-the validation receipt (`docs/block8_two_arm_pilot_validation_2026-11-30.json`, local artifact) and
+[the validation receipt](block8_two_arm_pilot_validation_2026-11-30.json) and
 [the pilot contract](block8_two_arm_pilot.md).
 
 ## Hierarchy contribution ablation — 2026-11-30
@@ -1782,3 +1782,13 @@ The guarded workflow launched on January 2 and is constructing frozen G causal
 states. Its planned 1,280-step fits follow teacher, numerical and cold-recovery
 validation. The independent guardian is active with a 40 GiB worker cgroup,
 56 GiB CUDA ceiling and the recorded host-memory thresholds.
+
+The teacher cache and independent witness stages completed. Frozen G predicts
+all 33,011 supported training rows correctly. Calibration then stopped on a
+stale backward-phase marker in its placement-only inference helper, before
+any optimizer update. The corrected helper passes actual tensor regression
+checks and the scoped retry passes its software checks. Full same-source
+qualification passed with 1,737 tests, 77 skips, 553 dedicated checks and Ruff.
+The guarded calibration retry is running. Both
+1,280-step candidate fits remain unstarted. The original plan, validated cache,
+failed receipt and cumulative work are retained.

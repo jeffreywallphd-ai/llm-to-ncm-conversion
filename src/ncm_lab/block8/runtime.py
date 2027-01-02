@@ -115,6 +115,7 @@ PILOT_ADDITIONS |= {"block8/predictive_state_analysis.py", "block8/predictive_st
                     "block8/predictive_state_statistics.py", "block8/predictive_state_storage.py",
                     "block8/predictive_state_study.py", "block8/predictive_state_targets.py",
                     "block8/predictive_state_teacher.py", "block8/predictive_state_training.py"}
+PILOT_ADDITIONS |= {"block8/predictive_state_calibration_recovery.py"}
 RELATION_PREDECESSOR_FILES = {
     "config/architecture.py": "a9ed4ecf9ed267507f5b93bfbcbc465284f4273d48e2f97b7193d2c0cc4db4e6",
     "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",

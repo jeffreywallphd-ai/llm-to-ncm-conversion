@@ -264,7 +264,7 @@ quality/resource evidence before transfer to16.
 | Evidence | Recipe consequence | Status / limits |
 | --- | --- | --- |
 | Tested distilled-answer and lagged on-policy pilots lower losses without establishing useful complete-generation gains; offline improves stopping on the larger panel while the tested on-policy variant worsens. | Match EOS/terminal exposure, use trusted references and judge complete outputs. Do not make these tested variants mandatory recipe stages. | Does not rule out distillation or on-policy learning generally. [Pilot](block8_two_arm_pilot_results_2026-12-01.md), [offline/on-policy](block8_opd_results_2026-12-02.md), [expanded evaluation](block8_expanded_eval_results_2026-12-03.md). |
-| Fixed-prefix hierarchy ablations have small contribution effects without curing rollout failures. | Keep the measured hierarchy; use matched retraining controls before treating a component as dispensable. | Frozen-weight interventions are not retraining evidence. Observations (`docs/block8_hierarchy_ablation_observations_2026-11-30.json`, local artifact). |
+| Fixed-prefix hierarchy ablations have small contribution effects without curing rollout failures. | Keep the measured hierarchy; use matched retraining controls before treating a component as dispensable. | Frozen-weight interventions are not retraining evidence. [Observations](block8_hierarchy_ablation_observations_2026-11-30.json). |
 | Smaller commit widths reduce repetition but change feedback frequency/work and leave task failures. | Keep these as diagnostics. A successful8-token recipe must actually commit8, rather than use one-token feedback to inflate its score. | Physical8/commit1 is distinct from both native8/commit8 and original AR. [Report](block8_commitment_probe_results_2026-12-03.md). |
 | Small full8 long-answer gate reaches16/16 held-in and14/16 dev at650; genuine EOS throughout. | Complete multi-block answers are learnable. Use meaningful complete-answer and functional checks rather than only block CE. | Demonstrated narrow learnability, not broad capability. [Report](block8_long8_results_2026-12-05.md). |
 | Earlier expanded-coverage study passes its registered three-seed gate, mean+6.38pp versus replay. | Favor substantive coverage/diversity and coherent long-answer exposure over assuming more replay is sufficient. | Specific controlled corpus; do not pool seeds as independent conversations. [Report](block8_seed_replication_results_2026-12-08.md). |
@@ -489,3 +489,13 @@ unnormalized token means, retain five complete forced-state streams and
 reproduce both roles across cold BF16 optimizer continuation. Full-size teacher
 and numerical gates precede fitting. Model-quality evidence for this proposed
 recipe is pending.
+
+Frozen G target validation completed on January 2. Training-row correctness is
+11,264/11,264 for movement/copy, 12,288/12,288 for sorting, 5,811/5,811 for long
+answers and 3,648/3,648 for short answers. The respective mean squared context
+residuals are 0.3673, 0.3375, 0.2518 and 0.2260. Independent cold replay and
+same-length suffix witnesses passed. These results establish target viability
+for the proposed supervision. Candidate fitting and held-out benefits remain
+pending. The calibration instrumentation repair passed 1,737 full-suite tests,
+77 skips, 553 dedicated checks and Ruff. Its guarded retry preserves the
+validated cache and original numerical executor.

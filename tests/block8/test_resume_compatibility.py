@@ -15,7 +15,7 @@ PREDICTIVE_MODULES = ["predictive_state_analysis.py", "predictive_state_audit.py
     "predictive_state_diagnostics.py", "predictive_state_plan.py", "predictive_state_preparation.py",
     "predictive_state_qualification.py", "predictive_state_statistics.py", "predictive_state_storage.py",
     "predictive_state_study.py", "predictive_state_targets.py", "predictive_state_teacher.py",
-    "predictive_state_training.py"]
+    "predictive_state_training.py", "predictive_state_calibration_recovery.py"]
 
 
 @pytest.mark.parametrize("producer", [runtime.PREDECESSOR_IMPLEMENTATION,

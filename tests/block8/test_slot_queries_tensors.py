@@ -35,6 +35,60 @@ def objective(model, ids, mask):
     return ce+.1*sum(value.square().mean() for value in result.cumulative_codes)/16, result
 
 
+@pytest.mark.parametrize("phase", ["backward", None])
+def test_placement_after_calibration_backward_uses_forward_work_and_restores_phase(block8_fixture, phase):
+    from ncm_lab.block8.slot_query_diagnostics import placement_proof
+
+    model, _ = fixture_model(block8_fixture["settings"])
+    model.enable_slot_queries(specification("late", model.backbone.config.hidden_size))
+    context = SimpleNamespace(model=model, arm="slotlate", records={
+        "placement": dict(id="placement", prompt_ids=[1, 4, 7], answer_ids=[8]*8+[2])})
+    if phase is not None:
+        context.prefix_execution_phase = phase
+    plan = dict(slot_queries=dict(models=dict(slotlate=model.slot_queries.specification())),
+        spatial_state=dict(models=dict(slotlate=model.spatial_state.specification())))
+    charged = Counter()
+    run = SimpleNamespace(plan=plan, reserve=lambda key, amount: charged.update({key: amount}),
+        charge=lambda **_amounts: None, meter=SimpleNamespace(check=lambda: None))
+    draws = [dict(id="placement", start=0, length=8,
+        record_sha256=canonical_hash(context.records["placement"]))]*8
+    proof = placement_proof(run, context, draws)
+    assert proof["status"] == "passed" and len(proof["views"]) == 8
+    assert charged["native_canvases"] == 16
+    assert charged["native_original_layers"] == 16*36
+    assert charged["native_answer_row_layers"] == 16*288
+    assert charged["native_hierarchy_updates"] == 16*32
+    assert charged["native_backward_original_layers"] == 0
+    assert not model.slot_queries.offsets.count_nonzero()
+    assert getattr(context, "prefix_execution_phase", None) == phase
+    assert ("prefix_execution_phase" in vars(context)) == (phase is not None)
+    assert model.native_work_observer is None and model.geometry_observer is None
+
+
+def test_failed_placement_restores_stale_phase_offsets_and_observers(block8_fixture, monkeypatch):
+    from ncm_lab.block8.slot_query_diagnostics import placement_proof
+
+    model, _ = fixture_model(block8_fixture["settings"])
+    model.enable_slot_queries(specification("late", model.backbone.config.hidden_size))
+    context = SimpleNamespace(model=model, arm="slotlate", prefix_execution_phase="backward",
+        records={"placement": dict(id="placement", prompt_ids=[1, 4, 7], answer_ids=[8]*8+[2])})
+    plan = dict(slot_queries=dict(models=dict(slotlate=model.slot_queries.specification())),
+        spatial_state=dict(models=dict(slotlate=model.spatial_state.specification())))
+    run = SimpleNamespace(plan=plan, reserve=lambda *_amounts: None, charge=lambda **_amounts: None,
+        meter=SimpleNamespace(check=lambda: None))
+
+    def interrupted(*_args, **_kwargs):
+        raise RuntimeError("placement fixture interruption")
+
+    monkeypatch.setattr(model.backbone.model.layers[0], "forward", interrupted)
+    with pytest.raises(RuntimeError, match="fixture interruption"):
+        placement_proof(run, context, [dict(id="placement", start=0, length=8,
+            record_sha256=canonical_hash(context.records["placement"]))]*8)
+    assert context.prefix_execution_phase == "backward"
+    assert not model.slot_queries.offsets.count_nonzero()
+    assert model.native_work_observer is None and model.geometry_observer is None
+
+
 @pytest.mark.parametrize("mode", ["early", "late"])
 @pytest.mark.parametrize("checkpointing", [False, True])
 def test_actual_fp64_zero_map_full_gradients_and_all_native_shapes(block8_fixture, mode, checkpointing, monkeypatch):

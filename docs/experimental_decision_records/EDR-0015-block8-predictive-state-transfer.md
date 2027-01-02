@@ -259,3 +259,20 @@ Selected hot-state and conditional-export reservations are 3.30 GB and 0.85 GB.
 The measured policy records this resource adjustment and the frozen scientific
 inputs. Teacher quality, numerical parity and full-size continuation gates
 precede the fixed fitting runs.
+
+## Calibration recovery on 2027-01-02
+
+Frozen G correctly predicts all 33,011 supported training rows. The independent
+cold replay and same-length suffix witnesses pass. Candidate held-out benefits
+remain pending. Calibration stopped on a stale backward-phase marker entering
+placement-only inference, before an optimizer update.
+
+The repair passed 1,737 full-suite tests, 77 skips, 553 dedicated checks and
+Ruff. Its package identity is
+`9e28f7a722345bac2f42b10bd700cbb00ef55b2838966713922b6cef1fbcbf54`.
+The original numerical executor remains the qualified `5cd2850d` package.
+A declared calibration-only adapter loads the corrected placement helper from
+the additional qualified source. The retry preserves the immutable plan,
+teacher cache, original failure and cumulative work. An additional
+instrumentation audit accompanies the original raw-outcome audit. Subsequent
+stages use the original numerical executor.
