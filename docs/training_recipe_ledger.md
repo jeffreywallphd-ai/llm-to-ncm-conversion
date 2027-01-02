@@ -480,3 +480,12 @@ and both candidates with retained BF16 vectors. This is an experimental warm
 recipe. Adoption depends on the registered generation, mechanism, spatial,
 language and solver results. Fresh8 and fresh16 recipes remain open.
 [Experimental decision](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).
+
+The implementation passed complete same-source software qualification on
+January 2 with 1,712 passed, 74 skipped, 525 dedicated checks and Ruff. Recovery
+identity binds the exact teacher, completed predictive cache and cold witness.
+Full-width fixtures reconstruct all training-only channel statistics and
+unnormalized token means, retain five complete forced-state streams and
+reproduce both roles across cold BF16 optimizer continuation. Full-size teacher
+and numerical gates precede fitting. Model-quality evidence for this proposed
+recipe is pending.

@@ -9,6 +9,15 @@ from ncm_lab.block8.workflow import run_workflow
 from ncm_lab.runtime.io import canonical_hash, digest, implementation_hash, read, write_json
 
 
+PREDICTIVE_MODULES = ["predictive_state_analysis.py", "predictive_state_audit.py",
+    "predictive_state_cache.py", "predictive_state_calibration.py", "predictive_state_comparison.py",
+    "predictive_state_cpu.py", "predictive_state_data.py", "predictive_state_decisions.py",
+    "predictive_state_diagnostics.py", "predictive_state_plan.py", "predictive_state_preparation.py",
+    "predictive_state_qualification.py", "predictive_state_statistics.py", "predictive_state_storage.py",
+    "predictive_state_study.py", "predictive_state_targets.py", "predictive_state_teacher.py",
+    "predictive_state_training.py"]
+
+
 @pytest.mark.parametrize("producer", [runtime.PREDECESSOR_IMPLEMENTATION,
                                      runtime.DIAGNOSTIC_PARENT_IMPLEMENTATION,
                                      runtime.ABLATION_PARENT_IMPLEMENTATION,
@@ -133,7 +142,7 @@ def test_compatibility_rejects_an_unregistered_successor(block8_fixture, monkeyp
                                  "slot_query_preparation.py", "slot_query_evaluation.py", "slot_query_statistics.py",
                                  "slot_query_decisions.py", "slot_query_training.py", "slot_query_study.py",
                                  "slot_query_calibration.py", "slot_query_diagnostics.py", "slot_query_data.py",
-                                 "slot_query_audit.py", "slot_query_comparison.py", "../embedded/slot_queries.py"])
+                                 "slot_query_audit.py", "slot_query_comparison.py", "../embedded/slot_queries.py"]+PREDICTIVE_MODULES)
 def test_separate_diagnostic_edits_still_require_registered_source(tmp_path,monkeypatch,module):
     package = Path(runtime.__file__).resolve().parents[1]
     copied = tmp_path/"src/ncm_lab"

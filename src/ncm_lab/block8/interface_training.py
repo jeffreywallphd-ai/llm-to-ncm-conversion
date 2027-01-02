@@ -186,6 +186,10 @@ def setup(run, plan, arm, *, staging_copies=2):
         from ncm_lab.block8.relation_loss import configure
 
         configure(context, plan)
+    if "predictive_state" in plan:
+        from .predictive_state_cache import TargetStore
+
+        context.predictive_targets = TargetStore(run, plan)
     return context
 
 
@@ -317,6 +321,10 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
                 from ncm_lab.block8.short_goal_training import observation
 
                 criterion_context = observation(run, context, row, draw, answer)
+            if "predictive_state" in run.plan:
+                from .predictive_state_training import observation
+
+                criterion_context = observation(run, context, row, draw, answer)
             if context.arm in GOAL_ARMS:
                 from ncm_lab.block8.goal_state_training import state_criterion
 
@@ -420,6 +428,8 @@ def _update(run, context, batch, targets, *, gate=False, trace=None):
         from .slot_query_training import after_update
 
         result["spatial_state_training"] = after_update(run, context, result["spatial_state_training"])
+    if "predictive_state" in run.plan:
+        result["spatial_state_training"]["objective"] += "+predictive_state"
     return result
 
 
@@ -443,6 +453,8 @@ def recovery_metadata(run, context, target_ref, *, gate=False):
         value["spatial_state"] = context.model.spatial_state.specification()
     if getattr(context.model, "slot_queries", None) is not None:
         value["slot_queries"] = context.model.slot_queries.specification()
+    if "predictive_state" in run.plan:
+        value["predictive_state"] = context.predictive_targets.identity
     return value
 
 
@@ -469,6 +481,8 @@ def save_recovery(run, context, metadata):
         value = select_payload(value, context.model, context.optimizer, resident_hashes(run, context, buffers=True))
         if not selected_bytes <= tensor_bytes(value) <= selected_bytes+128*1024**2:
             raise ValueError("base-bound recovery exceeds its exact selected-state inventory")
+    if "predictive_state" in run.plan:
+        run.storage(run.plan["predictive_state"]["storage"]["selected_hot_wire_bytes"])
     saved = save_checkpoint(run.path/"checkpoints", value, meter=run.meter, shard_bytes=context.options.shard_bytes)
     ref = reference(saved["manifest"])
     CheckpointReader(runtime.checked(ref), identity=identity, check=run.meter.check)
@@ -665,9 +679,13 @@ def fit(run, context, draws, targets, target_ref):
         if "slot_queries" in plan:
             from .slot_query_training import METRIC_ROW_BYTES, METRIC_TRACE_BYTES
 
+            row_limit, trace_limit = METRIC_ROW_BYTES, METRIC_TRACE_BYTES
+            if "predictive_state" in plan:
+                row_limit = plan["slot_queries"]["metric_row_bytes"]
+                trace_limit = plan["slot_queries"]["metric_trace_bytes"]
             trace_path = run.path/"metrics.jsonl"
             size = trace_path.stat().st_size if trace_path.exists() else 0
-            if len(encoded.encode()) > METRIC_ROW_BYTES or size+len(encoded.encode()) > METRIC_TRACE_BYTES:
+            if len(encoded.encode()) > row_limit or size+len(encoded.encode()) > trace_limit:
                 raise ValueError("the finite slot metric row or complete JSONL trace allowance is exhausted")
         run.charge_logical(32768)
         with (run.path/"metrics.jsonl").open("a") as stream:

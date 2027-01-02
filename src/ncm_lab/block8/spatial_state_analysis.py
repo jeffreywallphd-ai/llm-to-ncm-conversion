@@ -49,18 +49,23 @@ def bits(values):
 class StateMeasurements:
     """Read-only reconstruction. Scoring targets enter after raw generations close."""
 
-    def __init__(self, coefficients, parser, budget, *, hidden_width=4096):
+    def __init__(self, coefficients, parser, budget, *, hidden_width=4096, read_kinds=None):
         self.budget,self.parser = budget,parser
         self.solver_work = WorkLease(budget)
         self.reference = StateReference(coefficients,budget.charge)
         self.scored = {}
+        self.read_kinds = (dict(interpolation="interpolation", spatial="spatial",
+                               slotearly="spatial", slotlate="spatial")
+                           if read_kinds is None else dict(read_kinds))
+        if not self.read_kinds or any(value not in ("interpolation", "spatial") for value in self.read_kinds.values()):
+            raise ValueError("every delivered-read role requires its registered spatial processor")
         if type(hidden_width) is not int or hidden_width<=0:
             raise ValueError("the actual native hidden width is required for state-work recounting")
         self.hidden_width = hidden_width
 
     def inspect(self, body, case, arm, *, condition="intact", donor=None):
-        require(arm in ("interpolation","spatial","slotearly","slotlate"),"a registered delivered-read role is required")
-        read_kind = "spatial" if arm in ("slotearly", "slotlate") else arm
+        require(arm in self.read_kinds,"a registered delivered-read role is required")
+        read_kind = self.read_kinds[arm]
         variant, = case["variants"].values()
         free = body["kind"]=="free"
         work = body["generation"]["spatial_state_work"] if free else body["work"]["spatial_state"]

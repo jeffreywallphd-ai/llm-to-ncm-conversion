@@ -45,7 +45,7 @@ def selected(model, plan, *, causal=False):
     return {name: value for name, value in ordered.items() if name in names}
 
 
-def native(run, context, draws, targets, *, training):
+def native(run, context, draws, targets, *, training, criterion_factory=None):
     model = context.model
     active = selected(model, run.plan)
     model.train(training)
@@ -84,9 +84,10 @@ def native(run, context, draws, targets, *, training):
                     target = padded_target(run, context, row, draw, targets)
                     run.reserve("calibration_anchor_calls", 1)
                     run.charge(source=len(prefix)+len(answer)-1, answer=len(answer), steps=1)
+                    native_criterion = None if criterion_factory is None else criterion_factory(row, draw, answer)
                     with physical_updates(model) as updates:
                         loss, components, counts = example_loss(model, prefix, answer, target,
-                            targets["scales"], context.options)
+                            targets["scales"], context.options, native_criterion=native_criterion)
                     if len(updates) != 32 or len(counts) != 16:
                         raise ValueError("the zero-update objective omitted hierarchy work or supported targets")
                     context.prefix_execution_phase = "backward"

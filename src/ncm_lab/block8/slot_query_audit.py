@@ -69,16 +69,20 @@ def generation_slot_work(body, case, profile):
               profile["slot_queries"]["mode"])
 
 
-def fitted_slot_work(root, run, plan):
+def fitted_slot_work(root, run, plan, *, arms=None, modes=None, max_trace_bytes=METRIC_TRACE_BYTES):
     from .short_goal_io import read_index
 
     records = {row["id"]: row for row in read_index(plan["corpus"], budget=run)["records"]}
     draws = checked(plan["draws"], run)
+    arms = ARMS if arms is None else tuple(arms)
+    modes = {arm: arm.removeprefix("slot") for arm in arms} if modes is None else modes
+    require(set(modes) == set(arms) and all(value in ("early", "late") for value in modes.values()),
+            "every fitted role requires its explicit registered slot placement")
     result = {}
-    for arm in ARMS:
+    for arm in arms:
         totals = Counter()
         for path in sorted((root/"attempts"/("train_"+arm)).glob("*/metrics.jsonl")):
-            for line in raw(path, limit=METRIC_TRACE_BYTES, budget=run).splitlines():
+            for line in raw(path, limit=max_trace_bytes, budget=run).splitlines():
                 metric = json.loads(line)
                 batch = draws[metric["step"]-1]
                 observed = metric["spatial_state_training"]
@@ -87,7 +91,7 @@ def fitted_slot_work(root, run, plan):
                     (len(records[draw["id"]]["prompt_ids"])+draw["start"]+8)**2 for draw in batch),
                     slot_geometry_elements=150*8*4096*8, slot_port_calls=16,
                     slot_port_gradient_calls=16, state_observation_elements=131088*8)
-                mode = arm.removeprefix("slot")
+                mode = modes[arm]
                 require(work["actual"] == work["reserved"] == expected and work["placement"] == mode,
                         "the actual fitting masks, residuals or gradient ports differ from their eight views")
                 for site in ("entry", "late"):
@@ -107,14 +111,15 @@ def fitted_slot_work(root, run, plan):
     return result
 
 
-def children(root, run, plan, stages, context, tokenizer, attempts):
+def children(root, run, plan, stages, context, tokenizer, attempts, *, pass_counts=None):
     from .spatial_state_evaluation import profiles
     from .structured_eval.execution import validate_generation
     from .prefix_scoring import score
 
     measured = {}
     cases = [case for case in context.sequences["cases"] if case["role"] == "heldout_sequence"]
-    for job, count in CHILDREN.items():
+    counts = CHILDREN if pass_counts is None else pass_counts
+    for job, count in counts.items():
         arm, condition = job.removeprefix("children_").rsplit("_", 1)
         profile = profiles(plan, arm, stages["train_"+arm], run)[0]
         requests = [(case, None if condition == "freezero" else 8*view)

@@ -241,3 +241,21 @@ Lead successor acceptance is
 
 This is a warm-start training candidate. The [recipe ledger](../training_recipe_ledger.md)
 tracks measured components and the remaining fresh-base recipe work.
+
+## Operational qualification on 2027-01-02
+
+The implementation passed 1,712 full-suite tests with 74 skips and three
+existing fork warnings, all 525 dedicated checks and Ruff. Package identity is
+`5cd2850d9ceb91d46c2d25d25e3eb09b2adcac89689985d7db1a551bddfde832`.
+The experiment retains its frozen accepted decision alongside the qualified
+implementation and subsequent operational receipts.
+
+Verified lossless archives retain every completed and failed software fixture.
+After retention, the filesystem had 29,417,488,384 free bytes. The prospective
+physical policy reserves 12,000,000,000 runtime free bytes and requires
+29,150,000,000 bytes for initial admission. It funds the complete
+17,150,000,000-byte growth envelope and its declared failure footprints.
+Selected hot-state and conditional-export reservations are 3.30 GB and 0.85 GB.
+The measured policy records this resource adjustment and the frozen scientific
+inputs. Teacher quality, numerical parity and full-size continuation gates
+precede the fixed fitting runs.

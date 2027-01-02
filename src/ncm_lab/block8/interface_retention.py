@@ -12,10 +12,19 @@ from .structured_eval.runtime import checked, reference, write
 
 def verify_retirement(root, budget, stages, kind, arm):
     """Verify completed ownership and payload absence without changing a file."""
-    if kind not in ("gate", "train") or arm not in (
-            "direct", "short_goal", "causal", "interpolation", "spatial", "slotlate", "slotearly"):
+    legacy = ("direct", "short_goal", "causal", "interpolation", "spatial", "slotlate", "slotearly")
+    if kind not in ("gate", "train") or arm not in (*legacy, "trajavg", "trajctx"):
         raise ValueError("a registered completed training or continuation owner is required")
     root = Path(root).resolve()
+    plan = checked(reference(root/"plan.json", budget), budget)
+    if "predictive_state" in plan or plan.get("schema") == "block8_predictive_state_study_v1":
+        from .slot_query_training import registered_arms
+
+        allowed = registered_arms(plan)
+    else:
+        allowed = legacy
+    if arm not in allowed:
+        raise ValueError("a registered completed role under its own study schema is required")
     stage = kind + "_" + arm
     source = stages[stage]
     checkpoint = source["checkpoint" if kind == "gate" else "recovery"]
@@ -45,7 +54,7 @@ def verify_retirement(root, budget, stages, kind, arm):
         raise ValueError("the completed source owner and publication must match")
     witness = (reference(root / ("results-restore_" + arm + ".json"), budget) if kind == "gate" else
                dict(export=source["export"], verification=source["export_verification"]))
-    if kind=="train" and arm in ("interpolation","spatial","slotlate","slotearly"):
+    if kind=="train" and arm in ("interpolation","spatial","slotlate","slotearly","trajavg","trajctx"):
         reloaded = stages.get("reload_"+arm)
         if (reloaded is None or not reloaded["normal_loader_verified"]
                 or reloaded["export"] != source["export"]

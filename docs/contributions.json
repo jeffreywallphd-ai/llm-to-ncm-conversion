@@ -2196,8 +2196,8 @@
     "original_failed_audits_preserved": 2
   },
   "block8_predictive_state_plan_20270101": {
-    "status": "accepted_for_implementation_and_bounded_qualification",
-    "ai_assistance": "Separate Astra 6.3 xhigh results review and successor planning, lead evidence reconciliation and experimental decision record",
+    "status": "guarded_teacher_state_construction_running",
+    "ai_assistance": "Separate Astra 6.3 xhigh review and planning, lead implementation, complete software qualification and guarded orchestration",
     "parent": "Audited G spatial endpoint at step 1280",
     "outcome_reference": "Audited R9 late-query endpoint",
     "proposed_arms": [
@@ -2217,9 +2217,37 @@
       "conceptarc"
     ],
     "language_code_and_retention_required": true,
-    "scientific_execution_launched": false,
+    "scientific_execution_launched": true,
     "recipe_promotion": false,
     "architecture_attribution": false,
-    "scaling_authorized": false
+    "scaling_authorized": false,
+    "current_source_sha256": "5cd2850d9ceb91d46c2d25d25e3eb09b2adcac89689985d7db1a551bddfde832",
+    "software_qualification": {
+      "full_pytest_passed": 1712,
+      "full_pytest_skipped": 74,
+      "existing_fork_warnings": 3,
+      "dedicated_checks_passed": 525,
+      "ruff": "passed",
+      "targeted_checks_passed": 236
+    },
+    "training_groups": 544,
+    "predictive_width": 4096,
+    "five_profile_raw_vector_software_reconstruction": "passed",
+    "selected_bf16_cold_continuation_software_checks": "both_roles_exact_passed",
+    "planned_fresh_outcome_passes": 40360,
+    "planned_fresh_forced_windows": 7680,
+    "predictive_coefficient": 1.0,
+    "free_disk_reserve_bytes": 12000000000,
+    "initial_disk_admission_bytes": 29150000000,
+    "incremental_storage_limit_bytes": 17150000000,
+    "full_size_teacher_quality": "pending",
+    "full_size_numerical_qualification": "pending",
+    "full_size_cold_recovery": "pending",
+    "heldout_quality": "pending",
+    "actual_frozen_target_reuses_verified": 4759,
+    "immutable_work_and_owner_joins": "passed",
+    "memory_guardian": "qualified_and_running",
+    "planned_training_teacher_rows": 33011,
+    "model_optimizer_updates_at_launch": 0
   }
 }

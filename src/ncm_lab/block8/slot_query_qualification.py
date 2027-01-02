@@ -13,7 +13,12 @@ from .structured_eval.runtime import InferenceLease, canonical
 EXPECTED = dict(passes=32680, calls=373910, source=115208538, answer=1112368, canvas=843952)
 
 
-def qualify(plan, budget):
+def qualify(plan, budget, *, registrations=None):
+    evaluations = EVALUATIONS if registrations is None else registrations.EVALUATIONS
+    diagnostics = DIAGNOSTICS if registrations is None else registrations.DIAGNOSTICS
+    children_registry = CHILDREN if registrations is None else registrations.CHILDREN
+    write_scopes = SCOPES if registrations is None else registrations.SCOPES
+    expected_work = EXPECTED if registrations is None else registrations.BASE_EXPECTED
     rosters = {name: bounded_input(ref, budget)["cases"] for name, ref in plan["spatial_state"]["rosters"].items()}
     cases = {case["id"]: case for roster in rosters.values() for case in roster}
     if len(cases) != 1642 or sum(map(len, rosters.values())) != 1642:
@@ -25,7 +30,7 @@ def qualify(plan, budget):
     groups = dict(ordinary=Counter(), spatial=Counter(), children=Counter())
     native_by_scope = Counter()
     geometry_by_scope, geometry_total = {}, Counter()
-    for job, expected in {**EVALUATIONS, **DIAGNOSTICS, **CHILDREN}.items():
+    for job, expected in {**evaluations, **diagnostics, **children_registry}.items():
         meter, count = LeaseMeter(), 0
         geometry = Counter()
 
@@ -34,11 +39,11 @@ def qualify(plan, budget):
             if not folded:
                 geometry.update(slot_attention_mask_elements=36*sum((prompt+8*index+8)**2 for index in range(canvases)),
                     slot_geometry_elements=148*8*4096*canvases, slot_port_calls=2*canvases)
-        if job in EVALUATIONS:
+        if job in evaluations:
             panel = job.rsplit("_", 1)[1]
             requests = [(case, commit) for case in rosters[panel] for commit in (8, 8, 1)]
             group = "ordinary"
-        elif job in DIAGNOSTICS:
+        elif job in diagnostics:
             condition = job.rsplit("_", 1)[1]
             requests = [(dict(cases[row["recipient"]], cap=row["cap"]), 8)
                         for row in bounded_input(plan["spatial_state"]["interventions"][condition], budget)["requests"]]
@@ -76,15 +81,15 @@ def qualify(plan, budget):
             if amount > caps["extra"][key]["per_attempt"]:
                 raise ValueError("a complete job exceeds its actual expanded geometry allowance")
         jobs[job]["geometry"] = dict(geometry)
-        geometry_by_scope.setdefault(SCOPES[job], Counter()).update(geometry)
+        geometry_by_scope.setdefault(write_scopes[job], Counter()).update(geometry)
         geometry_total.update(geometry)
         quantities = {key: value[key] for key in ("passes", "calls", "source", "answer", "canvas")}
-        scopes.setdefault(SCOPES[job], Counter()).update(quantities)
+        scopes.setdefault(write_scopes[job], Counter()).update(quantities)
         aggregate.update(quantities)
         groups[group].update(quantities)
-        native_by_scope[SCOPES[job]] += value["canvas"]//8
-    if (dict(aggregate) != dict(EXPECTED, source=aggregate["source"])
-            or not 0 < aggregate["source"] <= EXPECTED["source"]):
+        native_by_scope[write_scopes[job]] += value["canvas"]//8
+    if (dict(aggregate) != dict(expected_work, source=aggregate["source"])
+            or not 0 < aggregate["source"] <= expected_work["source"]):
         raise ValueError("actual ordinary, spatial and child leases differ from the prospective complete census")
     for value in scopes.values():
         if (value["calls"] > caps["per_model_calls"] or value["source"] > caps["per_model_source_positions"]
@@ -111,7 +116,7 @@ def qualify(plan, budget):
     geometry_total.update(qualification_geometry)
     if any(amount > caps["extra"][key]["aggregate"] for key, amount in geometry_total.items()):
         raise ValueError("the complete inference and replayed fitting geometry exceeds its enclosing caps")
-    calibration_geometry = 3*2*40
+    calibration_geometry = 3*2*40 if registrations is None else registrations.CALIBRATION_GEOMETRY
     gate_geometry = 4*caps["extra"]["gate_native_calls"]["per_attempt"]
     enclosing_geometry = 2*calibration_geometry+gate_geometry
     for key, factor in (("geometry_canvases", 1), ("geometry_original_layers", 36), ("geometry_refinements", 32)):
@@ -122,7 +127,8 @@ def qualify(plan, budget):
     if (calibration_geometry*36*2329**2 > mask_cap["per_attempt"]
             or enclosing_geometry*36*2329**2 > mask_cap["aggregate"]):
         raise ValueError("the complete calibration and recovery mask observation exceeds its allowance")
-    calibration_observations = 5*shared+100000000
+    multiplier = 5 if registrations is None else registrations.CALIBRATION_OBSERVATION_MULTIPLIER
+    calibration_observations = multiplier*shared+100000000
     fitting_observations = 10240*(45056+131088)+1280*57216
     arm_observations = 12288*(45056+131088)+1536*57216+sum(native_by_scope.values())//2*45056+9216*5*32768
     observation_cap = caps["extra"]["state_observation_elements"]
@@ -137,8 +143,8 @@ def qualify(plan, budget):
         raise ValueError("the entire fixed scientific schedule exceeds its enclosing primary work allowances")
     return dict(status="passed", scientific_model_calls=0, optimizer_updates=0, jobs=jobs,
         scopes={key: dict(value) for key, value in scopes.items()}, groups={key: dict(value) for key, value in groups.items()},
-        clean_evaluation=dict(aggregate), registered_evaluation_envelope=dict(EXPECTED),
-        source_reservation_slack=EXPECTED["source"]-aggregate["source"], clean_fit=clean_fit, observations=dict(
+        clean_evaluation=dict(aggregate), registered_evaluation_envelope=dict(expected_work),
+        source_reservation_slack=expected_work["source"]-aggregate["source"], clean_fit=clean_fit, observations=dict(
             calibration=calibration_observations, enclosing_calibration_attempts=2, clean_fit_per_arm=fitting_observations,
             enclosing_per_arm=arm_observations,
             enclosing_both_plus_calibration=2*arm_observations+2*calibration_observations),
@@ -151,17 +157,20 @@ def qualify(plan, budget):
         native_canvases_by_scope=dict(native_by_scope), donor_processor_leases_per_arm=1088)
 
 
-def owner_joins(rosters, previous_profile_rows, budget):
-    if sum(previous_profile_rows.values()) != 58186:
+def owner_joins(rosters, previous_profile_rows, budget, *, registrations=None):
+    arms = ARMS if registrations is None else registrations.ARMS
+    evaluations = EVALUATIONS if registrations is None else registrations.EVALUATIONS
+    expected_previous = 58186 if registrations is None else registrations.PREVIOUS_ORDINARY_ROWS
+    if sum(previous_profile_rows.values()) != expected_previous:
         raise ValueError("all independently audited prior ordinary owners are required")
     fresh, diagnostic = set(), set()
-    for arm in ARMS:
+    for arm in arms:
         profiles = [dict(id=arm+"-"+mode, mode=mode) for mode in ("native", "causal")]
         if any(profile["id"] in previous_profile_rows for profile in profiles):
             raise ValueError("a new placement profile collides with a historical checkpoint identity")
         for panel, cases in rosters.items():
             expected = matrix(profiles, cases)
-            if fresh.intersection(expected) or len(expected) != EVALUATIONS["eval_"+arm+"_"+panel]:
+            if fresh.intersection(expected) or len(expected) != evaluations["eval_"+arm+"_"+panel]:
                 raise ValueError("a fresh ordinary checkpoint/case/kind owner is repeated or omitted")
             fresh.update(expected)
         for case in rosters["sequences"]:
@@ -172,9 +181,9 @@ def owner_joins(rosters, previous_profile_rows, budget):
             diagnostic.add((arm, "freezero", case["id"], None))
     if len(fresh) != 9852 or len(diagnostic) != 18944:
         raise ValueError("the complete new ordinary and child owner-key censuses differ")
-    budget.charge(check_operations=4*(58186+len(fresh)+len(diagnostic)))
+    budget.charge(check_operations=4*(expected_previous+len(fresh)+len(diagnostic)))
     return dict(status="passed", fixture_only=True, scientific_model_calls=0,
-        actual_fresh_case_keys=True, previous_ordinary_context_rows=58186, new_ordinary_rows=9852,
-        ordinary_context_rows=68038, child_rows=18944,
+        actual_fresh_case_keys=True, previous_ordinary_context_rows=expected_previous, new_ordinary_rows=9852,
+        ordinary_context_rows=expected_previous+9852, child_rows=18944,
         fresh_keys_sha256=canonical(sorted(fresh)), child_keys_sha256=canonical(sorted(diagnostic)),
         historical_ownership="Closed raw-audit authority with unchanged checkpoint and inference contracts")

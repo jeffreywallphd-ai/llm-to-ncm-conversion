@@ -44,6 +44,11 @@ def execute(run, plan, job):
     diagnostics = DIAGNOSTICS
     if "slot_queries" in plan:
         from .slot_query_plan import DIAGNOSTICS as diagnostics
+    if "predictive_state" in plan:
+        from .predictive_state_plan import DIAGNOSTICS as diagnostics
+        from .slot_query_training import registered_arms
+
+        registered_arms(plan)
     if job not in diagnostics:
         raise ValueError("one complete predeclared state intervention is required")
     arm,condition = job.removeprefix("diagnostics_").rsplit("_",1)

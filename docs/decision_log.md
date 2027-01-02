@@ -3722,3 +3722,40 @@ authority. The completed R9 late endpoint provides a separate outcome reference.
 New teacher, parity, gradient-delivery, storage and recovery gates precede
 fitting. [Audited results](block8_slot_query_results_2027-01-01.md),
 [EDR-0015](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).
+
+## 2027-01-01 — Qualify predictive-state implementation and legacy resume
+
+Implement EDR-0015 as its separate guarded workflow. Complete-width software
+fixtures cover frozen target construction, all five retained state streams,
+independent statistical reconstruction and both selected-state recovery roles.
+The targeted roster passed 236 checks and Ruff.
+
+The first broader software run rejected legacy resume because the eighteen
+new modules lacked explicit historical-source omissions. Register each module
+and test mutation rejection through the complete current-source binding.
+All 525 dedicated checks and Ruff passed after the repair. The full unfiltered
+suite is running. Preserve the failed software run, its work charges and its
+losslessly archived fixtures. Teacher validation and full-size fitting gates
+follow complete software qualification and measured physical admission.
+
+Complete same-source qualification passed on January 2 with 1,712 tests passed,
+74 skipped, three existing fork warnings, 525 dedicated checks and Ruff. The
+qualified package is
+`5cd2850d9ceb91d46c2d25d25e3eb09b2adcac89689985d7db1a551bddfde832`.
+Proceed with the accepted CPU input qualification and guarded model gates.
+
+## 2027-01-02 — Admit predictive-state resources after verified retention
+
+Preserve all successful and failed software fixtures in verified lossless
+archives. The full-suite fixture tree contains 233,117 entries. Its archive
+qualification uses a 262,144-entry bound within the existing file-operation
+allowances and an 1,800-second CPU archival window. The original failed
+inventory check is retained.
+
+Post-retention free space measured 29,417,488,384 bytes. Seal a prospective
+12,000,000,000-byte runtime reserve and 29,150,000,000-byte initial admission.
+The 17,150,000,000-byte growth ceiling funds every registered hot-state,
+failed-export, vector, metadata and outside-work footprint. The resource receipt
+binds the measured serializer, qualified software and frozen scientific inputs.
+The CPU preparation verifies the existing 4,759 teacher/codec targets before
+compiling the guarded teacher, calibration, recovery and fitting stages.

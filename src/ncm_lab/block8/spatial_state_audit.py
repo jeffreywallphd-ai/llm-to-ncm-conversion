@@ -115,13 +115,18 @@ def fitted_exports(root, run, plan, stages, old, source):
             if slot_study:
                 require(meta["slot_queries"]==metadata["slot_queries"]==reloaded["slot_queries"],
                         "recovery, normal deployment and the export disagree about child placement")
+            if "predictive_state" in plan:
+                require(meta["predictive_state"] == dict(cache=stages["teacher_cache"]["cache"],
+                    witness=stages["teacher_witness"]["verification"], teacher=plan["checkpoint"]),
+                    "the selected recovery changed its exact predictive cache, cold witness or teacher")
         proof = checked(fitted["closed_serialization"],run)
         require(proof["schema"]=="native_closed_shard_serialization_v1"
             and proof["source"]==parent["weights"] and proof["export"]==export_ref
             and proof["qualification"]==plan["spatial_state"]["storage"]["serializer_qualification"]
             and proof["layout"]==plan["spatial_state"]["storage"]["layout"]
             and proof["closed_source_authority"]==plan["spatial_state"]["predecessor_audit"]
-            and proof["true_byte_equality_verified"] and proof["max_new_bytes"]==2100000000
+            and proof["true_byte_equality_verified"]
+            and proof["max_new_bytes"]==plan["spatial_state"]["storage"]["max_export_new_bytes"]
             and proof["new_bytes"]<=proof["max_new_bytes"]
             and len(proof["records"])==len(manifest["files"]),"the conditional closed-shard serialization proof differs")
         for item in proof["records"]:

@@ -1745,3 +1745,40 @@ storage admission and full-size cold recovery remain pending. Model execution
 must pass those gates. All four puzzle suites and language/code/retention stay
 required. [Audited results](block8_slot_query_results_2027-01-01.md),
 [next decision](experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md).
+
+## Predictive-state software qualification on 2027-01-01
+
+The separate workflow now includes frozen causal-state construction, complete
+training-only normalization and token means, both fixed-dose fitting roles,
+cold recovery, five raw-state evaluation profiles and independent CPU recounts.
+The targeted software roster passed 236 checks and Ruff. Its fixtures exercise
+all 33,011 training rows at width 4,096, all 7,680 forced-profile records and
+exact BF16 continuation for both roles.
+
+The first broader qualification found missing legacy-resume registrations for
+the eighteen added modules. The explicit registrations and mutation checks
+passed the 525-check tensor, isolation and recovery roster. Repository-wide
+Ruff passed. The unfiltered repository test suite is running on the same
+package under a 16 GiB cgroup limit. The failed qualification and its complete
+source, logs and fixtures are preserved through verified lossless archives.
+
+Closed G shards passed fresh byte checks. Selected-state serialization geometry
+was measured with shape- and dtype-matched software tensors. Simulated memory
+samples and actual sacrificial-service termination checked the guardian paths.
+Full-size teacher quality, parity, gradient delivery, cold continuation and
+model outcomes await the guarded model stages. The live Dot index exposes the
+current qualification stage and carries the audited R9 and Qwen comparisons.
+
+Complete same-source qualification finished on January 2 with 1,712 passed,
+74 skipped and three existing fork warnings. All 525 dedicated checks and
+repository-wide Ruff passed. The qualified package is
+`5cd2850d9ceb91d46c2d25d25e3eb09b2adcac89689985d7db1a551bddfde832`.
+CPU input preparation and physical admission precede the guarded teacher and
+full-size model gates.
+
+CPU preparation verified all 4,759 frozen target tensors and the complete
+training-only predictive joins. Immutable work and owner qualifications passed.
+The guarded workflow launched on January 2 and is constructing frozen G causal
+states. Its planned 1,280-step fits follow teacher, numerical and cold-recovery
+validation. The independent guardian is active with a 40 GiB worker cgroup,
+56 GiB CUDA ceiling and the recorded host-memory thresholds.

@@ -151,10 +151,13 @@ def counters(root, run, plan, attempts, *, cold_files=2048, cold_bytes=64*GIB, s
                 expected_rows = own["native_answer_row_layers"]
                 require(217*n <= expected_rows <= 288*n and (expected_rows-217*n) % 71 == 0,
                         "mixed calibration row layers require complete folded or dense canvases")
+        load_names = ("evaluation", "fitting", "target", "calibration", "export")
+        if "predictive_state" in plan:
+            load_names = (*load_names, "predictive_teacher")
         require(own["native_original_layers"] == 36 * n and own["native_answer_row_layers"] == expected_rows
             and own["native_compact_cells"] == 184 * n and own["native_hierarchy_updates"] == 32 * n
-            and own["total_model_loads"] == sum(own[name + "_model_loads"] for name in
-                ("evaluation", "fitting", "target", "calibration", "export")), "actual physical work or load census differs")
+            and own["total_model_loads"] == sum(own[name + "_model_loads"] for name in load_names),
+            "actual physical work or load census differs")
         cold = sorted((root / "attempts" / entry["job"] / owner).glob("cold-load-*.json"))
         require(len(cold) == own["cache_admission_calls"], "cold-load admission inventory differs")
         for path in cold:
@@ -329,11 +332,17 @@ def training_recount(root, run, plan, stages, *, arms=ARMS, trace_key="short_goa
                 losses, norms = value["losses"], value["gradient_norm_by_group"]
                 expected_loss = (losses["text_ce"] + .1 * losses["latent_loss"] + .1 * losses["ar_ce"]
                                  if native else losses["causal_ce"])
+                predictive = "predictive_state" in plan
+                if predictive:
+                    expected_loss += losses["predictive_applied_loss"]
                 require(math.isclose(losses["objective"], expected_loss, rel_tol=2e-6, abs_tol=2e-6)
-                    and all(math.isfinite(number) and number >= 0 for number in (*losses.values(), *norms.values()))
+                    and all(math.isfinite(number) and number >= (-2e-6 if predictive and key.startswith("predictive_") else 0)
+                            for key, number in losses.items())
+                    and all(math.isfinite(number) and number >= 0 for number in norms.values())
                     and math.isclose(math.hypot(*norms.values()), value["gradient_norm"], rel_tol=1e-9, abs_tol=1e-10),
                     "objective or gradient-group arithmetic differs")
                 source = labels_count = 0
+                auxiliary = 0.
                 for draw, view in zip(batch, observed["views"], strict=True):
                     row = rows[draw["id"]]
                     labels = row["answer_ids"][draw["start"]:draw["start"] + draw["length"]]
@@ -346,6 +355,26 @@ def training_recount(root, run, plan, stages, *, arms=ARMS, trace_key="short_goa
                     prompt = len(row["prompt_ids"]) + draw["start"]
                     source += prompt + len(labels) - 1 + (prompt + 8 if native else 0)
                     labels_count += len(labels)
+                    if predictive:
+                        from .predictive_state_targets import CATEGORIES
+                        from .predictive_state_training import category
+
+                        if category(row, draw) in CATEGORIES:
+                            recorded = view["predictive_state"]
+                            target = "contextual" if arm == "trajctx" else "average"
+                            require(recorded["category"] == category(row, draw) and recorded["role"] == arm
+                                and recorded["supported"] == len(labels)
+                                and all(len(recorded[key]) == len(labels) and all(
+                                    math.isfinite(value) and -2e-6 <= value <= 2.000002 for value in recorded[key])
+                                    for key in ("contextual", "average")),
+                                "a predictive objective changed its true supported view or assigned target")
+                            auxiliary += math.fsum(recorded[target])
+                        else:
+                            require("predictive_state" not in view,
+                                    "an ineligible puzzle view received predictive supervision")
+                if predictive:
+                    require(math.isclose(losses["predictive_applied_loss"], auxiliary/labels_count,
+                        rel_tol=2e-6, abs_tol=2e-6), "the predictive objective changed its all-label update denominator")
                 executed_work.update(steps=24 if native else 16, source_tokens=source,
                     answer_positions=labels_count * (2 if native else 1), canvas_positions=64 if native else 0)
         require(set(metrics) == set(range(1, 1281)), "all 1280 completed fitting steps are required")

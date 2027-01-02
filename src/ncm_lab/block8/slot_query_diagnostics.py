@@ -146,7 +146,13 @@ def forced_canvas(backend, run, case, start, condition, alphabet):
 
 
 def execute(run, plan, job):
-    if job not in CHILDREN:
+    children = CHILDREN
+    if "predictive_state" in plan:
+        from .predictive_state_plan import CHILDREN as children
+        from .slot_query_training import registered_arms
+
+        registered_arms(plan)
+    if job not in children:
         raise ValueError("one complete registered child intervention is required")
     arm, condition = job.removeprefix("children_").rsplit("_", 1)
     budget = EvaluationMeter(run)
@@ -227,6 +233,6 @@ def execute(run, plan, job):
     finally:
         if backend is not None:
             backend.close()
-    if len(refs) != CHILDREN[job]:
+    if len(refs) != children[job]:
         raise ValueError("the complete six-canvas or free-sequence child roster is required")
     return dict(cases=refs, raw_passes=len(refs), condition=condition, profile=profile["id"], artifacts=refs)

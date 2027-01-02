@@ -24,6 +24,11 @@ def admission(root, plan, additional=0):
     root = Path(root)
     baseline = checked(reference(root / "storage-baseline.json"))
     floor, growth = (20000000000, 17500000000) if "slot_queries" in plan else (30000000000, 22000000000)
+    if "predictive_state" in plan:
+        from .predictive_state_storage import validate
+
+        storage = validate(plan)
+        floor, growth = storage["free_floor"], storage["incremental_limit"]
     if (baseline["plan"] != reference(root / "plan.json") or baseline["free_floor"] != floor
             or baseline["incremental_limit"] != growth or baseline["outside_allowance"] != 1000000000):
         raise ValueError("the original qualified low-peak physical storage baseline is required")
@@ -37,6 +42,11 @@ def admission(root, plan, additional=0):
 def closed_cache_exports(run, plan, budget):
     exports = list(plan["spatial_state"]["closed_cache_exports"])
     expected = 10 if "slot_queries" in plan else 8
+    if "predictive_state" in plan:
+        from .slot_query_training import registered_arms
+
+        registered_arms(plan)
+        expected = 12
     arms = tuple(plan["slot_queries"]["models"]) if "slot_queries" in plan else ("interpolation", "spatial")
     if len(exports) != expected:
         raise ValueError("the complete audited unchanged predecessor export inventory is required")
@@ -50,7 +60,7 @@ def closed_cache_exports(run, plan, budget):
                     or fitted["training_arm"] != arm or fitted["selection"] != "fixed endpoint"):
                 raise ValueError("a new cache source requires its complete endpoint, normal reload and retirement")
             exports.append(fitted["export"])
-    if len(exports) > 12:
+    if len(exports) > (14 if "predictive_state" in plan else 12):
         raise ValueError("the finite closed-cache export inventory is exhausted")
     return exports
 

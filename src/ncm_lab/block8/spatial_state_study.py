@@ -25,7 +25,8 @@ from ncm_lab.runtime.io import canonical_hash, implementation_hash
 
 
 MODULE = "ncm_lab.block8.spatial_state_study"
-LOADS = ("evaluation_model_loads", "fitting_model_loads", "calibration_model_loads", "export_model_loads")
+LOADS = ("evaluation_model_loads", "fitting_model_loads", "calibration_model_loads", "export_model_loads",
+         "predictive_teacher_model_loads")
 PER_MODEL = scope_caps()
 
 

@@ -14,7 +14,11 @@ def fixture(root, kind, arm):
     stage = kind+"_"+arm
     attempt = root/"attempts"/stage/"fixture-owner"
     folder = attempt/"checkpoints"/("version-"+"0"*32)
-    plan = write(root/"plan.json", dict(fixture=True))
+    plan_value = dict(fixture=True)
+    if arm in ("trajavg", "trajctx"):
+        plan_value.update(schema="block8_predictive_state_study_v1", predictive_state={},
+            slot_queries=dict(models={name: dict(mode="late") for name in ("trajavg", "trajctx")}))
+    plan = write(root/"plan.json", plan_value)
     checkpoint = write(folder/"manifest.json", dict(schema="native_recovery_v1",
         files={"shard-000000.pt": dict(bytes=3, sha256="0"*64)}))
     source = dict(attempt=attempt.name, **{("checkpoint" if kind == "gate" else "recovery"): checkpoint})
@@ -25,7 +29,7 @@ def fixture(root, kind, arm):
     witness = (write(root/("results-restore_"+arm+".json"), dict(exact_continuation=True)) if kind == "gate" else
                dict(export=source["export"], verification=source["export_verification"]))
     stages = {stage:source}
-    if kind=="train" and arm in ("interpolation", "spatial", "slotlate", "slotearly"):
+    if kind=="train" and arm in ("interpolation", "spatial", "slotlate", "slotearly", "trajavg", "trajctx"):
         reloaded = dict(normal_loader_verified=True,export=source["export"],weights_sha256=source["weights_sha256"])
         stages["reload_"+arm] = reloaded
         witness["normal_reload"] = write(root/("results-reload_"+arm+".json"),dict(result=reloaded))
@@ -39,7 +43,7 @@ def fixture(root, kind, arm):
 
 
 @pytest.mark.parametrize("kind", ["gate", "train"])
-@pytest.mark.parametrize("arm", ["direct", "short_goal", "causal", "interpolation", "spatial", "slotlate", "slotearly"])
+@pytest.mark.parametrize("arm", ["direct", "short_goal", "causal", "interpolation", "spatial", "slotlate", "slotearly", "trajavg", "trajctx"])
 def test_completed_retirement_checks_original_filename_and_exact_proof(tmp_path, kind, arm):
     folder, stages, completed = fixture(tmp_path, kind, arm)
     before = {str(path): path.read_bytes() for path in tmp_path.rglob("*.json")}
@@ -65,7 +69,7 @@ def test_completed_retirement_checks_original_filename_and_exact_proof(tmp_path,
     verify_retirement(tmp_path, budget, stages, kind, arm)
 
 
-@pytest.mark.parametrize("arm", ["interpolation", "spatial", "slotlate", "slotearly"])
+@pytest.mark.parametrize("arm", ["interpolation", "spatial", "slotlate", "slotearly", "trajavg", "trajctx"])
 def test_completed_training_retirement_requires_its_normal_reload(tmp_path, arm):
     _, stages, _ = fixture(tmp_path, "train", arm)
     budget = SimpleNamespace(charge=lambda **work: None)

@@ -18,14 +18,17 @@ Evidence-linked per-scale recommendations are maintained in the
 
 <!-- current-study-status -->
 
-## Block8 predictive-state experiment selected
+## Block8 predictive-state experiment running
 
 EDR-0015 tests context-specific causal teacher states against category, slot and
 target-token mean states. Both independent 1,280-step continuations start from
 G, retain the late-query eight-token hierarchy and share the original losses
 and practice order. Auxiliary states are training targets outside the native
-prompt-only API. Implementation and bounded qualification precede execution.
-The teacher-quality, numerical-parity and exact cold-recovery gates must pass.
+prompt-only API. Complete software qualification passed with 1,712 tests,
+74 skips, 525 dedicated checks and Ruff. CPU preparation verified all 4,759
+frozen teacher/codec targets and sealed the training-only joins. The guarded
+workflow is constructing frozen causal teacher states. Teacher quality,
+numerical parity and exact cold recovery qualify before fitting.
 All four puzzle suites, language/code/retention and the unchanged original-Qwen
 baseline remain required. The new forced-state panel adds 1,536 Qwen windows
 and the same windows for G causal, late native and both candidates.

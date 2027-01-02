@@ -3,6 +3,7 @@
 import torch
 
 from .latent_weight_recovery import fingerprint_tree
+from .predictive_state_targets import ROLES, STUDY_SCHEMA
 
 
 ARMS = ("slotlate", "slotearly")
@@ -11,6 +12,16 @@ SELECTED_PARAMETERS = 311542432
 SELECTED_BYTES = 3115462464
 METRIC_ROW_BYTES = 24000
 METRIC_TRACE_BYTES = 32*1024**2
+
+
+def registered_arms(plan):
+    if "predictive_state" in plan or plan.get("schema") == STUDY_SCHEMA:
+        if ("predictive_state" not in plan or plan.get("schema") != STUDY_SCHEMA
+                or set(plan["slot_queries"]["models"]) != set(ROLES)
+                or any(value["mode"] != "late" for value in plan["slot_queries"]["models"].values())):
+            raise ValueError("predictive fits require their distinct registered late-placement roles")
+        return ROLES
+    return ARMS
 
 
 def selected_names(model):
@@ -26,7 +37,7 @@ def selected_names(model):
 
 def initialize(run, model, arm):
     spec = run.plan["slot_queries"]
-    if (arm not in ARMS or model.spatial_state is None or model.slot_queries is not None
+    if (arm not in registered_arms(run.plan) or model.spatial_state is None or model.slot_queries is not None
             or model.spatial_state.specification() != run.plan["spatial_state"]["models"][arm]):
         raise ValueError("the closed spatial parent and one registered slot placement are required")
     before = torch.get_rng_state().clone()

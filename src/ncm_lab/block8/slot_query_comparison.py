@@ -92,9 +92,9 @@ def child_records(run, plan, context, arm, budget):
                 first_canvas_sibling_sensitivity=sensitivity, raw_references=refs)
 
 
-def comparison(run, plan, budget):
-    context = assemble(run, plan, budget)
-    names = [arm+"-"+mode for arm in ENDPOINTS
+def compare_endpoints(run, plan, budget, context, *, arms, endpoints, decision,
+                      report_values, historical_arms=(), extra_summaries=None):
+    names = [arm+"-"+mode for arm in endpoints
              for mode in (("causal",) if arm == "original" else ("native", "causal"))]
     sequence_ids = {case["id"] for case in context.sequences["cases"]}
     sequences, replay, cells = {}, {}, {}
@@ -105,7 +105,7 @@ def comparison(run, plan, budget):
         cases = [context.all_cases[key] for key in sorted({body["record_id"] for body in rows})]
         replay[name] = replay_summary(rows, cases, plan["eos_ids"], native=name.endswith("-native"))
         cells[name] = task_cells(rows, context.all_cases)
-    measured_arms = (*ARMS, "spatial", "interpolation", "direct", "short_goal", "causal", "spatial_input")
+    measured_arms = (*arms, *historical_arms, "spatial", "interpolation", "direct", "short_goal", "causal", "spatial_input")
     operation_names = [arm+"-"+mode for arm in measured_arms for mode in ("native", "causal")]+["original-causal"]
     operation = {name: operations(context.rows[name], context.operation, plan["eos_ids"],
         native=name.endswith("-native"), budget=budget) for name in operation_names}
@@ -113,18 +113,19 @@ def comparison(run, plan, budget):
     graphs = {name: graph_scores([body for body in context.rows[name] if body["record_id"] in graph_ids],
                                 context.graph_panel) for name in operation_names}
     results = {arm: legacy_view(context, arm, plan, budget)
-               for arm in (*ARMS, "spatial", "interpolation", "direct", "short_goal", "causal")}
+               for arm in (*arms, *historical_arms, "spatial", "interpolation", "direct", "short_goal", "causal")}
     for alias, arm in (("D", "local"), ("S", "prefix"), ("T", "tied"), ("E", "early"), ("prior_L", "learned_relations")):
         results[alias] = legacy_view(context, arm, plan, budget)
     budget.charge(asset_read_bytes=128*1024**2, files=128)
     tokenizer = RealTokenizer(dict(asset_root=plan["asset_root"], settings=plan["inputs"]["settings"]))
     require(tokenizer.identity() == plan["tokenizer"], "the post-generation scoring tokenizer changed")
-    coefficients = plan["spatial_state"]["models"]["slotlate"]["coefficients"]
-    require(coefficients == plan["spatial_state"]["models"]["slotearly"]["coefficients"],
+    coefficients = plan["spatial_state"]["models"][arms[0]]["coefficients"]
+    require(coefficients == plan["spatial_state"]["models"][arms[1]]["coefficients"],
             "the two placements require the identical frozen spatial prior")
-    measurements = StateMeasurements(coefficients, RelationParser(tokenizer.inner), budget)
+    measurements = StateMeasurements(coefficients, RelationParser(tokenizer.inner), budget,
+                                     read_kinds=dict.fromkeys(arms, "spatial"))
     state, diagnostics, children = {}, {}, {}
-    for arm in ARMS:
+    for arm in arms:
         for body in context.rows[arm+"-native"]:
             case = context.all_cases[body["record_id"]]
             inspected = measurements.inspect(body, case, arm)
@@ -132,11 +133,12 @@ def comparison(run, plan, budget):
         state[arm] = measurements.summary(arm, context.operation)
         diagnostics[arm] = read_diagnostics(run, plan, context, arm, budget, measurements, conditions=SPATIAL_CONDITIONS)
         children[arm] = child_records(run, plan, context, arm, budget)
-    verdict = decisions(operation, sequences, replay, graphs, results, diagnostics, children, state, context.operation, budget)
+    verdict = decision(operation, sequences, replay, graphs, results, diagnostics, children, state, context.operation, budget)
     destination = SimpleNamespace(root=run.root/"comparison-attempts"/run.id, save=run.save)
     artifacts = {}
     for category, values in (("sequences", sequences), ("operations", operation), ("graphs", graphs),
-                             ("task_cells", cells), ("state", state), ("diagnostics", diagnostics), ("children", children)):
+                             ("task_cells", cells), ("state", state), ("diagnostics", diagnostics), ("children", children),
+                             *(extra_summaries or {}).items()):
         for name, value in values.items():
             artifacts[category+"/"+name] = save_parts(destination, budget, category+"-"+name, value)
     for category, values in (("replay", replay), ("legacy", {name: vars(value) for name, value in results.items()})):
@@ -149,11 +151,11 @@ def comparison(run, plan, budget):
         if arm in results:
             value = results[arm].profiles["L/table/"+mode]
         elif arm in ("spatial_input", "original"):
-            value = results["direct"].profiles[f"{ENDPOINTS[arm]}/table/{mode}"]
+            value = results["direct"].profiles[f"{endpoints[arm]}/table/{mode}"]
         else:
-            value = results[ENDPOINTS[arm]].profiles["L/table/"+mode]
-        table.append(dict(model=ENDPOINTS[arm], profile=name, mode=mode,
-            status="fresh" if arm in ARMS else "reused_identical_contract",
+            value = results[endpoints[arm]].profiles["L/table/"+mode]
+        table.append(dict(model=endpoints[arm], profile=name, mode=mode,
+            status="fresh" if arm in arms else "reused_identical_contract",
             native_is_diagnostic=arm == "causal" and mode == "native",
             language=value["language"], arithmetic=value["arithmetic"],
             puzzles={suite: value["structured"][suite]["solve"]["root_counts"]["complete"]
@@ -181,8 +183,10 @@ def comparison(run, plan, budget):
         exact_current_control_reuses=45526, historical_context_reuses=12660,
         actual_new_model_calls=context.realized_model_calls, decisions=verdict, summaries=artifacts,
         training={arm: training_trace(run, arm, budget, trace_key="spatial_state_training",
-                    expected_exposure=(63224,4800), max_trace_bytes=METRIC_TRACE_BYTES)
-                  for arm in ARMS},
+                    expected_exposure=(63224,4800),
+                    max_trace_bytes=plan["slot_queries"]["metric_trace_bytes"]
+                        if "predictive_state" in plan else METRIC_TRACE_BYTES)
+                  for arm in arms},
         base_qwen=dict(reused_passes=1642, fresh_passes=0, profile="original-causal",
                        inference_contract=context.reuse_contract, operation_horizon_qualification=qwen_horizon),
         actual_profile_rows={name: len(rows) for name, rows in context.rows.items()},
@@ -190,11 +194,17 @@ def comparison(run, plan, budget):
         scope="One matched continuation seed with repeated whole-family development tracking",
         common_interventions=["eight physical rows", "EOS and directed exposure", "twelve-layer Q/V selection", "optimizer restart"],
         retained_engineered_spatial_prior=True, independent_confirmation=False, architecture_attribution=False)
+    report.update(report_values)
     ref = sidecar(destination, budget, "summary", report)
     run.save(run.root/"report.json", report, replace=(run.root/"report.json").exists())
     return dict(report=ref, canonical_report=reference(run.root/"report.json", budget),
                 artifacts=[ref, *[ref for value in artifacts.values()
                                   for ref in (value.values() if "manifest" not in value else [value])]])
+
+
+def comparison(run, plan, budget):
+    return compare_endpoints(run, plan, budget, assemble(run, plan, budget), arms=ARMS,
+                             endpoints=ENDPOINTS, decision=decisions, report_values={})
 
 
 def compare(run, plan):

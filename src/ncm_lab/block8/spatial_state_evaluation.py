@@ -17,6 +17,10 @@ from .structured_eval.serialization_execution import run_profiles
 
 def profiles(plan, arm, fitted, budget):
     arms = tuple(plan["slot_queries"]["models"]) if "slot_queries" in plan else ARMS
+    if "predictive_state" in plan:
+        from .slot_query_training import registered_arms
+
+        arms = registered_arms(plan)
     if (arm not in arms or fitted["training_arm"] != arm or fitted["completed_steps"] != 1280
             or fitted["selection"] != "fixed endpoint"):
         raise ValueError("the separately owned fixed spatial-state endpoint is required")
@@ -40,6 +44,11 @@ def evaluation_inputs(root, plan, job, budget):
     evaluations = EVALUATIONS
     if "slot_queries" in plan:
         from .slot_query_plan import EVALUATIONS as evaluations
+    if "predictive_state" in plan:
+        from .predictive_state_plan import EVALUATIONS as evaluations
+        from .slot_query_training import registered_arms
+
+        registered_arms(plan)
     if job not in evaluations:
         raise ValueError("an exactly registered ordinary evaluation bank is required")
     arm,panel = job.removeprefix("eval_").rsplit("_",1)
@@ -69,6 +78,10 @@ def reload_export(run, plan, fitted):
 
     arm = fitted["training_arm"]
     arms = tuple(plan["slot_queries"]["models"]) if "slot_queries" in plan else ARMS
+    if "predictive_state" in plan:
+        from .slot_query_training import registered_arms
+
+        arms = registered_arms(plan)
     if arm not in arms or fitted["completed_steps"] != 1280 or fitted["selection"] != "fixed endpoint":
         raise ValueError("normal reload requires the complete fixed owned endpoint")
     run.reserve("export_model_loads",1)

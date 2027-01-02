@@ -106,6 +106,15 @@ PILOT_ADDITIONS |= {"embedded/slot_queries.py", "block8/slot_query_plan.py",
                     "block8/slot_query_training.py", "block8/slot_query_study.py",
                     "block8/slot_query_calibration.py", "block8/slot_query_diagnostics.py",
                     "block8/slot_query_data.py", "block8/slot_query_audit.py", "block8/slot_query_comparison.py"}
+PILOT_ADDITIONS |= {"block8/predictive_state_analysis.py", "block8/predictive_state_audit.py",
+                    "block8/predictive_state_cache.py", "block8/predictive_state_calibration.py",
+                    "block8/predictive_state_comparison.py", "block8/predictive_state_cpu.py",
+                    "block8/predictive_state_data.py", "block8/predictive_state_decisions.py",
+                    "block8/predictive_state_diagnostics.py", "block8/predictive_state_plan.py",
+                    "block8/predictive_state_preparation.py", "block8/predictive_state_qualification.py",
+                    "block8/predictive_state_statistics.py", "block8/predictive_state_storage.py",
+                    "block8/predictive_state_study.py", "block8/predictive_state_targets.py",
+                    "block8/predictive_state_teacher.py", "block8/predictive_state_training.py"}
 RELATION_PREDECESSOR_FILES = {
     "config/architecture.py": "a9ed4ecf9ed267507f5b93bfbcbc465284f4273d48e2f97b7193d2c0cc4db4e6",
     "embedded/model.py": "c7b34452b888cac35556fd68d912e6ec6889aa720814db2c2db8acae8dcc4274",

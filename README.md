@@ -10,13 +10,19 @@ link scientific choices to the [per-scale training-recipe ledger](docs/training_
 ## Current Block8 experiment
 
 [EDR-0015](docs/experimental_decision_records/EDR-0015-block8-predictive-state-transfer.md)
-selects context-specific predictive-state supervision and a matched token-mean
-control for implementation and qualification. Each proposed arm starts from G
-and receives 1,280 updates. Both preserve the hierarchy and eight-token output.
-Software, teacher, numerical, storage and cold-recovery gates precede fitting.
-All four puzzle suites and language/code/retention remain required. Ordinary
-Qwen measurements carry forward 1,642 exact contracts, with 1,536 fresh forced
-state windows planned for Qwen alongside the four hybrid profiles.
+is running its guarded contextual-state versus token-mean experiment. It begins
+with frozen G causal-state construction and teacher validation. Each subsequent
+G-initialized arm receives 1,280 updates with the eight-token hierarchy.
+Numerical parity and exact cold recovery qualify before fitting. All four
+puzzle suites and language/code/retention are measured. Ordinary Qwen outcomes
+carry forward 1,642 exact contracts. The new forced-state panel adds 1,536
+Qwen windows alongside the four hybrid profiles.
+
+The workflow passed 1,712 full-suite tests with 74 skips, all 525 dedicated
+checks and Ruff. CPU preparation verified 4,759 frozen teacher/codec targets.
+The separate prepared-plan entry point is `scripts/run_block8_predictive_states.py`.
+Execution binds its immutable plan, same-source software acceptance and an
+independent resource guardian. [Implementation status](docs/implementation_status.md).
 
 The preceding slot-query experiment completed both 1,280-step fits, 32,680 fresh
 evaluations, independent raw and operational audits and a separate Astra 6.3
